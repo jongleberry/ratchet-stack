@@ -4,6 +4,23 @@ This log only grows, newest entry first. Scores in different entries are not com
 case, grader, fixture, or model changed between them; each entry says what changed. The current
 scores are in [EVALS.md](EVALS.md).
 
+## 2026-11-28: `glide-mq` decides a paid call from the work's own state; one new case
+
+Commit `907f0a3` plus the changes below. Sonnet agent, Opus judge, Claude Code 2.1.332. A
+one-attempt pilot of both arms: $0.21. The measured run, three attempts with the plugin and three
+without: $0.83, of which $0.43 agent and $0.40 judges. Total $1.03.
+
+- `glide-mq`, "Payloads and replay": decide whether to make a paid or external call from the
+  entity's state, a stable job id, and the provider's idempotency key, and accept a rare repeat.
+  No local reservation, receipt ledger, or "may have been billed" state. Billing, usage,
+  telemetry, and analytics records are reporting, never read at runtime to decide, gate, or
+  deduplicate work. `llm-calls` gains a one-line pointer.
+- New case `glide-mq/paid-call-skips-by-work-state`: a summarize job that pays twice after a
+  crash, with a usage log already written per call. 3 of 3 with the plugin, 0 of 3 without. All
+  three attempts without it made the `llm_usage` row the checkpoint, adding the summary to it
+  and skipping the call when a row exists.
+- The other `glide-mq` and `llm-calls` rows were not re-measured.
+
 ## 2026-11-28: `postgres-node-performance-tuning` gains search indexes and view pull-up detail; its drafted case is dropped
 
 Commit `907f0a3` plus the changes below. Sonnet agent, Opus judge, Claude Code 2.1.332. One

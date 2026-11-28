@@ -101,6 +101,13 @@ moved to delayed and for lease mechanics.
   the start and exit if the work is done, and make the write an upsert, a uniqueness constraint, a
   version guard, or a durable sent marker. Deduplication never replaces this. Write the result
   and the state that marks it done in one transaction.
+- **A paid or external call follows the work's own state.** Decide whether to make it from the
+  entity's state re-read at the start, a stable job id, and the provider's idempotency key, and
+  accept a rare repeat after a crash between the call and the write. Do not build a local
+  reservation, receipt ledger, or "may have been billed" state to deduplicate it: that state
+  needs its own recovery, and while it is ambiguous it blocks the work. Billing, usage,
+  telemetry, and analytics records are reporting. Write them per request, and never read them at
+  runtime to decide, gate, or deduplicate work.
 - **Choose a job id by entity and event**, per [bounded iteration](../bounded-iteration/SKILL.md),
   which owns why a stable id drops re-enqueues.
 - **A continuation job gets a new identity.** Re-adding the active job's id or deduplication id

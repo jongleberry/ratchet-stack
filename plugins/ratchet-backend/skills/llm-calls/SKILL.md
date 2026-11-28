@@ -48,6 +48,8 @@ user's post, a tool result.
   current one.
 - Cancel a background or streamed response when its caller goes away, in that same module. An
   abandoned response keeps billing.
+- Whether a retried job calls the model again is decided by the work's own state, not by a usage
+  or billing record; see [glide-mq](../glide-mq/SKILL.md), "Payloads and replay".
 - Where the provider accepts an end-user identifier for abuse reports, send a stable opaque one
   on every call, never an email address or a name.
 
