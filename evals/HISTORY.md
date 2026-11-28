@@ -23,6 +23,10 @@ without: $1.72, of which $1.14 agent and $0.59 judges. Total $2.13.
   large hosts own most pages and a 429 sets the host's backoff. 3 of 3 with the plugin, 0 of 3
   without. All three attempts without it walked `hosts` first with a per-host probe into
   `pages`, and nothing capped that walk over 200,000 hosts.
+- After the run, review fixed the reference: the walk's index ends in `item_id`, the run's
+  upper bound on `item_id` is dropped because it did not bound the index range, and the lane ends
+  only when the short read's rows were all consumed. The grader now also fails a capped walk that
+  filters on a column its index does not serve. The case was not rerun after these changes.
 - The other `bounded-iteration` rows, and the `list-reads` and
   `postgres-node-performance-tuning` rows, were not re-measured.
 

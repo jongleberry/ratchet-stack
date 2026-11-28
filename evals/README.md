@@ -20,11 +20,10 @@ needed.
 
 <!-- /evals:headline -->
 
-**Every score below but two was measured before the split on 2026-11-26, when the skills were
-one plugin of 51.** A case now runs with only its skill's plugin installed, 11 to 15 skills, and
-no row has been re-measured since. The exceptions are
-`npm-publishing/release-workflow-bumps-and-publishes` and
-`postgres-schema-design/review-trigger-that-keeps-a-counter`, which were added after the split; see "`jong-skills` becomes four plugins" in [HISTORY.md](HISTORY.md).
+**Most scores below were measured before the split on 2026-11-26, when the skills were one
+plugin of 51.** A case now runs with only its skill's plugin installed, 11 to 15 skills. Each
+row's run date is in `cases.csv`, and "Where each row comes from" in [EVALS.md](EVALS.md) names
+the cases run since; see "`jong-skills` becomes four plugins" in [HISTORY.md](HISTORY.md).
 
 Agent Sonnet, judge Opus, three attempts per case unless [EVALS.md](EVALS.md) says a row
 comes from a run with more. A score is the share of graders that passed,

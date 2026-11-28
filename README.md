@@ -149,9 +149,8 @@ Every skill has [eval cases](evals) run with
 
 <!-- /evals:headline -->
 
-All but two of these scores were measured when the skills were one plugin, and have not been
-re-measured since the split into four. The exceptions are the newest `npm-publishing` and
-`postgres-schema-design` cases.
+Most of these scores were measured when the skills were one plugin, before the split into four.
+[`evals/EVALS.md`](evals/EVALS.md) names the cases run since.
 
 Scores by skill are in [`evals/README.md`](evals/README.md), every case in
 [`evals/EVALS.md`](evals/EVALS.md), the run log in [`evals/HISTORY.md`](evals/HISTORY.md), and
