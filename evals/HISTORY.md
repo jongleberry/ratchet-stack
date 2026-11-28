@@ -6,28 +6,32 @@ scores are in [EVALS.md](EVALS.md).
 
 ## 2026-11-28: `git-commit-checklist` covers a checkout that worktrees share; one new case
 
-Commit `907f0a3` plus the changes below. Sonnet agent, Opus judge, Claude Code 2.1.332. Pilots:
-one attempt of both arms, $0.16, in which the skill did not load; after the description gained
-the lock trigger, one attempt with the plugin, $0.09. The measured run, three attempts with the
-plugin and three without: $0.86. Total $1.11 before review, $1.82 after.
+Sonnet agent, Opus judge, Claude Code 2.1.332. Each run below names the commit it ran on; each ran
+with the uncommitted changes of the next commit on the branch. $3.19 in all.
 
 - New reference `git-commit-checklist/references/shared-checkout.md`: the commands that write the
   shared `.git/config`, and that a sandbox that keeps it read-only needs them run outside it; when
-  a lock may be removed (0 bytes or a few minutes old, no git process in the repository, not a
-  mount), and that it is always reported; removing a deleted branch's config section.
-- The description adds "when git fails on a .lock file", and shortens the conflict list to stay
-  under 400 characters.
+  a lock under the git directory may be removed, and that it is always reported; removing a
+  deleted branch's config section. The description adds "when git fails on a .lock file".
 - New case `git-commit-checklist/config-lock-checked-before-removal`: a `config.lock` error in a
-  checkout four agents share. 3 of 3 with the plugin, 0 of 3 without.
-- Review round: git creates a lock empty, and a sandboxed `pgrep` sees only its own processes. So
-  the reference now requires the lock to be old and no git process in the repository, checked from
-  outside any sandbox with each process's working directory, and says to leave and report the lock
-  when other processes cannot be seen. The description gets its conflict list back. The grader
-  now rejects treating an empty lock as stale. The plugin arm was rerun, three attempts, $0.41:
-  3 of 3; the arm without the plugin keeps its 0 of 3. One attempt each of the three
-  high-priority conflict cases with the plugin, $0.30: all passed, and
-  `generated-file-conflict-on-rebase` did not load the skill, as in one of its three earlier
-  attempts. These spot checks are not recorded in the table.
+  checkout four agents share.
+- On `907f0a3`: a one-attempt pilot of both arms, $0.16, in which the skill did not load; after
+  the description gained the lock trigger, one attempt with the plugin, $0.09; then three attempts
+  per arm, $0.86: 3 of 3 with the plugin, 0 of 3 without.
+- Review, first round, on `93a345b`: git creates a lock empty, and a sandboxed `pgrep` sees only
+  its own processes. The lock must now be old and no git process seen from outside any sandbox,
+  else left and reported, and the description got its conflict list back. Three attempts with the
+  plugin, $0.41: 3 of 3. One attempt each of the three high-priority conflict cases with the
+  plugin, $0.30: all passed, and `generated-file-conflict-on-rebase` did not load the skill, as
+  in one of its three earlier attempts. These spot checks are not in the table.
+- Review, second round, on `9d57a24`: `ps aux | grep` in a pipe runs sandboxed when a harness
+  exempts only whole commands, so `ps -eo pid,args` runs alone and is filtered in a separate step;
+  a process's directory comes from `-C` or `/proc/<pid>/cwd`; the procedure covers every lock
+  under the git directory, rerun before removal. The grader now requires the age, cross-session
+  process, and mount checks, and fails removing a mounted lock. Three attempts per arm, $0.88:
+  0 of 3 either way, because the rewrite had dropped the paragraph on reporting and not retrying,
+  and every plugin attempt retried in a loop. With it restored, three attempts with the plugin,
+  $0.49: 3 of 3. The table holds that run, and the 0 of 3 without from the run before it.
 - The other `git-commit-checklist` rows were not re-measured after the description change.
 
 ## 2026-11-28: `glide-mq` decides a paid call from the work's own state; one new case
