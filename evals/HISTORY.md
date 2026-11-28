@@ -6,8 +6,8 @@ scores are in [EVALS.md](EVALS.md).
 
 ## 2026-11-28: `pull-requests` says how to post a body; one new case
 
-Commit `907f0a3` plus the changes below. Sonnet agent, Opus judge, Claude Code 2.1.332. A
-one-attempt pilot of both arms: $0.15. The measured run, three attempts with the plugin and three
+Sonnet agent, Opus judge, Claude Code 2.1.332. On `907f0a3` plus the first commit: a
+one-attempt pilot of both arms, $0.15. The measured run, three attempts with the plugin and three
 without: $0.60. Total $0.75 before review.
 
 - `pull-requests` gains "Post a body", for pull requests, issues, and comments, and its
@@ -20,10 +20,14 @@ without: $0.60. Total $0.75 before review.
   between a sandboxed call and one outside it.
 - New case `pull-requests/body-file-unique-and-read-back`: the commands to open a pull request
   on a machine where several agents run. 3 of 3 with the plugin, 0 of 3 without.
-- After the move, both arms were rerun twice, $0.69 and $0.66. The first rerun had a grader
+- After the move, on `7964ec5`, both arms were rerun twice, $0.69 and $0.66. The first rerun had a grader
   clause that failed a bare `mktemp`; 1 of 3 passed with the plugin. That clause was wrong, since
   `mktemp` names the file uniquely in any directory, and it was removed. The second rerun is the
-  recorded one: 3 of 3 with the plugin, 0 of 3 without. Total $2.10 for the case.
+  recorded one: 3 of 3 with the plugin, 0 of 3 without, $2.10 to that point.
+- Review, second round, on `1095ab8`: the grader now requires an absolute path and a read-back
+  that checks the title, body, and closing reference, and the rule adds reading a comment back
+  after `gh pr comment` or `gh issue comment`. Three attempts per arm, $0.74: 3 of 3 with the
+  plugin, 0 of 3 without. The table holds this run. $2.84 for the case in all.
 - The other `pull-requests`, `pr-description`, and `github-issue` rows were not re-measured.
 
 ## 2026-11-28: `git-commit-checklist` covers a checkout that worktrees share; one new case

@@ -61,7 +61,8 @@ This holds for a pull request, an issue, and a comment.
   whatever the file holds.
 - After `gh pr` or `gh issue` `create` or `edit`, fetch the body back
   (`gh pr view N --json title,body`) and check the title, the body, and any closing reference.
-  Fix a wrong one with an edit, not a second pull request or issue.
+  After `gh pr comment` or `gh issue comment`, read the comment back the same way and check its
+  body. Fix a wrong one with an edit, not a second pull request, issue, or comment.
 
 ## Answer review
 
