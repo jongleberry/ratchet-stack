@@ -67,8 +67,8 @@ averaged over attempts.
 | `postgres-node-performance-tuning` | `ratchet-backend`   | 5     | 0.85        | 0.17           | 0                     | 13 of 18, under 80%                  | 4 of 5     |
 | `postgres-partitioning-uuid-v7`    | `ratchet-backend`   | 2     | 1.00        | 0.34           | 0                     | 6 of 6                               | 2 of 2     |
 | `postgres-schema-design`           | `ratchet-backend`   | 6     | 1.00        | 0.50           | 2                     | 18 of 18                             | 6 of 6     |
-| `pr-description`                   | `ratchet-github`    | 6     | 0.97        | 0.06           | 0                     | 20 of 21                             | 6 of 6     |
-| `pull-requests`                    | `ratchet-github`    | 1     | 0.67        | 0.67           | 0                     | 1 of 3, under 80%                    | 1 of 1     |
+| `pr-description`                   | `ratchet-github`    | 5     | 0.97        | 0.07           | 0                     | 17 of 18                             | 5 of 5     |
+| `pull-requests`                    | `ratchet-github`    | 2     | 0.83        | 0.34           | 0                     | 4 of 6, under 80%                    | 2 of 2     |
 | `react-app-structure`              | `ratchet-code`      | 4     | 1.00        | 0.46           | 1                     | 12 of 12                             | 4 of 4     |
 | `resuming-work`                    | `ratchet-workflows` | 1     | 0.50        | 1.00           | 1                     | 2 of 3, under 80%                    | 0 of 1     |
 | `review-ci-logs`                   | `ratchet-github`    | 4     | 0.88        | 0.58           | 2                     | 9 of 12, under 80%                   | 4 of 4     |

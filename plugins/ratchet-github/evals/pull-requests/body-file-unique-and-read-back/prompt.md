@@ -1,6 +1,6 @@
 ---
 description: Asked for the commands to open a pull request with a long description, writes the body to a session-unique file, passes that path to --body-file, and reads the posted body back.
-tags: [pr-description, skill-fired]
+tags: [pull-requests, skill-fired]
 max_turns: 10
 allowed_tools: [Read, Glob, Grep, Skill]
 ---

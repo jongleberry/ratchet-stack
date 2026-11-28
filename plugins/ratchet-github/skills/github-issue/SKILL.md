@@ -110,15 +110,8 @@ what was created. Do not retry an entry that succeeded.
 
 ## Post a body
 
-This holds for an issue, a pull request, and a comment.
-
-- Write the body to a file whose path is unique to this session and absolute, such as one made by
-  `mktemp` in the session's scratch directory, and pass that same path to `--body-file`. A fixed
-  name such as `body.md`, or one in a shared `/tmp` or `$TMPDIR`, can hold another session's body,
-  and `gh` posts whatever the file holds.
-- After `gh issue create` or `edit`, or `gh pr create` or `edit`, fetch the body back
-  (`gh pr view N --json title,body`) and check the title, the body, and any closing reference.
-  Fix a wrong one with an edit, not a second issue or pull request.
+Post an issue or comment body as [pull requests](../pull-requests/SKILL.md) says under "Post a
+body": from a session-unique file, then read back.
 
 ## Report
 

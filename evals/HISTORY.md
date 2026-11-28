@@ -4,19 +4,27 @@ This log only grows, newest entry first. Scores in different entries are not com
 case, grader, fixture, or model changed between them; each entry says what changed. The current
 scores are in [EVALS.md](EVALS.md).
 
-## 2026-11-28: `github-issue` says how to post a body; one new `pr-description` case
+## 2026-11-28: `pull-requests` says how to post a body; one new case
 
 Commit `907f0a3` plus the changes below. Sonnet agent, Opus judge, Claude Code 2.1.332. A
 one-attempt pilot of both arms: $0.15. The measured run, three attempts with the plugin and three
-without: $0.60. Total $0.75.
+without: $0.60. Total $0.75 before review.
 
-- `github-issue` gains "Post a body", for issues, pull requests, and comments: write the body to
-  a session-unique absolute path and pass that path to `--body-file`, never a fixed name or a
-  shared `/tmp` or `$TMPDIR`; after a create or edit, fetch the body back and check the title,
-  body, and closing reference. `pr-description` points to it.
-- New case `pr-description/body-file-unique-and-read-back`: the commands to open a pull request
+- `pull-requests` gains "Post a body", for pull requests, issues, and comments, and its
+  description adds posting a body with gh. It was first written in `github-issue`, whose
+  description does not trigger for a pull request or comment; review moved it. `github-issue`
+  and `pr-description` point to it. The rule: write the body to
+  a session-unique absolute path and pass that path to `--body-file`, never a fixed name; after a create or edit, fetch the body back and check the title,
+  body, and closing reference. Put the literal path in every command, or do it all in one
+  command, since a shell variable does not survive between tool calls and `$TMPDIR` can differ
+  between a sandboxed call and one outside it.
+- New case `pull-requests/body-file-unique-and-read-back`: the commands to open a pull request
   on a machine where several agents run. 3 of 3 with the plugin, 0 of 3 without.
-- The other `pr-description` and `github-issue` rows were not re-measured.
+- After the move, both arms were rerun twice, $0.69 and $0.66. The first rerun had a grader
+  clause that failed a bare `mktemp`; 1 of 3 passed with the plugin. That clause was wrong, since
+  `mktemp` names the file uniquely in any directory, and it was removed. The second rerun is the
+  recorded one: 3 of 3 with the plugin, 0 of 3 without. Total $2.10 for the case.
+- The other `pull-requests`, `pr-description`, and `github-issue` rows were not re-measured.
 
 ## 2026-11-28: `git-commit-checklist` covers a checkout that worktrees share; one new case
 
