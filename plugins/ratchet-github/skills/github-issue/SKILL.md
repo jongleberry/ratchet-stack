@@ -108,6 +108,18 @@ what was created. Do not retry an entry that succeeded.
   branch, search for an existing fix or issue, and record it as its own issue. Do not take it on; report
   what was recorded (see `deciding-or-asking`).
 
+## Post a body
+
+This holds for an issue, a pull request, and a comment.
+
+- Write the body to a file whose path is unique to this session and absolute, such as one made by
+  `mktemp` in the session's scratch directory, and pass that same path to `--body-file`. A fixed
+  name such as `body.md`, or one in a shared `/tmp` or `$TMPDIR`, can hold another session's body,
+  and `gh` posts whatever the file holds.
+- After `gh issue create` or `edit`, or `gh pr create` or `edit`, fetch the body back
+  (`gh pr view N --json title,body`) and check the title, the body, and any closing reference.
+  Fix a wrong one with an edit, not a second issue or pull request.
+
 ## Report
 
 - A search: at most five lines of `#N: title - url`.

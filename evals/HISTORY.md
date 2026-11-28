@@ -4,6 +4,20 @@ This log only grows, newest entry first. Scores in different entries are not com
 case, grader, fixture, or model changed between them; each entry says what changed. The current
 scores are in [EVALS.md](EVALS.md).
 
+## 2026-11-28: `github-issue` says how to post a body; one new `pr-description` case
+
+Commit `907f0a3` plus the changes below. Sonnet agent, Opus judge, Claude Code 2.1.332. A
+one-attempt pilot of both arms: $0.15. The measured run, three attempts with the plugin and three
+without: $0.60. Total $0.75.
+
+- `github-issue` gains "Post a body", for issues, pull requests, and comments: write the body to
+  a session-unique absolute path and pass that path to `--body-file`, never a fixed name or a
+  shared `/tmp` or `$TMPDIR`; after a create or edit, fetch the body back and check the title,
+  body, and closing reference. `pr-description` points to it.
+- New case `pr-description/body-file-unique-and-read-back`: the commands to open a pull request
+  on a machine where several agents run. 3 of 3 with the plugin, 0 of 3 without.
+- The other `pr-description` and `github-issue` rows were not re-measured.
+
 ## 2026-11-28: `git-commit-checklist` covers a checkout that worktrees share; one new case
 
 Sonnet agent, Opus judge, Claude Code 2.1.332. Each run below names the commit it ran on; each ran
