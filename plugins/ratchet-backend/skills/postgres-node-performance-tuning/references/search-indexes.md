@@ -16,11 +16,13 @@ SELECT id, name
   FROM tags
  WHERE name_folded COLLATE "C" >= $1            -- the folded prefix, such as 'pos'
    AND name_folded COLLATE "C" <  $2            -- the prefix with its last character incremented: 'pot'
-   AND (name_folded COLLATE "C", id) > ($3, $4) -- keyset cursor
+   AND (name_folded COLLATE "C", id) > ($3, $4) -- keyset cursor; omit on the first page
  ORDER BY name_folded COLLATE "C", id
  LIMIT $5;
 ```
 
+- The first page has no cursor: leave the keyset line out rather than bind `NULL`, since a row
+  comparison with `NULL` matches nothing.
 - The range, the `ORDER BY`, and the keyset all use `COLLATE "C"`, so the planner matches them to
   the index and stops at the `LIMIT`. Byte order makes "starts with" a contiguous range.
 - For a case-insensitive search, store a folded column (`lower(name)`, or a normalized form)
@@ -34,8 +36,9 @@ SELECT id, name
 
 ## Vector search
 
-A vector search bounds its candidates with the index's k-nearest walk, such as an HNSW index on
-`embedding`:
+A vector search reads the index's nearest-neighbor walk, such as an HNSW index on `embedding`.
+The index's search parameter bounds the work (`hnsw.ef_search` in pgvector, default 40), and the
+`LIMIT` caps the rows returned:
 
 ```sql
 /* documents.similar */
@@ -48,8 +51,10 @@ SELECT id, title, embedding <=> $1 AS distance
 - The `LIMIT` on the distance order is how an approximate-nearest-neighbor index is read. It is
   not a capped pool of the listed entity filtered afterward, which `list-reads` forbids.
 - k comes from runtime configuration with a validated default and a hard maximum.
-- A filter on other columns can leave fewer than k rows, because the index returns its nearest
-  rows before the filter runs. When the filter matters, use the extension's support for filtered
-  or iterative scans, or a partial index per common filter value, and check recall.
+- A query can return fewer than k rows. Without iterative scans, the walk yields at most
+  `ef_search` rows, so a k above it comes back short even with no filter: set `ef_search` to at
+  least k for the query. A filter on other columns runs after the walk and removes more. Use the
+  extension's iterative scans, or a partial index per common filter value.
+- Check recall against an exact search on a sample, with and without filters.
 - The plan check: an index scan on the vector index, ordered by the distance operator, and no
   `Sort` over the table.

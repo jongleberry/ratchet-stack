@@ -173,11 +173,15 @@ built in code, build them from the same helpers.
 ## Reading views by key
 
 PostgreSQL expands a view into the calling query, and a simple view lets the outer filter push
-down into its base tables. A `UNION ALL` of simple branches still flattens. A view that cannot be
-flattened (aggregation, `DISTINCT`, `LIMIT`, a plain `UNION` or other set operation, a top-level
-`WITH`, window functions, volatile target-list expressions, a security barrier) is built
-before a filter on a value it derives (such as an aggregate) applies, and before a sort, page, or
-count over its output. A restriction on a grouping column can still be pushed below an aggregate,
+down into its base tables. A `UNION ALL` of simple branches still flattens, but only when every
+branch returns the same column types; a branch that needs an implicit cast, such as `numeric` to
+`real`, keeps it a subquery, so cast that column in the branch. A view that cannot be flattened
+(aggregation, `DISTINCT`, `LIMIT`, a plain `UNION` or other set operation, a top-level `WITH`,
+window functions, volatile target-list expressions, a security barrier) is built before a filter
+on a value it derives (such as an aggregate) applies, and before a sort, page, or count over its
+output. Pull-up and pushdown are separate: a restriction such as `WHERE id = $1` on a column every
+branch passes through can still be pushed into each branch of a set operation, but a join clause
+cannot. A restriction on a grouping column can still be pushed below an aggregate,
 so let the plan decide. Confirm from the
 plan (large `Actual Rows` and `Actual Loops` inside the view's nodes), then choose the ids from the
 base tables first and embed the view's row by its key, as a correlated `LATERAL` lookup so the page
@@ -204,8 +208,8 @@ CROSS JOIN LATERAL (
 ORDER BY page.id;
 ```
 
-A view inside a scalar subquery runs once per outer row: a scalar subquery is never hashed, and a
-`LIMIT 1` does not change that. An `EXISTS` over a view under an `OR` can instead run as a hashed
+A view inside a correlated scalar subquery runs once per outer row: a scalar subquery is never
+hashed, and a `LIMIT 1` does not change that. An uncorrelated one runs once, as an InitPlan. An `EXISTS` over a view under an `OR` can instead run as a hashed
 subplan, which builds the whole view once. Either way, choose the ids from base tables first.
 
 Filter and sort on indexed base-table columns, and read the view only to embed its whole row.
