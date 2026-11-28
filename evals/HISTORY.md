@@ -14,7 +14,10 @@ without: $0.83, of which $0.43 agent and $0.40 judges. Total $1.03.
   entity's state, a stable job id, and the provider's idempotency key, and accept a rare repeat.
   No local reservation, receipt ledger, or "may have been billed" state. Billing, usage,
   telemetry, and analytics records are reporting, never read at runtime to decide, gate, or
-  deduplicate work. `llm-calls` gains a one-line pointer.
+  deduplicate work. The repeat allowance is for a call that costs you; a call that moves a
+  customer's money passes the provider's idempotency key and is not retried without one. That
+  scope was added after the run, in review, and the case does not cover it. `llm-calls` gains a
+  one-line pointer.
 - New case `glide-mq/paid-call-skips-by-work-state`: a summarize job that pays twice after a
   crash, with a usage log already written per call. 3 of 3 with the plugin, 0 of 3 without. All
   three attempts without it made the `llm_usage` row the checkpoint, adding the summary to it
