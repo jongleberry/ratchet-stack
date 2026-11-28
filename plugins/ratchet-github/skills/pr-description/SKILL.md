@@ -40,6 +40,8 @@ back, before and after the change.
   how a feature built wrongly is caught before merge: the reviewer sees what the user gets and
   it is not what they expected.
 - Show the inputs and outputs themselves, in code blocks, or in screenshots for an interface.
+  Attach a screenshot to the pull request, in its description or a comment. Do not commit an
+  image to the branch only to show it there: it stays in the repository's history for good.
   A table, a checklist, or a sentence such as "now reports 2 instead of 4" summarizes a run
   and does not replace it. A table may sit beside the run when there are several cases.
 - Copy the output; do not retype or tidy it. Cut a long output only with a visible marker, and

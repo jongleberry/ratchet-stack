@@ -4,6 +4,17 @@ This log only grows, newest entry first. Scores in different entries are not com
 case, grader, fixture, or model changed between them; each entry says what changed. The current
 scores are in [EVALS.md](EVALS.md).
 
+## 2026-11-28: `documentation` links a new page from its area; `pr-description` attaches screenshots instead of committing them; no run
+
+Commit `907f0a3` plus the changes below. No eval ran.
+
+- `documentation`: link a new page from the area it explains, pointing to the "Links" rule in
+  `agent-rules`, which owns it.
+- `pr-description`: attach a screenshot to the pull request; do not commit an image only to show
+  it in the description.
+- No case was drafted: each is one sentence on an existing rule, and a prompt that asks about
+  either directly would load no skill and pass unaided. No row was re-measured.
+
 ## 2026-11-28: `test-authoring` treats a workspace package as a dependency; `static-analysis-checklist` does not lint what the type checker rejects; no new case
 
 Commit `907f0a3` plus the changes below. Sonnet agent, Opus judge, Claude Code 2.1.332. One-attempt

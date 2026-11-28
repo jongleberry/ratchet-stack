@@ -40,6 +40,8 @@ the code.
 - State a decision as a fact, not who made it, unless the person asks; the record of who decided
   belongs in the pull request or issue (`status-reports`, "Record who decided").
 - When a change alters behavior a document describes, update the document in the same change.
+- Link a new page from the area it explains, as `agent-rules` says under "Links". A page that
+  nothing links to is not read.
 
 ## Comments
 
