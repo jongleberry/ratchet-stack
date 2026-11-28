@@ -33,8 +33,9 @@ feeds, and pagination are in [list-reads](../list-reads/SKILL.md).
    work remains, and resumes from a persisted position. Never loop until empty, and never default
    a cap to infinity.
 3. **Bound every statement.** A SELECT, UPDATE, or DELETE that can touch many rows has a `LIMIT`.
-   For writes the `LIMIT` goes in a CTE. For list reads, the bound is the page `LIMIT` plus a
-   window or keyset, not a separate candidate cap.
+   For writes the `LIMIT` goes in a CTE. A list read has no candidate cap. A dispatcher whose
+   output order does not matter may cap the rows it reads, apply eligibility from other tables
+   outside that cap, and save the last row it consumed as its position ([capped read walk](references/capped-read-walk.md)).
    **A sweep takes no locks.** Do not lock the candidate rows it selected or its cursor row. Write
    a page in one statement that re-checks eligibility on its own target:
    `DELETE FROM t WHERE id IN (SELECT id FROM t WHERE <eligible> ORDER BY id LIMIT $1) AND <still
@@ -145,6 +146,5 @@ feeds, and pagination are in [list-reads](../list-reads/SKILL.md).
     `LIMIT` instead of reading and sorting every match. Compare rows read with rows returned.
 
 For work-item, lease, and cursor tables, read [postgres-schema-design](../postgres-schema-design/SKILL.md).
-For query shape and streaming, read [performance patterns](../postgres-node-performance-tuning/references/performance-patterns.md).
-For UUIDv7 windows and pruning, use [UUIDv7 partitioning](../postgres-partitioning-uuid-v7/SKILL.md).
+For query shape and streaming, read [performance patterns](../postgres-node-performance-tuning/references/performance-patterns.md); for UUIDv7 windows and pruning, [UUIDv7 partitioning](../postgres-partitioning-uuid-v7/SKILL.md).
 A consuming repository owns run caps, tunable names and ceilings, schedules, and enforcement.

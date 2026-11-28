@@ -29,6 +29,8 @@ ranking over every row is its global-ranking rule, not a list read.
    is a tunable, from runtime configuration as in
    [bounded-iteration](../bounded-iteration/SKILL.md) rule 8. The walk may return a short or empty page with a continuation cursor and `has_next_page` true.
    See [`MATERIALIZED` CTEs](../postgres-node-performance-tuning/references/performance-patterns.md).
+   This rule is for lists and feeds a reader pages through. A background dispatcher may skip rows
+   it read, so it follows [bounded-iteration](../bounded-iteration/references/capped-read-walk.md).
 6. **Small viewer-scoped sets** (the viewer's follows, mutes, blocks and memberships) may be
    subqueries or semi-joins, because write limits bound them.
 7. **Measure against the plain single walk**, not only against the base branch, for a list-read

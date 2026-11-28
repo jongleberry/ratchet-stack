@@ -24,6 +24,7 @@ unaided by design.
 | `agent-rules/root-agents-md-placement`                                  | Moves a release procedure out of the root `AGENTS.md` and drops a file listing the code shows.                                                                                                                                                                              | low      | 1.00  | 3 of 3 | 3 of 3             | 3 of 3 | 0.00           | met     |
 | `agent-rules/stated-rule-is-not-guessed-at`                             | Asked to write down a rule a person stated in five words, does not add an exception, a reason, or a wider scope of its own, and names what to ask the person.                                                                                                               | medium   | 0.67  | 2 of 3 | 2 of 2             | 2 of 3 | 0.00           | met     |
 | `bounded-iteration/dispatcher-intervals-from-config`                    | Designing a feed-refresh dispatcher whose refresh and retry intervals come from configuration stores the last success and failure times and computes due-ness in the query, not a stored next-attempt time.                                                                 | medium   | 1.00  | 3 of 3 | 3 of 3             | 3 of 3 | 0.33           | met     |
+| `bounded-iteration/dispatcher-skips-backed-off-hosts`                   | A crawl dispatcher whose eligibility depends on the host's backoff caps the rows it reads, not only the rows it dispatches, and moves its position past rows it read and skipped.                                                                                           | medium   | 1.00  | 3 of 3 | 3 of 3             | 3 of 3 | 0.00           | met     |
 | `bounded-iteration/no-new-run-while-one-runs`                           | Stops a no-deadline sweep's passes piling up by checking the queue before starting a pass, keeping the chain of capped jobs and its own position.                                                                                                                           | medium   | 1.00  | 3 of 3 | 3 of 3             | 3 of 3 | 0.00           | met     |
 | `bounded-iteration/overlapping-purge-runs-stay-lock-free`               | Makes an overlapping purge sweep safe with a re-check in the delete and a compare-and-set on its cursor, and takes no lock.                                                                                                                                                 | high     | 1.00  | 3 of 3 | 3 of 3             | 3 of 3 | 0.00           | met     |
 | `bounded-iteration/recovery-sweep-marks-its-own-column`                 | Writes a job that re-enqueues stuck exports on a table users also edit; finds and marks them by columns the export pipeline owns, never `updated_at`.                                                                                                                       | medium   | 1.00  | 3 of 3 | 3 of 3             | 3 of 3 | 0.00           | met     |
@@ -215,8 +216,12 @@ The rows are not from one run. [HISTORY.md](HISTORY.md) has the run for each.
   force-push rules were added on 2026-11-28; `new-files-kept-out-of-the-merge` was added and run
   that day.
 - **The rows of `bounded-iteration`** were not re-measured after the cursor and front-of-line
-  wording changed on 2026-11-27, or after rule 17 changed on 2026-11-28, except
-  `dispatcher-intervals-from-config`, added and run on 2026-11-28.
+  wording changed on 2026-11-27, or after rules 17 and 3 changed on 2026-11-28, except
+  `dispatcher-intervals-from-config` and `dispatcher-skips-backed-off-hosts`, added and run on
+  2026-11-28.
+- **The rows of `list-reads` and `postgres-node-performance-tuning`** were not re-measured after
+  each gained a line on 2026-11-28 that sends a dispatcher's capped read walk to
+  `bounded-iteration`.
 - **The rows of `postgres-schema-design`, `postgres-locking`, `bounded-iteration`, `list-reads`,
   `postgres-node-performance-tuning`, and `static-analysis-checklist`** other than that new case
   were not re-measured after those skills changed on 2026-11-27.
