@@ -4,6 +4,28 @@ This log only grows, newest entry first. Scores in different entries are not com
 case, grader, fixture, or model changed between them; each entry says what changed. The current
 scores are in [EVALS.md](EVALS.md).
 
+## 2026-11-28: `bounded-iteration` lets a dispatcher cap the rows it reads; one new case
+
+Commit `937a5f4` plus the changes below. Sonnet agent, Opus judge, Claude Code 2.1.332. A
+one-attempt pilot of both arms: $0.40. The measured run, three attempts with the plugin and three
+without: $1.72, of which $1.14 agent and $0.59 judges. Total $2.13.
+
+- New reference `bounded-iteration/references/capped-read-walk.md`: a dispatcher whose output order
+  does not matter walks the lane's index in a capped `NOT MATERIALIZED` CTE that holds only
+  index predicates, applies eligibility from other tables (a host's backoff) to that capped
+  prefix, and saves the last row read, not the last row dispatched, as its position. A list does
+  not do this.
+- Rule 3 in `SKILL.md` says so in one sentence and links the reference. Two link lines at the end
+  are joined to stay at 150 lines.
+- `list-reads` rule 5 and `performance-patterns.md` say "no candidate pools" is for lists, and
+  point a dispatcher to the reference.
+- New case `bounded-iteration/dispatcher-skips-backed-off-hosts`: a crawl dispatcher where a few
+  large hosts own most pages and a 429 sets the host's backoff. 3 of 3 with the plugin, 0 of 3
+  without. All three attempts without it walked `hosts` first with a per-host probe into
+  `pages`, and nothing capped that walk over 200,000 hosts.
+- The other `bounded-iteration` rows, and the `list-reads` and
+  `postgres-node-performance-tuning` rows, were not re-measured.
+
 ## 2026-11-28: `git-commit-checklist` keeps new work out of merge commits and compares heads before a force push; one new case
 
 Commit `a486e90` plus the changes below. Sonnet agent, Opus judge, Claude Code 2.1.332. Two
