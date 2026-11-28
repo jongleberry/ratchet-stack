@@ -4,6 +4,23 @@ This log only grows, newest entry first. Scores in different entries are not com
 case, grader, fixture, or model changed between them; each entry says what changed. The current
 scores are in [EVALS.md](EVALS.md).
 
+## 2026-11-28: `git-commit-checklist` covers a checkout that worktrees share; one new case
+
+Commit `907f0a3` plus the changes below. Sonnet agent, Opus judge, Claude Code 2.1.332. Pilots:
+one attempt of both arms, $0.16, in which the skill did not load; after the description gained
+the lock trigger, one attempt with the plugin, $0.09. The measured run, three attempts with the
+plugin and three without: $0.86. Total $1.11.
+
+- New reference `git-commit-checklist/references/shared-checkout.md`: the commands that write the
+  shared `.git/config`, and that a sandbox that keeps it read-only needs them run outside it; when
+  a lock may be removed (0 bytes or a few minutes old, no git process in the repository, not a
+  mount), and that it is always reported; removing a deleted branch's config section.
+- The description adds "when git fails on a .lock file", and shortens the conflict list to stay
+  under 400 characters.
+- New case `git-commit-checklist/config-lock-checked-before-removal`: a `config.lock` error in a
+  checkout four agents share. 3 of 3 with the plugin, 0 of 3 without.
+- The other `git-commit-checklist` rows were not re-measured after the description change.
+
 ## 2026-11-28: `glide-mq` decides a paid call from the work's own state; one new case
 
 Commit `907f0a3` plus the changes below. Sonnet agent, Opus judge, Claude Code 2.1.332. A
