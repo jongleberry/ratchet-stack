@@ -1,6 +1,6 @@
 ---
 name: git-commit-checklist
-description: Use before every git commit, before any rebase, reset, or force push of a branch that another person or agent may also push to, when a rebase or merge conflicts, when a stacked branch's base has merged, and when git fails on a .lock file. Check scope, staged content, and message, resolve conflicts without taking a side, force-push without overwriting others' work, and clear a stale lock safely.
+description: Use before every git commit, before a rebase, reset, or force push of a branch another person or agent may push to, when a rebase or merge conflicts in a lockfile, a generated file, or source, when a stacked branch's base has merged, and when git fails on a .lock file. Check scope, staged content, and message, resolve conflicts without taking a side, and force-push or clear a lock safely.
 ---
 
 # Git commit checklist

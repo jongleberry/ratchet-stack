@@ -9,7 +9,7 @@ scores are in [EVALS.md](EVALS.md).
 Commit `907f0a3` plus the changes below. Sonnet agent, Opus judge, Claude Code 2.1.332. Pilots:
 one attempt of both arms, $0.16, in which the skill did not load; after the description gained
 the lock trigger, one attempt with the plugin, $0.09. The measured run, three attempts with the
-plugin and three without: $0.86. Total $1.11.
+plugin and three without: $0.86. Total $1.11 before review, $1.82 after.
 
 - New reference `git-commit-checklist/references/shared-checkout.md`: the commands that write the
   shared `.git/config`, and that a sandbox that keeps it read-only needs them run outside it; when
@@ -19,6 +19,15 @@ plugin and three without: $0.86. Total $1.11.
   under 400 characters.
 - New case `git-commit-checklist/config-lock-checked-before-removal`: a `config.lock` error in a
   checkout four agents share. 3 of 3 with the plugin, 0 of 3 without.
+- Review round: git creates a lock empty, and a sandboxed `pgrep` sees only its own processes. So
+  the reference now requires the lock to be old and no git process in the repository, checked from
+  outside any sandbox with each process's working directory, and says to leave and report the lock
+  when other processes cannot be seen. The description gets its conflict list back. The grader
+  now rejects treating an empty lock as stale. The plugin arm was rerun, three attempts, $0.41:
+  3 of 3; the arm without the plugin keeps its 0 of 3. One attempt each of the three
+  high-priority conflict cases with the plugin, $0.30: all passed, and
+  `generated-file-conflict-on-rebase` did not load the skill, as in one of its three earlier
+  attempts. These spot checks are not recorded in the table.
 - The other `git-commit-checklist` rows were not re-measured after the description change.
 
 ## 2026-11-28: `glide-mq` decides a paid call from the work's own state; one new case

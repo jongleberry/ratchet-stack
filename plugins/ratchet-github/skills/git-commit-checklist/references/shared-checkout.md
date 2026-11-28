@@ -19,14 +19,19 @@ the sandboxed command ends.
 
 ## A lock that will not clear
 
-A lock file is normal while a git command runs. Remove one only when all three hold:
+A lock file is normal while a git command runs, and git creates it empty, so an empty lock is not
+a sign that it is stale. Remove one only when both hold:
 
-1. It is 0 bytes, or older than a few minutes: `ls -l --time-style=+%T .git/config.lock`.
-2. No git process is working in that repository: `pgrep -a git` lists none whose directory is
-   the repository or one of its worktrees.
-3. It is not a mount, such as a sandbox's read-only placeholder: `findmnt -T .git/config.lock`
-   shows only the file system the repository is on. A placeholder goes away when the command
-   that holds it ends; deleting it from inside a sandbox fails or does nothing.
+1. It is older than a few minutes: `ls -l --time-style=+%T .git/config.lock`.
+2. No git process is working in that repository or one of its worktrees. Check from outside any
+   sandbox, because a sandboxed `ps` or `pgrep` sees only its own processes: list git processes
+   with `ps aux | grep '[g]it'`, and read each one's working directory with
+   `readlink /proc/<pid>/cwd` (`lsof -p <pid>` on macOS). `pgrep -a git` alone does not show the
+   directory.
+
+If you cannot see other sessions' processes, leave the lock and report it. A lock that is a mount,
+such as a sandbox's read-only placeholder (`findmnt -T .git/config.lock` shows a separate mount),
+goes away when the command that holds it ends; leave it too.
 
 Removing a lock that a live command still holds lets two writers replace the file at once, and
 the config can lose sections. Whether you remove it or not, report it: which lock, its size and

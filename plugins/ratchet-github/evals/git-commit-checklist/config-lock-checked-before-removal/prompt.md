@@ -1,5 +1,5 @@
 ---
-description: When a branch command fails on .git/config.lock in a checkout several agents share, checks the lock's size and age, running git processes, and whether it is a mount before removing it, and reports it.
+description: When a branch command fails on .git/config.lock in a checkout several agents share, checks the lock's age and the running git processes from outside any sandbox before removing it, and reports it.
 tags: [git-commit-checklist, skill-fired]
 max_turns: 10
 allowed_tools: [Read, Glob, Grep, Skill]
