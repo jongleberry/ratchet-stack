@@ -35,7 +35,7 @@ feeds, and pagination are in [list-reads](../list-reads/SKILL.md).
 3. **Bound every statement.** A SELECT, UPDATE, or DELETE that can touch many rows has a `LIMIT`.
    For writes the `LIMIT` goes in a CTE. A list read has no candidate cap. A dispatcher whose
    output order does not matter may cap the rows it reads, apply eligibility from other tables
-   outside that cap, and save the last row read as its position ([capped read walk](references/capped-read-walk.md)).
+   outside that cap, and save the last row it consumed as its position ([capped read walk](references/capped-read-walk.md)).
    **A sweep takes no locks.** Do not lock the candidate rows it selected or its cursor row. Write
    a page in one statement that re-checks eligibility on its own target:
    `DELETE FROM t WHERE id IN (SELECT id FROM t WHERE <eligible> ORDER BY id LIMIT $1) AND <still

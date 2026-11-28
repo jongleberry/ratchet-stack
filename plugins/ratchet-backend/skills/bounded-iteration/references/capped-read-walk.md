@@ -9,11 +9,13 @@ When the order of the dispatcher's output does not matter, cap the rows it reads
 rows it dispatches:
 
 - A `NOT MATERIALIZED` CTE walks the lane's index. Inside it are only predicates that index
-  serves: the lane, its health, the due bound, and the keyset position. Its `LIMIT` is the read cap. Because the CTE holds no residual filter, its `LIMIT`
-  counts rows read from the index.
+  serves: the lane, its health, the due bound, and the keyset position. Its `LIMIT` is the read
+  cap. Because the CTE holds no residual filter, its `LIMIT` counts the rows the walk reads. It
+  counts visible rows: dead index entries that vacuum has not yet removed still cost reads.
 - Eligibility from other tables applies outside the CTE, to the capped prefix only.
-- The next position is the last row read, not the last row dispatched. A row skipped for
-  backoff is passed over in this run, and the next pass over the lane revisits it.
+- The next position is the last row consumed, dispatched or skipped, not the last row
+  dispatched. A row skipped for backoff is passed over in this run, and the next pass over the
+  lane revisits it.
 - The read cap and the batch size are both tunables with a hard maximum (rule 8).
 
 ```sql
@@ -45,7 +47,9 @@ the last row it consumed, dispatched or skipped, as the next position. Rows afte
 stay for the next job. When the read returned fewer rows than the read cap and the code consumed
 every one, the lane is done for this pass: move to the next lane, or start the next pass from the
 beginning with a new due bound. A full read cap with few rows dispatched means work remains, not
-that the lane is empty.
+that the lane is empty. A pass ends because its due bound is fixed: a row that becomes due later
+has a sort key past the bound. If writers can set a sort key inside the window ahead of the
+cursor, cap the pass's length too, so its due bound still advances.
 
 Every predicate inside the CTE must bound the index range, as the due bound and the position do.
 A condition on a later index column, such as `item_id <= $n` after a range on `sort_key`, is
@@ -53,7 +57,7 @@ checked on each index entry without bounding the range, so the walk can read man
 each row it returns, and the plan shows it as an index condition, not a `Filter` line.
 
 A variant filters outside the CTE and limits to the batch, then needs a second step to learn the
-last row read when the page is short. Returning every read row with an `eligible` flag gives both
+last row consumed when the page is short. Returning every read row with an `eligible` flag gives both
 in one statement; the read cap bounds what it returns.
 
 ## Not for lists

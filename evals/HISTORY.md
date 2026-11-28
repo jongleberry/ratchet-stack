@@ -13,7 +13,7 @@ without: $1.72, of which $1.14 agent and $0.59 judges. Total $2.13.
 - New reference `bounded-iteration/references/capped-read-walk.md`: a dispatcher whose output order
   does not matter walks the lane's index in a capped `NOT MATERIALIZED` CTE that holds only
   index predicates, applies eligibility from other tables (a host's backoff) to that capped
-  prefix, and saves the last row read, not the last row dispatched, as its position. A list does
+  prefix, and saves the last row consumed (dispatched or skipped), not the last row dispatched, as its position. A list does
   not do this.
 - Rule 3 in `SKILL.md` says so in one sentence and links the reference. Two link lines at the end
   are joined to stay at 150 lines.
