@@ -16,7 +16,10 @@ an implementation. Local instructions own analyzer roots, fixture locations, com
 syntax, and rollout policy.
 
 1. State the invariant and search for an existing analyzer, rule, or guard that owns it. Prefer the
-   narrowest established owner over a parallel scanner.
+   narrowest established owner over a parallel scanner. The compiler, the type checker, and any
+   stricter check already run on the code are owners too: do not enable a lint rule for what they
+   reject, such as `no-undef` or `no-unused-vars` under `tsc` with `strict` and
+   `noUnusedLocals`. When the owner reports too late, run it earlier instead.
 2. For workflow or action policy, parse YAML instead of text matching. Inspect only intended
    tracked configuration files. A persistent-workspace guard enforces the persistent-workspace
    rules in `ratchet-github:github-actions-authoring`: reject sparse-checkout inputs

@@ -215,6 +215,8 @@ The rows are not from one run. [HISTORY.md](HISTORY.md) has the run for each.
 - **The other rows of `git-commit-checklist`** were not re-measured after the merge-commit and
   force-push rules were added on 2026-11-28; `new-files-kept-out-of-the-merge` was added and run
   that day.
+- **The rows of `test-authoring` and `static-analysis-checklist`** were not re-measured after
+  each gained a rule on 2026-11-28.
 - **The rows of `bounded-iteration`** were not re-measured after the cursor and front-of-line
   wording changed on 2026-11-27, or after rules 17 and 3 changed on 2026-11-28, except
   `dispatcher-intervals-from-config` and `dispatcher-skips-backed-off-hosts`, added and run on

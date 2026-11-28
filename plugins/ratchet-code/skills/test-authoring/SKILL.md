@@ -65,7 +65,9 @@ case the guard exists for.
   [tautological tests](references/tautological-tests.md) for the shapes: an assertion on a
   forced value, a mock echoing what the test configured, a re-implementation of the algorithm.
 - Assert what this repository owns, not what a dependency produces: not its messages, output
-  format, URLs, or call order. Read [dependency boundaries](references/dependency-boundaries.md)
+  format, URLs, or call order. A package in the same repository or workspace is a dependency
+  too: each package tests its own contract, and a consumer tests only how it uses it. Delete a
+  test that re-tests another package. Read [dependency boundaries](references/dependency-boundaries.md)
   before asserting on a dependency's output, and whenever a dependency upgrade breaks a test.
 - Add a focused failing test before a behavior change when the behavior can be tested.
 - Do not use a clock to prove that nothing happened. Wait for the event that would have caused

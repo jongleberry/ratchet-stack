@@ -4,6 +4,24 @@ This log only grows, newest entry first. Scores in different entries are not com
 case, grader, fixture, or model changed between them; each entry says what changed. The current
 scores are in [EVALS.md](EVALS.md).
 
+## 2026-11-28: `test-authoring` treats a workspace package as a dependency; `static-analysis-checklist` does not lint what the type checker rejects; no new case
+
+Commit `907f0a3` plus the changes below. Sonnet agent, Opus judge, Claude Code 2.1.332. One-attempt
+pilots only: $0.63 in total.
+
+- `test-authoring`: a package in the same repository or workspace is a dependency too. Each
+  package tests its own contract, and a consumer tests only how it uses it.
+- `static-analysis-checklist` rule 1: the compiler, the type checker, and a stricter check
+  already run are owners; do not enable a lint rule for what they reject, and run the owner
+  earlier when it reports too late.
+- Draft `test-authoring/review-retests-a-workspace-package`, a review of checkout tests that
+  re-tested a sibling package's helpers, passed both arms. Dropped.
+- Draft `lint-rule-repeats-the-type-check` asked which oxlint rules would catch an unused import
+  and an undefined name under strict `tsc`. Both arms enabled `no-unused-vars` and `no-undef`, and
+  the skill did not load in either of two wordings, first drafted under `static-code-analysis`,
+  then under `static-analysis-checklist`. Dropped; `ROADMAP.md` lists both.
+- No row was re-measured.
+
 ## 2026-11-28: `bounded-iteration` lets a dispatcher cap the rows it reads; one new case
 
 Commit `937a5f4` plus the changes below. Sonnet agent, Opus judge, Claude Code 2.1.332. A
