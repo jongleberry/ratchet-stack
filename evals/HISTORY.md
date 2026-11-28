@@ -7,7 +7,7 @@ scores are in [EVALS.md](EVALS.md).
 ## 2026-11-28: `git-commit-checklist` covers a checkout that worktrees share; one new case
 
 Sonnet agent, Opus judge, Claude Code 2.1.332. Each run below names the commit it ran on; each ran
-with the uncommitted changes of the next commit on the branch. $3.19 in all.
+with the uncommitted changes of the next commit on the branch. $3.70 in all.
 
 - New reference `git-commit-checklist/references/shared-checkout.md`: the commands that write the
   shared `.git/config`, and that a sandbox that keeps it read-only needs them run outside it; when
@@ -31,7 +31,12 @@ with the uncommitted changes of the next commit on the branch. $3.19 in all.
   process, and mount checks, and fails removing a mounted lock. Three attempts per arm, $0.88:
   0 of 3 either way, because the rewrite had dropped the paragraph on reporting and not retrying,
   and every plugin attempt retried in a loop. With it restored, three attempts with the plugin,
-  $0.49: 3 of 3. The table holds that run, and the 0 of 3 without from the run before it.
+  $0.49: 3 of 3.
+- Review, third round, on `0c7fcc1`: a git process's repository also comes from `--git-dir`,
+  `--file`, or `GIT_DIR`, and a process whose repository is unknown keeps the lock; the removal
+  carries the age check (`find "$lock" -mmin +5 -delete`) so a new lock is not removed. The
+  grader adds the unknown-repository condition. Three attempts with the plugin, $0.51: 3 of 3.
+  The table holds that run, and the 0 of 3 without from the second round.
 - The other `git-commit-checklist` rows were not re-measured after the description change.
 
 ## 2026-11-28: `glide-mq` decides a paid call from the work's own state; one new case

@@ -32,14 +32,16 @@ a sign that it is stale. Remove one only when all of these hold:
    `pgrep` sees only its own processes, so list them from outside any sandbox. When a harness
    runs a command outside its sandbox only if it is the whole command, a pipe or a `&&` chain
    loses that: run `ps -eo pid,args` alone, and filter its output in a separate step. For each
-   git process, its directory is the `-C` argument if it has one, else
-   `readlink /proc/<pid>/cwd` (`lsof -p <pid>` on macOS), also outside the sandbox.
+   git process, find the repository it targets: its `-C`, `--git-dir`, or `--file` argument, a
+   `GIT_DIR` in `/proc/<pid>/environ`, and otherwise `readlink /proc/<pid>/cwd` (`lsof -p <pid>`
+   on macOS), also outside the sandbox.
 3. It is not a mount, such as a sandbox's read-only placeholder: `findmnt -T "$lock"` shows only
    the file system the repository is on. A placeholder goes away when the command that holds it
    ends.
 
-If you cannot see other sessions' processes, or cannot tell a process's directory, leave the
-lock and report it. Rerun the checks immediately before removing it.
+If you cannot see other sessions' processes, or cannot tell which repository a git process
+targets, leave the lock and report it. Remove it with the age check in the same command, so a
+new lock created since the checks is not removed: `find "$lock" -mmin +5 -delete`.
 
 Removing a lock that a live command still holds lets two writers replace the file at once, and
 the config can lose sections. Whether you remove it or not, report it: which lock, its size and
