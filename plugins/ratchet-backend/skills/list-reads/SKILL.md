@@ -31,6 +31,8 @@ ranking over every row is its global-ranking rule, not a list read.
    See [`MATERIALIZED` CTEs](../postgres-node-performance-tuning/references/performance-patterns.md).
    This rule is for lists and feeds a reader pages through. A background dispatcher may skip rows
    it read, so it follows [bounded-iteration](../bounded-iteration/references/capped-read-walk.md).
+   A vector search's `ORDER BY embedding <=> $1 LIMIT $k` is how its index is read, not a pool;
+   see [search indexes](../postgres-node-performance-tuning/references/search-indexes.md).
 6. **Small viewer-scoped sets** (the viewer's follows, mutes, blocks and memberships) may be
    subqueries or semi-joins, because write limits bound them.
 7. **Measure against the plain single walk**, not only against the base branch, for a list-read

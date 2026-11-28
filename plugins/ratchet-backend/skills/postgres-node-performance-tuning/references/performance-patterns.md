@@ -173,8 +173,9 @@ built in code, build them from the same helpers.
 ## Reading views by key
 
 PostgreSQL expands a view into the calling query, and a simple view lets the outer filter push
-down into its base tables. A view that cannot be flattened (aggregation, `DISTINCT`, `LIMIT`,
-set operations, window functions, volatile target-list expressions, a security barrier) is built
+down into its base tables. A `UNION ALL` of simple branches still flattens. A view that cannot be
+flattened (aggregation, `DISTINCT`, `LIMIT`, a plain `UNION` or other set operation, a top-level
+`WITH`, window functions, volatile target-list expressions, a security barrier) is built
 before a filter on a value it derives (such as an aggregate) applies, and before a sort, page, or
 count over its output. A restriction on a grouping column can still be pushed below an aggregate,
 so let the plan decide. Confirm from the
@@ -202,6 +203,10 @@ CROSS JOIN LATERAL (
 ) s
 ORDER BY page.id;
 ```
+
+A view inside a scalar subquery runs once per outer row: a scalar subquery is never hashed, and a
+`LIMIT 1` does not change that. An `EXISTS` over a view under an `OR` can instead run as a hashed
+subplan, which builds the whole view once. Either way, choose the ids from base tables first.
 
 Filter and sort on indexed base-table columns, and read the view only to embed its whole row.
 Confirm in the plan that the view's inner nodes run with `Actual Loops` equal to the page size and

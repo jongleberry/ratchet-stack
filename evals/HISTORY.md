@@ -4,6 +4,22 @@ This log only grows, newest entry first. Scores in different entries are not com
 case, grader, fixture, or model changed between them; each entry says what changed. The current
 scores are in [EVALS.md](EVALS.md).
 
+## 2026-11-28: `postgres-node-performance-tuning` gains search indexes and view pull-up detail; its drafted case is dropped
+
+Commit `907f0a3` plus the changes below. Sonnet agent, Opus judge, Claude Code 2.1.332. One
+one-attempt pilot of both arms: $0.32.
+
+- New reference `postgres-node-performance-tuning/references/search-indexes.md`: a prefix
+  autocomplete on a folded column with a btree in the `"C"` collation, range bounds, `ORDER BY`
+  and keyset in that collation; and a vector search read through its index's k-nearest walk with
+  a tunable k. `SKILL.md` gains one bullet, and `list-reads` rule 5 says the vector `LIMIT` is not
+  a candidate pool.
+- "Reading views by key" says a `UNION ALL` of simple branches flattens and a plain `UNION` or a
+  top-level `WITH` does not, and that a view in a scalar subquery runs per outer row while an
+  `EXISTS` under `OR` can build it whole as a hashed subplan.
+- Draft `postgres-node-performance-tuning/prefix-autocomplete-in-c-collation`, a case-insensitive
+  tag autocomplete with paging, passed both arms. Dropped; `ROADMAP.md` lists a harder one.
+
 ## 2026-11-28: `documentation` links a new page from its area; `pr-description` attaches screenshots instead of committing them; no run
 
 Commit `907f0a3` plus the changes below. No eval ran.
