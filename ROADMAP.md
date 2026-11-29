@@ -75,6 +75,13 @@ Each still gets a loading case and an answer case.
       fails unaided.** A draft on 2026-11-28 pasted a rebased log that had lost a merge commit;
       both arms passed and the skill did not load. Try a rebase whose log does not show the
       merge commit going away.
+- [ ] **`test-authoring`, "a workspace package is a dependency", has no case the model fails
+      unaided.** A review of checkout tests that re-tested a sibling package's helpers passed
+      both arms on 2026-11-28. Try a fixture where the sibling's own tests are not in view.
+- [ ] **`static-analysis-checklist`, "do not lint what the type checker rejects", has no case
+      that loads the skill.** Two prompts asking which oxlint rules to add for an unused import
+      and an undefined name did not load it on 2026-11-28, and both arms enabled the duplicate
+      rules. Try a fixture repository where the agent edits the lint config.
 - [ ] **`git-commit-checklist` needs a generated-file conflict the model fails unaided.**
       `generated-file-conflict-on-rebase` is a ceiling case. Try a fixture where the generator
       command is not in the file's header, or the conflict is in a generated project file.
