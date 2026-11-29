@@ -137,10 +137,37 @@
       "category": "Productivity"
     },
     {
+      "name": "agent-journaling",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/jongleberry/agent-blackboard.git",
+        "path": "plugins/agent-journaling",
+        "ref": "main"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_USE"
+      },
+      "category": "Productivity"
+    },
+    {
       "name": "code-reviewer",
       "source": {
         "source": "url",
         "url": "https://github.com/jongleberry/code-reviewer.git",
+        "ref": "main"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_USE"
+      },
+      "category": "Productivity"
+    },
+    {
+      "name": "supervisor",
+      "source": {
+        "source": "url",
+        "url": "https://github.com/jongleberry/supervisor.git",
         "ref": "main"
       },
       "policy": {

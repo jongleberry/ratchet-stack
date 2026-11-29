@@ -1,7 +1,7 @@
 {
   "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
   "name": "ratchet-stack",
-  "description": "Jonathan Ong's agent plugins: generic skills in four plugins, PR shepherding, code review, GitHub event hooks, code-graph checks, agent telemetry, and service status.",
+  "description": "Jonathan Ong's agent plugins: generic skills in four plugins, a supervisor for coding agents, PR shepherding, code review, GitHub event relay, code-graph checks, agent journaling, and service status.",
   "owner": {
     "name": "Jonathan Ong",
     "url": "https://github.com/jonathanong"
@@ -101,6 +101,17 @@
       "homepage": "https://github.com/jongleberry/agent-blackboard"
     },
     {
+      "name": "agent-journaling",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/jongleberry/agent-blackboard.git",
+        "path": "plugins/agent-journaling",
+        "ref": "main"
+      },
+      "category": "productivity",
+      "homepage": "https://github.com/jongleberry/agent-blackboard"
+    },
+    {
       "name": "code-reviewer",
       "source": {
         "source": "url",
@@ -109,6 +120,16 @@
       },
       "category": "productivity",
       "homepage": "https://github.com/jongleberry/code-reviewer"
+    },
+    {
+      "name": "supervisor",
+      "source": {
+        "source": "url",
+        "url": "https://github.com/jongleberry/supervisor.git",
+        "ref": "main"
+      },
+      "category": "productivity",
+      "homepage": "https://github.com/jongleberry/supervisor"
     }
   ]
 }
