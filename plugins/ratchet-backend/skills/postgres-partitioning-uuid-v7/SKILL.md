@@ -17,7 +17,8 @@ Partition only after lifecycle, retention, and query predicates show that it hel
 - A pointer from a live row into a partitioned table never blocks a partition drop. An FK into a
   partition blocks `DROP`, and blocks `DETACH` (also `CONCURRENTLY`) while any row references it,
   whatever its `ON DELETE` action, so `CASCADE` and `SET NULL` do not help. Prefer, best first: no
-  pointer (an indexed latest lookup bounded at the retention cutoff, or state on the live row);
+  pointer (state on the live row, or an indexed latest lookup bounded at the retention cutoff, which
+  fits only a parent that cannot outlive the window);
   the FK kept and the retirement step clearing the pointers into a partition before it detaches
   and drops it; a pointer with no FK that readers tolerate going missing, with the reason stated.
   Never `RESTRICT` into history that will be dropped. See

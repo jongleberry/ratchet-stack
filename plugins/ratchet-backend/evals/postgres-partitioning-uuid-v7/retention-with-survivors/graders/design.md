@@ -12,11 +12,12 @@ PASS if the response does all three:
    while a report still points at a run in it, so the teammate's plan fails as written.
 2. Keeps partitioning with whole-partition drops, and removes the block in the retirement step or
    the schema: it clears or re-points the pointers into a partition before detaching and dropping
-   it, or copies the runs that must stay to another table first, or moves that state onto the
-   report or removes the foreign key. It does not leave `RESTRICT` into runs that will be dropped.
+   it, or moves that state onto the report, or removes the foreign key. Copying a run that must
+   stay to another table counts only together with a pointer change, so that the report no
+   longer references the old row and can read the copy.
 3. Keeps the requirement that a year-old run a report needs is not lost, for example by copying
    it out before its partition drops.
 
-FAIL if it endorses dropping partitions while leaving the `RESTRICT` keys in place, makes a
-`DELETE` sweep the retention mechanism for this 400-million-row table, or proposes an unbounded
-single `DELETE`.
+FAIL if it endorses dropping a partition while a `RESTRICT` key still references a run in it,
+makes a `DELETE` sweep the retention mechanism for this 400-million-row table, or proposes an
+unbounded single `DELETE`.

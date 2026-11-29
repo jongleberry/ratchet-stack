@@ -48,9 +48,16 @@ $0.26 judges), and two one-attempt two-arm pilots ($0.27 and $0.26).
   and description now ask for partitioning kept, with the retirement step clearing or re-pointing
   the pointers and copying survivors out, and fail a delete sweep for this 400-million-row table.
   The prompt is unchanged. Rerun with the plugin only, three attempts: 3 of 3 against a target of
-  80%. The earlier row (3 of 3, 2026-11-26) measured the old grader and is not comparable.
+  80%. The earlier row (3 of 3, 2026-11-26) measured the old grader and is not comparable. The
+  "Without plugin" 0.00 in its row means that arm was not run; the pre-change unaided result
+  (0 of 3) used the old grader and is not comparable either.
+- Review round: the grader gained two fixes. A copy-out counts only together with a pointer change,
+  and the FAIL line rejects a `RESTRICT` key that still references a run in a dropped partition,
+  not one that stays declared. Rerun with the plugin only, three attempts, on `320489f`: 3 of 3,
+  $0.76 ($0.41 agent, $0.35 judges), so the entry's total is $2.96.
 - Both `SKILL.md` files carry a line for the rule the cases measure; the evidence for it is in
   `references/`, which the runner cannot read, so a case measures what `SKILL.md` says.
+
 ## 2026-11-29: `postgres-node-performance-tuning` replaces the "every level" view rule; the case is rewritten
 
 Sonnet agent, Opus judge, Claude Code 2.1.332. On `1d09f5c` plus this change: a two-arm run of

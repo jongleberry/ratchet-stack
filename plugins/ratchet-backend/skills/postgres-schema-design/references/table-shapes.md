@@ -121,7 +121,9 @@ Current state has two valid homes:
 
 - The newest history row: `WHERE parent_id = $1 ORDER BY id DESC LIMIT 1` on a
   `(parent_id, id DESC)` index, or a view over it. Use it only when the parent cannot outlive the
-  history window. A parent that is idle for longer than the window has no row left to read.
+  history window (a parent idle for longer than the window has no row left to read) and a reader
+  tolerates two near-simultaneous changes sorting out of commit order, since a UUIDv7 `id` is
+  assigned at insert. Otherwise read the live row. Do not lock to make the two agree.
 - The live row, kept equal to the history by the same statement that appends the change (a CTE
   that inserts the change and updates the row) or by a trigger. The two must never differ, which
   is the one case where a trigger may write a second table.

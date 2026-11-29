@@ -30,7 +30,9 @@ Checked on PostgreSQL 18.7, with a live table whose column references the partit
 
 So the retirement step, in one job: copy held rows to the hold table, clear the pointers into the
 partition (`UPDATE live SET latest = NULL WHERE latest >= $lo AND latest < $hi`), detach the
-partition, then drop it. A pointer with no foreign key has none of this: the drop just succeeds.
+partition, copy any row held since the first copy, then drop it. A hold placed between the first
+copy and the drop is otherwise lost with the partition; once detached, the table is no longer
+written through the parent, so the second check is final. A pointer with no foreign key has none of this: the drop just succeeds.
 
 ## Parent lower bound
 
