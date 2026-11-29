@@ -27,12 +27,18 @@ Checked on PostgreSQL 18.7, with a live table whose column references the partit
   partition: `removing partition "h_1" violates foreign key constraint "live_latest_fkey_1"`,
   `Key (latest)=(...) is still referenced from table "live"`. With no row referencing it, the
   detach succeeds and the detached table can then be dropped.
+- A foreign key can reference one partition directly instead of the parent. It does not block
+  the detach, and it stays on the detached table, so the `DROP TABLE` still fails with `cannot
+  drop table h_1 because other objects depend on it` until that constraint is dropped.
 
 So the retirement step, in one job: copy held rows to the hold table, clear the pointers into the
 partition (`UPDATE live SET latest = NULL WHERE latest >= $lo AND latest < $hi`), detach the
-partition, copy any row held since the first copy, then drop it. A hold placed between the first
-copy and the drop is otherwise lost with the partition; once detached, the table is no longer
-written through the parent, so the second check is final. A pointer with no foreign key has none of this: the drop just succeeds.
+partition, copy any row held since the first copy, drop any foreign key that references the
+partition itself rather than the parent (find them with
+`SELECT conrelid::regclass, conname FROM pg_constraint WHERE confrelid = 'h_1'::regclass`), then
+drop the table. A hold placed between the first copy and the drop is otherwise lost with the
+partition; once detached, the table is no longer written through the parent, so the second check
+is final. A pointer with no foreign key has none of this: the drop just succeeds.
 
 ## Parent lower bound
 

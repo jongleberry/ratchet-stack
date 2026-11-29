@@ -55,6 +55,11 @@ $0.26 judges), and two one-attempt two-arm pilots ($0.27 and $0.26).
   and the FAIL line rejects a `RESTRICT` key that still references a run in a dropped partition,
   not one that stays declared. Rerun with the plugin only, three attempts, on `320489f`: 3 of 3,
   $0.76 ($0.41 agent, $0.35 judges), so the entry's total is $2.96.
+- Second review round: a foreign key that references one partition directly, not the parent,
+  stays on the table after `DETACH` (which it does not block), and `DROP TABLE` still fails with
+  `cannot drop table h_1 because other objects depend on it` until that constraint is dropped;
+  checked on `postgres:18`. The retirement step now drops such keys between the detach and the
+  drop. No case or grader changed, so nothing was rerun.
 - Both `SKILL.md` files carry a line for the rule the cases measure; the evidence for it is in
   `references/`, which the runner cannot read, so a case measures what `SKILL.md` says.
 

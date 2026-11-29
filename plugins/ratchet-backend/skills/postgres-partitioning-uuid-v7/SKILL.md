@@ -20,7 +20,8 @@ Partition only after lifecycle, retention, and query predicates show that it hel
   pointer (state on the live row, or an indexed latest lookup bounded at the retention cutoff, which
   fits only a parent that cannot outlive the window);
   the FK kept and the retirement step clearing the pointers into a partition before it detaches
-  and drops it; a pointer with no FK that readers tolerate going missing, with the reason stated.
+  it, then dropping any FK on that partition itself (it survives the detach) and the table;
+  a pointer with no FK that readers tolerate going missing, with the reason stated.
   Never `RESTRICT` into history that will be dropped. See
   [retiring a partition](references/partition-lifecycle.md#retiring-a-partition).
 - A row under legal hold is copied to a hold table before its partition drops; it never stays
