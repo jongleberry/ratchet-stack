@@ -64,7 +64,7 @@ averaged over attempts.
 | `planning`                         | `ratchet-workflows` | 6     | 0.81        | 0.28           | 1                     | 11 of 15, under 80%                  | 5 of 6     |
 | `playwright-authoring`             | `ratchet-code`      | 2     | 1.00        | 0.00           | 0                     | 6 of 6                               | 2 of 2     |
 | `postgres-locking`                 | `ratchet-backend`   | 12    | 0.93        | 0.39           | 4                     | 31 of 33                             | 11 of 12   |
-| `postgres-node-performance-tuning` | `ratchet-backend`   | 7     | 0.82        | 0.45           | 2                     | 17 of 24, under 80%                  | 6 of 7     |
+| `postgres-node-performance-tuning` | `ratchet-backend`   | 7     | 0.85        | 0.45           | 2                     | 17 of 24, under 80%                  | 6 of 7     |
 | `postgres-partitioning-uuid-v7`    | `ratchet-backend`   | 2     | 1.00        | 0.34           | 0                     | 6 of 6                               | 2 of 2     |
 | `postgres-schema-design`           | `ratchet-backend`   | 7     | 1.00        | 0.57           | 3                     | 21 of 21                             | 7 of 7     |
 | `pr-description`                   | `ratchet-github`    | 5     | 0.97        | 0.07           | 0                     | 17 of 18                             | 5 of 5     |

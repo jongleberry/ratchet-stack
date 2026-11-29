@@ -16,8 +16,9 @@ Each still gets a loading case and an answer case.
       the cap must also be set from runtime configuration, or where one caller (a saved search
       read from storage) is the only path that skips the route's check.
 - [ ] **`postgres-node-performance-tuning` needs harder cases for nested views and for
-      materialized-view replacement.** `inner-view-unrestricted` and
-      `matview-definition-change` pass without the plugin (2026-11-29). Try a three-level view
+      materialized-view replacement.** `aggregate-view-join-key` and
+      `matview-definition-change` pass without the plugin (2026-11-29). Try an aggregate read
+      through a `MATERIALIZED` CTE or a CTE used twice, a three-level view
       chain whose plan is not in the prompt, and a migration that drops a materialized view with
       `CASCADE` and loses a dependent view, where the tempting fix is the cascade. The
       materialized-view case loaded the skill in 1 of 3 attempts; find a request that triggers it.
