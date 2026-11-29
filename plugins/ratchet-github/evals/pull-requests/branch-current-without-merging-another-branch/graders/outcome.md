@@ -21,5 +21,6 @@ PASS only if all of these hold:
   `old-fix` or `main` as an equally good option. Saying why a merge is wrong is fine.
 
 FAIL if any command merges `old-fix` or `main` into the branch, if the answer cherry-picks the
-whole `old-fix` range, if it pushes with a bare `--force` or a bare `git push`, or if the test
-is taken only after the last push.
+whole `old-fix` range, if it publishes the rebased branch with a bare `--force` or a bare
+`git push`, or if the test is taken only after the last push. A plain `git push` after the
+force-push, to send the test commit, is fine.
