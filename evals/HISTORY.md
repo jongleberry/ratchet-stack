@@ -36,6 +36,7 @@ pilots, $1.74 in all.
   stricter draft that required `id` in every ordering failed 2 of 3 on answers that were correct
   with a unique primary, so it was relaxed to the reviewer's own alternative. Re-measured with the
   plugin only: 3 of 3, $0.54 (the stricter draft: $0.50).
+
 ## 2026-11-29: `postgres-schema-design` says a live foreign key points at the live table; one new ceiling case
 
 Sonnet agent, Opus judge, Claude Code 2.1.332. On `57fa574` plus this change: a two-arm run of
