@@ -16,6 +16,33 @@ pruning with predicates on that key, including joins whose other side needs an e
 condition. UUIDv7 values are time ordered, not a promise that independently generated identifiers
 have a strict ordering relationship.
 
+## Retiring a partition
+
+Checked on PostgreSQL 18.7, with a live table whose column references the partitioned parent:
+
+- `DROP TABLE` of an attached partition fails while the FK exists, even when no row references
+  it and whatever the `ON DELETE` action: `cannot drop table h_1 because other objects depend on
+  it`, `constraint live_latest_fkey on table live depends on table h_1`.
+- `ALTER TABLE h DETACH PARTITION h_1`, plain or `CONCURRENTLY`, fails while a row references the
+  partition: `removing partition "h_1" violates foreign key constraint "live_latest_fkey_1"`,
+  `Key (latest)=(...) is still referenced from table "live"`. With no row referencing it, the
+  detach succeeds and the detached table can then be dropped.
+- A foreign key can reference one partition directly instead of the parent. It does not block
+  the detach, and it stays on the detached table, so the `DROP TABLE` still fails with `cannot
+  drop table h_1 because other objects depend on it` until that constraint is dropped.
+
+So the retirement step, in one job: copy held rows to the hold table, clear the pointers into the
+partition (`UPDATE live SET latest = NULL WHERE latest >= $lo AND latest < $hi`), detach the
+partition, copy any row held since the first copy, drop any foreign key that references the
+partition itself rather than the parent (find them with
+`SELECT conrelid::regclass, conname FROM pg_constraint WHERE confrelid = 'h_1'::regclass`), then
+drop the table. Detaching does not stop writes to a separate hold registry, so a hold recorded
+after the second copy would be lost with the partition. Either reject new holds on rows of that
+partition from before the first copy through the drop, or have a new hold copy its own row. A
+pointer with no foreign key has none of this: the drop just succeeds. A foreign key on the
+partition itself does not fail the detach, so a row pointed at the partition after the clear step
+is left dangling by the drop. Readers of such a pointer tolerate a missing row.
+
 ## Parent lower bound
 
 A child table partitioned `RANGE (id)` prunes when a reader bounds the child id. A reader that

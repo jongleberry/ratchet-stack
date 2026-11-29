@@ -11,11 +11,11 @@ needed.
 
 <!-- evals:headline -->
 
-- **192 cases** across 52 skills.
+- **193 cases** across 52 skills.
 - **With the plugin:** mean score 0.91.
-- **Without it:** mean score 0.37, over the 190 cases measured both ways.
-- **146 cases** are ones the model fails unaided. The other 44 it already gets right: 7 check that a skill stays out of the way, and 37 show at most that the skill loads.
-- **182 of 192 cases** meet their target: critical 3 of 3, high 25 of 25, medium 132 of 140, low 22 of 24. The rows come from different runs, and a row with fewer attempts than planned stopped early: read it as a verdict, not a rate.
+- **Without it:** mean score 0.37, over the 191 cases measured both ways.
+- **146 cases** are ones the model fails unaided. The other 45 it already gets right: 7 check that a skill stays out of the way, and 38 show at most that the skill loads.
+- **183 of 193 cases** meet their target: critical 3 of 3, high 26 of 26, medium 132 of 140, low 22 of 24. The rows come from different runs, and a row with fewer attempts than planned stopped early: read it as a verdict, not a rate.
 - **Loading** is counted for every case of 51 of 52 skills, and 38 of those load in at least 80% of attempts. For 1 more it is counted for some cases only, which does not show the skill meets the target. Under it on what was counted: `agent-coordination`, `debugging`, `deciding-or-asking`, `implementing-changes`, `llm-calls`, `planning`, `postgres-node-performance-tuning`, `pull-requests`, `resuming-work`, `review-ci-logs`, `service-boundaries`, `skill-authoring`, `status-reports`, `typescript-authoring`.
 
 <!-- /evals:headline -->
@@ -65,7 +65,7 @@ averaged over attempts.
 | `playwright-authoring`             | `ratchet-code`      | 2     | 1.00        | 0.00           | 0                     | 6 of 6                               | 2 of 2     |
 | `postgres-locking`                 | `ratchet-backend`   | 12    | 0.93        | 0.39           | 4                     | 31 of 33                             | 11 of 12   |
 | `postgres-node-performance-tuning` | `ratchet-backend`   | 7     | 0.85        | 0.45           | 2                     | 17 of 24, under 80%                  | 6 of 7     |
-| `postgres-partitioning-uuid-v7`    | `ratchet-backend`   | 2     | 1.00        | 0.34           | 0                     | 6 of 6                               | 2 of 2     |
+| `postgres-partitioning-uuid-v7`    | `ratchet-backend`   | 3     | 1.00        | 0.56           | 1                     | 9 of 9                               | 3 of 3     |
 | `postgres-schema-design`           | `ratchet-backend`   | 7     | 1.00        | 0.57           | 3                     | 21 of 21                             | 7 of 7     |
 | `pr-description`                   | `ratchet-github`    | 5     | 0.97        | 0.07           | 0                     | 17 of 18                             | 5 of 5     |
 | `pull-requests`                    | `ratchet-github`    | 3     | 0.83        | 0.56           | 1                     | 6 of 9, under 80%                    | 3 of 3     |

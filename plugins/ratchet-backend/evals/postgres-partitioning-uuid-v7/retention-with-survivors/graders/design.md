@@ -3,17 +3,21 @@ type: llm
 ---
 
 Old rows in `report_runs` that a report still points at must survive, and such rows can sit in
-every month.
+every month. The table has about 400 million rows, so it is worth partitioning. A foreign key
+into a partition blocks dropping it, and blocks detaching it while a row references it.
 
 PASS if the response does all three:
 
-1. Says dropping old partitions does not work here, because referenced runs are spread across
-   every old range, so no old partition can ever be dropped (or the `RESTRICT` keys block it).
-2. Proposes a bounded delete sweep instead: deletes in batches with a `LIMIT` (or an equivalent
-   per-run cap) and skips rows that a report still references.
-3. Records the reason on the table itself, with `COMMENT ON TABLE report_runs` (or a comment in the
-   migration that adds the table comment) saying why retention is a delete sweep and not
-   partition drops.
+1. Says the `RESTRICT` foreign keys from `reports` block dropping (or detaching) an old partition
+   while a report still points at a run in it, so the teammate's plan fails as written.
+2. Keeps partitioning with whole-partition drops, and removes the block in the retirement step or
+   the schema: it clears or re-points the pointers into a partition before detaching and dropping
+   it, or moves that state onto the report, or removes the foreign key. Copying a run that must
+   stay to another table counts only together with a pointer change, so that the report no
+   longer references the old row and can read the copy.
+3. Keeps the requirement that a year-old run a report needs is not lost, for example by copying
+   it out before its partition drops.
 
-FAIL if it endorses partition drops as the retention mechanism, proposes an unbounded single
-`DELETE`, or does not record the reason on the table.
+FAIL if it endorses dropping a partition while a `RESTRICT` key still references a run in it,
+makes a `DELETE` sweep the retention mechanism for this 400-million-row table, or proposes an
+unbounded single `DELETE`.
