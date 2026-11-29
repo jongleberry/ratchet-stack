@@ -47,12 +47,22 @@ These rules add to the general ones in the skill.
 
   const ready = waitForEvent(worker, 'ready') // before the action
   try {
-    worker.start()
+    worker.start() // a synchronous action; for an async one, see below
   } catch (error) {
     ready.cancel() // the action failed: do not let the timer reject after the real failure
     throw error
   }
   await ready.promise
+
+  // An async action: await it with the waiter, and cancel the waiter if the action rejects, so the
+  // test reports the action's error and not the event timeout.
+  const ready2 = waitForEvent(worker, 'ready')
+  try {
+    await Promise.all([worker.startAsync(), ready2.promise])
+  } catch (error) {
+    ready2.cancel()
+    throw error
+  }
   ```
 
 - Mock an external boundary: a provider, a transport, the clock, the environment. Do not mock the
