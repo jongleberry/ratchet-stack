@@ -36,9 +36,10 @@ partition (`UPDATE live SET latest = NULL WHERE latest >= $lo AND latest < $hi`)
 partition, copy any row held since the first copy, drop any foreign key that references the
 partition itself rather than the parent (find them with
 `SELECT conrelid::regclass, conname FROM pg_constraint WHERE confrelid = 'h_1'::regclass`), then
-drop the table. A hold placed between the first copy and the drop is otherwise lost with the
-partition; once detached, the table is no longer written through the parent, so the second check
-is final. A pointer with no foreign key has none of this: the drop just succeeds.
+drop the table. Detaching does not stop writes to a separate hold registry, so a hold recorded
+after the second copy would be lost with the partition. Either reject new holds on rows of that
+partition from before the first copy through the drop, or have a new hold copy its own row. A
+pointer with no foreign key has none of this: the drop just succeeds.
 
 ## Parent lower bound
 

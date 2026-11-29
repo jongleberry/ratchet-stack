@@ -55,6 +55,11 @@ $0.26 judges), and two one-attempt two-arm pilots ($0.27 and $0.26).
   and the FAIL line rejects a `RESTRICT` key that still references a run in a dropped partition,
   not one that stays declared. Rerun with the plugin only, three attempts, on `320489f`: 3 of 3,
   $0.76 ($0.41 agent, $0.35 judges), so the entry's total is $2.96.
+- Second review round: no grader or prompt changed, so nothing reran. A hold recorded after the
+  second copy is now handled in the reference (reject new holds through the drop, or have a new
+  hold copy its own row), and the partitioning `SKILL.md` links the commit-order condition for the
+  latest lookup. Rejected: requiring every referenced run to survive, since the prompt only says
+  year-old runs must stay and a second survival rule would put two rules in one grader.
 - Second review round: a foreign key that references one partition directly, not the parent,
   stays on the table after `DETACH` (which it does not block), and `DROP TABLE` still fails with
   `cannot drop table h_1 because other objects depend on it` until that constraint is dropped;

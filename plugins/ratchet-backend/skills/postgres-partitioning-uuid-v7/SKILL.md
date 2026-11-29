@@ -18,7 +18,8 @@ Partition only after lifecycle, retention, and query predicates show that it hel
   partition blocks `DROP`, and blocks `DETACH` (also `CONCURRENTLY`) while any row references it,
   whatever its `ON DELETE` action, so `CASCADE` and `SET NULL` do not help. Prefer, best first: no
   pointer (state on the live row, or an indexed latest lookup bounded at the retention cutoff, which
-  fits only a parent that cannot outlive the window);
+  fits only a parent that cannot outlive the window and a reader that tolerates changes sorting out
+  of commit order; see [history retention](../postgres-schema-design/references/table-shapes.md#history-retention));
   the FK kept and the retirement step clearing the pointers into a partition before it detaches
   it, then dropping any FK on that partition itself (it survives the detach) and the table;
   a pointer with no FK that readers tolerate going missing, with the reason stated.
