@@ -62,6 +62,8 @@ their lifecycle to survive. One-shot compare-and-set claims and human assignment
 Give every durable row a finite retention window, except user content. Prefer a compact per-entity
 summary over raw event rows when no reader needs the individual events; append-only ledgers still
 get a retention window. Delete a cache's older rows when a new version is written.
+Every durable row has a named retention owner and a window, stated in the table comment.
+Indefinite retention needs a cited legal or contractual duty, written in that comment.
 A bounded post-commit enqueue-loss window is acceptable when the stale result heals itself through
 a TTL; no transactional dirty-work table is needed.
 

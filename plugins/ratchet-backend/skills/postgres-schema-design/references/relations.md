@@ -42,7 +42,18 @@ child depends on it, which the trigger on the child never checked.
 
 A ledger that survives deletion references a retained identity row with explicit deletion
 behavior. Retained identities preserve history; they do not authorize operations on a deleted
-account, order, or invoice. Index every FK column with a leading key usable by referential checks; without one, each parent
+account, order, or invoice.
+
+A live reference, a foreign key from a row that is still in use (a setting, a key, a membership),
+points at the live table, never at the retained-identity table: otherwise the live row survives
+its entity and keeps working for an entity that is gone. Only rows that must outlive the entity,
+a ledger or an audit row, point at the retained identity.
+
+Delete an owner's retained identity only after its live row is gone and every durable row that
+references it has expired or been deleted. Earlier, the cleanup fails on `RESTRICT` or, with
+`SET NULL` or `CASCADE`, orphans or erases the history the identity was kept for.
+
+Index every FK column with a leading key usable by referential checks; without one, each parent
 `DELETE` and each `RESTRICT` or `SET NULL` check scans the child table. That includes actor columns
 that are set to `NULL`: index them sparsely with `WHERE <fk> IS NOT NULL`. A partial index is usable
 only when its predicate holds for every row a check can touch, so `WHERE deleted_at IS NULL` does
