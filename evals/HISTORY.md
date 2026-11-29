@@ -4,6 +4,27 @@ This log only grows, newest entry first. Scores in different entries are not com
 case, grader, fixture, or model changed between them; each entry says what changed. The current
 scores are in [EVALS.md](EVALS.md).
 
+## 2026-11-28: `postgres-node-performance-tuning` does not join on expressions over both sides; its drafted case is dropped
+
+Sonnet agent, Opus judge, Claude Code 2.1.332. One-attempt pilots of both arms only: $0.79 in
+total.
+
+- `SKILL.md`: do not compare an expression over one relation's columns with an expression over
+  another's, in a join, a correlated subquery, or a `LATERAL` predicate. Compare bare columns,
+  with one guarded `UNION ALL` branch per foreign key for a row that targets one of several.
+- `references/performance-patterns.md`, new section "Expressions on both sides": why no index
+  serves such a comparison, the per-column rewrite, the expression-index alternative, the
+  comparisons it does not cover (one side a parameter, a residual filter after an indexed
+  equality), and the plan check. After review, the example guards both sides in the `COALESCE`
+  order, each branch needs its own index, and the rule allows a matching expression index on the
+  inner side.
+- Draft `join-on-expressions-over-both-sides` in three shapes: a review of a pasted
+  `COALESCE(...) = COALESCE(...)` join ($0.21), the same join written through a shared
+  `targetKey` fragment helper ($0.32), and a fixture in which the agent adds a report count beside
+  that helper ($0.26). Both arms passed every time, and the skill did not load in any plugin
+  attempt. Dropped; `ROADMAP.md` lists a harder case.
+- No row was re-measured.
+
 ## 2026-11-28: `pull-requests` says how to post a body; one new case
 
 Sonnet agent, Opus judge, Claude Code 2.1.332. On `907f0a3` plus the first commit: a

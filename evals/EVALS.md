@@ -223,7 +223,8 @@ The rows are not from one run. [HISTORY.md](HISTORY.md) has the run for each.
 - **The rows of `documentation` and `pr-description`** were not re-measured after each gained a
   sentence on 2026-11-28.
 - **The rows of `postgres-node-performance-tuning` and `list-reads`** were not re-measured after
-  the search-index and view changes on 2026-11-28.
+  the search-index and view changes on 2026-11-28, or after the rule on expressions over columns
+  on both sides of a join was added that day.
 - **The other rows of `glide-mq`, and the `llm-calls` rows,** were not re-measured after the
   paid-call rule was added on 2026-11-28; `paid-call-skips-by-work-state` was added and run that
   day.

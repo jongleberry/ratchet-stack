@@ -33,6 +33,13 @@ it beats that simple query, not merely the previous version; see
 - A new query shape (a new filter, join key, or sort) gets its index in the same change. Check
   the plan at representative cardinality, add the index it needs, and do not wait to be asked. An
   unindexed shape works in tests and fails at production row counts.
+- Do not compare an expression over columns with an expression over another relation's columns,
+  in a join, a correlated subquery, or a `LATERAL` predicate: `COALESCE(a.x, a.y) =
+  COALESCE(b.x, b.y)`, a cast, a function, `CASE`, or arithmetic on both sides. Unless the inner
+  table has an index on that same expression, and the plan shows it as an `Index Cond`, every
+  outer row scans the inner table. Compare bare columns; for a target that is one of several
+  foreign keys, write one guarded `UNION ALL` branch per column; see
+  [expressions on both sides](references/performance-patterns.md#expressions-on-both-sides).
 - A partial index that repeats another's keys with one more predicate needs a plan showing the
   query uses it and is slower without it. Each such twin is paid for on every write.
 - An index change rechecks the plan of every query that depends on that index's predicate, join,

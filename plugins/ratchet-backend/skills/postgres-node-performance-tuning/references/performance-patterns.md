@@ -70,6 +70,61 @@ recipient-keyed fan-out rows. Verify actual pruning with EXPLAIN.
 Generic `jongleberry/no-mistakes` checks include `postgres-no-offset`; inspect available rules
 and configure reviewed cross-partition exceptions rather than treating a rule as plan evidence.
 
+### Expressions on both sides
+
+An index serves a comparison when one side is a bare indexed column, or an expression an index
+was built on, and the other side is known when the inner row is looked up. With an expression
+over columns on both sides, neither holds: the planner can only scan the inner table for each
+outer row, or hash or merge both inputs in full. A paged read of 100 rows that joins this way
+reads the whole inner table 100 times.
+
+```sql
+-- every reported row scans all of reports
+SELECT rc.id, r.id AS report_id
+  FROM review_cases rc
+  JOIN reports r
+    ON COALESCE(rc.post_id, rc.user_id, rc.feed_item_id)
+     = COALESCE(r.post_id, r.user_id, r.feed_item_id);
+```
+
+A row that targets one of several foreign keys joins once per key, each branch guarded so a row
+matches only through the column it sets, and each served by that column's index:
+
+```sql
+/* reviewCases.withReports */
+SELECT rc.id, r.id AS report_id
+  FROM review_cases rc JOIN reports r ON r.post_id = rc.post_id
+ WHERE rc.post_id IS NOT NULL
+UNION ALL
+SELECT rc.id, r.id
+  FROM review_cases rc JOIN reports r ON r.user_id = rc.user_id
+ WHERE rc.post_id IS NULL AND rc.user_id IS NOT NULL
+   AND r.post_id IS NULL
+UNION ALL
+SELECT rc.id, r.id
+  FROM review_cases rc JOIN reports r ON r.feed_item_id = rc.feed_item_id
+ WHERE rc.post_id IS NULL AND rc.user_id IS NULL AND rc.feed_item_id IS NOT NULL
+   AND r.post_id IS NULL AND r.user_id IS NULL;
+```
+
+- Guard both sides in the `COALESCE` order, so a row on either side with two keys set matches
+  only through the one the original expression chose, and no pair is returned twice. When a check
+  constraint allows only one key per row on both tables, the outer `IS NOT NULL` guard is enough.
+- The rewrite matches only keys of the same kind. The `COALESCE` join also matches a case's
+  `post_id` to a report's equal `user_id`. That is a wrong match, not one to keep, and with UUID
+  keys from different tables it does not happen.
+- Each branch needs an index on its key column of the inner table. PostgreSQL does not create
+  one for a foreign key.
+- An expression index on the inner side (`CREATE INDEX ... ON reports ((COALESCE(post_id,
+  user_id, feed_item_id)))`) also serves the join when the outer side is the same expression. Use
+  it when the expression is the entity's real key, and check the plan for an `Index Cond` on it.
+- The rule is not about one side only. `lower(u.email) = lower($1)` compares with a parameter, and
+  an index on `lower(email)` serves it. A residual condition after an indexed equality on the
+  same pair (`ON r.post_id = rc.post_id AND date_trunc('day', r.created_at) = ...`) is a filter on
+  the rows the index already found.
+- The plan check: each branch shows an `Index Cond` on its key column, with loops times rows near
+  the rows returned, not the inner table's size.
+
 ## Volatile functions in predicates
 
 `uuidv7(interval)` and `random()` are volatile: PostgreSQL evaluates them for every row, so
