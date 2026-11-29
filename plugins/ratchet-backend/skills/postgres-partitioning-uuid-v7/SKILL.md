@@ -13,11 +13,18 @@ For schema names, references, and canonical table shapes, read
 Partition only after lifecycle, retention, and query predicates show that it helps.
 
 - Age-based retention of time-ordered rows uses UUIDv7 range partitions and drops whole
-  partitions. A bounded `DELETE` sweep is allowed only when rows inside an old range must survive:
-  rows referenced through `RESTRICT` foreign keys, latest-per-parent pointers, or legal holds. The
-  table `COMMENT` states that reason. Survivors spread across every range mean no old partition can
-  ever be dropped; for example, a run table where each parent keeps its latest run and the run
-  behind its saved draft.
+  partitions. Every history or audit table has a retention window, even one of years.
+- A pointer from a live row into a partitioned table never blocks a partition drop. An FK into a
+  partition blocks `DROP`, and blocks `DETACH` (also `CONCURRENTLY`) while any row references it,
+  whatever its `ON DELETE` action, so `CASCADE` and `SET NULL` do not help. Prefer, best first: no
+  pointer (an indexed latest lookup bounded at the retention cutoff, or state on the live row);
+  the FK kept and the retirement step clearing the pointers into a partition before it detaches
+  and drops it; a pointer with no FK that readers tolerate going missing, with the reason stated.
+  Never `RESTRICT` into history that will be dropped. See
+  [retiring a partition](references/partition-lifecycle.md#retiring-a-partition).
+- A row under legal hold is copied to a hold table before its partition drops; it never stays
+  behind to block the drop. A bounded `DELETE` sweep is for a table too small or too short-lived
+  to be worth partitioning, and the table `COMMENT` states that reason.
 
 - Treat a UUIDv7 as time ordered. Where the meaning matters, keep an explicit business timestamp.
 - Partition time-ordered data by `RANGE` on the UUIDv7 id, with a default partition. `HASH`

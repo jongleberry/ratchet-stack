@@ -16,6 +16,22 @@ pruning with predicates on that key, including joins whose other side needs an e
 condition. UUIDv7 values are time ordered, not a promise that independently generated identifiers
 have a strict ordering relationship.
 
+## Retiring a partition
+
+Checked on PostgreSQL 18.7, with a live table whose column references the partitioned parent:
+
+- `DROP TABLE` of an attached partition fails while the FK exists, even when no row references
+  it and whatever the `ON DELETE` action: `cannot drop table h_1 because other objects depend on
+  it`, `constraint live_latest_fkey on table live depends on table h_1`.
+- `ALTER TABLE h DETACH PARTITION h_1`, plain or `CONCURRENTLY`, fails while a row references the
+  partition: `removing partition "h_1" violates foreign key constraint "live_latest_fkey_1"`,
+  `Key (latest)=(...) is still referenced from table "live"`. With no row referencing it, the
+  detach succeeds and the detached table can then be dropped.
+
+So the retirement step, in one job: copy held rows to the hold table, clear the pointers into the
+partition (`UPDATE live SET latest = NULL WHERE latest >= $lo AND latest < $hi`), detach the
+partition, then drop it. A pointer with no foreign key has none of this: the drop just succeeds.
+
 ## Parent lower bound
 
 A child table partitioned `RANGE (id)` prunes when a reader bounds the child id. A reader that

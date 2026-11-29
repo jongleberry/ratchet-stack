@@ -8,8 +8,9 @@ Per-column timestamps fit a flow that is unidirectional or limited, such as star
 fail. When there are a lot of scenarios, such as post statuses, the events belong in a history
 table. When state keeps returning to earlier states, keep the current state on the live row and
 append each change to a history table in the same transaction, rather than erasing the previous
-lifecycle. Current state is never derived from the newest history row, and the live row holds no
-`latest_*_id` pointer to its history: both make every read of the entity depend on a table that
+lifecycle. Current state is derived from the newest history row only when the parent cannot
+outlive the history window (see [history retention](#history-retention)), and the live row holds
+no `latest_*_id` pointer to its history: both make every read of the entity depend on a table that
 exists for its past. History order is also not commit order, since a UUIDv7 `id` is assigned at
 insert: two writers can append in one order and update the live row in the other, so the newest
 history row is not proof of the final state. Do not lock to make the two agree.
@@ -18,7 +19,7 @@ history row is not proof of the final state. Do not lock to make the two agree.
 | -------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Field-diff history         | `<entity>_revisions`: UUIDv7 `id`, entity FK, nullable revision actor FK with `ON DELETE SET NULL`, revision-type enum, `changes jsonb`.                                                                  |
 | Typed lifecycle ledger     | `<entity>_changes`: UUIDv7 `id`, entity FK, change-type enum, retained actor identity FK with `ON DELETE RESTRICT`, typed joined payload and JSON for unjoined data. Time comes from `id`.                |
-| Current state beside a log | On the live row, written in the same transaction as the appended change. Not projected by a trigger, pointed to by a `latest_*_id` column, or read from the newest change.                                |
+| Current state beside a log | On the live row, written in the same transaction as the appended change. Not pointed to by a `latest_*_id` column. Read from the newest change only within the history window.                            |
 | Per-entity work            | Default to a queue job id plus a bounded re-enqueue sweep. When justified, `<entity>_<job>_work_items`: entity FK, lease and final-outcome columns, claim index, retention.                               |
 | Job progress               | Prefer the position in job data. Use `<job>_cursors` only when it must be transactional with domain rows: finite enum key or checked singleton, keyset positions without FKs, optional sweep upper bound. |
 | Inbound or protocol events | Append-only `<source>_events` with `occurred_at` recording the event's business time.                                                                                                                     |
@@ -109,3 +110,34 @@ with `format('%I', ...)`. A trigger function and a SQL-callable helper are separ
 Generic enforcement in `jongleberry/no-mistakes`: `postgres-table-shape` and
 `postgres-duplicate-function-body`. Configure canonical shapes explicitly and verify which
 rules the installed release supports; lifecycle and authority decisions still need review.
+
+## History retention
+
+Every history or audit table (changes, revisions, attempts, audit logs) has a retention window,
+even one of years. Prefer `RANGE` partitions on the UUIDv7 `id`, dropped whole; see
+[partition lifecycle](../../postgres-partitioning-uuid-v7/references/partition-lifecycle.md#retiring-a-partition).
+
+Current state has two valid homes:
+
+- The newest history row: `WHERE parent_id = $1 ORDER BY id DESC LIMIT 1` on a
+  `(parent_id, id DESC)` index, or a view over it. Use it only when the parent cannot outlive the
+  history window. A parent that is idle for longer than the window has no row left to read.
+- The live row, kept equal to the history by the same statement that appends the change (a CTE
+  that inserts the change and updates the row) or by a trigger. The two must never differ, which
+  is the one case where a trigger may write a second table.
+
+A pointer from a live row into a partitioned history table must not block dropping a partition.
+Choose, best first:
+
+1. No pointer: an indexed latest lookup bounded at the retention cutoff, or state on the live row.
+2. Keep the foreign key, and have the retirement step clear the pointers into a partition before
+   it drops that partition.
+3. A pointer with no foreign key that readers tolerate going missing, with the reason in the
+   column comment.
+
+Never `ON DELETE RESTRICT` into history that will be dropped. Never `ON DELETE CASCADE` from a
+history row to a live row that points at it. Neither `CASCADE` nor `SET NULL` helps a dropped
+partition: a foreign key into a partition blocks the drop whatever its action.
+
+A row under legal hold is copied to a hold table before its partition drops. It never stays
+behind to block the drop.

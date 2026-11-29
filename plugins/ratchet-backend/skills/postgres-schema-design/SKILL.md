@@ -31,15 +31,19 @@ you rejected and why:
 
 - **A trigger rejects a row or fills a column of its own row. It does not write another table.**
   Counters, projections, and "latest" pointers kept by triggers add tables, hidden locks, and
-  values that drift from their source.
+  values that drift from their source. The one exception is current state on a live row that must
+  always match its history; see [history retention](references/table-shapes.md#history-retention).
 - **A trigger that only compares one parent column** with a literal or with a column of the child
   is a composite foreign key plus a `CHECK`; see [relations](references/relations.md).
 - **A number has one owner.** Readers take it from a counter that is already maintained or from a
   capped live count, never from both: the two disagree, and nothing says which is right.
 - **History needs a named reader.** A history, attempt, or result table says in its comment who
   reads it: a screen, an export, a legal duty. A table that is only written is deleted. The live
-  row holds its current state; it has no `latest_*_id` pointer to its history, and current state
-  is never read from the newest history row.
+  row holds its current state, and it has no `latest_*_id` pointer to its history. Current state
+  is read from the newest history row only when the parent cannot outlive the history window;
+  otherwise it stays on the live row. A history table has a retention window, even one of years,
+  and a pointer into it never blocks dropping an old partition; see
+  [history retention](references/table-shapes.md#history-retention).
 - **Before adding a cursor, lease, attempt, or identity table,** name the existing table of that
   shape and say why it cannot hold the row. Near-identical copies of these multiply unnoticed.
 - **A lease or outbox table states its reason in its table comment:** values that vanish at

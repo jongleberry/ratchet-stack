@@ -107,6 +107,11 @@ Each still gets a loading case and an answer case.
       that loads the skill.** Two prompts asking which oxlint rules to add for an unused import
       and an undefined name did not load it on 2026-11-28, and both arms enabled the duplicate
       rules. Try a fixture repository where the agent edits the lint config.
+- [ ] **`postgres-partitioning-uuid-v7/pointer-blocks-partition-drop` is a ceiling case.** Two
+      drafts on 2026-11-29 passed both arms, three of three each: the model knows that an FK into a
+      partition blocks the drop. Try a fixture with a real retention migration where the pointer is
+      added by a different file than the one that drops partitions, or a legal-hold row left
+      behind in a partition the job drops.
 - [ ] **`postgres-node-performance-tuning`, search indexes, has no case the model fails
       unaided.** A tag autocomplete asked for case-insensitive prefix match, alphabetical order,
       and paging passed both arms on 2026-11-28. Try a review of a `text_pattern_ops` index under

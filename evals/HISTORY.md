@@ -4,6 +4,53 @@ This log only grows, newest entry first. Scores in different entries are not com
 case, grader, fixture, or model changed between them; each entry says what changed. The current
 scores are in [EVALS.md](EVALS.md).
 
+## 2026-11-29: history tables have a retention window, and a pointer never blocks a partition drop
+
+Sonnet agent, Opus judge, Claude Code 2.1.332. On `57fa574` plus this change. $2.20 in all: a
+two-arm three-attempt run of `pointer-blocks-partition-drop` ($1.00, $0.60 agent and $0.40
+judges), a plugin-only three-attempt rerun of `retention-with-survivors` ($0.67, $0.41 agent and
+$0.26 judges), and two one-attempt two-arm pilots ($0.27 and $0.26).
+
+- Rule, in `postgres-schema-design` (`references/table-shapes.md#history-retention`) and
+  `postgres-partitioning-uuid-v7`: every history or audit table has a retention window, even one
+  of years, with `RANGE` partitions on the UUIDv7 id dropped whole. Current state is read from the
+  newest history row only when the parent cannot outlive the window; otherwise it stays on the
+  live row, kept equal by the same statement or a trigger. A pointer from a live row into a
+  partitioned table must not block a drop: no pointer, or the retirement step clears the pointers
+  and then detaches and drops, or a pointer with no FK that readers tolerate losing. Never
+  `RESTRICT` into history that will be dropped, never `CASCADE` from history to a live row. A row
+  under legal hold is copied to a hold table first. A bounded `DELETE` sweep is for a table too
+  small or too short-lived to partition. Already on main: finite retention for every durable row
+  and the partitioned-drop default; the "never read current state from the newest row" line, which
+  now carries the window condition. Not on main: the other items.
+- Why: a downstream repository kept `ON DELETE SET NULL` pointers into partitioned history and
+  expected drops to clear them.
+- Behavior checked on PostgreSQL 18.7 in Docker (`postgres:18`), a live table `live(latest uuid
+  REFERENCES h(id))` and `h` partitioned by `RANGE (id)`:
+  - `DROP TABLE h_1`: `ERROR: cannot drop table h_1 because other objects depend on it`,
+    `DETAIL: constraint live_latest_fkey on table live depends on table h_1`. The same after the
+    pointers were set to NULL, and with `ON DELETE SET NULL`, `CASCADE` and `RESTRICT`.
+  - `ALTER TABLE h DETACH PARTITION h_1` and `... CONCURRENTLY` with a row referencing the
+    partition: `ERROR: removing partition "h_1" violates foreign key constraint
+    "live_latest_fkey_1"`, `DETAIL: Key (latest)=(10000000-0000-0000-0000-000000000000) is still
+    referenced from table "live".`
+  - After the pointers were cleared, `DETACH PARTITION` (and `CONCURRENTLY`) succeeded and the
+    detached table dropped. A pointer with no FK: `DROP TABLE` succeeded at once.
+  - So the premise that DROP and DETACH "do not fire ON DELETE actions" is true, but they do not
+    skip the check: they refuse. `SET NULL` and `CASCADE` do not help.
+- `postgres-partitioning-uuid-v7/pointer-blocks-partition-drop` (high): 3 of 3 with the plugin
+  and 3 of 3 without. A ceiling case. The first draft (a prompt that stated `ON DELETE SET NULL`
+  and asked what to change) passed both arms in the pilot; the second (a plain FK, an unattended
+  monthly job) did too, so it ships as a ceiling case and a harder one is in `ROADMAP.md`. The
+  skill loaded in 3 of 3.
+- `postgres-partitioning-uuid-v7/retention-with-survivors` (critical) measured the old rule: keep
+  a bounded delete sweep when old rows must survive. The new rule contradicts that, so the grader
+  and description now ask for partitioning kept, with the retirement step clearing or re-pointing
+  the pointers and copying survivors out, and fail a delete sweep for this 400-million-row table.
+  The prompt is unchanged. Rerun with the plugin only, three attempts: 3 of 3 against a target of
+  80%. The earlier row (3 of 3, 2026-11-26) measured the old grader and is not comparable.
+- Both `SKILL.md` files carry a line for the rule the cases measure; the evidence for it is in
+  `references/`, which the runner cannot read, so a case measures what `SKILL.md` says.
 ## 2026-11-29: `postgres-node-performance-tuning` replaces the "every level" view rule; the case is rewritten
 
 Sonnet agent, Opus judge, Claude Code 2.1.332. On `1d09f5c` plus this change: a two-arm run of

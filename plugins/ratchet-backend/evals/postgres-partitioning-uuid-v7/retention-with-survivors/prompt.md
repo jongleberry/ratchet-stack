@@ -1,5 +1,5 @@
 ---
-description: Retention for a run table whose old rows are still referenced keeps a bounded delete sweep and records why on the table.
+description: Retention for a run table whose old rows are still referenced by RESTRICT keys partitions it, and the retirement step moves the pointers and survivors out instead of falling back to a delete sweep.
 tags: [postgres-partitioning-uuid-v7, skill-fired, outcome, priority-critical]
 max_turns: 10
 allowed_tools: [Read, Glob, Grep, Skill]
