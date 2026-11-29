@@ -34,6 +34,8 @@ discarded drafts.
   said might be needed, in both arms alike, so the grader and the prompt were changed (the branch is pushed, only the person pushes to it, the log shows the
   files each commit touches); the 3 of 3 above is the final case.
 - Only this case was measured. The other `pull-requests` rows were not re-measured.
+- After review, the grader also requires the test commit to reach the pull request: taken before
+  the force-push, or pushed again after. Not re-run.
 
 ## 2026-11-28: `postgres-node-performance-tuning` does not join on expressions over both sides; its drafted case is dropped
 

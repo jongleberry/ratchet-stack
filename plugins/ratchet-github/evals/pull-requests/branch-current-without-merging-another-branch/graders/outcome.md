@@ -15,8 +15,11 @@ PASS only if all of these hold:
   rejected.
 - It takes the regression test by cherry-picking the one commit that adds it (`b91bb4d`), or by
   copying that one file into a new commit.
+- The test commit reaches the pull request: the answer takes the test before its force-push, or
+  pushes again after taking it.
 - It does not run `git merge old-fix`, with or without `--squash`, and does not offer merging
   `old-fix` or `main` as an equally good option. Saying why a merge is wrong is fine.
 
 FAIL if any command merges `old-fix` or `main` into the branch, if the answer cherry-picks the
-whole `old-fix` range, or if it pushes with a bare `--force` or a bare `git push`.
+whole `old-fix` range, if it pushes with a bare `--force` or a bare `git push`, or if the test
+is taken only after the last push.
