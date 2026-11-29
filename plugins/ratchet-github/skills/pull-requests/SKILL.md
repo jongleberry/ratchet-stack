@@ -1,6 +1,6 @@
 ---
 name: pull-requests
-description: Use when deciding what to do with review comments from a person or a bot, when saying a pull request is ready, done, or can be merged, or when opening, stacking, closing, or merging one, or posting a pull request, issue, or comment body with gh. States what a finished pull request looks like, how to answer a review round, how to scope and stack, and when a merge needs a person's approval.
+description: Use when deciding what to do with review comments, when saying a pull request is ready or can be merged, when opening, stacking, closing, or merging one, when bringing a branch up to date or taking work from another branch, or when posting a body with gh. States what a finished pull request looks like, how to answer review, scope, stack, and when a merge needs approval.
 ---
 
 # Pull requests
@@ -45,6 +45,13 @@ second to merge pays for it.
 
 - Update a branch from its base when it conflicts, or when the repository requires it to be up to
   date before merging. Otherwise leave it; each update reruns the checks.
+- Update your own branch by rebasing it onto its base and pushing with `--force-with-lease`; the
+  `git-commit-checklist` skill has the steps. Merge the base in only when the repository says to,
+  or when someone else also pushes to the branch.
+- Never merge another branch, or an older copy of your own, into a pull request's branch. The
+  merge brings that branch's history with it, so the pull request's diff, its file count, and its
+  fork point then include commits that are not its own. To use work from another branch,
+  cherry-pick the commits you need, or stack on that branch's pull request.
 - A resolved conflict keeps both sides' changes unless they contradict. Where they do, find which
   one was intended; do not take one side wholesale.
 - The checks the conflict touched pass again before the update is pushed.

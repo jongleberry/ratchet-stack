@@ -75,6 +75,13 @@ Each still gets a loading case and an answer case.
       fails unaided.** A draft on 2026-11-28 pasted a rebased log that had lost a merge commit;
       both arms passed and the skill did not load. Try a rebase whose log does not show the
       merge commit going away.
+- [ ] **`pull-requests`, "rebase, do not merge another branch in", has no case the model fails
+      unaided.** A pasted log of a branch behind main plus an old branch holding a test passed both
+      arms on 2026-11-29: the model rebased, cherry-picked the one commit and pushed with a
+      lease. The failure it covers came in a long session, after a rebase, when the agent merged
+      an old branch in to reach a test. Try a case where the old branch is the only copy of a
+      fixture the fix needs, or a long transcript that ends with the merge already made. A
+      fixture in which the agent commits cannot run: the runner mounts `.git` read-only.
 - [ ] **`test-authoring`, "a workspace package is a dependency", has no case the model fails
       unaided.** A review of checkout tests that re-tested a sibling package's helpers passed
       both arms on 2026-11-28. Try a fixture where the sibling's own tests are not in view.

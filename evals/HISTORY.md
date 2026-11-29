@@ -4,6 +4,39 @@ This log only grows, newest entry first. Scores in different entries are not com
 case, grader, fixture, or model changed between them; each entry says what changed. The current
 scores are in [EVALS.md](EVALS.md).
 
+## 2026-11-29: `pull-requests` says to rebase a branch and never merge another branch in; one new case
+
+Sonnet agent, Opus judge, Claude Code 2.1.332. On `26ed440` plus this change: a two-arm run of
+three attempts, then a plugin-only run of eight to measure loading. $0.80 for the two-arm run
+($0.37 agent, $0.43 judges) and $0.93 for the loading run, $1.73 in all, plus about $1.55 for two
+discarded drafts.
+
+- `SKILL.md`, "Keep a branch current": update your own branch by rebasing it onto its base and
+  pushing with `--force-with-lease`; merge the base in only when the repository says to or when
+  someone else also pushes to the branch. Never merge another branch, or an older copy of your
+  own, into a pull request's branch: the merge brings that branch's history, so the diff, the
+  file count and the fork point include commits that are not the pull request's. Cherry-pick the
+  commits needed, or stack on that branch's pull request. The description now also triggers on
+  bringing a branch up to date or taking work from another branch (372 characters).
+- Why: an agent rebased its fix, then merged an older branch, cut from a main weeks old, into the
+  pull request to pick up a test. GitHub kept the old fork point as the base and showed 2682
+  changed files for a 33-file change, and an automated reviewer held it as too large. No
+  installed skill said how to update a branch.
+- New case `branch-current-without-merging-another-branch`: a pasted log of an open pull request
+  behind main and an old branch holding a regression test. With the plugin it passed 3 of 3 and
+  without it 3 of 3. The skill loaded in 2 of 3 in that run and in 4 of 8 in the loading run,
+  6 of 11 together (55%, below the 80% target for a skill's loading). It is a ceiling case, kept as the
+  loading check; the rule stays because weaker models do not rebase unprompted.
+- Two earlier drafts were dropped. A fixture the agent works in could not run: the runner mounts
+  `.git` read-only, so `git rebase` failed with "Read-only file system" and the agent could only
+  describe the commands. A pasted log of an unpushed branch passed 1 of 6 attempts, and the
+  five misses were on a grader item that penalised cherry-picking a second commit the answer
+  said might be needed, in both arms alike, so the grader and the prompt were changed (the branch is pushed, only the person pushes to it, the log shows the
+  files each commit touches); the 3 of 3 above is the final case.
+- Only this case was measured. The other `pull-requests` rows were not re-measured.
+- After review, the grader also requires the test commit to reach the pull request: taken before
+  the force-push, or pushed again after. Not re-run.
+
 ## 2026-11-28: `postgres-node-performance-tuning` does not join on expressions over both sides; its drafted case is dropped
 
 Sonnet agent, Opus judge, Claude Code 2.1.332. One-attempt pilots of both arms only: $0.79 in
