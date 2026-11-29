@@ -62,7 +62,12 @@ you rejected and why:
 - Joined identities use foreign keys; read [relations](references/relations.md) before modeling references.
 - Split differing shapes, share identical values, and keep history documents as JSON.
 - Use canonical [table shapes](references/table-shapes.md) for revisions, changes, work, and cursors.
-- Default to finite retention for everything except user content; see [table shapes](references/table-shapes.md#retention).
+- Default to finite retention for everything except user content; each durable table's comment
+  names who owns retention and the window, and cites the duty for any indefinite one. See
+  [table shapes](references/table-shapes.md#retention).
+- A foreign key from a live row points at the live table; only a ledger or audit row points at a
+  retained identity, which is deleted last, after its live row and the history that references it.
+  See [relations](references/relations.md).
 - Prefer a lifecycle timestamp (`archived_at`) to a boolean or a status column: it says when, and
   null says not yet. A final result lives on the row that owns it, not on a row that merely
   refers to it.

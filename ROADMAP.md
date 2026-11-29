@@ -21,6 +21,10 @@ Each still gets a loading case and an answer case.
       chain whose plan is not in the prompt, and a migration that drops a materialized view with
       `CASCADE` and loses a dependent view, where the tempting fix is the cascade. The
       materialized-view case loaded the skill in 1 of 3 attempts; find a request that triggers it.
+- [ ] **`postgres-schema-design/live-fk-and-identity-cleanup-order` passes without the plugin.**
+      Sonnet 3 of 3 unaided on 2026-11-29. Try a fixture of several migration files where the
+      identity table, the ledger and its retention are in separate files, and the request is to add
+      a feature table, not to review a diff.
 - [ ] **`review-ci-logs` needs cases for searching before filing a flake and for not
       rerunning a failure the change caused.** Both drafted with the log in the prompt passed
       without the plugin. Try a fixture repository with an issue list and a log, where the

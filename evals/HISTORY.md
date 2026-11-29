@@ -4,6 +4,30 @@ This log only grows, newest entry first. Scores in different entries are not com
 case, grader, fixture, or model changed between them; each entry says what changed. The current
 scores are in [EVALS.md](EVALS.md).
 
+## 2026-11-29: `postgres-schema-design` says a live foreign key points at the live table; one new ceiling case
+
+Sonnet agent, Opus judge, Claude Code 2.1.332. On `57fa574` plus this change: a two-arm run of
+three attempts. $1.29 for that run ($0.48 agent, $0.82 judges), plus $0.63 for two one-attempt
+pilots, $1.92 in all.
+
+- Three rules in `postgres-schema-design`. A foreign key from a live row points at the live table,
+  never at the retained-identity table; only a ledger or audit row points at the identity.
+  An owner's retained identity is deleted last, after its live row is gone and every durable row
+  that references it has expired or been deleted; earlier, cleanup fails on `RESTRICT` or orphans
+  history. Every durable row has a named retention owner and a window, and indefinite retention
+  cites a legal or contractual duty in the table comment. The rules are in `references/relations.md`
+  and the Retention section of `references/table-shapes.md`; two bullets in `SKILL.md` state them
+  and link there. A downstream repository hit all three in review.
+- New case `live-fk-and-identity-cleanup-order`: a review of a migration whose live table
+  references the identities table and a purge that deletes the identity with the account. Two
+  graders, one per rule: the live reference, and the cleanup order. The retention-owner rule has
+  no case.
+- Scores: 3 of 3 with the plugin, 3 of 3 without. The first draft named the `RESTRICT` and the
+  400-day window in the prompt and passed 1 of 1 without; the second hid the window in a table
+  comment and still passed without. Sonnet reads an inline schema well. Kept as a ceiling case;
+  `ROADMAP.md` lists a harder one, with the schema in a fixture and the history spread over files.
+- The runner cannot read `references/`, so the case measures only what the two `SKILL.md` bullets
+  say.
 ## 2026-11-29: `postgres-node-performance-tuning` restricts a nested view at every level and replaces a materialized view by drop and create; two ceiling cases
 
 Sonnet agent, Opus judge, Claude Code 2.1.332. On `57fa574` plus this change. About $3.6 in all:
