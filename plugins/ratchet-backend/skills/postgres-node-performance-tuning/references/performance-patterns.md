@@ -277,9 +277,15 @@ SELECT n.id, (SELECT to_jsonb(s) FROM thread_summaries s WHERE s.id = n.thread_i
 FROM notes n WHERE n.team_id = $1 ...
 -- thread_summaries joins reply_counts (GROUP BY thread_id) with no predicate on the key,
 -- so reply_counts is aggregated over every thread once per note.
--- Right: the definition joins reply_counts on the key, or the query reads the base tables
-SELECT n.id, (SELECT count(*) FROM replies r WHERE r.thread_id = n.thread_id) AS reply_count
-FROM notes n WHERE n.team_id = $1 ...
+-- Right: read replies by the outer key too, so the aggregate covers one thread
+SELECT n.id, t.title, c.replies, c.last_reply_at
+FROM notes n
+JOIN threads t ON t.id = n.thread_id
+LEFT JOIN LATERAL (
+  SELECT count(*) AS replies, max(r.created_at) AS last_reply_at
+  FROM replies r WHERE r.thread_id = n.thread_id
+) c ON true
+WHERE n.team_id = $1 ...
 ```
 
 Check the nested nodes in the plan for `Actual Loops` equal to the outer row count with large
@@ -292,13 +298,14 @@ read only that page's rows.
 Changing a materialized view's query is a drop and a create, because `CREATE OR REPLACE` does not
 exist for a materialized view and `ALTER MATERIALIZED VIEW` cannot change the query. In one
 migration, drop the view (add `CASCADE`, or drop the dependent views first, since the drop fails
-while anything depends on it), create it again with the new query, and recreate its indexes and
-the dependents. `CREATE MATERIALIZED VIEW` populates the view unless it says `WITH NO DATA`; if it
-does, `REFRESH MATERIALIZED VIEW` in the same migration, because an unpopulated view cannot be
-queried. The drop takes an `ACCESS EXCLUSIVE` lock held until the migration commits, so readers
-wait for the whole rebuild; plan for that time, or build the new view under another name and
-swap it in a short transaction. Dependent views stay bound to the old view by OID, so that
-transaction also recreates or repoints them, and the old view is dropped afterward.
+while anything depends on it), create it again with the new query, and recreate its indexes, the
+dependents, and the grants the drop removed (record them before the drop). `CREATE MATERIALIZED
+VIEW` populates the view unless it says `WITH NO DATA`; if it does, `REFRESH MATERIALIZED VIEW` in
+the same migration, because an unpopulated view cannot be queried. The drop takes an `ACCESS
+EXCLUSIVE` lock held until the migration commits, so readers wait for the whole rebuild; plan for
+that time, or build the new view under another name and swap it in a short transaction. Dependent
+views stay bound to the old view by OID, so that transaction also recreates or repoints them, and
+the old view is dropped afterward.
 
 ## Round trips
 
