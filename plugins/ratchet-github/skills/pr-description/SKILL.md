@@ -139,6 +139,9 @@ Worktree: `orders-cursor-api`
 When work is split across pull requests, say in each description what the other parts are and in
 what order they land. Whether to split or stack is in the `pull-requests` skill.
 
+How to post the body and check it afterward is in [pull requests](../pull-requests/SKILL.md),
+"Post a body".
+
 ## Title
 
 Say what changes, in the imperative, in under about 70 characters. "Fix the retry on a

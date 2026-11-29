@@ -1,6 +1,6 @@
 ---
 name: pull-requests
-description: Use when deciding what to do with review comments from a person or a bot, when saying a pull request is ready, done, or can be merged, or when opening, stacking, closing, or merging one. States what a finished pull request looks like, how to answer a review round, how to scope and stack, and when a merge needs a person's approval.
+description: Use when deciding what to do with review comments from a person or a bot, when saying a pull request is ready, done, or can be merged, or when opening, stacking, closing, or merging one, or posting a pull request, issue, or comment body with gh. States what a finished pull request looks like, how to answer a review round, how to scope and stack, and when a merge needs a person's approval.
 ---
 
 # Pull requests
@@ -48,6 +48,21 @@ second to merge pays for it.
 - A resolved conflict keeps both sides' changes unless they contradict. Where they do, find which
   one was intended; do not take one side wholesale.
 - The checks the conflict touched pass again before the update is pushed.
+
+## Post a body
+
+This holds for a pull request, an issue, and a comment.
+
+- Write the body to an absolute path unique to the session, such as one `mktemp` makes in the
+  session's scratch directory. Put that literal path in the write, any append, and
+  `--body-file`, or do all of them in one command. A shell variable set in one tool call is empty
+  in the next, and `$TMPDIR` can differ between a sandboxed call and one outside the sandbox. A
+  fixed name such as `body.md` or `/tmp/body.md` can hold another session's body, and `gh` posts
+  whatever the file holds.
+- After `gh pr` or `gh issue` `create` or `edit`, fetch the body back
+  (`gh pr view N --json title,body`) and check the title, the body, and any closing reference.
+  After `gh pr comment` or `gh issue comment`, read the comment back the same way and check its
+  body. Fix a wrong one with an edit, not a second pull request, issue, or comment.
 
 ## Answer review
 

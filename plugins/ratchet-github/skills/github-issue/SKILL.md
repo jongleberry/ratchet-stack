@@ -108,6 +108,11 @@ what was created. Do not retry an entry that succeeded.
   branch, search for an existing fix or issue, and record it as its own issue. Do not take it on; report
   what was recorded (see `deciding-or-asking`).
 
+## Post a body
+
+Post an issue or comment body as [pull requests](../pull-requests/SKILL.md) says under "Post a
+body": from a session-unique file, then read back.
+
 ## Report
 
 - A search: at most five lines of `#N: title - url`.
