@@ -28,6 +28,11 @@ pilots, $1.92 in all.
   `ROADMAP.md` lists a harder one, with the schema in a fixture and the history spread over files.
 - The runner cannot read `references/`, so the case measures only what the two `SKILL.md` bullets
   say.
+- Review round 1 tightened both graders: the cleanup grader also requires the live `accounts` row
+  to be gone before the identity is deleted, and the live-reference grader requires the account
+  column's own foreign key to reference `accounts`. The case reran on `42f5123` plus the grader
+  edits: 3 of 3 with the plugin and 3 of 3 without, $1.32 ($0.48 agent, $0.84 judges), so the
+  change totals $3.24.
 ## 2026-11-29: `postgres-node-performance-tuning` restricts a nested view at every level and replaces a materialized view by drop and create; two ceiling cases
 
 Sonnet agent, Opus judge, Claude Code 2.1.332. On `57fa574` plus this change. About $3.6 in all:
