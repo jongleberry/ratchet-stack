@@ -110,6 +110,9 @@ SELECT rc.id, r.id
 - Guard both sides in the `COALESCE` order, so a row on either side with two keys set matches
   only through the one the original expression chose, and no pair is returned twice. When a check
   constraint allows only one key per row on both tables, the outer `IS NOT NULL` guard is enough.
+- The rewrite matches only keys of the same kind. The `COALESCE` join also matches a case's
+  `post_id` to a report's equal `user_id`. That is a wrong match, not one to keep, and with UUID
+  keys from different tables it does not happen.
 - Each branch needs an index on its key column of the inner table. PostgreSQL does not create
   one for a foreign key.
 - An expression index on the inner side (`CREATE INDEX ... ON reports ((COALESCE(post_id,
