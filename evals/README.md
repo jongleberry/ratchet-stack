@@ -11,11 +11,11 @@ needed.
 
 <!-- evals:headline -->
 
-- **186 cases** across 52 skills.
+- **187 cases** across 52 skills.
 - **With the plugin:** mean score 0.91.
-- **Without it:** mean score 0.36, over the 184 cases measured both ways.
-- **144 cases** are ones the model fails unaided. The other 40 it already gets right: 7 check that a skill stays out of the way, and 33 show at most that the skill loads.
-- **176 of 186 cases** meet their target: critical 3 of 3, high 25 of 25, medium 126 of 134, low 22 of 24. The rows come from different runs, and a row with fewer attempts than planned stopped early: read it as a verdict, not a rate.
+- **Without it:** mean score 0.36, over the 185 cases measured both ways.
+- **145 cases** are ones the model fails unaided. The other 40 it already gets right: 7 check that a skill stays out of the way, and 33 show at most that the skill loads.
+- **177 of 187 cases** meet their target: critical 3 of 3, high 25 of 25, medium 127 of 135, low 22 of 24. The rows come from different runs, and a row with fewer attempts than planned stopped early: read it as a verdict, not a rate.
 - **Loading** is counted for every case of 51 of 52 skills, and 38 of those load in at least 80% of attempts. For 1 more it is counted for some cases only, which does not show the skill meets the target. Under it on what was counted: `agent-coordination`, `debugging`, `deciding-or-asking`, `implementing-changes`, `llm-calls`, `planning`, `postgres-node-performance-tuning`, `pull-requests`, `resuming-work`, `review-ci-logs`, `service-boundaries`, `skill-authoring`, `status-reports`, `typescript-authoring`.
 
 <!-- /evals:headline -->
@@ -56,7 +56,7 @@ averaged over attempts.
 | `http-api-design`                  | `ratchet-backend`   | 4     | 1.00        | 0.17           | 0                     | 12 of 12                             | 4 of 4     |
 | `implementing-changes`             | `ratchet-workflows` | 1     | 0.50        | 1.00           | 1                     | 0 of 3, under 80%                    | 1 of 1     |
 | `lint-rule-authoring`              | `ratchet-code`      | 1     | 1.00        | 0.00           | 0                     | 3 of 3                               | 1 of 1     |
-| `list-reads`                       | `ratchet-backend`   | 4     | 1.00        | 0.67           | 2                     | 9 of 9                               | 4 of 4     |
+| `list-reads`                       | `ratchet-backend`   | 5     | 0.90        | 0.67           | 2                     | 10 of 12                             | 5 of 5     |
 | `llm-calls`                        | `ratchet-backend`   | 3     | 0.89        | 0.44           | 1                     | 7 of 9, under 80%                    | 3 of 3     |
 | `native-app-architecture`          | `ratchet-code`      | 3     | 0.94        | 0.00           | 0                     | 9 of 9                               | 3 of 3     |
 | `npm-publishing`                   | `ratchet-code`      | 3     | 1.00        | 0.54           | 0                     | 9 of 9                               | 3 of 3     |

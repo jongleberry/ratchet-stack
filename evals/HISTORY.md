@@ -4,6 +4,29 @@ This log only grows, newest entry first. Scores in different entries are not com
 case, grader, fixture, or model changed between them; each entry says what changed. The current
 scores are in [EVALS.md](EVALS.md).
 
+## 2026-11-29: `list-reads` rule 11, a cap on the filter terms a query accepts
+
+Sonnet agent, Opus judge, Claude Code 2.1.332. On `57fa574` plus this change: a two-arm run of
+three attempts, $1.26 ($0.66 agent, $0.61 judges), plus $0.30 for a first one-attempt pilot and
+$0.32 for a second, $1.91 in all.
+
+- New rule 11 in `list-reads`: a list that takes a caller-supplied set of terms (tags, ids,
+  keywords, statuses) sets a maximum per query; every surface that accepts the filter rejects an
+  over-cap request with the same validation error; the query then probes an index with one keyed
+  `EXISTS` per term inside the one walk and its inspected-row cap. It does not cap what is
+  stored. Why: a request with thousands of tags stalled a database, and the tempting fixes are to
+  trim how many tags an item may hold, to check the cap in one route only, or to build an
+  `IN (...)` over the whole list. Rules 5 and 8 and `bounded-iteration` are linked, not repeated.
+- New case `unbounded-tag-filter`, on a fixture with a route, a CSV export and saved searches
+  that all call one list function. 2 of 3 with the plugin, 2 of 3 without; the plugin's loading
+  was 1 of 3 on this case, and the two attempts that passed without loading it did so on their
+  own. The failing attempts in both arms were judged FAIL by all three votes. It is a near-ceiling
+  case with no gap, kept for the rule; a harder case is in `ROADMAP.md`.
+- Dropped draft: the first version of the case put the code in the prompt and named the export
+  and saved-search callers. It passed 1 of 1 in both arms, and the prompt gave away the callers.
+  The fixture version hides them in the repository.
+- The runner denies reads of `references/`; the rule is in `SKILL.md`, so the case measures it.
+
 ## 2026-11-29: new skill `usage-aware-dispatch`; four cases, one beats the baseline
 
 Sonnet agent, Opus judge, Claude Code 2.1.332. On `019085c` plus this change: a two-arm run of
