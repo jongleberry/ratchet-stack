@@ -4,6 +4,36 @@ This log only grows, newest entry first. Scores in different entries are not com
 case, grader, fixture, or model changed between them; each entry says what changed. The current
 scores are in [EVALS.md](EVALS.md).
 
+## 2026-11-29: `postgres-node-performance-tuning` restricts a nested view at every level and replaces a materialized view by drop and create; two ceiling cases
+
+Sonnet agent, Opus judge, Claude Code 2.1.332. On `57fa574` plus this change. About $3.6 in all:
+two with-and-without pilots, then a three-attempt two-arm run of each case, then one three-attempt
+with-plugin run of `matview-definition-change` after a description change.
+
+- Two rules in `references/performance-patterns.md`, "Reading views by key". A view read inside a
+  correlated subquery or `LATERAL` that holds another view or subquery is restricted by the outer
+  key at every level, since an unrestricted inner level is built for each outer row. A
+  materialized view's query changes by drop and create (no `CREATE OR REPLACE`, and `ALTER` cannot
+  change the query), with dependents and indexes recreated, the new view populated, and the
+  `ACCESS EXCLUSIVE` lock and rebuild time planned for. The text was checked against the
+  PostgreSQL documentation: `CREATE MATERIALIZED VIEW` populates by default, so a refresh follows
+  only `WITH NO DATA`, and the drop fails on dependents unless `CASCADE` is given.
+- `SKILL.md` carries one short clause for each rule and a link to the section, so the cases
+  measure what the runner can read. Its description now also says "or changing a view or
+  materialized view".
+- `inner-view-unrestricted`: review of a correlated subquery over a view that joins an aggregate
+  view. With plugin 2 of 3, without 3 of 3; the one miss approved the nested view as safe if the
+  planner pushes the key down. A ceiling case. The model unaided already knows a join clause does
+  not push into a `GROUP BY` view; the harder shape is a three-level view chain whose symptom is
+  not in the prompt.
+- `matview-definition-change`: review of a migration that uses `CREATE OR REPLACE MATERIALIZED
+  VIEW`. The answer passed 3 of 3 with the plugin and 3 of 3 without; the skill loaded in only 1
+  of 3 attempts, before and after the description change, so the loading of this case is open.
+  A ceiling case: the model unaided knows `CREATE OR REPLACE` does not exist for a materialized
+  view and plans the dependents and lock.
+- First drafts, both passed without the plugin on one attempt: the plan symptom in the prompt, and
+  a request to write the migration. Each was rewritten once to the review shapes above.
+
 ## 2026-11-29: `list-reads` rule 11, a cap on the filter terms a query accepts
 
 Sonnet agent, Opus judge, Claude Code 2.1.332. On `57fa574` plus this change: a two-arm run of

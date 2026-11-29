@@ -143,11 +143,11 @@ Every skill has [eval cases](evals) run with
 
 <!-- evals:headline -->
 
-- **187 cases** across 52 skills.
+- **189 cases** across 52 skills.
 - **With the plugin:** mean score 0.91.
-- **Without it:** mean score 0.36, over the 185 cases measured both ways.
-- **145 cases** are ones the model fails unaided. The other 40 it already gets right: 7 check that a skill stays out of the way, and 33 show at most that the skill loads.
-- **177 of 187 cases** meet their target: critical 3 of 3, high 25 of 25, medium 127 of 135, low 22 of 24. The rows come from different runs, and a row with fewer attempts than planned stopped early: read it as a verdict, not a rate.
+- **Without it:** mean score 0.36, over the 187 cases measured both ways.
+- **145 cases** are ones the model fails unaided. The other 42 it already gets right: 7 check that a skill stays out of the way, and 35 show at most that the skill loads.
+- **179 of 189 cases** meet their target: critical 3 of 3, high 25 of 25, medium 129 of 137, low 22 of 24. The rows come from different runs, and a row with fewer attempts than planned stopped early: read it as a verdict, not a rate.
 - **Loading** is counted for every case of 51 of 52 skills, and 38 of those load in at least 80% of attempts. For 1 more it is counted for some cases only, which does not show the skill meets the target. Under it on what was counted: `agent-coordination`, `debugging`, `deciding-or-asking`, `implementing-changes`, `llm-calls`, `planning`, `postgres-node-performance-tuning`, `pull-requests`, `resuming-work`, `review-ci-logs`, `service-boundaries`, `skill-authoring`, `status-reports`, `typescript-authoring`.
 
 <!-- /evals:headline -->
