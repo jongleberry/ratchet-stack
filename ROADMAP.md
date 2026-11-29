@@ -212,3 +212,7 @@ Each still gets a loading case and an answer case.
       print them yet, and the without-plugin counts they need are blank for most rows.
 - [ ] **Anchor pattern graders** to the command the agent ran, and split graders that check two
       things.
+- [ ] **A harder `expand-contract-migrations/relax-one-address-per-user`.** The case passes without
+      the plugin, even with the single-row reads hidden in shared SQL fragments. Try a
+      larger fixture where the stale reads sit in a query builder, an ORM `findOne` wrapper, and a
+      report outside `src/`, and the prompt names only the migration.
