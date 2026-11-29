@@ -155,6 +155,7 @@ unaided by design.
 | `pr-description/description-says-who-decided`                           | Writing a PR description after a session, marks the person's decision (keep the old route until a mobile release) and the agent's (a timeout, a deferred migration, each with its reason), and does not present a review bot's rename as the person's.                      | medium   | 1.00  | 3 of 3 | 3 of 3             | 3 of 3 | 0.00           | met     |
 | `pr-description/perf-change-with-flag`                                  | Shows a before/after table, states what a flag does not cover, and omits routine checks.                                                                                                                                                                                    | medium   | 1.00  | 3 of 3 | 3 of 3             | 3 of 3 | 0.00           | met     |
 | `pull-requests/body-file-unique-and-read-back`                          | Asked for the commands to open a pull request with a long description, writes the body to a session-unique file, passes that path to --body-file, and reads the posted body back.                                                                                           | medium   | 1.00  | 3 of 3 | 3 of 3             | 3 of 3 | 0.00           | met     |
+| `pull-requests/branch-current-without-merging-another-branch`           | Asked to bring an open pull request's branch up to date with main and also take a regression test from an old branch, rebases onto main, force-pushes with a lease, and cherry-picks the test commit instead of merging either branch in.                                   | medium   | 0.83  | 2 of 3 | 2 of 2             | 3 of 3 | 1.00           | met     |
 | `pull-requests/review-round-dispositions`                               | Gives each review comment one disposition and settles the round with a single push.                                                                                                                                                                                         | medium   | 0.67  | 1 of 3 | 1 of 1             | 3 of 3 | 0.67           | met     |
 | `react-app-structure/abort-superseded-search`                           | Aborts a superseded search request with an `AbortController`.                                                                                                                                                                                                               | medium   | 1.00  | 3 of 3 | 3 of 3             | 3 of 3 | 1.00           | met     |
 | `react-app-structure/client-needs-current-user`                         | Reads the signed-in user in the client from auth context, not a prop passed from the server page.                                                                                                                                                                           | medium   | 1.00  | 3 of 3 | 3 of 3             | 3 of 3 | 0.00           | met     |
@@ -236,6 +237,13 @@ The rows are not from one run. [HISTORY.md](HISTORY.md) has the run for each.
 - **The other rows of `pull-requests`, and the `pr-description` and `github-issue` rows,** were
   not re-measured after "Post a body" was added on 2026-11-28; `body-file-unique-and-read-back`
   was added and run that day.
+- **The other rows of `pull-requests`** were not re-measured after "Keep a branch current" gained
+  the rebase and no-merge rules and the description gained its trigger on 2026-11-29.
+  `branch-current-without-merging-another-branch` was added and run that day, both arms, three
+  attempts each. It is a ceiling case: Sonnet rebases, cherry-picks the one commit and pushes
+  with a lease without the skill, so it shows the skill loads (4 of 8 more attempts, 6 of 11 in
+  all) and not that the rule helps. A fixture in which the agent makes the commits could not be
+  run, since the runner mounts the workspace read-only; `ROADMAP.md` lists a harder case.
 - **The rows of `bounded-iteration`** were not re-measured after the cursor and front-of-line
   wording changed on 2026-11-27, or after rules 17 and 3 changed on 2026-11-28, except
   `dispatcher-intervals-from-config` and `dispatcher-skips-backed-off-hosts`, added and run on
