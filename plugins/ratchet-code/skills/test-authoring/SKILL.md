@@ -72,6 +72,12 @@ case the guard exists for.
 - Add a focused failing test before a behavior change when the behavior can be tested.
 - Do not use a clock to prove that nothing happened. Wait for the event that would have caused
   it, such as a sibling item processed in the same pass, then assert the target was skipped.
+- A test that waits for an async event (an emitter event, a message, a callback) bounds the wait
+  with a named deadline, shorter than the test timeout, that rejects with an error naming the
+  event, and creates the waiter before
+  the action that emits it. A bare one-shot listener hangs until the whole shard times out, and
+  the failure names no event. The deadline is a failure bound, not a sleep. Read
+  [vitest](references/vitest.md) for the helper.
 - Test the failure paths, authorization, and security-relevant validation, not only the path
   that succeeds.
 - A test counts as evidence for an acceptance criterion only when it could have failed. The
