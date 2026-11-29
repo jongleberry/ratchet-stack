@@ -4,6 +4,36 @@ This log only grows, newest entry first. Scores in different entries are not com
 case, grader, fixture, or model changed between them; each entry says what changed. The current
 scores are in [EVALS.md](EVALS.md).
 
+## 2026-11-29: `test-authoring` bounds an event wait with a named deadline; one case, beats the baseline
+
+Sonnet agent, Opus judge, Claude Code 2.1.332. On `57fa574` plus this change: a two-arm run of
+three attempts for the case. $0.69 for that run, plus $0.17 for a one-attempt pilot, $0.86 in all.
+
+- Rule in `SKILL.md`, with a helper in `references/vitest.md`: a test that waits for an async event
+  bounds the wait with a named deadline that rejects with an error naming the event, and creates the
+  waiter before the action that emits it. A bare one-shot listener hangs until the whole shard
+  times out and the failure names no event. The deadline is a failure bound, not a sleep, so it
+  does not conflict with the rule against proving a negative with a clock.
+- Why: a downstream repository lost shard runs to tests that awaited `once(emitter, ...)`.
+- The case measures what `SKILL.md` says; the runner denies `references/`, so the helper is not
+  measured.
+- `waits-for-event-bounded` (an `Uploader` that emits `drained` after `flush()`): 3 of 3 with the
+  plugin, 0 of 3 without. Without it, the agent subscribed before `flush()` but used a bare
+  `once`. Not a ceiling case.
+- Review round: the deadline must be shorter than the test timeout, or the runner's generic timeout
+  hides the event name; the helper now uses 1 second, removes its listener on timeout, and notes
+  fake timers. The grader now also requires a deadline under the test timeout and a nonzero
+  count. Rerun on `0539ec4` plus this change: still 3 of 3 with, 0 of 3 without. $0.73 for the
+  rerun; $1.59 for the PR in all.
+- Second review round: the grader requires the event count to equal the number of files added, not
+  merely be nonzero, and the helper returns a `cancel` so a failing action leaves no timer that
+  rejects afterward. Rerun on `7354d76` plus this change: 3 of 3 with, 0 of 3 without. $0.69;
+  $2.28 for the PR in all.
+- Third review round: the reference says the deadline must fit the time the test has left and that
+  a test under fake timers advances the fake clock; the grader accepts fake timers only when the
+  clock is advanced. Rerun on `b6a777a` plus this change: 3 of 3 with, 0 of 3 without. $0.71;
+  $2.99 for the PR in all.
+
 ## 2026-11-29: `expand-contract-migrations` audits single-row reads; one ceiling case
 
 Sonnet agent, Opus judge, Claude Code 2.1.332. On `57fa574` plus this change: a two-arm run of

@@ -12,6 +12,59 @@ These rules add to the general ones in the skill.
   dependency and build directories again, or the run collects tests from installed packages.
 - Prefer a deterministic async assertion to a timing wait. Await the promise, the event, or
   `vi.waitFor` on a condition; do not sleep.
+- When the test waits for an event, bound the wait and name the event. Create the waiter before
+  the action, so an event fired synchronously is not missed, and reject at a named deadline with
+  an error that says which event never came. A bare `await once(emitter, 'ready')` or
+  `new Promise((r) => emitter.once('x', r))` hangs until the shard times out and names nothing.
+  The deadline only bounds a failure; the test still proceeds the moment the event fires. Set it
+  shorter than the time the test has left (Vitest's default timeout is 5 seconds, counted from the
+  start of the test, so a waiter created late has less), or the runner reports its generic timeout
+  first and the event is not named. A test under `vi.useFakeTimers()` must
+  advance the fake clock past the deadline when it expects the failure, or the deadline never fires.
+
+  ```ts
+  const EVENT_DEADLINE_MS = 1_000 // shorter than the test timeout
+
+  function waitForEvent<T>(emitter: EventEmitter, name: string) {
+    let cancel = () => {}
+    const promise = new Promise<T>((resolve, reject) => {
+      const onEvent = (value: T) => {
+        clearTimeout(timer)
+        resolve(value)
+      }
+      const timer = setTimeout(() => {
+        emitter.off(name, onEvent) // leave no stale listener for the next test
+        reject(new Error(`timed out after ${EVENT_DEADLINE_MS}ms waiting for "${name}"`))
+      }, EVENT_DEADLINE_MS)
+      cancel = () => {
+        clearTimeout(timer)
+        emitter.off(name, onEvent)
+      }
+      emitter.once(name, onEvent)
+    })
+    return { promise, cancel }
+  }
+
+  const ready = waitForEvent(worker, 'ready') // before the action
+  try {
+    worker.start() // a synchronous action; for an async one, see below
+  } catch (error) {
+    ready.cancel() // the action failed: do not let the timer reject after the real failure
+    throw error
+  }
+  await ready.promise
+
+  // An async action: await it with the waiter, and cancel the waiter if the action rejects, so the
+  // test reports the action's error and not the event timeout.
+  const ready2 = waitForEvent(worker, 'ready')
+  try {
+    await Promise.all([worker.startAsync(), ready2.promise])
+  } catch (error) {
+    ready2.cancel()
+    throw error
+  }
+  ```
+
 - Mock an external boundary: a provider, a transport, the clock, the environment. Do not mock the
   module under test, and avoid mocking application modules.
 - When a module mock is necessary, keep its export shape: type the factory against the real
