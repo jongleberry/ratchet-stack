@@ -17,6 +17,13 @@ No run; no case, grader, or fixture changed, and no row was re-measured.
   they now say a `LATERAL` that selects from the view. A `LATERAL` whose own subquery aggregates
   the base table by the key ran on PostgreSQL 18 as a per-row index scan (50 loops of 20 rows), and
   the reference now says so.
+- Review round: a `LATERAL` over the aggregate view, or over the nested view, with its own
+  `LIMIT 1` is not pulled up either; on PostgreSQL 18 it ran as a `GroupAggregate` over a bitmap
+  index scan on `thread_id = notes.thread_id`, 50 loops of 20 rows. Both sentences and the
+  `SKILL.md` clause now say a plain `LATERAL` (no `LIMIT`, `ORDER BY`, or `DISTINCT`). The writer
+  restriction now starts before the pointer cleanup and waits for earlier writers to finish, since
+  the cleanup `UPDATE` does not see a reference committed after it starts. The `SKILL.md` change
+  adds one word to the clause a case grades; it was not re-measured.
 
 ## 2026-11-29: history tables have a retention window, and a pointer never blocks a partition drop
 

@@ -31,10 +31,13 @@ Checked on PostgreSQL 18.7, with a live table whose column references the partit
   the detach, and it stays on the detached table, so the `DROP TABLE` still fails with `cannot
   drop table h_1 because other objects depend on it` until that constraint is dropped.
 
-So the retirement step, in one job, keeping writers from adding a new reference into the
-partition from the pointer cleanup until the drop: copy held rows to the hold table, clear the
-pointers into the partition (`UPDATE live SET latest = NULL WHERE latest >= $lo AND latest <
-$hi`), detach the partition, copy any row held since the first copy, drop any foreign key that references the
+So run the retirement step in one job, and keep writers from adding a new reference into the
+partition from before the pointer cleanup until the drop. Start that restriction first, then wait
+for every transaction that may write such a reference and began earlier to finish, because the
+cleanup `UPDATE` does not see a reference committed after it starts. Then: copy held rows to the
+hold table, clear the pointers into the partition
+(`UPDATE live SET latest = NULL WHERE latest >= $lo AND latest < $hi`), detach the partition,
+copy any row held since the first copy, drop any foreign key that references the
 partition itself rather than the parent (find them with
 `SELECT conrelid::regclass, conname FROM pg_constraint WHERE confrelid = 'h_1'::regclass`), then
 drop the table. Detaching does not stop writes to a separate hold registry, so a hold recorded

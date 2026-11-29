@@ -29,8 +29,8 @@ it beats that simple query, not merely the previous version; see
   compute a derived field with a shared SQL-fragment helper that takes the row's alias, not a copied expression, a view
   column, or a database function. Look up each entity once per statement and take every field
   from that one join. To read an aggregate or `UNION` view by key, use a correlated scalar
-  subquery or the base tables: a join or `LATERAL` to it, or a `MATERIALIZED` CTE, builds it in
-  full, so confirm with `EXPLAIN`. A
+  subquery or the base tables: a join or plain `LATERAL` to it, or a `MATERIALIZED` CTE, builds
+  it in full, so confirm with `EXPLAIN`. A
   materialized view's query changes by drop and create, never `CREATE OR REPLACE`. A view that
   enforces access is the exception: read through it. See
   [views and entity reads](references/performance-patterns.md#views-and-entity-reads) and
