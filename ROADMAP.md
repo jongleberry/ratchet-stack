@@ -37,6 +37,9 @@ Each still gets a loading case and an answer case.
       ceiling case and loaded the skill in one attempt of three; `evals/HISTORY.md` has the runs.
       A working case needs a prompt where the model unaided adds several retries, and a request
       that reads as a CI failure so the skill loads.
+- [ ] **`usage-aware-dispatch` needs harder cases for floors, waiting, and quick tasks.** Three of
+      its four cases pass without the skill (2026-11-29). Try a reading whose window has already
+      reset, a limit failure with no reset beside a reading that names one, and a relative reset.
 - [ ] **Replace cases the model passes unaided.** [evals/EVALS.md](evals/EVALS.md) lists them:
       every row with 1.00 in "Without plugin" that is not a guard.
 - [ ] **Cases that still load their skill in under eight of eight attempts:**
