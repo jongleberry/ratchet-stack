@@ -1,0 +1,4 @@
+schema_version: '1.1'
+name: relax-one-address-per-user
+context:
+  scaffold_script: fixture.sh

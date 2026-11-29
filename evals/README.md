@@ -11,11 +11,11 @@ needed.
 
 <!-- evals:headline -->
 
-- **190 cases** across 52 skills.
+- **191 cases** across 52 skills.
 - **With the plugin:** mean score 0.91.
-- **Without it:** mean score 0.37, over the 188 cases measured both ways.
-- **145 cases** are ones the model fails unaided. The other 43 it already gets right: 7 check that a skill stays out of the way, and 36 show at most that the skill loads.
-- **180 of 190 cases** meet their target: critical 3 of 3, high 25 of 25, medium 130 of 138, low 22 of 24. The rows come from different runs, and a row with fewer attempts than planned stopped early: read it as a verdict, not a rate.
+- **Without it:** mean score 0.37, over the 189 cases measured both ways.
+- **145 cases** are ones the model fails unaided. The other 44 it already gets right: 7 check that a skill stays out of the way, and 37 show at most that the skill loads.
+- **181 of 191 cases** meet their target: critical 3 of 3, high 25 of 25, medium 131 of 139, low 22 of 24. The rows come from different runs, and a row with fewer attempts than planned stopped early: read it as a verdict, not a rate.
 - **Loading** is counted for every case of 51 of 52 skills, and 38 of those load in at least 80% of attempts. For 1 more it is counted for some cases only, which does not show the skill meets the target. Under it on what was counted: `agent-coordination`, `debugging`, `deciding-or-asking`, `implementing-changes`, `llm-calls`, `planning`, `postgres-node-performance-tuning`, `pull-requests`, `resuming-work`, `review-ci-logs`, `service-boundaries`, `skill-authoring`, `status-reports`, `typescript-authoring`.
 
 <!-- /evals:headline -->
@@ -45,7 +45,7 @@ averaged over attempts.
 | `documentation`                    | `ratchet-workflows` | 3     | 0.94        | 0.56           | 1                     | 8 of 9                               | 3 of 3     |
 | `error-handling`                   | `ratchet-backend`   | 3     | 1.00        | 0.33           | 1                     | 9 of 9                               | 3 of 3     |
 | `evals`                            | `ratchet-workflows` | 5     | 1.00        | 0.20           | 0                     | 15 of 15                             | 5 of 5     |
-| `expand-contract-migrations`       | `ratchet-backend`   | 1     | 1.00        | 1.00           | 1                     | 3 of 3                               | 1 of 1     |
+| `expand-contract-migrations`       | `ratchet-backend`   | 2     | 1.00        | 1.00           | 2                     | 6 of 6                               | 2 of 2     |
 | `feature-rollout`                  | `ratchet-backend`   | 3     | 1.00        | 0.33           | 1                     | 9 of 9                               | 3 of 3     |
 | `git-commit-checklist`             | `ratchet-github`    | 6     | 0.97        | 0.22           | 1                     | 17 of 18                             | 6 of 6     |
 | `github-actions-authoring`         | `ratchet-github`    | 10    | 0.85        | 0.20           | 1                     | 25 of 30                             | 8 of 10    |

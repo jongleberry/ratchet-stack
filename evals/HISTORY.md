@@ -4,6 +4,39 @@ This log only grows, newest entry first. Scores in different entries are not com
 case, grader, fixture, or model changed between them; each entry says what changed. The current
 scores are in [EVALS.md](EVALS.md).
 
+## 2026-11-29: `expand-contract-migrations` audits single-row reads; one ceiling case
+
+Sonnet agent, Opus judge, Claude Code 2.1.332. On `57fa574` plus this change: a two-arm run of
+three attempts. $1.21 for that run ($0.55 agent, $0.66 judges), plus $0.54 for two one-attempt
+pilots, $1.74 in all.
+
+- New section "Relaxing a single-row assumption" in `expand-contract-migrations`. When a change
+  lets one parent have many rows, find and fix every read that relied on one: `LIMIT 1` with no
+  `ORDER BY`, scalar subqueries, `findOne` and `rows[0]`, and joins that now multiply rows,
+  including in query builders and shared fragments.
+- Why: a downstream repository dropped a unique constraint and left reads that now returned an
+  arbitrary row. The migration was fine; the reads failed silently.
+- New case `relax-one-address-per-user` (a fixture with a `rows[0]` read, a `LIMIT 1` read, and
+  a join and scalar subquery in a shared fragment file): 3 of 3 with the plugin, 3 of 3 without.
+  It is a ceiling case: the first draft, with the reads in plain query functions, passed
+  without the plugin, and so did a second draft with the reads in shared SQL fragments. Kept as
+  the case that shows the skill loads; a harder case is in `ROADMAP.md`. The rule stays for
+  weaker models.
+- The case measures what `SKILL.md` says; the rule is in `SKILL.md`, not a reference.
+- Review round on the pull request: the section now says a scalar subquery fails loudly ("more
+  than one row") while the other reads fail silently, and its example ordering ends in `id`. The
+  grader now requires a tie-breaker for "newest first" and a real fix for the scalar subquery
+  (repeated rows are no fix there). Re-measured with the plugin only: 3 of 3, $0.63. The
+  without-plugin count (3 of 3) is from the earlier grader and was not re-measured.
+- Second review round: the grader now requires a unique primary flag or an `id` tie-breaker, and
+  requires the shipping join to pick one address (repeated rows are no longer accepted there, to
+  match the rest of the rubric). Re-measured with the plugin only: 3 of 3, $0.64.
+- Third review round: a primary flag must come with an `id` tie-breaker or a guarantee that
+  exactly one primary exists (a unique partial index and every user's address set as primary). A
+  stricter draft that required `id` in every ordering failed 2 of 3 on answers that were correct
+  with a unique primary, so it was relaxed to the reviewer's own alternative. Re-measured with the
+  plugin only: 3 of 3, $0.54 (the stricter draft: $0.50).
+
 ## 2026-11-29: `postgres-schema-design` says a live foreign key points at the live table; one new ceiling case
 
 Sonnet agent, Opus judge, Claude Code 2.1.332. On `57fa574` plus this change: a two-arm run of
