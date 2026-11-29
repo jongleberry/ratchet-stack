@@ -37,6 +37,7 @@ pilots, $1.92 in all.
   row that is still there blocks the delete on `RESTRICT`; the rows must be deleted, or checked
   absent, before the identity delete. Reran with the plugin only (three attempts, $0.70): 3 of 3.
   The without arm was not rerun, and its 3 of 3 is from round 1. The change totals $3.94.
+
 ## 2026-11-29: `postgres-node-performance-tuning` restricts a nested view at every level and replaces a materialized view by drop and create; two ceiling cases
 
 Sonnet agent, Opus judge, Claude Code 2.1.332. On `57fa574` plus this change. About $3.6 in all:
