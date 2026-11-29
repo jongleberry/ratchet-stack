@@ -4,6 +4,20 @@ This log only grows, newest entry first. Scores in different entries are not com
 case, grader, fixture, or model changed between them; each entry says what changed. The current
 scores are in [EVALS.md](EVALS.md).
 
+## 2026-11-29: partition retirement holds off new references; `LATERAL` wording narrowed
+
+No run; no case, grader, or fixture changed, and no row was re-measured.
+
+- `postgres-partitioning-uuid-v7`: a foreign key on one partition does not fail the detach, so a
+  reference written after the pointer cleanup dangles once the key and the table are dropped. The
+  retirement step now keeps writers from adding a reference into the partition from the cleanup
+  until the drop. It names no mechanism, since `DETACH ... CONCURRENTLY` spans transactions. This
+  replaces "readers of such a pointer tolerate a missing row".
+- `postgres-node-performance-tuning`: two sentences said a `LATERAL` is pulled up into a join;
+  they now say a `LATERAL` that selects from the view. A `LATERAL` whose own subquery aggregates
+  the base table by the key ran on PostgreSQL 18 as a per-row index scan (50 loops of 20 rows), and
+  the reference now says so.
+
 ## 2026-11-29: history tables have a retention window, and a pointer never blocks a partition drop
 
 Sonnet agent, Opus judge, Claude Code 2.1.332. On `57fa574` plus this change. $2.20 in all: a
