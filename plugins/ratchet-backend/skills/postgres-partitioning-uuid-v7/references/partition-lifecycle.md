@@ -39,7 +39,9 @@ partition itself rather than the parent (find them with
 drop the table. Detaching does not stop writes to a separate hold registry, so a hold recorded
 after the second copy would be lost with the partition. Either reject new holds on rows of that
 partition from before the first copy through the drop, or have a new hold copy its own row. A
-pointer with no foreign key has none of this: the drop just succeeds.
+pointer with no foreign key has none of this: the drop just succeeds. A foreign key on the
+partition itself does not fail the detach, so a row pointed at the partition after the clear step
+is left dangling by the drop. Readers of such a pointer tolerate a missing row.
 
 ## Parent lower bound
 

@@ -21,7 +21,8 @@ Partition only after lifecycle, retention, and query predicates show that it hel
   fits only a parent that cannot outlive the window and a reader that tolerates changes sorting out
   of commit order; see [history retention](../postgres-schema-design/references/table-shapes.md#history-retention));
   the FK kept and the retirement step clearing the pointers into a partition before it detaches
-  it, then dropping any FK on that partition itself (it survives the detach) and the table;
+  it, then dropping any FK on that partition itself (it survives the detach, so its readers tolerate a
+  missing row) and the table;
   a pointer with no FK that readers tolerate going missing, with the reason stated.
   Never `RESTRICT` into history that will be dropped. See
   [retiring a partition](references/partition-lifecycle.md#retiring-a-partition).
