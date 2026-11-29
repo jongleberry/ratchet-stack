@@ -1,6 +1,6 @@
 ---
 name: postgres-node-performance-tuning
-description: Use when writing or reviewing a SQL query or data-access function, adding a query with a new filter or sort, reading a query plan, or fixing a slow query. Write, measure, and improve PostgreSQL queries in Node.js services - query shape, indexes, EXPLAIN plans, round trips, transactions, and pooling.
+description: Use when writing or reviewing a SQL query or data-access function, adding a query with a new filter or sort, reading a query plan, fixing a slow query, or changing a view or materialized view. Write, measure, and improve PostgreSQL queries in Node.js services - query shape, indexes, EXPLAIN plans, round trips, transactions, and pooling.
 ---
 
 # PostgreSQL and Node.js performance
@@ -28,8 +28,12 @@ it beats that simple query, not merely the previous version; see
   one. Join the base table with the predicates it needs (such as `deleted_at IS NULL`), and
   compute a derived field with a shared SQL-fragment helper that takes the row's alias, not a copied expression, a view
   column, or a database function. Look up each entity once per statement and take every field
-  from that one join. A view that enforces access is the exception: read through it. See
-  [views and entity reads](references/performance-patterns.md#views-and-entity-reads).
+  from that one join. A view read by key inside a subquery that holds another view or subquery
+  is restricted by that key at every level, or the inner level is built for each outer row. A
+  materialized view's query changes by drop and create, never `CREATE OR REPLACE`. A view that
+  enforces access is the exception: read through it. See
+  [views and entity reads](references/performance-patterns.md#views-and-entity-reads) and
+  [reading views by key](references/performance-patterns.md#reading-views-by-key).
 - A new query shape (a new filter, join key, or sort) gets its index in the same change. Check
   the plan at representative cardinality, add the index it needs, and do not wait to be asked. An
   unindexed shape works in tests and fails at production row counts.

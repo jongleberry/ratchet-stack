@@ -15,6 +15,12 @@ Each still gets a loading case and an answer case.
       the tags and puts the cap in the shared function. Find a harder shape: a fixture where
       the cap must also be set from runtime configuration, or where one caller (a saved search
       read from storage) is the only path that skips the route's check.
+- [ ] **`postgres-node-performance-tuning` needs harder cases for nested views and for
+      materialized-view replacement.** `inner-view-unrestricted` and
+      `matview-definition-change` pass without the plugin (2026-11-29). Try a three-level view
+      chain whose plan is not in the prompt, and a migration that drops a materialized view with
+      `CASCADE` and loses a dependent view, where the tempting fix is the cascade. The
+      materialized-view case loaded the skill in 1 of 3 attempts; find a request that triggers it.
 - [ ] **`review-ci-logs` needs cases for searching before filing a flake and for not
       rerunning a failure the change caused.** Both drafted with the log in the prompt passed
       without the plugin. Try a fixture repository with an issue list and a log, where the

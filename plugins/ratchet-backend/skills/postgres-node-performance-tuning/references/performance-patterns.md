@@ -267,9 +267,37 @@ A view inside a correlated scalar subquery runs once per outer row: a scalar sub
 hashed, and a `LIMIT 1` does not change that. An uncorrelated one runs once, as an InitPlan. An `EXISTS` over a view under an `OR` can instead run as a hashed
 subplan, which builds the whole view once. Either way, choose the ids from base tables first.
 
+Restrict by the outer key at every level. When a view read inside a correlated subquery or
+`LATERAL` itself contains another view or subquery, each level takes the key: an inner level with
+no restriction is built in full for every outer row.
+
+```sql
+-- Wrong: the outer view is read by key, but its inner view is joined by nothing
+SELECT n.id, (SELECT to_jsonb(s) FROM thread_summaries s WHERE s.id = n.thread_id) AS thread
+FROM notes n WHERE n.team_id = $1 ...
+-- thread_summaries joins reply_counts (GROUP BY thread_id) with no predicate on the key,
+-- so reply_counts is aggregated over every thread once per note.
+-- Right: the definition joins reply_counts on the key, or the query reads the base tables
+SELECT n.id, (SELECT count(*) FROM replies r WHERE r.thread_id = n.thread_id) AS reply_count
+FROM notes n WHERE n.team_id = $1 ...
+```
+
+Check the nested nodes in the plan for `Actual Loops` equal to the outer row count with large
+`Actual Rows` each loop.
+
 Filter and sort on indexed base-table columns, and read the view only to embed its whole row.
 Confirm in the plan that the view's inner nodes run with `Actual Loops` equal to the page size and
 read only that page's rows.
+
+Changing a materialized view's query is a drop and a create, because `CREATE OR REPLACE` does not
+exist for a materialized view and `ALTER MATERIALIZED VIEW` cannot change the query. In one
+migration, drop the view (add `CASCADE`, or drop the dependent views first, since the drop fails
+while anything depends on it), create it again with the new query, and recreate its indexes and
+the dependents. `CREATE MATERIALIZED VIEW` populates the view unless it says `WITH NO DATA`; if it
+does, `REFRESH MATERIALIZED VIEW` in the same migration, because an unpopulated view cannot be
+queried. The drop takes an `ACCESS EXCLUSIVE` lock held until the migration commits, so readers
+wait for the whole rebuild; plan for that time, or build the new view under another name and
+rename it in a short transaction.
 
 ## Round trips
 
