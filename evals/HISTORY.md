@@ -28,6 +28,9 @@ pilots, $1.74 in all.
   grader now requires a tie-breaker for "newest first" and a real fix for the scalar subquery
   (repeated rows are no fix there). Re-measured with the plugin only: 3 of 3, $0.63. The
   without-plugin count (3 of 3) is from the earlier grader and was not re-measured.
+- Second review round: the grader now requires a unique primary flag or an `id` tie-breaker, and
+  requires the shipping join to pick one address (repeated rows are no longer accepted there, to
+  match the rest of the rubric). Re-measured with the plugin only: 3 of 3, $0.64.
 ## 2026-11-29: `postgres-schema-design` says a live foreign key points at the live table; one new ceiling case
 
 Sonnet agent, Opus judge, Claude Code 2.1.332. On `57fa574` plus this change: a two-arm run of
