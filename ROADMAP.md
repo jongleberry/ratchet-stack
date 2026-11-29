@@ -82,6 +82,10 @@ Each still gets a loading case and an answer case.
       that loads the skill.** Two prompts asking which oxlint rules to add for an unused import
       and an undefined name did not load it on 2026-11-28, and both arms enabled the duplicate
       rules. Try a fixture repository where the agent edits the lint config.
+- [ ] **`postgres-node-performance-tuning`, search indexes, has no case the model fails
+      unaided.** A tag autocomplete asked for case-insensitive prefix match, alphabetical order,
+      and paging passed both arms on 2026-11-28. Try a review of a `text_pattern_ops` index under
+      an `ORDER BY name`, or a vector search with a filter that leaves fewer than k rows.
 - [ ] **`git-commit-checklist` needs a generated-file conflict the model fails unaided.**
       `generated-file-conflict-on-rebase` is a ceiling case. Try a fixture where the generator
       command is not in the file's header, or the conflict is in a generated project file.

@@ -219,6 +219,8 @@ The rows are not from one run. [HISTORY.md](HISTORY.md) has the run for each.
   each gained a rule on 2026-11-28.
 - **The rows of `documentation` and `pr-description`** were not re-measured after each gained a
   sentence on 2026-11-28.
+- **The rows of `postgres-node-performance-tuning` and `list-reads`** were not re-measured after
+  the search-index and view changes on 2026-11-28.
 - **The rows of `bounded-iteration`** were not re-measured after the cursor and front-of-line
   wording changed on 2026-11-27, or after rules 17 and 3 changed on 2026-11-28, except
   `dispatcher-intervals-from-config` and `dispatcher-skips-backed-off-hosts`, added and run on

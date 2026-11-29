@@ -74,6 +74,9 @@ it beats that simple query, not merely the previous version; see
   overlap independent reads. One statement per batch also holds when the per-item query sits
   behind a callback, a loader, or a hook called for each row; see
   [round trips](references/performance-patterns.md#round-trips).
+- Serve a prefix autocomplete with a btree in the `"C"` collation, and a vector search with the
+  vector index's k-nearest walk and a tunable k; see
+  [search indexes](references/search-indexes.md).
 - Read the plan for hidden per-row work before trusting a change; see
   [reading plans](references/reading-plans.md).
 - Read [performance patterns](references/performance-patterns.md) before changing a high-volume
