@@ -11,6 +11,10 @@ Each still gets a loading case and an answer case.
 
 ## Evals
 
+- [ ] **`list-reads/unbounded-tag-filter` passes 2 of 3 without the plugin.** Sonnet already caps
+      the tags and puts the cap in the shared function. Find a harder shape: a fixture where
+      the cap must also be set from runtime configuration, or where one caller (a saved search
+      read from storage) is the only path that skips the route's check.
 - [ ] **`review-ci-logs` needs cases for searching before filing a flake and for not
       rerunning a failure the change caused.** Both drafted with the log in the prompt passed
       without the plugin. Try a fixture repository with an issue list and a log, where the

@@ -52,6 +52,13 @@ ranking over every row is its global-ranking rule, not a list read.
     back. It shows the empty state only when it holds no items and no further page can be
     requested; an empty list with more pages still offers a way to load more. Otherwise a capped
     read that returns an empty first page shows "nothing here" and hides every older item.
+11. **Cap the filter terms a query accepts.** When a list takes a caller-supplied set of terms
+    (tags, ids, keywords, statuses), set a maximum count per query. Every surface that accepts the
+    filter (API, UI, export, internal callers) rejects an over-cap request with the same
+    validation error, so no path reaches the query with more. Then probe an index with one keyed
+    `EXISTS` per term, inside the one walk and its inspected-row cap of rules 5 and 8. Do not
+    `IN (...)` an unbounded list. Bound the query's input, not the stored data: do not cap how
+    many tags an item may carry to make a query cheap.
 
 Rules 8 to 10 are the contract for a page that crosses an API boundary. A sweep that reads its own
 table may still end on a short batch, as in [bounded-iteration](../bounded-iteration/SKILL.md).
