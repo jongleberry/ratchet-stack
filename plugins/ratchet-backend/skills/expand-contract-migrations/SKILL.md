@@ -68,8 +68,9 @@ For table design and locking, see [postgres-schema-design](../postgres-schema-de
 ## Relaxing a single-row assumption
 
 A change that lets one parent have many rows (a one-to-one relation becoming one-to-many, a
-unique constraint dropped) leaves every read that assumed one row wrong, and nothing fails: each
-returns an arbitrary row or a duplicate. Before the change ships, find and fix each one:
+unique constraint dropped) leaves every read that assumed one row wrong. Most fail silently, returning
+an arbitrary row or a duplicate; a scalar subquery fails loudly, with a "more than one row" error,
+the first time a parent gains a second row. Before the change ships, find and fix each one:
 
 - `LIMIT 1` with no `ORDER BY` that picks the right row, and scalar subqueries;
 - `findOne`, `maybeSingle`, and `rows[0]` on a result that may now hold several rows;
@@ -77,7 +78,7 @@ returns an arbitrary row or a duplicate. Before the change ships, find and fix e
 
 Search the query builders and shared fragments as well as the call sites. Decide what "the one"
 now means (the primary, the newest) and make each read say so, for example
-`ORDER BY is_primary DESC, created_at DESC LIMIT 1`.
+`ORDER BY is_primary DESC, created_at DESC, id DESC LIMIT 1`.
 
 ## API, event, and config fields
 

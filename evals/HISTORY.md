@@ -23,6 +23,11 @@ pilots, $1.74 in all.
   the case that shows the skill loads; a harder case is in `ROADMAP.md`. The rule stays for
   weaker models.
 - The case measures what `SKILL.md` says; the rule is in `SKILL.md`, not a reference.
+- Review round on the pull request: the section now says a scalar subquery fails loudly ("more
+  than one row") while the other reads fail silently, and its example ordering ends in `id`. The
+  grader now requires a tie-breaker for "newest first" and a real fix for the scalar subquery
+  (repeated rows are no fix there). Re-measured with the plugin only: 3 of 3, $0.63. The
+  without-plugin count (3 of 3) is from the earlier grader and was not re-measured.
 ## 2026-11-29: `postgres-schema-design` says a live foreign key points at the live table; one new ceiling case
 
 Sonnet agent, Opus judge, Claude Code 2.1.332. On `57fa574` plus this change: a two-arm run of
