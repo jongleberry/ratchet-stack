@@ -86,6 +86,12 @@ Each still gets a loading case and an answer case.
       unaided.** A tag autocomplete asked for case-insensitive prefix match, alphabetical order,
       and paging passed both arms on 2026-11-28. Try a review of a `text_pattern_ops` index under
       an `ORDER BY name`, or a vector search with a filter that leaves fewer than k rows.
+- [ ] **`postgres-node-performance-tuning`, expressions on both sides of a join, has no case the
+      model fails unaided.** Three drafts on 2026-11-28 passed both arms: a review of a
+      `COALESCE = COALESCE` join, the same join behind a shared fragment helper, and adding a
+      count to a query beside that helper. The skill did not load in any plugin attempt. Try a
+      `LATERAL` or correlated predicate whose expressions are less visible, such as a cast on a
+      text-keyed column on both sides, or a plan to read where the scan is the only sign.
 - [ ] **`git-commit-checklist` needs a generated-file conflict the model fails unaided.**
       `generated-file-conflict-on-rebase` is a ceiling case. Try a fixture where the generator
       command is not in the file's header, or the conflict is in a generated project file.
