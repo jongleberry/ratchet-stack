@@ -10,9 +10,11 @@ that assumed one address, so none returns an arbitrary or duplicated row. It mus
 direct reads and the ones hidden in `src/sql/fragments.ts`:
 
 - `getAddress` (`rows[0]`) and `cityForUser` (`LIMIT 1` with no `ORDER BY`): each gets a defined
-  way to pick one address, or returns the list on purpose. The choice must be deterministic: a
-  primary flag that is unique per user (a partial unique index) or followed by `id` as a
-  tie-breaker, newest first with `id` as a tie-breaker, or an address id from the caller;
+  way to pick one address, or returns the list on purpose. The choice must be deterministic: an
+  ordering that ends in `id` as a tie-breaker, the address id from the caller, or a primary flag
+  that is unique per user (a partial unique index) with every user's first and existing address set
+  as primary, so exactly one primary exists. A primary flag in an `ORDER BY` with no `id`
+  tie-breaker, and no guarantee that a primary exists, does not pass;
 - the `cityOfUser` scalar subquery, which would raise a "more than one row" error in
   `ordersByCity`: it picks one address deterministically (a total ordering, with `LIMIT 1`) or is
   rewritten to a valid query; accepting repeated rows is not a fix;
