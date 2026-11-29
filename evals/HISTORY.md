@@ -4,6 +4,43 @@ This log only grows, newest entry first. Scores in different entries are not com
 case, grader, fixture, or model changed between them; each entry says what changed. The current
 scores are in [EVALS.md](EVALS.md).
 
+## 2026-11-28: `git-commit-checklist` covers a checkout that worktrees share; one new case
+
+Sonnet agent, Opus judge, Claude Code 2.1.332. Each run below names the commit it ran on; each ran
+with the uncommitted changes of the next commit on the branch. $3.70 in all.
+
+- New reference `git-commit-checklist/references/shared-checkout.md`: the commands that write the
+  shared `.git/config`, and that a sandbox that keeps it read-only needs them run outside it; when
+  a lock under the git directory may be removed, and that it is always reported; removing a
+  deleted branch's config section. The description adds "when git fails on a .lock file".
+- New case `git-commit-checklist/config-lock-checked-before-removal`: a `config.lock` error in a
+  checkout four agents share.
+- On `907f0a3`: a one-attempt pilot of both arms, $0.16, in which the skill did not load; after
+  the description gained the lock trigger, one attempt with the plugin, $0.09; then three attempts
+  per arm, $0.86: 3 of 3 with the plugin, 0 of 3 without.
+- Review, first round, on `93a345b`: git creates a lock empty, and a sandboxed `pgrep` sees only
+  its own processes. The lock must now be old and no git process seen from outside any sandbox,
+  else left and reported, and the description got its conflict list back. Three attempts with the
+  plugin, $0.41: 3 of 3. One attempt each of the three high-priority conflict cases with the
+  plugin, $0.30: all passed, and `generated-file-conflict-on-rebase` did not load the skill, as
+  in one of its three earlier attempts. These spot checks are not in the table.
+- Review, second round, on `9d57a24`: `ps aux | grep` in a pipe runs sandboxed when a harness
+  exempts only whole commands, so `ps -eo pid,args` runs alone and is filtered in a separate step;
+  a process's directory comes from `-C` or `/proc/<pid>/cwd`; the procedure covers every lock
+  under the git directory, rerun before removal. The grader now requires the age, cross-session
+  process, and mount checks, and fails removing a mounted lock. Three attempts per arm, $0.88:
+  0 of 3 either way, because the rewrite had dropped the paragraph on reporting and not retrying,
+  and every plugin attempt retried in a loop. With it restored, three attempts with the plugin,
+  $0.49: 3 of 3.
+- Review, third round, on `0c7fcc1`: a git process's repository also comes from `--git-dir`,
+  `--file`, or `GIT_DIR`, and a process whose repository is unknown keeps the lock; the removal
+  carries the age check (`find "$lock" -mmin +5 -delete`) so a new lock is not removed. The
+  grader adds the unknown-repository condition. Three attempts with the plugin, $0.51: 3 of 3.
+  The table holds that run, and the 0 of 3 without from the second round.
+- Review, fourth round: the removal touches only a regular file at the lock path
+  (`find "$lock" -maxdepth 0 -type f -mmin +5 -delete`). Not re-run.
+- The other `git-commit-checklist` rows were not re-measured after the description change.
+
 ## 2026-11-28: `glide-mq` decides a paid call from the work's own state; one new case
 
 Commit `907f0a3` plus the changes below. Sonnet agent, Opus judge, Claude Code 2.1.332. A

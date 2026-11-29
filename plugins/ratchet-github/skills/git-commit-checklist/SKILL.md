@@ -1,6 +1,6 @@
 ---
 name: git-commit-checklist
-description: Use before every git commit, before any rebase, reset, or force push of a branch that another person or agent may also push to, when a rebase or merge conflicts in a lockfile, a generated file, or source, and when a stacked branch's base has merged. Check scope, staged content, and message, resolve conflicts without taking a side, and rebase or force-push without overwriting others' work.
+description: Use before every git commit, before a rebase, reset, or force push of a branch another person or agent may push to, when a rebase or merge conflicts in a lockfile, a generated file, or source, when a stacked branch's base has merged, and when git fails on a .lock file. Check scope, staged content, and message, resolve conflicts without taking a side, and force-push or clear a lock safely.
 ---
 
 # Git commit checklist
@@ -110,3 +110,6 @@ This holds for a dependency-update pull request and for any other branch.
 Read [rebase and lease push](references/rebase-and-lease-push.md) before rebasing a branch whose
 remote may hold commits you do not have. It says how to compare the two sides and what to do in
 each case.
+
+Read [a checkout that worktrees share](references/shared-checkout.md) when git fails on a
+`.lock` file, and before a command that writes `.git/config` in a checkout other worktrees use.
