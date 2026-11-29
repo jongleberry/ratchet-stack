@@ -99,18 +99,22 @@ UNION ALL
 SELECT rc.id, r.id
   FROM review_cases rc JOIN reports r ON r.user_id = rc.user_id
  WHERE rc.post_id IS NULL AND rc.user_id IS NOT NULL
+   AND r.post_id IS NULL
 UNION ALL
 SELECT rc.id, r.id
   FROM review_cases rc JOIN reports r ON r.feed_item_id = rc.feed_item_id
- WHERE rc.post_id IS NULL AND rc.user_id IS NULL AND rc.feed_item_id IS NOT NULL;
+ WHERE rc.post_id IS NULL AND rc.user_id IS NULL AND rc.feed_item_id IS NOT NULL
+   AND r.post_id IS NULL AND r.user_id IS NULL;
 ```
 
-- Keep each branch's guard the same as the `COALESCE` order, so a row with two keys set matches
-  through the one the original expression chose and is not returned twice. When a check
-  constraint allows only one key per row, the `IS NOT NULL` guard on that key is enough.
+- Guard both sides in the `COALESCE` order, so a row on either side with two keys set matches
+  only through the one the original expression chose, and no pair is returned twice. When a check
+  constraint allows only one key per row on both tables, the outer `IS NOT NULL` guard is enough.
+- Each branch needs an index on its key column of the inner table. PostgreSQL does not create
+  one for a foreign key.
 - An expression index on the inner side (`CREATE INDEX ... ON reports ((COALESCE(post_id,
   user_id, feed_item_id)))`) also serves the join when the outer side is the same expression. Use
-  it when the expression is the entity's real key; the branches need no new index.
+  it when the expression is the entity's real key, and check the plan for an `Index Cond` on it.
 - The rule is not about one side only. `lower(u.email) = lower($1)` compares with a parameter, and
   an index on `lower(email)` serves it. A residual condition after an indexed equality on the
   same pair (`ON r.post_id = rc.post_id AND date_trunc('day', r.created_at) = ...`) is a filter on

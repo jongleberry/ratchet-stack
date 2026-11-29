@@ -35,9 +35,10 @@ it beats that simple query, not merely the previous version; see
   unindexed shape works in tests and fails at production row counts.
 - Do not compare an expression over columns with an expression over another relation's columns,
   in a join, a correlated subquery, or a `LATERAL` predicate: `COALESCE(a.x, a.y) =
-  COALESCE(b.x, b.y)`, a cast, a function, `CASE`, or arithmetic on both sides. No index serves
-  it, so every outer row scans the inner table. Compare bare columns; for a target that is one of
-  several foreign keys, write one guarded `UNION ALL` branch per column; see
+  COALESCE(b.x, b.y)`, a cast, a function, `CASE`, or arithmetic on both sides. Unless the inner
+  table has an index on that same expression, and the plan shows it as an `Index Cond`, every
+  outer row scans the inner table. Compare bare columns; for a target that is one of several
+  foreign keys, write one guarded `UNION ALL` branch per column; see
   [expressions on both sides](references/performance-patterns.md#expressions-on-both-sides).
 - A partial index that repeats another's keys with one more predicate needs a plan showing the
   query uses it and is slower without it. Each such twin is paid for on every write.

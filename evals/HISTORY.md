@@ -15,7 +15,9 @@ total.
 - `references/performance-patterns.md`, new section "Expressions on both sides": why no index
   serves such a comparison, the per-column rewrite, the expression-index alternative, the
   comparisons it does not cover (one side a parameter, a residual filter after an indexed
-  equality), and the plan check.
+  equality), and the plan check. After review, the example guards both sides in the `COALESCE`
+  order, each branch needs its own index, and the rule allows a matching expression index on the
+  inner side.
 - Draft `join-on-expressions-over-both-sides` in three shapes: a review of a pasted
   `COALESCE(...) = COALESCE(...)` join ($0.21), the same join written through a shared
   `targetKey` fragment helper ($0.32), and a fixture in which the agent adds a report count beside
