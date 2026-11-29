@@ -74,6 +74,7 @@ How an agent works on a task: planning, deciding or asking, debugging, review, s
 | [`skill-authoring`](plugins/ratchet-workflows/skills/skill-authoring/SKILL.md)           | Writing a skill: description, body, references, splitting, and evals.                |
 | [`status-reports`](plugins/ratchet-workflows/skills/status-reports/SKILL.md)             | Writing a status or handoff note: checked claims, who is affected, who decided.      |
 | [`technical-writing`](plugins/ratchet-workflows/skills/technical-writing/SKILL.md)       | Structuring a document for scanning: summary first, audiences, facts, terms.         |
+| [`usage-aware-dispatch`](plugins/ratchet-workflows/skills/usage-aware-dispatch/SKILL.md) | Choosing which subscription account or model runs an agent task.                     |
 
 ### ratchet-github
 
@@ -140,12 +141,12 @@ Every skill has [eval cases](evals) run with
 
 <!-- evals:headline -->
 
-- **182 cases** across 51 skills.
+- **186 cases** across 52 skills.
 - **With the plugin:** mean score 0.91.
-- **Without it:** mean score 0.35, over the 180 cases measured both ways.
-- **143 cases** are ones the model fails unaided. The other 37 it already gets right: 7 check that a skill stays out of the way, and 30 show at most that the skill loads.
-- **172 of 182 cases** meet their target: critical 3 of 3, high 25 of 25, medium 122 of 130, low 22 of 24. The rows come from different runs, and a row with fewer attempts than planned stopped early: read it as a verdict, not a rate.
-- **Loading** is counted for every case of 50 of 51 skills, and 37 of those load in at least 80% of attempts. For 1 more it is counted for some cases only, which does not show the skill meets the target. Under it on what was counted: `agent-coordination`, `debugging`, `deciding-or-asking`, `implementing-changes`, `llm-calls`, `planning`, `postgres-node-performance-tuning`, `pull-requests`, `resuming-work`, `review-ci-logs`, `service-boundaries`, `skill-authoring`, `status-reports`, `typescript-authoring`.
+- **Without it:** mean score 0.36, over the 184 cases measured both ways.
+- **144 cases** are ones the model fails unaided. The other 40 it already gets right: 7 check that a skill stays out of the way, and 33 show at most that the skill loads.
+- **176 of 186 cases** meet their target: critical 3 of 3, high 25 of 25, medium 126 of 134, low 22 of 24. The rows come from different runs, and a row with fewer attempts than planned stopped early: read it as a verdict, not a rate.
+- **Loading** is counted for every case of 51 of 52 skills, and 38 of those load in at least 80% of attempts. For 1 more it is counted for some cases only, which does not show the skill meets the target. Under it on what was counted: `agent-coordination`, `debugging`, `deciding-or-asking`, `implementing-changes`, `llm-calls`, `planning`, `postgres-node-performance-tuning`, `pull-requests`, `resuming-work`, `review-ci-logs`, `service-boundaries`, `skill-authoring`, `status-reports`, `typescript-authoring`.
 
 <!-- /evals:headline -->
 

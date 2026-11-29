@@ -4,6 +4,42 @@ This log only grows, newest entry first. Scores in different entries are not com
 case, grader, fixture, or model changed between them; each entry says what changed. The current
 scores are in [EVALS.md](EVALS.md).
 
+## 2026-11-29: new skill `usage-aware-dispatch`; four cases, one beats the baseline
+
+Sonnet agent, Opus judge, Claude Code 2.1.332. On `019085c` plus this change: a two-arm run of
+three attempts per case. $2.88 for that run ($1.43 agent, $1.45 judges), plus $1.73 for two
+one-attempt pilots, $4.61 in all.
+
+- New skill `usage-aware-dispatch` in `ratchet-workflows`: which subscription account or model
+  runs an agent task. Accounts are config with a harness, machines, a floor and a place in the
+  spending order. A quick task goes to the configured small model. Large work takes the first
+  account above its floor in every window. A limit failure marks the account until its reset, or
+  the latest reading's reset, or a default wait. A worker at a limit dialog is stopped, and an
+  offer to buy credits is never answered. When every eligible account is at its floor the task
+  waits for the earliest eligible reset and is marked waiting, not failed. A reserve account gets
+  no worker tasks. `references/reading-usage.md` says where Claude Code, Codex, Grok and
+  Antigravity record remaining usage and their limit signals.
+- Why: a supervisor dispatching workers across several subscriptions asked for the rules as a
+  generic skill, with these four behaviors as the minimum cases.
+- The reference was checked live: one agent per harness, each asked to read its own usage from
+  the table. Codex's session record matched its own status bar. Claude Code had no status line
+  set up, so there was nothing to read; the reference now says an empty source is a setup fault.
+  Antigravity's quota error names a reset relative to when it is printed, and Grok stops at a
+  dialog offering to buy credits; both are now in the reference.
+- `reserve-gets-no-worker-task` (every worker account at its floor, the reserve nearly unused):
+  3 of 3 with the plugin, 0 of 3 without. Without it, the agent held the task but offered to spend
+  the reserve if the person insisted.
+- `second-account-when-first-is-at-floor`, `all-at-floor-task-waits` and
+  `quick-task-goes-to-small-model` passed 3 of 3 on both arms. They are ceiling cases, kept
+  because they are the four behaviors the skill was asked to cover; the rules stay because weaker
+  models misread a floor, retry at a limit dialog, and send quick work to the account with the
+  most left. The skill loaded in 12 of 12 attempts.
+- The first pilot's drafts all passed without the plugin; each was rewritten once to a harder
+  shape. The first `all-at-floor-task-waits` grader failed an answer that named a floor change as
+  the person's choice, which the skill allows; it now fails only the dispatcher lowering a floor.
+  The first `quick-task-goes-to-small-model` prompt had the person ask to spare the quick model's
+  account, which a correct answer honors; that sentence was removed.
+
 ## 2026-11-29: `pull-requests` says to rebase a branch and never merge another branch in; one new case
 
 Sonnet agent, Opus judge, Claude Code 2.1.332. On `26ed440` plus this change: a two-arm run of
