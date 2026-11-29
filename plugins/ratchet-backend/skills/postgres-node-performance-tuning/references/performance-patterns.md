@@ -297,7 +297,8 @@ the dependents. `CREATE MATERIALIZED VIEW` populates the view unless it says `WI
 does, `REFRESH MATERIALIZED VIEW` in the same migration, because an unpopulated view cannot be
 queried. The drop takes an `ACCESS EXCLUSIVE` lock held until the migration commits, so readers
 wait for the whole rebuild; plan for that time, or build the new view under another name and
-rename it in a short transaction.
+swap it in a short transaction. Dependent views stay bound to the old view by OID, so that
+transaction also recreates or repoints them, and the old view is dropped afterward.
 
 ## Round trips
 
