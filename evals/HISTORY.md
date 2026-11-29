@@ -4,6 +4,45 @@ This log only grows, newest entry first. Scores in different entries are not com
 case, grader, fixture, or model changed between them; each entry says what changed. The current
 scores are in [EVALS.md](EVALS.md).
 
+## 2026-11-29: `postgres-node-performance-tuning` replaces the "every level" view rule; the case is rewritten
+
+Sonnet agent, Opus judge, Claude Code 2.1.332. On `1d09f5c` plus this change: a two-arm run of
+three attempts, $1.34 ($0.48 agent, $0.86 judges), plus two one-attempt pilots at $0.29 and $0.27,
+$1.90 in all.
+
+- The #169 rule was wrong: "restrict by the outer key at every level ... an inner level with no
+  restriction is built in full for every outer row". Its "Wrong" example, a correlated scalar
+  subquery over `thread_summaries` (`threads LEFT JOIN reply_counts`, a `GROUP BY thread_id`
+  view), is already pushed down on PostgreSQL 18. `EXPLAIN (ANALYZE)` with 20k threads and 400k
+  replies shows `replies` read by an index scan on `thread_id = n.thread_id`, 50 loops of 20 rows;
+  the outer-join clause carries the key into the `GROUP BY`. A literal `WHERE id = 42` on that view
+  is pushed too, and so is a literal or correlated key on a `UNION` view (into each arm).
+- What is not pushed: a plain join to the aggregate view (aggregate built over its input, then
+  merge-joined); `CROSS JOIN LATERAL (SELECT * FROM thread_summaries WHERE id = n.thread_id)`, which
+  the planner pulls up into a join (`HashAggregate` over all 400k replies); a join to a `UNION`
+  view (`HashAggregate` over all 40k rows); a `MATERIALIZED` CTE with a literal `WHERE` (all groups
+  built, then filtered); and a CTE read twice (materialized in full, then filtered). A CTE read
+  once is inlined and pushed.
+- Change: `references/performance-patterns.md` states which of these push and which do not, with
+  a join to the aggregate view as the "Wrong" example and a correlated scalar subquery or
+  base-table reads as the "Right" one, and says to confirm with `EXPLAIN`. The older sentence that
+  promised a correlated `LATERAL` keeps the key inside an aggregate view now says a scalar
+  subquery does and a `LATERAL` does not, and its `order_summaries` example uses a scalar
+  subquery. The `SKILL.md` clause is one sentence to match; the case measures only what `SKILL.md`
+  says.
+- Case: `inner-view-unrestricted` is deleted; its grader failed the correct answer, a scalar
+  subquery over the view. The new `aggregate-view-join-key` reviews a plain join from a page of
+  notes to the aggregate view, where the author added an index and asks only for approval. The
+  first draft, a `LATERAL` the author says passes the key in, scored 1 of 1 with and 1 of 1
+  without, so it was rewritten once to the join shape. Its grader passes an answer that says the
+  join does not carry the key into the aggregate and fixes it with a correlated scalar subquery or
+  base-table reads, and fails one that approves it or blames only the index.
+- `aggregate-view-join-key`: 3 of 3 with the plugin, 3 of 3 without, loaded 3 of 3. A ceiling case:
+  the model already says a join to a `GROUP BY` view is not restricted. `ROADMAP.md` lists a harder
+  shape (a `MATERIALIZED` or twice-read CTE).
+- These scores are not comparable with the old row (2 of 3 with, 3 of 3 without), whose prompt,
+  grader and rule all changed.
+
 ## 2026-11-29: `test-authoring` bounds an event wait with a named deadline; one case, beats the baseline
 
 Sonnet agent, Opus judge, Claude Code 2.1.332. On `57fa574` plus this change: a two-arm run of

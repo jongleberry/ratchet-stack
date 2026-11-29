@@ -239,9 +239,10 @@ branch passes through can still be pushed into each branch of a set operation, b
 cannot. A restriction on a grouping column can still be pushed below an aggregate,
 so let the plan decide. Confirm from the
 plan (large `Actual Rows` and `Actual Loops` inside the view's nodes), then choose the ids from the
-base tables first and embed the view's row by its key, as a correlated `LATERAL` lookup so the page
-restriction can reach inside the view. Reach for this only after the plan shows the simple
-query builds the whole view, and keep it only if its plan beats the simple query. This works for an aggregate or `GROUP BY` view whose key is
+base tables first and embed the view's row by its key in a correlated scalar subquery, so the page
+restriction reaches inside the view (a `LATERAL` lookup is pulled up into a join and does not).
+Reach for this only after the plan shows the simple query builds the whole view, and keep it only
+if its plan beats the simple query. This works for an aggregate or `GROUP BY` view whose key is
 a grouping column; a `LIMIT` in the view blocks pushdown of any qual, so rewrite that view's query
 against the base tables instead. A plain join to the page is a join clause, not a restriction
 inside the view, so the planner can still build the whole aggregate first.
@@ -255,11 +256,9 @@ WITH page AS (
   WHERE (SELECT count(*) FROM events e WHERE e.order_id = o.id) > 3
   ORDER BY o.id LIMIT 50
 )
-SELECT page.id, to_jsonb(s) AS summary
+SELECT page.id,
+  (SELECT to_jsonb(s) FROM order_summaries s WHERE s.id = page.id) AS summary
 FROM page
-CROSS JOIN LATERAL (
-  SELECT * FROM order_summaries WHERE id = page.id
-) s
 ORDER BY page.id;
 ```
 
@@ -267,29 +266,31 @@ A view inside a correlated scalar subquery runs once per outer row: a scalar sub
 hashed, and a `LIMIT 1` does not change that. An uncorrelated one runs once, as an InitPlan. An `EXISTS` over a view under an `OR` can instead run as a hashed
 subplan, which builds the whole view once. Either way, choose the ids from base tables first.
 
-Restrict by the outer key at every level. When a view read inside a correlated subquery or
-`LATERAL` itself contains another view or subquery, each level takes the key: an inner level with
-no restriction is built in full for every outer row.
+A restriction on a view's own column reaches the base tables through flattenable joins, below a
+`GROUP BY` on a grouping column, and into the arms of a `UNION`, whether it is a literal or the
+outer key in a correlated scalar subquery. The key does not reach them when a join clause meets an
+aggregate or set-operation view, including a `LATERAL` the planner pulls up into a join, nor into
+a `MATERIALIZED` CTE or a CTE read more than once (a CTE read once is inlined). Those build the
+aggregate over every row. Confirm with `EXPLAIN (ANALYZE)`: the base table should show the key in
+an `Index Cond`, not a scan of all its rows under a `HashAggregate`.
 
 ```sql
--- Wrong: the outer view is read by key, but its inner view is joined by nothing
+-- Wrong: thread_summaries LEFT JOINs reply_counts (GROUP BY thread_id); the join clause does not
+-- carry the key into the aggregate, so replies is aggregated in full (HashAggregate, every row)
+SELECT n.id, s.replies
+FROM notes n JOIN thread_summaries s ON s.id = n.thread_id WHERE n.team_id = $1 ...
+-- Right: a correlated scalar subquery (replies runs as an index scan, one loop per note) ...
 SELECT n.id, (SELECT to_jsonb(s) FROM thread_summaries s WHERE s.id = n.thread_id) AS thread
 FROM notes n WHERE n.team_id = $1 ...
--- thread_summaries joins reply_counts (GROUP BY thread_id) with no predicate on the key,
--- so reply_counts is aggregated over every thread once per note.
--- Right: read replies by the outer key too, so the aggregate covers one thread
-SELECT n.id, t.title, c.replies, c.last_reply_at
+-- ... or read the base tables by the key
+SELECT n.id, t.title, c.replies
 FROM notes n
 JOIN threads t ON t.id = n.thread_id
 LEFT JOIN LATERAL (
-  SELECT count(*) AS replies, max(r.created_at) AS last_reply_at
-  FROM replies r WHERE r.thread_id = n.thread_id
+  SELECT count(*) AS replies FROM replies r WHERE r.thread_id = n.thread_id
 ) c ON true
 WHERE n.team_id = $1 ...
 ```
-
-Check the nested nodes in the plan for `Actual Loops` equal to the outer row count with large
-`Actual Rows` each loop.
 
 Filter and sort on indexed base-table columns, and read the view only to embed its whole row.
 Confirm in the plan that the view's inner nodes run with `Actual Loops` equal to the page size and
