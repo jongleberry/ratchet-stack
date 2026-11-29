@@ -37,6 +37,8 @@ with the uncommitted changes of the next commit on the branch. $3.70 in all.
   carries the age check (`find "$lock" -mmin +5 -delete`) so a new lock is not removed. The
   grader adds the unknown-repository condition. Three attempts with the plugin, $0.51: 3 of 3.
   The table holds that run, and the 0 of 3 without from the second round.
+- Review, fourth round: the removal touches only a regular file at the lock path
+  (`find "$lock" -maxdepth 0 -type f -mmin +5 -delete`). Not re-run.
 - The other `git-commit-checklist` rows were not re-measured after the description change.
 
 ## 2026-11-28: `glide-mq` decides a paid call from the work's own state; one new case

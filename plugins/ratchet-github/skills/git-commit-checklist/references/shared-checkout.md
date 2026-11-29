@@ -41,7 +41,8 @@ a sign that it is stale. Remove one only when all of these hold:
 
 If you cannot see other sessions' processes, or cannot tell which repository a git process
 targets, leave the lock and report it. Remove it with the age check in the same command, so a
-new lock created since the checks is not removed: `find "$lock" -mmin +5 -delete`.
+new lock created since the checks is not removed, and only a regular file at that path:
+`find "$lock" -maxdepth 0 -type f -mmin +5 -delete`.
 
 Removing a lock that a live command still holds lets two writers replace the file at once, and
 the config can lose sections. Whether you remove it or not, report it: which lock, its size and
