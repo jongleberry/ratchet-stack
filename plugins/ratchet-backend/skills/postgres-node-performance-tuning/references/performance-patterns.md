@@ -240,7 +240,8 @@ cannot. A restriction on a grouping column can still be pushed below an aggregat
 so let the plan decide. Confirm from the
 plan (large `Actual Rows` and `Actual Loops` inside the view's nodes), then choose the ids from the
 base tables first and embed the view's row by its key in a correlated scalar subquery, so the page
-restriction reaches inside the view (a `LATERAL` lookup is pulled up into a join and does not).
+restriction reaches inside the view (a plain `LATERAL` that selects from the view, with no
+`LIMIT`, `ORDER BY`, or `DISTINCT` of its own, is pulled up into a join and does not).
 Reach for this only after the plan shows the simple query builds the whole view, and keep it only
 if its plan beats the simple query. This works for an aggregate or `GROUP BY` view whose key is
 a grouping column; a `LIMIT` in the view blocks pushdown of any qual, so rewrite that view's query
@@ -269,10 +270,13 @@ subplan, which builds the whole view once. Either way, choose the ids from base 
 A restriction on a view's own column reaches the base tables through flattenable joins, below a
 `GROUP BY` on a grouping column, and into the arms of a `UNION`, whether it is a literal or the
 outer key in a correlated scalar subquery. The key does not reach them when a join clause meets an
-aggregate or set-operation view, including a `LATERAL` the planner pulls up into a join, nor into
-a `MATERIALIZED` CTE or a CTE read more than once (a CTE read once is inlined). Those build the
-aggregate over every row. Confirm with `EXPLAIN (ANALYZE)`: the base table should show the key in
-an `Index Cond`, not a scan of all its rows under a `HashAggregate`.
+aggregate or set-operation view, including a plain `LATERAL` that selects from the view (the
+planner pulls it up into a join), nor into a `MATERIALIZED` CTE or a CTE read more than once (a
+CTE read once is inlined). Those build the aggregate over every row. A `LATERAL` the planner
+cannot pull up runs once per outer row with the key inside: one with its own `LIMIT`, `ORDER BY`,
+or `DISTINCT`, or one whose own subquery aggregates the base table by the key. Confirm with
+`EXPLAIN (ANALYZE)`: the base table should show the key in an `Index Cond`, not a scan of all its
+rows under a `HashAggregate`.
 
 ```sql
 -- Wrong: thread_summaries LEFT JOINs reply_counts (GROUP BY thread_id); the join clause does not

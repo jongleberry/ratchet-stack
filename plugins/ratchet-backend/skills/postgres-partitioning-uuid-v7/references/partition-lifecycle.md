@@ -31,17 +31,23 @@ Checked on PostgreSQL 18.7, with a live table whose column references the partit
   the detach, and it stays on the detached table, so the `DROP TABLE` still fails with `cannot
   drop table h_1 because other objects depend on it` until that constraint is dropped.
 
-So the retirement step, in one job: copy held rows to the hold table, clear the pointers into the
-partition (`UPDATE live SET latest = NULL WHERE latest >= $lo AND latest < $hi`), detach the
-partition, copy any row held since the first copy, drop any foreign key that references the
+So run the retirement step in one job, and keep writers from adding a new reference into the
+partition from before the pointer cleanup until the drop. Start that restriction first, then wait
+for every transaction that may write such a reference and began earlier to finish, because the
+cleanup `UPDATE` does not see a reference committed after it starts. Then: copy held rows to the
+hold table, clear the pointers into the partition
+(`UPDATE live SET latest = NULL WHERE latest >= $lo AND latest < $hi`), detach the partition,
+copy any row held since the first copy, drop any foreign key that references the
 partition itself rather than the parent (find them with
 `SELECT conrelid::regclass, conname FROM pg_constraint WHERE confrelid = 'h_1'::regclass`), then
 drop the table. Detaching does not stop writes to a separate hold registry, so a hold recorded
 after the second copy would be lost with the partition. Either reject new holds on rows of that
 partition from before the first copy through the drop, or have a new hold copy its own row. A
 pointer with no foreign key has none of this: the drop just succeeds. A foreign key on the
-partition itself does not fail the detach, so a row pointed at the partition after the clear step
-is left dangling by the drop. Readers of such a pointer tolerate a missing row.
+partition itself does not fail the detach, so a reference written after the clear step is not
+caught and dangles once the key and the table are dropped; that is why writers are held off until
+the drop, by whatever mechanism the application has, since `DETACH ... CONCURRENTLY` spans
+transactions and no one lock covers it. A foreign key on the parent fails the detach instead.
 
 ## Parent lower bound
 
