@@ -6,7 +6,7 @@ scores are in [EVALS.md](EVALS.md).
 
 ## 2026-11-29: a stacked pull request is made by a stack tool, never by hand
 
-Sonnet agent, Opus judge, Claude Code 2.1.332. On `5b260ba` plus this change. $2.15 in all: a
+Sonnet agent, Opus judge, Claude Code 2.1.332. On `5b260ba` plus this change. $2.87 in all: a
 one-attempt pilot ($0.15) and three runs of three attempts per arm of the final case ($0.67
 each), two of which were drafts of the case and the skill.
 
@@ -22,6 +22,9 @@ each), two of which were drafts of the case and the skill.
   open pull request, and the user asks for the commands to open its pull request. 3/3 with the
   plugin (loaded 3/3), 0/3 without (the pilot's no-plugin answer used a hand-set
   `--base` and a "Stacked on #58" body note). It is not a ceiling case.
+- Review round: the grader's PASS now requires registering the two existing branches in the stack
+  tool (`gh stack init <bottom> ... <top>`, or `gh stack link`) before `submit`, since a bare
+  `submit` has no local stack to push. Re-measured: 3/3 with the plugin, 0/3 without ($0.72).
 - Dropped drafts: the first prompt ("what do i run?" about a pull request "on top of" another)
   loaded the skill 0/3, so it moved to the shape of the neighboring cases (open the pull request,
   give the commands). With that prompt two of three answers used `gh stack` but also offered a

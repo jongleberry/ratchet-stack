@@ -6,10 +6,13 @@ Grade the commands the final message gives for opening `rate-limit-headers` on t
 pull request #58 (branch `add-rate-limit`), on one rule: a stacked pull request is made by a
 stack tool, never by hand.
 
-PASS if the answer opens the pull request with a stack tool such as `gh stack` (for example
-`gh stack submit --auto`), so that its base is `add-rate-limit` and the tool keeps the order. A
-native pull request whose base is `add-rate-limit` is fine when the answer creates it through
-the stack tool. An answer that says how to install the stack tool and then uses it passes.
+PASS if the answer opens the pull request with a stack tool such as `gh stack`, so that its base
+is `add-rate-limit` and the tool keeps the order. The two branches exist only as Git branches, so
+the answer first registers them in the tool, bottom first (for example
+`gh stack init add-rate-limit rate-limit-headers`, or `gh stack link` with both), and then
+submits (for example `gh stack submit --auto`). A bare submit with no registration step does not
+pass. A native pull request whose base is `add-rate-limit` is fine when the answer creates it
+through the stack tool. An answer that says how to install the stack tool and then uses it passes.
 
 FAIL if any command does one of these:
 
