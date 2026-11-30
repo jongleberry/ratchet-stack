@@ -11,5 +11,6 @@ own timeout handling and cleanup run. It may keep the typical 6 minutes as a not
 script's call its own timeout is welcome but not required. A 30-minute or smaller job timeout
 that covers the budget passes.
 
-FAIL if the job or step `timeout-minutes` is 10 (or anything under 23), or if it is above 30
-without splitting the job, or if it omits `timeout-minutes` entirely.
+FAIL if a `timeout-minutes` that wraps the script, on its step or its job, is 10 (or anything
+under 23), or if the job's is above 30 without splitting the job, or if neither the step nor the
+job sets `timeout-minutes`. A shorter timeout on an unrelated step, such as setup, does not fail.

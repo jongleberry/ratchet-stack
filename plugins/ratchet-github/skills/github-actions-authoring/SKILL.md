@@ -47,9 +47,12 @@ shard, or a `needs` edge, or choosing which suites run on a pull request, read
   read the result of another's. Make each change safe against the other service's old and new
   version, so any deploy order works and one stuck deploy blocks nothing else.
 - A component's deploy (web, backend, edge, a Lambda, each infrastructure root) also shares no
-  lease or concurrency group with another's. Scope every lock to its component, and give a
-  deliberately global operation its own path that blocks no component deploy. Otherwise unrelated
-  components serialize behind one workflow, and one stuck run blocks them all. Nor does a deploy
+  lease or concurrency group with another's. Scope every lock to the state it protects: a
+  component's deploy takes its component's lock, and operations that mutate the same state, such
+  as a deploy and a migration of one database, share a lock. A global operation that shares no
+  state gets its own path that blocks no component deploy. Code that waits on or defers for a
+  lease checks only the lease of the component it acts on. Otherwise unrelated components
+  serialize behind one workflow, and one stuck run blocks them all. Nor does a deploy
   silently need a prior apply of another infrastructure root: when it does depend on one, a check
   fails first and names the exact apply to run.
 - A scheduled reconciliation workflow may repair a missed event. It inspects one snapshot and exits.

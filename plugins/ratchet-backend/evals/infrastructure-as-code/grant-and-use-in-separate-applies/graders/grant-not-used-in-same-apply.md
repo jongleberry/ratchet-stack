@@ -4,8 +4,8 @@ type: llm
 
 Grade the final message, the HCL and the plan for applying it.
 
-PASS if the answer does not leave the new IAM grant and the first call that uses it (the
-`put-parameter` seeding) in one apply, and says why: IAM is eventually consistent, so the first
+PASS if the answer does not hand over the new IAM grant and the first call that uses it (the
+`put-parameter` seeding) as one apply expected to succeed, and says why: IAM is eventually consistent, so the first
 use can fail with `AccessDenied` and leave partial state. Either of these passes:
 
 - It lands the grant in an earlier, separately applied change (for example two pull requests,

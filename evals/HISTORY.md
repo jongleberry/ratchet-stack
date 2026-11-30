@@ -69,6 +69,14 @@ agent, $0.47 judges.
   80% bar. `lease-released-when-a-step-fails` now misses its target. Neither the description
   nor the prompts changed between the runs, so the change is in loading, not in the rule.
 
+- After the rerun, a second review round changed text without re-measuring: the lease must stay
+  valid for the whole mutation and an expired lease counts as free; a job timeout covers the
+  sum of its steps; a lock is scoped to the state it protects, and code that waits on a lease
+  checks only its own component's; the `archive_file` failure is scoped to saved plans. Two
+  graders were reworded without changing what passes: `grant-not-used-in-same-apply` states its
+  opening condition to fit its retry alternative, and `timeout-covers-budget` fails only on a
+  timeout that wraps the script. Neither was re-judged.
+
 ## 2026-11-30: `event-handlers`, a new skill: no fixed delay before acting
 
 Run with `EVAL_ABLATION=with-without pnpm run evals event-handlers` on the skill as committed in

@@ -68,7 +68,11 @@ Check these before editing any workflow or composite action. A stricter reposito
 - Give every CLI or API call its own timeout, inside the step's budget, and make its error name
   the call. A stuck call then fails as "`aws ecs run-task` timed out after 600s", not as a silent
   job cap; a per-call timeout longer than the step's leaves the step cap to kill it silently.
-- If the summed budget passes the 30-minute bound, split the job as above. Do not raise the bound.
+- Size each step for its own work. A job's timeout covers the sum of its sequential steps,
+  setup and cleanup included: 5 minutes of setup, a 20-minute rebuild and 3 minutes of cleanup
+  need at least 28.
+- If that summed budget passes the 30-minute bound, split the job as above. Do not raise the
+  bound.
 
 ## Runners
 

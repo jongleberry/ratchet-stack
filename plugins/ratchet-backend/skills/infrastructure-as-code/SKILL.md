@@ -49,9 +49,10 @@ resource "terraform_data" "seed" { provisioner "local-exec" { command = "aws ssm
 ## Plan-time artifacts
 
 - Do not let a data source that writes a file at plan time (`archive_file` and similar) depend on
-  a resource created in the same plan. Its read is deferred to apply, so the artifact is missing
-  from the saved plan and the apply fails verification. Build the artifact from inputs that
-  exist before the plan, or split the apply.
+  a resource created in the same plan. Its read is deferred to apply. In a saved-plan workflow
+  (`plan -out`, then apply that plan), the artifact is then missing from the saved plan and the
+  apply fails verification. Build the artifact from inputs that exist before the plan, or split
+  the apply.
 
 ## Deploy and recovery code
 

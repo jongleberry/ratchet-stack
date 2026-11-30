@@ -20,7 +20,11 @@ wins.
   stopped, print diagnostics, and fail closed when the stop cannot be proven.
 - Do not hold a mutation lease, lock, or concurrency group across a step that can fail unless
   cleanup is guaranteed. Give the lease an expiry and an automatic conditional release pinned to
-  its owner, so a late release cannot free another run's lease. Keep the cleanup independent of a
+  its owner, so a late release cannot free another run's lease. Acquisition treats a lease past
+  its expiry as free, without waiting for a TTL sweep to delete it. The expiry outlasts the
+  longest protected mutation, job timeout included, or the owner renews the lease while it works
+  and stops mutating when a renewal fails; otherwise a second run takes the lease mid-mutation.
+  Keep the cleanup independent of a
   later checkout, since the checkout may be the step that failed. One early failure otherwise
   strands the lease, and every later deploy is refused for hours or weeks.
 - Print the provider's logs on success and on the failure path, so a finished run can be audited
