@@ -19,7 +19,8 @@ product's policy.
 
 Run with `EVAL_ABLATION=with-without`: `pnpm run evals interface-feedback`. Claude Code 2.1.333,
 Sonnet agent and Opus judge, `ratchet-code` installed alone, three attempts per arm. The measured
-run cost $2.74; a one-attempt pilot of the plugin arm cost $0.35 more.
+run cost $2.74: $1.21 agent, $1.53 judges. A one-attempt pilot of the plugin arm cost $0.35
+more: $0.24 agent, $0.10 judges.
 
 | Case                                           | With plugin | Without plugin | Loaded |
 | ---------------------------------------------- | ----------- | -------------- | ------ |
