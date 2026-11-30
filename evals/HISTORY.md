@@ -31,6 +31,10 @@ pilot (two drafts, $0.36) and two runs of three per arm ($1.00 and $0.66).
   and what remains, and named `Closes #42` only in a remark to the requester saying it had not
   used it; the grader read that as a closing keyword. The grader now limits the closing-keyword
   check to the description itself, which is what the skill requires. The rerun scored 3 of 3.
+- Review round: the `SKILL.md` rule now asks for a relation to each issue (closed, or `Refs` with
+  what remains), also when the pull request closes another issue; the reference says a closing
+  keyword is honored only on a pull request into the default branch. The case and grader did not
+  change, and the reworded `SKILL.md` line was not re-measured.
 - The no-source rules (direct request, scheduled run) and the `github-issue` sentence have no
   case.
 

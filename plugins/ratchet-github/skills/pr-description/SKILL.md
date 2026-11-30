@@ -14,11 +14,11 @@ code is this way. Build it from the final diff, not from the plan.
 ## What to write
 
 1. **Problem.** What was wrong or missing, and who it affected. One or two sentences. Under it,
-   **related issues**: name the issue this closes. When it closes none, say why in one plain
-   line: the person asked for it directly in this session (an interactive session only; never
-   invent an issue), a scheduled or automated run produced it (name the run), or it does part of
-   an issue that stays open (`Refs #N`, what remains, no closing keyword; N is an open issue,
-   not a pull request). A later sweep can then tell why it exists. See
+   **related issues**: name each issue this closes, and each it only partly does (`Refs #N`, what
+   remains, no closing keyword; N is an open issue, not a pull request). When it closes and
+   refs none, say why in one plain line: the person asked for it directly in this session (an
+   interactive session only; never invent an issue), or a scheduled or automated run produced it
+   (name the run). A later sweep can then tell why it exists. See
    [related issues](references/related-issues.md).
 2. **Change.** What the pull request does, at the level of behavior. Name a design decision and
    the alternative it rejected when a reviewer would otherwise ask.

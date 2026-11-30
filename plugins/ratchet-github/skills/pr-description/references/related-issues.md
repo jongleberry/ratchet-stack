@@ -8,6 +8,11 @@ issue cannot tell whether work was forgotten, never needed one, or was left half
 - **It closes an issue.** Use the closing keyword (`Closes #N`) for each issue the pull request
   fully resolves, and no other. A keyword closes the issue on merge, so it is wrong when part of
   the issue stays undone.
+  GitHub honors it only when the pull request targets the default branch; on a pull request into
+  another branch the issue stays open, so put the closing reference on the pull request that
+  lands the finished work on the default branch.
+- **It closes one issue and does part of another.** State each relation: the closing keyword for
+  the first, `Refs` and what remains for the second.
 - **It does part of an issue.** Write `Refs #N` and, in the same line, what remains: "Refs #42:
   the export and the audit log are done; the retention job is not." Do not use a closing keyword
   for #42. The issue must be open, and must be an issue: a reference to a pull request number
