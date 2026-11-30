@@ -32,9 +32,10 @@ of each arm cost $0.23, and a dropped case (below) cost $0.88 over its pilot and
   `AGENTS.md` requires.
 - After the run, the formatter changed the quotes and line breaks in the prompt's code blocks.
   No words changed.
-- After review, `outcome.md` was reworded without re-judging: a pass also needs both lookups
-  asserted, the query change shown when the test passes the time in, and a relative expiry
-  with a margin far wider than clock skew.
+- After review, `outcome.md` was tightened: a pass also needs both lookups asserted, the query
+  change shown when the test passes the time in, and a relative expiry with a margin far wider
+  than clock skew. The plugin arm was rerun under it, three attempts: 3 of 3, loaded 3 of 3,
+  $0.49. A stricter grader cannot raise the no-plugin arm's 0 of 3, so it stands.
 
 ## 2026-11-30: `evals` reports a pass rate weighted by priority (not run)
 

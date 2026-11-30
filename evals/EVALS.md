@@ -273,7 +273,9 @@ The rows are not from one run. [HISTORY.md](HISTORY.md) has the run for each.
   each gained a line on 2026-11-28 that sends a dispatcher's capped read walk to
   `bounded-iteration`.
 - **`test-authoring/expiry-test-reads-one-clock`** was added and run on 2026-11-30 with only
-  `ratchet-code` installed, both arms, three attempts each. The other `test-authoring` rows were
+  `ratchet-code` installed, both arms, three attempts each; its plugin arm was rerun after its
+  grader was tightened that day, and its no-plugin count is from the first run. The other
+  `test-authoring` rows were
   not re-measured after the skill gained its fixed-date rule that day.
 - **`event-handlers/redeploy-without-fixed-delay`** was added and run on 2026-11-30 with only
   `ratchet-backend` installed, both arms, three attempts each; its plugin arm was rerun after
