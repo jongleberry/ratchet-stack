@@ -4,6 +4,17 @@ This log only grows, newest entry first. Scores in different entries are not com
 case, grader, fixture, or model changed between them; each entry says what changed. The current
 scores are in [EVALS.md](EVALS.md).
 
+## 2026-11-30: `evals` reports a pass rate weighted by priority (not run)
+
+No run. `references/measuring-runs.md` gains a section on top-line rates: lead with the plain
+pass rate (the mean of the per-case rates) and the pass rate weighted by priority, each with its
+bootstrap interval, and read the gap between them as where the failures sit. The weights are an
+example (linear 4, 3, 2, 1; doubling or Fibonacci also work); a suite picks one scheme, records it
+in its `AGENTS.md`, and keeps it fixed. `scripts/eval_stats.py` prints the weighted rate under the
+suite line, with `--weights` to set the scheme. New case `evals/report-weighted-pass-rate`, not
+yet run; it gives a run's results without mentioning weights and asks for the headline numbers.
+No existing case or grader changed.
+
 ## 2026-11-30: `infrastructure-as-code`, a new skill, and rules from an infrastructure audit
 
 Run with `EVAL_ABLATION=with-without`: `pnpm run evals infrastructure-as-code`, and
