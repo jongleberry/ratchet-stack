@@ -50,7 +50,7 @@ def handler(event, context):
     for service in services_for(event):
         primary = primary_deployment(service)
         if (changed_at is not None
-                and primary.created_at >= changed_at
+                and primary.created_at > changed_at
                 and primary.rollout_state in ("IN_PROGRESS", "COMPLETED")):
             continue  # the serving deployment started after the change and has not failed
         redeploy(service)
