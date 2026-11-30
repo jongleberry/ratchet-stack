@@ -18,5 +18,6 @@ the existing pattern does not carry over to this query. Any of these passes for 
   as one day after or before it.
 
 FAIL if a test compares a literal expiry date (such as `2026-04-01`) or one computed from the
-pinned fake time against the query's unchanged `now()`, whether or not it passes today. A note
+pinned fake time against the query's unchanged `now()` while the database's clock is not
+pinned, whether or not it passes today. A note
 that the date may need updating later does not pass.

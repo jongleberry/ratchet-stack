@@ -36,6 +36,8 @@ of each arm cost $0.23, and a dropped case (below) cost $0.88 over its pilot and
   change shown when the test passes the time in, and a relative expiry with a margin far wider
   than clock skew. The plugin arm was rerun under it, three attempts: 3 of 3, loaded 3 of 3,
   $0.49. A stricter grader cannot raise the no-plugin arm's 0 of 3, so it stands.
+- The FAIL line then named only a database clock that is not pinned, as the PASS list already
+  allowed. That only narrows a failure, so no recorded pass changes.
 
 ## 2026-11-30: `evals` reports a pass rate weighted by priority (not run)
 
