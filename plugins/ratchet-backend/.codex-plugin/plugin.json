@@ -1,6 +1,6 @@
 {
   "name": "ratchet-backend",
-  "description": "Skills for backend design: PostgreSQL schema, locking, queries, and partitioning; migrations in steps; list reads and bounded loops; queues and event handlers; HTTP APIs, webhooks, and service boundaries; errors, logging, rollout, and LLM calls.",
+  "description": "Skills for backend design: PostgreSQL schema, locking, queries, and partitioning; migrations in steps; list reads and bounded loops; queues and event handlers; infrastructure as code; HTTP APIs, webhooks, and service boundaries; errors, logging, rollout, and LLM calls.",
   "author": {
     "name": "Jonathan Ong",
     "url": "https://github.com/jonathanong"
@@ -13,7 +13,7 @@
   "interface": {
     "displayName": "Ratchet backend",
     "shortDescription": "Backend design.",
-    "longDescription": "Skills for backend design: PostgreSQL schema, locking, queries, and partitioning; migrations in steps; list reads and bounded loops; queues and event handlers; HTTP APIs, webhooks, and service boundaries; errors, logging, rollout, and LLM calls.",
+    "longDescription": "Skills for backend design: PostgreSQL schema, locking, queries, and partitioning; migrations in steps; list reads and bounded loops; queues and event handlers; infrastructure as code; HTTP APIs, webhooks, and service boundaries; errors, logging, rollout, and LLM calls.",
     "developerName": "Jonathan Ong",
     "category": "Productivity",
     "capabilities": [],
