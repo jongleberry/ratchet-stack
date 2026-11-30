@@ -122,9 +122,9 @@ kinds of eval a skill suite runs and the attempts each needs, and
 
 1. Read every failing attempt in the arm under test.
 2. Add the `HISTORY.md` entry.
-3. Rebuild the `README.md` table from that run. Prefer a script over hand-copied numbers.
+3. Write the run's results to `cases.csv`, then regenerate the `README.md` table from the CSV.
 4. Update the one-line case descriptions for any case added, removed, or changed.
-5. Commit the three files with the change that caused the run.
+5. Commit these files with the change that caused the run.
 
 When a change edits a case or grader and no run was made, say so in `HISTORY.md` and mark the
 affected `README.md` rows as not re-measured.
