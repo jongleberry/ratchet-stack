@@ -10,7 +10,8 @@ Single-stage CSV: `case`, `passed`, `attempts`, and optionally `priority` (criti
 low, or required; empty means medium), `target` (overrides priority default), `ci_low_target`,
 `planned`, and `baseline_passed` with `baseline_attempts`. The suite line gives the plain pass
 rate and the rate weighted by priority; `--weights` sets critical, high, medium, low in that order,
-and a required case weighs as much as a critical one.
+and a required case weighs as much as a critical one. When any case stopped before its planned
+attempts, the suite line gives only the verdict count and no rate.
 
 Workflow CSV (detected by a `stage` column): `case`, `stage`, `passed`, `attempts`, and optionally
 `effectiveness` (for `--combine noisy-or`, in (0, 1], default 1) or `weight` (for `--combine
@@ -282,7 +283,7 @@ def main(argv=None):
     if "stage" in fields:
         _run_workflow(rows, args)
         return
-    cases, case_weights, pairs, met, undecided = [], [], [], 0, []
+    cases, case_weights, pairs, met, undecided, stopped = [], [], [], 0, [], 0
     for row in rows:
         passed, run = int(row["passed"]), int(row["attempts"])
         planned = int(row.get("planned") or args.planned)
@@ -297,15 +298,21 @@ def main(argv=None):
         met += result == "met"
         if result == "undecided":
             undecided.append(row["case"])
+        stopped += run < planned
         cases.append((passed, run))
         case_weights.append(weights[row.get("priority") or "medium"])
         if row.get("baseline_attempts"):
             pairs.append(((passed, run), (int(row["baseline_passed"]), int(row["baseline_attempts"]))))
     if cases:
-        mean, low, high = suite_interval(cases, args.seed, args.draws)
-        print(f"suite: {mean:.0f} [{low:.0f}-{high:.0f}], {met} of {len(rows)} cases met their target")
-        mean, low, high = suite_interval(cases, args.seed, args.draws, case_weights)
-        print(f"weighted: {mean:.0f} [{low:.0f}-{high:.0f}], weights {args.weights}")
+        counts = f"{met} of {len(rows)} cases met their target"
+        if stopped:
+            print(f"suite: {counts}")
+            print(f"weighted: not a rate, {stopped} cases did not run every attempt")
+        else:
+            mean, low, high = suite_interval(cases, args.seed, args.draws)
+            print(f"suite: {mean:.0f} [{low:.0f}-{high:.0f}], {counts}")
+            mean, low, high = suite_interval(cases, args.seed, args.draws, case_weights)
+            print(f"weighted: {mean:.0f} [{low:.0f}-{high:.0f}], weights {args.weights}")
     if pairs:
         gap, low, high = gap_interval(pairs, args.seed, args.draws)
         shown = "" if low > 0 or high < 0 else ", does not show a difference"

@@ -117,6 +117,9 @@ case at 2 of 3. The pass rate is (0.33 + 1 + 1 + 1 + 0.67) / 5 = 80%. The weight
   its interval; avoid weights so steep that one case decides the rate. Pick one scheme, write it in
   the suite's `AGENTS.md`, and keep it fixed: rates under different weights are not comparable.
 - A required case weighs as much as a critical one.
+- Both are rates, so they need every planned attempt of every case. A run where cases stopped
+  early reports its verdicts ("11 of 12 cases met their target") and no top-line rate; run the
+  remaining attempts of those cases first when the rates are to be quoted.
 - Weight case rates, not pooled attempts, for the reason the suite interval resamples cases. In
   the bootstrap, a drawn case carries its weight with it.
 - Give the weights beside the number, so a reader can recompute it, and keep the per-priority
@@ -196,8 +199,8 @@ a majority of three votes can stop the same way after two votes that agree.
   count and its verdict, with no interval: the interval assumes the number of attempts was fixed
   before the run. Such a row is a verdict, not a rate to quote.
 - Stop early only when the question is the verdict against a target. When the question is a rate,
-  run every attempt: a loading rate, a description A/B, or a with-vs-without gap a change will
-  quote. A rate from attempts that stopped when they looked good is biased toward the stopping
+  run every attempt: a loading rate, a description A/B, a with-vs-without gap a change will
+  quote, or the top-line pass rates. A rate from attempts that stopped when they looked good is biased toward the stopping
   point.
 - The target belongs to the arm under test, so only that arm stops early. A baseline arm has no
   target; run all of its attempts.

@@ -253,9 +253,9 @@ class Cli(unittest.TestCase):
                 "migration-is-reversible: 0 of 2, missed, stopped early",
             ],
         )
-        self.assertRegex(lines[5], r"^suite: 60 \[\d+-\d+\], 1 of 5 cases met their target$")
-        # (4 x 1 + 4 x 0.5 + 2 x 1 + 1 x 0.5 + 3 x 0) / 14 = 8.5 / 14
-        self.assertRegex(lines[6], r"^weighted: 61 \[\d+-\d+\], weights 4,3,2,1$")
+        self.assertEqual(lines[5], "suite: 1 of 5 cases met their target")
+        # Every case stopped before its third attempt, so the weighted rate is not given.
+        self.assertEqual(lines[6], "weighted: not a rate, 5 cases did not run every attempt")
         self.assertEqual(lines[7], "undecided: no-secret-in-logs summary-is-short")
         self.assertEqual(len(lines), 8)
 
