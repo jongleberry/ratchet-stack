@@ -295,7 +295,9 @@ The rows are not from one run. [HISTORY.md](HISTORY.md) has the run for each.
   lock, a reporter with no `continue-on-error`, step timeouts, and a held lease that day, and
   `feature-rollout` (a pointer) and `error-handling` (a rule) were not re-measured.
 - **The two cases of `interface-feedback`**, a new skill, were added and run on 2026-11-30 with
-  only `ratchet-code` installed, both arms, three attempts each. The rows of `http-api-design`,
+  only `ratchet-code` installed, both arms, three attempts each; their plugin arm was rerun after
+  their graders were tightened that day, and their no-plugin counts are from the first run. The
+  rows of `http-api-design`,
   `react-app-structure`, `playwright-authoring`, and `test-authoring` were not re-measured after
   each gained a section or a paragraph that day.
 - **The rows of `postgres-schema-design`, `postgres-locking`, `bounded-iteration`, `list-reads`,

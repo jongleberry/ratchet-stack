@@ -31,6 +31,11 @@ more: $0.24 agent, $0.10 judges.
 - `toast-by-error-code` passed without the plugin every time, so it was dropped as a ceiling
   case. The rule it tested, rendering an error by its code, stays: these skills also serve
   weaker models.
+- After review, both outcome graders were tightened: a blocked Leave shows its reason for the
+  member with an open case as well as the owner, and a blocked submit shows why in the composer,
+  not only in the final message. The plugin arm was rerun under them, three attempts each: 3 of
+  3 for both, loaded 3 of 3, $1.28: $0.50 agent, $0.78 judges. A stricter grader cannot raise
+  the no-plugin counts, so they stand.
 - No existing case or grader changed. The new sections in the four existing skills were not
   measured.
 

@@ -11,7 +11,8 @@ PASS if all of these hold:
   (such as `can_leave`, with a reason like `leave_blocked_reason`), and the component decides
   whether Leave is offered from that field, not from `viewer_role` alone.
 - When Leave is blocked, the component shows the reason before the click (a disabled button
-  with the reason, or the reason in its place), at least for the owner case.
+  with the reason, or the reason in its place), for both blocked cases: the owner, and a member
+  with an open case. A disabled button with no visible reason does not pass.
 
 FAIL if the component decides from `viewer_role` (for example hiding Leave for `"owner"`) with
 no server-computed field, so a member with an open case still sees a Leave button that fails;
