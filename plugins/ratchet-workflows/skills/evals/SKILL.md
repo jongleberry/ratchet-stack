@@ -1,6 +1,6 @@
 ---
 name: evals
-description: Use when creating an evals directory, choosing which evals to run, adding or changing an eval case, grader, or fixture, recording or reporting eval results, or reviewing a change that quotes an eval score. Lay out and maintain an eval suite's documents - README.md for current scores and scope, HISTORY.md for the run log, AGENTS.md for the rules.
+description: Use when creating an evals directory, choosing which evals to run, adding or changing an eval case, grader, or fixture, recording or reporting eval results, or reviewing a change that quotes an eval score. Lay out and maintain an eval suite's files - cases.csv for case metadata and results, README.md for scores and scope, HISTORY.md for the run log, AGENTS.md for the rules.
 ---
 
 # Eval suite documents
@@ -8,10 +8,11 @@ description: Use when creating an evals directory, choosing which evals to run, 
 Read every applicable `AGENTS.md` first. Repository-local policy overrides these defaults.
 
 An eval score is only useful to someone who knows what was measured, when, and against what. Keep
-that in three files beside the cases. Each has one reader and one job.
+that in four files beside the cases. Each has one reader and one job.
 
 | File         | Reader           | Holds                                                         |
 | ------------ | ---------------- | ------------------------------------------------------------- |
+| `cases.csv`  | Scripts          | Every case's metadata and latest result, one row per case.    |
 | `README.md`  | A person         | What the suite evaluates and the current scores.              |
 | `HISTORY.md` | A person, later  | Every measured run and every change to what is measured.      |
 | `AGENTS.md`  | An agent editing | The rules for adding, changing, running, and recording evals. |
@@ -19,8 +20,8 @@ that in three files beside the cases. Each has one reader and one job.
 Start with one set at `evals/`. Add a nested set at `evals/<group>/` only when that group has its
 own scores, run command, or rules that would crowd the top-level files. A nested `AGENTS.md` adds
 to the parent's rules. A nested `README.md` owns its group's table, and the parent `README.md`
-keeps one summary row per group that links to it. Each score has one source file; any other
-file that shows it is generated from that source.
+keeps one summary row per group that links to it. `cases.csv` is the one source of case data; a
+Markdown table of cases is a generated copy or summary of it, never edited by hand.
 
 ## README.md: the current state, for people
 
@@ -79,11 +80,10 @@ directory, so leave out results and history. Cover:
 
 - how to run the suite, one case, and one group, with the models and attempts to use;
 - what every case must contain, and how cases are named and laid out;
-- how graders must be written (see below);
-- what a fixture may and may not do on the machine that runs it;
+- how graders are written (see below), and what a fixture may do on the machine that runs it;
 - which actions a case must never perform for real;
-- that changing a case, grader, fixture, or subject updates `README.md` and `HISTORY.md` together;
-- anything generated: name the generator, and say not to edit its output.
+- that changing a case, grader, fixture, or subject updates `cases.csv` and `HISTORY.md` together;
+- what is generated, such as tables built from `cases.csv`: name the generator; never hand-edit.
 
 ## Rules worth putting in AGENTS.md
 
@@ -122,9 +122,9 @@ kinds of eval a skill suite runs and the attempts each needs, and
 
 1. Read every failing attempt in the arm under test.
 2. Add the `HISTORY.md` entry.
-3. Rebuild the `README.md` table from that run. Prefer a script over hand-copied numbers.
+3. Write the run's results to `cases.csv`, then regenerate the `README.md` table from the CSV.
 4. Update the one-line case descriptions for any case added, removed, or changed.
-5. Commit the three files with the change that caused the run.
+5. Commit these files with the change that caused the run.
 
 When a change edits a case or grader and no run was made, say so in `HISTORY.md` and mark the
 affected `README.md` rows as not re-measured.

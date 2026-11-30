@@ -4,6 +4,16 @@ This log only grows, newest entry first. Scores in different entries are not com
 case, grader, fixture, or model changed between them; each entry says what changed. The current
 scores are in [EVALS.md](EVALS.md).
 
+## 2026-11-30: `evals` keeps case metadata in `cases.csv` (not run)
+
+No run. The `evals` skill now names `cases.csv` as a fourth file beside the cases: one row per
+case with its metadata (priority, weight, target, attempts planned, a one-line description) and
+its latest result. It is the one source of case data. A Markdown file that shows cases is a
+generated copy or summary of it, never edited by hand, and a check fails when a generated table
+or a value the case itself holds, such as a priority tag, differs from the CSV.
+`references/measuring-runs.md` makes the tracking file a standard, not a suggestion. New case
+`evals/case-metadata-in-one-csv`, not yet run. No existing case or grader changed.
+
 ## 2026-11-30: `test-authoring`: a fixed date never meets a real clock
 
 Run with `EVAL_ABLATION=with-without EVAL_FLAGS='--case expiry-test-reads-one-clock' pnpm run
