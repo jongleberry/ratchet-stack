@@ -4,6 +4,17 @@ This log only grows, newest entry first. Scores in different entries are not com
 case, grader, fixture, or model changed between them; each entry says what changed. The current
 scores are in [EVALS.md](EVALS.md).
 
+## 2026-11-29: a stack merges when its merge policy approves every layer
+
+Not run: the change is in `pull-requests/references/stacking.md`, which the runner denies reads
+of, so no case can measure it.
+
+- `pull-requests`: the stack merge rule said a person must approve every pull request in the set.
+  It now says approval follows the repository's merge policy: a person, or an automated policy the
+  repository grants standing authority, which is how "Merge" in `SKILL.md` already reads. Each
+  layer needs its own approval at its current head; approval of one layer or of an earlier head
+  does not cover another.
+
 ## 2026-11-29: no Codecov where the repository gates coverage itself
 
 Not run. The existing case `coverage-upload-does-not-fail-the-job` describes a repository with no

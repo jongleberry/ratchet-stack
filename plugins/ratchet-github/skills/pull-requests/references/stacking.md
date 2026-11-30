@@ -22,5 +22,8 @@ commit that has already merged. A stack rooted on an unmerged branch cannot land
 
 Before merging through a stack tool, check which pull requests it will merge. A selector can
 resolve to a stack number, not a pull request, or take in every layer below the one named. Merge
-only when a person has approved every pull request in that set (see "Merge" in `SKILL.md`). A
-bare merge command that lands the whole stack needs that approval for the whole stack.
+only when every pull request in that set is approved as the repository's merge policy requires:
+by a person, or by an automated policy the repository grants standing authority, such as a
+supervisor's (see "Merge" in `SKILL.md`). Each layer needs its own approval at its current head.
+Approval of one layer does not cover another, and approval of an earlier head does not cover a
+later push. A bare merge command that lands the whole stack needs that approval for every layer.
