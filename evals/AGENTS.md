@@ -31,7 +31,8 @@ python3 scripts/eval-docs.py                              # rebuild EVALS.md and
 - `EVAL_STOP_EARLY=1` runs two attempts and then one at a time, with the plugin only, and stops a case
   once the attempts left cannot change its verdict against its target. Use it for a regression
   run or to check that cases still meet their targets. Do not use it for a number a change will
-  quote: a with-vs-without gap, a loading rate, or a description A/B runs every attempt. Set
+  quote: a with-vs-without gap, a loading rate, a description A/B, or a top-line pass rate runs
+  every attempt. Set
   `EVAL_MAX_COST_USD` to cap what each plugin's run spends.
 - The run needs model credentials and executes each case's `fixture.sh` on the machine. Run it
   only on a checkout you trust. It does not run in CI.
@@ -52,6 +53,8 @@ python3 scripts/eval-docs.py                              # rebuild EVALS.md and
   none is medium. The `evals` skill's `references/measuring-runs.md` defines the four levels and
   their targets. Set it from effort and impact with that file's 4×4 matrix: how hard the mistake
   is to catch and fix, and what missing it costs, not by the skill's topic.
+- The weighted pass rate weighs critical 4, high 3, medium 2, low 1, and a required case as
+  critical. Keep these weights; a rate under other weights is not comparable.
 - Every case has `graders/skill-fired.md`: a `tool_used` grader on the `Skill` tool that names the
   skill. `pnpm run evals:check` fails a skill with no such case.
 - Every case has at least one more grader that checks the outcome. Skill-fired alone proves

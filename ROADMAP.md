@@ -11,6 +11,9 @@ Each still gets a loading case and an answer case.
 
 ## Evals
 
+- [ ] **Show the weighted pass rate in this suite's headline.** `scripts/eval-docs.py` builds the
+      headline from a plain mean score. Add the pass rate weighted by priority (the weights in
+      `evals/AGENTS.md`) beside it, from rows that ran every planned attempt.
 - [ ] **`pr-description/partial-batch-refs-open-issue` passes without the plugin.** Sonnet 3 of 3
       unaided on 2026-11-29, even with a template whose line reads `Closes #`. Find a harder
       shape: a scheduled-run or direct-request pull request with no issue, where the template
