@@ -72,6 +72,14 @@ case the guard exists for.
 - Add a focused failing test before a behavior change when the behavior can be tested.
 - Do not use a clock to prove that nothing happened. Wait for the event that would have caused
   it, such as a sibling item processed in the same pass, then assert the target was skipped.
+- Do not pair a fixed date with a real-clock comparison: the database's `now()`, a token,
+  session, or key expiry checked against wall time, or a TTL. The literal stays put while the
+  real clock moves, so the test passes until the calendar reaches that date and then fails on
+  every run. Derive each date from the clock the test controls, or set expiries relative to it.
+  When a fake clock is pinned, everything the code under test compares against reads that same
+  clock: pass the time into the query instead of calling `now()`, or pin the database's time
+  too. In a review, a literal date next to an expiry, a TTL, or a `now()` comparison is the cue,
+  and the fix is never to move the date forward.
 - A test that waits for an async event (an emitter event, a message, a callback) bounds the wait
   with a named deadline, shorter than the test timeout, that rejects with an error naming the
   event, and creates the waiter before
