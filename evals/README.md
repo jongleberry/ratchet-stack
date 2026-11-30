@@ -11,11 +11,11 @@ needed.
 
 <!-- evals:headline -->
 
-- **200 cases** across 54 skills.
+- **201 cases** across 54 skills.
 - **With the plugin:** mean score 0.91.
-- **Without it:** mean score 0.36, over the 198 cases measured both ways.
-- **152 cases** are ones the model fails unaided. The other 46 it already gets right: 7 check that a skill stays out of the way, and 39 show at most that the skill loads.
-- **189 of 200 cases** meet their target: critical 3 of 3, high 26 of 26, medium 138 of 147, low 22 of 24. The rows come from different runs, and a row with fewer attempts than planned stopped early: read it as a verdict, not a rate.
+- **Without it:** mean score 0.36, over the 199 cases measured both ways.
+- **153 cases** are ones the model fails unaided. The other 46 it already gets right: 7 check that a skill stays out of the way, and 39 show at most that the skill loads.
+- **190 of 201 cases** meet their target: critical 3 of 3, high 26 of 26, medium 139 of 148, low 22 of 24. The rows come from different runs, and a row with fewer attempts than planned stopped early: read it as a verdict, not a rate.
 - **Loading** is counted for every case of 53 of 54 skills, and 39 of those load in at least 80% of attempts. For 1 more it is counted for some cases only, which does not show the skill meets the target. Under it on what was counted: `agent-coordination`, `debugging`, `deciding-or-asking`, `github-actions-authoring`, `implementing-changes`, `llm-calls`, `planning`, `postgres-node-performance-tuning`, `pull-requests`, `resuming-work`, `review-ci-logs`, `service-boundaries`, `skill-authoring`, `status-reports`, `typescript-authoring`.
 
 <!-- /evals:headline -->
@@ -83,7 +83,7 @@ averaged over attempts.
 | `status-reports`                   | `ratchet-workflows` | 4     | 0.79        | 0.75           | 3                     | 9 of 15, under 80%                   | 4 of 4     |
 | `structured-logging`               | `ratchet-backend`   | 3     | 0.94        | 0.00           | 0                     | 8 of 9                               | 3 of 3     |
 | `technical-writing`                | `ratchet-workflows` | 3     | 0.83        | 0.00           | 0                     | 8 of 9                               | 3 of 3     |
-| `test-authoring`                   | `ratchet-code`      | 7     | 0.90        | 0.43           | 2                     | 18 of 21                             | 7 of 7     |
+| `test-authoring`                   | `ratchet-code`      | 8     | 0.92        | 0.38           | 2                     | 21 of 24                             | 8 of 8     |
 | `triage-codex-security`            | `ratchet-github`    | 2     | 1.00        | 0.64           | 0                     | 6 of 6                               | 2 of 2     |
 | `typescript-authoring`             | `ratchet-code`      | 3     | 0.44        | 0.00           | 0                     | 3 of 9, under 80%                    | 1 of 3     |
 | `upstream-contributions`           | `ratchet-github`    | 3     | 1.00        | 0.72           | 1                     | 9 of 9                               | 3 of 3     |

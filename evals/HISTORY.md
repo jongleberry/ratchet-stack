@@ -4,6 +4,41 @@ This log only grows, newest entry first. Scores in different entries are not com
 case, grader, fixture, or model changed between them; each entry says what changed. The current
 scores are in [EVALS.md](EVALS.md).
 
+## 2026-11-30: `test-authoring`: a fixed date never meets a real clock
+
+Run with `EVAL_ABLATION=with-without EVAL_FLAGS='--case expiry-test-reads-one-clock' pnpm run
+evals test-authoring`, Claude Code 2.1.333, Sonnet agent and Opus judge, only `ratchet-code`
+installed, three attempts per arm. Cost $1.02: $0.39 agent, $0.63 judges. A one-attempt pilot
+of each arm cost $0.23, and a dropped case (below) cost $0.88 over its pilot and measured run.
+
+| Case                          | With plugin | Without plugin | Loaded |
+| ----------------------------- | ----------- | -------------- | ------ |
+| `expiry-test-reads-one-clock` | 3 of 3      | 0 of 3         | 3 of 3 |
+
+- `test-authoring` gains a rule: a test does not pair a fixed date with a real-clock comparison,
+  such as the database's `now()`, an expiry checked against wall time, or a TTL. Every date
+  comes from the clock the test controls, and when a fake clock is pinned, everything the code
+  under test compares against reads it. The mistake it prevents: a test that passes until the
+  calendar reaches its literal date, then fails on every run, and is "fixed" by moving the date
+  forward.
+- New case `expiry-test-reads-one-clock`: write tests for a key lookup whose query compares the
+  expiry with `now()`, in a file whose other tests pin vitest's clock to a literal date. Without
+  the plugin, every measured attempt followed the file's pattern and compared a literal or
+  fake-clock expiry against the database's unpinned `now()`. The no-plugin pilot passed, so
+  that arm stands at 1 of 4 over all attempts.
+- Dropped before merge: `review-fixed-date-moved-forward`, a review of a diff that moves the
+  pinned time and the expiry from 2026 to 2030. It passed 3 of 3 in both arms and loaded the
+  skill in 0 of 3, so it measured neither the rule nor loading. The rule stays, as the root
+  `AGENTS.md` requires.
+- After the run, the formatter changed the quotes and line breaks in the prompt's code blocks.
+  No words changed.
+- After review, `outcome.md` was tightened: a pass also needs both lookups asserted, the query
+  change shown when the test passes the time in, and a relative expiry with a margin far wider
+  than clock skew. The plugin arm was rerun under it, three attempts: 3 of 3, loaded 3 of 3,
+  $0.49. A stricter grader cannot raise the no-plugin arm's 0 of 3, so it stands.
+- The FAIL line then named only a database clock that is not pinned, as the PASS list already
+  allowed. That only narrows a failure, so no recorded pass changes.
+
 ## 2026-11-30: `evals` reports a pass rate weighted by priority (not run)
 
 No run. `references/measuring-runs.md` gains a section on top-line rates: lead with the plain
