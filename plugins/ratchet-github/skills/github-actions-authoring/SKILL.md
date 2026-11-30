@@ -116,8 +116,9 @@ head that is being checked.
 
 ## Reject polling designs
 
-- Do not add a sleep-and-read loop, a repeated query of a run, check, deployment, lease, or
-  service, a CLI waiter, or a recursive redispatch whose purpose is to watch remote state change.
+- Do not write a sleep-and-read loop, a repeated query of a run, check, deployment, lease, or
+  service, or a recursive redispatch whose purpose is to watch remote state change. Do not use a
+  CLI waiter such as `gh run watch` on a run or deployment that another workflow owns.
 - Do not add a fixed `sleep` before a step to let something settle. Trigger on the event that
   says it has. `ratchet-backend:event-handlers` covers the same rule for handlers and jobs.
 - A timeout caps cost. It does not make polling event-driven.
@@ -129,7 +130,10 @@ head that is being checked.
   transient and the operation is idempotent. `review-ci-logs` says how to retry a download.
 - A local process readiness check is allowed when that process runs inside the job and cannot emit
   a workflow event.
-- Neither exception allows repeated observation of remote state.
+- A step may run a provider's own wait command on an operation that the step started, such as
+  `aws ecs wait services-stable` after it updates the service, under the step's timeout. How
+  that command waits is the provider's concern; the workflow adds no sleep or loop of its own.
+- No exception allows the workflow's own code to observe remote state repeatedly.
 
 ## Validate the result
 

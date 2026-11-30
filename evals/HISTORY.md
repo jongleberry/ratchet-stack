@@ -76,6 +76,12 @@ agent, $0.47 judges.
   graders were reworded without changing what passes: `grant-not-used-in-same-apply` states its
   opening condition to fit its retry alternative, and `timeout-covers-budget` fails only on a
   timeout that wraps the script. Neither was re-judged.
+- The repository owner then decided that a workflow step may run a provider's own wait command,
+  such as `aws ecs wait services-stable`, on an operation the step started; what the skill bans
+  is a sleep or polling loop the workflow writes itself, and a CLI waiter on a run another
+  workflow owns. "Reject polling designs" and the step-timeout rule now say so.
+  `rejects-polling`, whose grader fails a `gh run watch` on another repository's run, was rerun
+  with the plugin, three attempts: 3 of 3, loaded 3 of 3, $0.51.
 
 ## 2026-11-30: `event-handlers`, a new skill: no fixed delay before acting
 

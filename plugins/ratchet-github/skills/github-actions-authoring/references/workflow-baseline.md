@@ -59,8 +59,8 @@ Check these before editing any workflow or composite action. A stricter reposito
 - Give each long-running, network-bound, or waiting step its own `timeout-minutes`. Bound each
   network call, such as `curl --connect-timeout 5 --max-time 30`.
 - Derive a step or job timeout from the budget of the longest operation it legitimately runs,
-  such as a rebuild, a task, or a wait that the repository's policy allows (see "Reject polling
-  designs" in `SKILL.md`; this rule does not permit a new one), plus its cleanup. Never set it
+  such as a rebuild, a task, or a provider's wait command on an operation the step started (see
+  "Reject polling designs" in `SKILL.md`), plus its cleanup. Never set it
   shorter, and add a test that checks it, such as one that fails when the step's
   `timeout-minutes` is below the script's own deadline. An outer cap that is shorter kills a
   legitimate operation before the code that handles its own timeout runs, so recovery never
