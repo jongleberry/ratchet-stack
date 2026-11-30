@@ -12,9 +12,9 @@ of, so no case can measure it.
 - `pull-requests`: the stack merge rule said a person must approve every pull request in the set.
   It now says approval follows the repository's merge policy: a person, or standing authority a
   person wrote into that policy, which is how "Merge" in `SKILL.md` already reads. A bot's review
-  is not that authority; the policy is. Each
-  layer needs its own approval at its current head; approval of one layer or of an earlier head
-  does not cover another.
+  is not that authority; the policy is. Each layer needs its own approval; it does not cover
+  another layer, or a later push that changes what the layer does. A rebase onto a merged layer
+  keeps it, as `SKILL.md` says.
 
 ## 2026-11-29: no Codecov where the repository gates coverage itself
 
