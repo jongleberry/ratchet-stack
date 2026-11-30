@@ -10,8 +10,9 @@ Not run: the change is in `pull-requests/references/stacking.md`, which the runn
 of, so no case can measure it.
 
 - `pull-requests`: the stack merge rule said a person must approve every pull request in the set.
-  It now says approval follows the repository's merge policy: a person, or an automated policy the
-  repository grants standing authority, which is how "Merge" in `SKILL.md` already reads. Each
+  It now says approval follows the repository's merge policy: a person, or standing authority a
+  person wrote into that policy, which is how "Merge" in `SKILL.md` already reads. A bot's review
+  is not that authority; the policy is. Each
   layer needs its own approval at its current head; approval of one layer or of an earlier head
   does not cover another.
 
