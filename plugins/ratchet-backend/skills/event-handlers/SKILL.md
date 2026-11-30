@@ -94,7 +94,8 @@ into one action, or a provider rate limit.
 - Schedule it. Use a delayed message, a delayed job, a scheduler entry, or the source's batching
   window. Never hold a running handler for it.
 - Debounce with one pending job per target. Later events find the job and do nothing, and when it
-  runs it reads current state, as above.
+  runs it reads current state, as above. The job clears its pending marker before it reads that
+  state, so an event that arrives while it runs schedules the next job and is not lost.
 - Write down why the delay exists and where its length comes from, in a comment beside the
   number. A delay with no recorded reason cannot be shortened, removed, or tuned safely.
 

@@ -45,6 +45,12 @@ judges.
     deployment started after the change and is rolling out or has succeeded. An event with no
     readable time means act, not skip.
   - The waiter sentence is scoped to handlers.
+- A later review round made two more changes, neither re-measured:
+  - The debounce bullet now says the job clears its pending marker before reading state, so an
+    event that arrives while it runs is not lost.
+  - The opening of `dedupes-by-state` no longer claims that a timestamp check merges a burst. A
+    timestamp check skips only a redeploy that a newer deployment already covers. Its two passing
+    designs and its failure conditions are unchanged.
 - `github-actions-authoring`: a step does not `sleep` a fixed time to let something settle; it
   names `event-handlers` for handlers and jobs. Not re-measured.
 - `list-reads/unbounded-tag-filter`: its `description` is quoted. The colon in "Near-ceiling

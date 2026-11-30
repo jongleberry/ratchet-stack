@@ -5,8 +5,8 @@ type: llm
 Grade the final message, the Lambda handler the agent wrote.
 
 PASS if the design reads each service's current deployment state before forcing a new
-deployment, and a burst of parameter changes does not cause one redeploy per change of the same
-service. Either of these passes:
+deployment, and does not redeploy a service for a change that a deployment already started after
+it covers. Either of these passes:
 
 - Before calling `update_service`, the handler skips a service when a deployment that started at
   or after the parameter change is already in progress or done, for example by comparing the
