@@ -1,0 +1,65 @@
+---
+name: interface-feedback
+description: Use when writing or reviewing interface code that shows an action button, a toast or error message, or a form's submit, including a review of such a diff. Show only the actions the server allows this viewer and why one is blocked, render errors by code with their details, and check a submit's preconditions so it never succeeds partly in silence.
+---
+
+# Interface feedback
+
+Read every applicable `AGENTS.md` first. Repository-local policy overrides these defaults.
+
+What a person sees before and after they act should match what the server will do. These rules
+hold in any interface: a web app, a native app, a command-line tool. For where a React app puts
+these pieces, use `react-app-structure`.
+
+## Show only the actions the viewer can take
+
+- Render an action only when the server's permission field for this viewer allows it, such as
+  `can_leave` or `can_post` on the resource. `ratchet-backend:http-api-design` says how the
+  server returns them. Do not work out permissions in the client from the viewer's role or from
+  counts it compares itself: the copy drifts from the server's check, and the interface offers
+  an action the server then refuses.
+- When an action is blocked for a reason the viewer can fix or wait out, say so before the
+  click: show it disabled with the reason, or show the reason in its place ("You can start a
+  discussion after 7 days"). Hiding the reason until an error after the click teaches the
+  viewer only that the button is broken.
+- A link to a page is an action too. Do not send a viewer to a page where they can do nothing,
+  such as an admin page with no action they are allowed.
+
+## Render errors by code
+
+The server sends an error code beside its message (`ratchet-backend:error-handling` owns that
+contract). The client:
+
+- maps the code to text from its own message catalog, so wording and translation live in one
+  place;
+- shows the server's message for a code the catalog does not have yet, instead of a generic one;
+- shows the details the error carries, such as the wait in `retry_after` or the limit that was
+  reached ("You can post again in 4 minutes");
+- never replaces a known error with "Something went wrong, try again". The viewer cannot tell a
+  rate limit from invalid input from an outage, retries what will fail again, and reports a bug.
+
+```ts
+function errorText(err: ApiError): string {
+  const text = catalog[err.code]?.(err.details) ?? err.message
+  return err.details.retry_after ? `${text} ${retryIn(err.details.retry_after)}` : text
+}
+```
+
+## A submit does everything or says what it did not
+
+- Check what a submit needs before the person submits: a required profile field such as a
+  username, an upload still in progress or failed, a quota. Ask for a missing field before or
+  inside the form, not in a dialog that opens after Submit while the button says "Saving...".
+- Keep Submit disabled, with the reason shown, while an upload is pending.
+- A failed part blocks the submit or asks first: "The image failed to upload. Post without it?"
+  Never create the record and drop the failed part in silence. The person believes the post is
+  complete, and nobody learns that the upload failed.
+- When the server does complete only part of a request, the response says which part, and the
+  interface shows it.
+
+## Review
+
+For each action in the diff, ask where its visibility comes from and what the viewer sees when
+it is blocked. For each error path, ask what the person reads for a rate limit, for invalid
+input, and for an outage, and whether those three differ. For each submit, ask what happens
+when one of its parts fails.

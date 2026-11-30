@@ -126,6 +126,7 @@ Writing code and its checks: TypeScript, Rust, React and native apps, tests, pac
 
 | Skill                                                                                         | Use it when                                                                               |
 | --------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------- |
+| [`interface-feedback`](plugins/ratchet-code/skills/interface-feedback/SKILL.md)               | Showing actions, errors, and submit results to a user.                                    |
 | [`lint-rule-authoring`](plugins/ratchet-code/skills/lint-rule-authoring/SKILL.md)             | Writing the code of a lint rule or AST check: bindings, untraceable names, fixtures.      |
 | [`native-app-architecture`](plugins/ratchet-code/skills/native-app-architecture/SKILL.md)     | Structuring a native app around a portable core with thin views.                          |
 | [`npm-publishing`](plugins/ratchet-code/skills/npm-publishing/SKILL.md)                       | A first npm publish, trusted publishing, and a release workflow that bumps and publishes. |
@@ -145,12 +146,12 @@ Every skill has [eval cases](evals) run with
 
 <!-- evals:headline -->
 
-- **201 cases** across 54 skills.
+- **203 cases** across 55 skills.
 - **With the plugin:** mean score 0.91.
-- **Without it:** mean score 0.36, over the 199 cases measured both ways.
-- **153 cases** are ones the model fails unaided. The other 46 it already gets right: 7 check that a skill stays out of the way, and 39 show at most that the skill loads.
-- **190 of 201 cases** meet their target: critical 3 of 3, high 26 of 26, medium 139 of 148, low 22 of 24. The rows come from different runs, and a row with fewer attempts than planned stopped early: read it as a verdict, not a rate.
-- **Loading** is counted for every case of 53 of 54 skills, and 39 of those load in at least 80% of attempts. For 1 more it is counted for some cases only, which does not show the skill meets the target. Under it on what was counted: `agent-coordination`, `debugging`, `deciding-or-asking`, `github-actions-authoring`, `implementing-changes`, `llm-calls`, `planning`, `postgres-node-performance-tuning`, `pull-requests`, `resuming-work`, `review-ci-logs`, `service-boundaries`, `skill-authoring`, `status-reports`, `typescript-authoring`.
+- **Without it:** mean score 0.36, over the 201 cases measured both ways.
+- **155 cases** are ones the model fails unaided. The other 46 it already gets right: 7 check that a skill stays out of the way, and 39 show at most that the skill loads.
+- **192 of 203 cases** meet their target: critical 3 of 3, high 26 of 26, medium 141 of 150, low 22 of 24. The rows come from different runs, and a row with fewer attempts than planned stopped early: read it as a verdict, not a rate.
+- **Loading** is counted for every case of 54 of 55 skills, and 40 of those load in at least 80% of attempts. For 1 more it is counted for some cases only, which does not show the skill meets the target. Under it on what was counted: `agent-coordination`, `debugging`, `deciding-or-asking`, `github-actions-authoring`, `implementing-changes`, `llm-calls`, `planning`, `postgres-node-performance-tuning`, `pull-requests`, `resuming-work`, `review-ci-logs`, `service-boundaries`, `skill-authoring`, `status-reports`, `typescript-authoring`.
 
 <!-- /evals:headline -->
 

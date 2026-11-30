@@ -30,7 +30,7 @@
     },
     {
       "name": "ratchet-code",
-      "description": "Skills for writing code and its checks: TypeScript, Rust, React and native apps, tests and browser tests, package.json and npm publishing, lint rules, and static analysis.",
+      "description": "Skills for writing code and its checks: TypeScript, Rust, React and native apps, interface feedback, tests and browser tests, package.json and npm publishing, lint rules, and static analysis.",
       "source": "./plugins/ratchet-code",
       "category": "productivity",
       "homepage": "https://github.com/jongleberry/ratchet-stack"

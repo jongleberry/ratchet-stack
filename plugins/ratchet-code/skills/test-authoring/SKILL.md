@@ -58,6 +58,9 @@ deny-list: enumerate everything, subtract a short list of named exceptions, and 
 rest. An allow-list of known items passes silently when someone adds a new one, which is the
 case the guard exists for.
 
+The same holds for seed data: an HTTP test that loads every public entity the seed creates at
+its public URL, listed from the seed's own output, catches the row that exists but returns 404.
+
 ## Assertions that can fail
 
 - Before finishing a test, name a defect in the code under test that would make its assertion

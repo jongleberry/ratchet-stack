@@ -35,6 +35,15 @@ For an operation that is not plain create, read, update, or delete, name the thi
 - With that split, the same service call works from a job, a script, or a test, and the transport
   can change without touching the rules.
 
+## What the viewer may do
+
+A response about a resource carries, for the requesting viewer, a field for each action a client
+may offer: `can_leave`, `can_post`, `can_moderate`. When an action is blocked, it also says why,
+and until when for a wait: `post_blocked_reason: "account_too_new"`, `can_post_after`. Compute
+each field with the same check the action's handler enforces. A client that works permissions
+out from roles or counts drifts from the server and offers actions the server refuses.
+`ratchet-code:interface-feedback` says how a client renders them.
+
 ## Identifiers
 
 Give every resource a public id: short, generated once, never changed, and separate from the
