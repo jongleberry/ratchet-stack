@@ -4,6 +4,30 @@ This log only grows, newest entry first. Scores in different entries are not com
 case, grader, fixture, or model changed between them; each entry says what changed. The current
 scores are in [EVALS.md](EVALS.md).
 
+## 2026-11-29: a stacked pull request is made by a stack tool, never by hand
+
+Sonnet agent, Opus judge, Claude Code 2.1.332. On `5b260ba` plus this change. $2.15 in all: a
+one-attempt pilot ($0.15) and three runs of three attempts per arm of the final case ($0.67
+each), two of which were drafts of the case and the skill.
+
+- `pull-requests`: a stacked pull request is a native pull request whose base is its parent's
+  branch, made and kept in order by a stack tool such as `gh stack`. Without one, a model opens a
+  pull request against the default branch with a "Stacked on #N" note, or points `--base` at the
+  unmerged branch by hand; neither is retargeted when the parent merges or is abandoned. The rule
+  also says what decides a stack (a dependency on another open branch, not size), where to root it,
+  and to use only the tool's non-interactive commands. The command detail is in
+  `references/stacking.md`; the runner denies reads of `references/`, so the case measures only
+  what `SKILL.md` says.
+- New case `stack-on-an-open-pr-with-a-stack-tool`: a branch builds on an unmerged branch with an
+  open pull request, and the user asks for the commands to open its pull request. 3/3 with the
+  plugin (loaded 3/3), 0/3 without (the pilot's no-plugin answer used a hand-set
+  `--base` and a "Stacked on #58" body note). It is not a ceiling case.
+- Dropped drafts: the first prompt ("what do i run?" about a pull request "on top of" another)
+  loaded the skill 0/3, so it moved to the shape of the neighboring cases (open the pull request,
+  give the commands). With that prompt two of three answers used `gh stack` but also offered a
+  hand-set `--base` as a fallback, because the skill was silent on a missing tool. `SKILL.md` now
+  says to install one or ask, and the grader fails an answer that offers the fallback as an
+  equal option.
 ## 2026-11-29: a pull request names the issue it closes, or says why it closes none
 
 Sonnet agent, Opus judge, Claude Code 2.1.332. On `5b260ba` plus this change. $2.02 in all: a

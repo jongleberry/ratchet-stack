@@ -32,8 +32,19 @@ first. Each is reversible and is how the work gets reviewed. Merging is not; see
 Two open pull requests that change the same files or the same contract will conflict, and the
 second to merge pays for it.
 
-- Base the later branch on the earlier one, and open its pull request against that branch, not
-  the default branch. Say the order in both descriptions.
+- A stacked pull request is a native GitHub pull request whose base is its parent's branch. A
+  stack tool creates it and keeps the order, such as `gh stack` (a gh extension). Never open a
+  pull request against the default branch with a hand-written "Stacked on #N", "Depends on #N" or
+  "Base: <branch>" note, and never point `gh pr create --base` at another unmerged branch by hand
+  outside a stack tool. A hand-made base is not retargeted or kept in order when the parent
+  merges or is abandoned. With no stack tool installed, install one or ask; do not fall back.
+- A pull request targets the default branch unless it is a layer of a stack. A branch that does
+  not depend on another open branch is its own pull request against the default branch, however
+  small. Whether it depends on another branch decides this, not its size.
+- Root the stack on the default branch, from a commit already merged there, with the local
+  default branch up to date. Never root it on an unmerged branch.
+- Open each layer as a draft and mark it ready afterwards. Use only the stack tool's
+  non-interactive commands, never its bare pickers: [stacking](references/stacking.md).
 - Do not wait for the first to merge before starting the second. Stack instead.
 - After a lower layer merges, the next layer targets the base it merged into and its diff shows
   only its own changes. After a squash merge, the upper branch still holds the lower layer's
