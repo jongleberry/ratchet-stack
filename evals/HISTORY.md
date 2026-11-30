@@ -6,8 +6,9 @@ scores are in [EVALS.md](EVALS.md).
 
 ## 2026-11-30: `event-handlers`, a new skill: no fixed delay before acting
 
-Run with `EVAL_ABLATION=with-without pnpm run evals event-handlers`, Claude Code 2.1.333,
-Sonnet agent and Opus judge, only `ratchet-backend` installed, three attempts per arm. Cost
+Run with `EVAL_ABLATION=with-without pnpm run evals event-handlers` on the skill as committed in
+`012f6bb`, Claude Code 2.1.333, Sonnet agent and Opus judge, only `ratchet-backend` installed,
+three attempts per arm. Cost
 $1.69: $0.48 agent, $1.21 judges. A one-attempt pilot before it cost $0.19: $0.10 agent, $0.09
 judges.
 
@@ -30,6 +31,20 @@ judges.
   check of each deployment's start time against the change, so it was widened to accept that
   debounce before the measured run. It still fails a handler that redeploys on every event or
   merges the burst only by sleeping.
+- After review, "When the target is not ready" was rewritten, and the plugin arm was rerun on
+  the rewritten skill (the commit after `012f6bb`):
+  3 of 3 passed and 3 of 3 loaded, for $0.95 ($0.30 agent, $0.65 judges). The no-plugin arm
+  does not load the skill, so its 0 of 3 stands. The review found three problems:
+  - Deferring through the event source's retry loses work when the retry window is shorter
+    than the precondition. An event bus that invokes a function asynchronously retries only
+    the delivery, and the function's own async retries span minutes. The skill now prefers the
+    precondition's own completion event, with the pending work recorded durably. It allows
+    the source's retry only after checking its window, and it alerts on dead-lettered events,
+    not raw errors.
+  - The worked example skipped on any newer deployment. It now skips only when the primary
+    deployment started after the change and is rolling out or has succeeded. An event with no
+    readable time means act, not skip.
+  - The waiter sentence is scoped to handlers.
 - `github-actions-authoring`: a step does not `sleep` a fixed time to let something settle; it
   names `event-handlers` for handlers and jobs. Not re-measured.
 - `list-reads/unbounded-tag-filter`: its `description` is quoted. The colon in "Near-ceiling

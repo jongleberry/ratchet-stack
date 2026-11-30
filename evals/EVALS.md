@@ -266,7 +266,8 @@ The rows are not from one run. [HISTORY.md](HISTORY.md) has the run for each.
   each gained a line on 2026-11-28 that sends a dispatcher's capped read walk to
   `bounded-iteration`.
 - **`event-handlers/redeploy-without-fixed-delay`** was added and run on 2026-11-30 with only
-  `ratchet-backend` installed, both arms, three attempts each. The `github-actions-authoring`
+  `ratchet-backend` installed, both arms, three attempts each; its plugin arm was rerun after
+  the review rewrite that day, and the no-plugin count is from the first run. The `github-actions-authoring`
   rows were not re-measured after it gained a line on a fixed `sleep` before a step that day.
 - **The rows of `postgres-schema-design`, `postgres-locking`, `bounded-iteration`, `list-reads`,
   `postgres-node-performance-tuning`, and `static-analysis-checklist`** other than that new case

@@ -23,7 +23,7 @@
     },
     {
       "name": "ratchet-backend",
-      "description": "Skills for backend design: PostgreSQL schema, locking, queries, and partitioning; migrations in steps; list reads and bounded loops; queues; HTTP APIs, webhooks, and service boundaries; errors, logging, rollout, and LLM calls.",
+      "description": "Skills for backend design: PostgreSQL schema, locking, queries, and partitioning; migrations in steps; list reads and bounded loops; queues and event handlers; HTTP APIs, webhooks, and service boundaries; errors, logging, rollout, and LLM calls.",
       "source": "./plugins/ratchet-backend",
       "category": "productivity",
       "homepage": "https://github.com/jongleberry/ratchet-stack"

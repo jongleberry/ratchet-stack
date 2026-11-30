@@ -1,6 +1,6 @@
 ---
 name: event-handlers
-description: Use when writing or reviewing code that acts on an event or a state change - a serverless function, a queue consumer, a scheduled task, or a deploy or config hook - and above all one that sleeps or waits before it acts. React to the change instead of waiting a fixed time, de-duplicate by reading current state, and defer through the event source's retry.
+description: Use when writing or reviewing code that acts on an event or a state change - a serverless function, a queue consumer, a scheduled task, or a deploy or config hook - and above all one that sleeps or waits before it acts. React to the change instead of waiting a fixed time, de-duplicate by reading current state, and defer work the target is not ready for without losing it.
 ---
 
 # Event handlers
@@ -30,9 +30,10 @@ def handler(event, context):
     redeploy(services_for(event))
 ```
 
-Treat a sleep loop that reads remote state, or a provider's waiter, the same way. It holds the
-handler idle until something else finishes. A timeout caps the cost but does not make the wait
-event-driven.
+Inside a handler, treat a sleep loop that reads remote state, or a provider's waiter, the same
+way. It holds the handler idle until something else finishes. A timeout caps the cost but does
+not make the wait event-driven. A workflow step follows `ratchet-github:github-actions-authoring`
+instead.
 
 ## React to the change
 
@@ -45,12 +46,20 @@ event-driven.
 
 ```python
 def handler(event, context):
-    changed_at = parse_time(event["time"])
+    changed_at = parse_time(event.get("time"))  # None when missing or unparseable
     for service in services_for(event):
-        if latest_deployment(service).created_at >= changed_at:
-            continue  # a deployment started after the change already picks it up
+        primary = primary_deployment(service)
+        if (changed_at is not None
+                and primary.created_at >= changed_at
+                and primary.rollout_state in ("IN_PROGRESS", "COMPLETED")):
+            continue  # the serving deployment started after the change and has not failed
         redeploy(service)
 ```
+
+- Skip only on positive evidence that the work is done or under way: the deployment that will
+  serve started after the change and is rolling out or has succeeded. A newer deployment that
+  failed or rolled back, one that is not primary, or an event with no readable time or version
+  is not that evidence, so act.
 
 - Make the action safe to repeat. The source can deliver an event twice or out of order, and the
   state read above is not a lock: two handlers can both read "not done" and both act. Key the
@@ -60,13 +69,22 @@ def handler(event, context):
 
 ## When the target is not ready
 
-- When a precondition is not met, such as a lease another process holds or a dependency that is
-  not up yet, stop and let the event come back. Return a retryable failure or put the message back
-  with a delay, so the event source redelivers with its own backoff. Do not sleep and retry
-  inside the handler.
-- Bound those retries. After the last one, send the event to a dead-letter queue and alert on it,
-  so a precondition that never clears is seen and not retried forever.
-- When the precondition has its own event, such as a lease release, trigger on that instead.
+When a precondition is not met, such as a lease another process holds or a dependency that is
+not up yet, do not sleep and retry inside the handler. Defer the work without losing it:
+
+- Prefer the precondition's own completion event. Record the pending work durably where the
+  precondition lives, for example with an atomic set-add on the lease record, and return success.
+  Every path that releases the lease acts on the pending set and clears only what it handled.
+  Later events, and a scheduled sweep, drain entries left when no lease is held.
+- Defer through the event source's redelivery only after checking its real window: how many
+  retries, how far apart, and whether it sees a handler error at all. An event bus that invokes a
+  function asynchronously retries only the delivery, and the function runtime's own async retries
+  are few and span minutes. If the window cannot outlast the precondition, the event is dropped
+  and the work is lost; record it as above instead.
+- Bound the retries. After the last one, send the event to a dead-letter queue and alert on it.
+  An event there is lost work, not noise.
+- Alert on the dead-letter or dropped-event count, not on raw handler errors. A deferral raised
+  as an error trips an error-rate alarm on every expected deferral.
 
 ## When a delay is needed
 
