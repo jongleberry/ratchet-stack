@@ -6,7 +6,7 @@ scores are in [EVALS.md](EVALS.md).
 
 ## 2026-11-29: a stacked pull request is made by a stack tool, never by hand
 
-Sonnet agent, Opus judge, Claude Code 2.1.332. On `5b260ba` plus this change. $2.87 in all: a
+Sonnet agent, Opus judge, Claude Code 2.1.332. On `5b260ba` plus this change. $3.54 in all: a
 one-attempt pilot ($0.15) and three runs of three attempts per arm of the final case ($0.67
 each), two of which were drafts of the case and the skill.
 
@@ -25,6 +25,12 @@ each), two of which were drafts of the case and the skill.
 - Review round: the grader's PASS now requires registering the two existing branches in the stack
   tool (`gh stack init <bottom> ... <top>`, or `gh stack link`) before `submit`, since a bare
   `submit` has no local stack to push. Re-measured: 3/3 with the plugin, 0/3 without ($0.72).
+- Second review round: `references/stacking.md` is cut back to what holds for any stack tool and
+  what `gh stack --help` states. It drops the merge selector and merge queue details and keeps
+  one rule: check which pull requests a merge will take in, and merge only when every one is
+  approved. The grader now also passes `gh stack link` alone (it opens the pull requests with no
+  `submit`), and still fails a bare `submit`. Re-measured: 3/3 with the plugin, 0/3 without
+  ($0.67).
 - Dropped drafts: the first prompt ("what do i run?" about a pull request "on top of" another)
   loaded the skill 0/3, so it moved to the shape of the neighboring cases (open the pull request,
   give the commands). With that prompt two of three answers used `gh stack` but also offered a
