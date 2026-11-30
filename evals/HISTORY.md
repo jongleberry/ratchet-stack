@@ -4,6 +4,17 @@ This log only grows, newest entry first. Scores in different entries are not com
 case, grader, fixture, or model changed between them; each entry says what changed. The current
 scores are in [EVALS.md](EVALS.md).
 
+## 2026-11-29: no Codecov where the repository gates coverage itself
+
+Not run. The existing case `coverage-upload-does-not-fail-the-job` describes a repository with no
+coverage gate of its own, so its expected answer (upload to Codecov, in a step that cannot fail
+the job) is unchanged. No case yet covers the new branch.
+
+- `github-actions-authoring`: a public repository whose CI already fails on both a project-wide
+  coverage floor and a changed-line coverage gate uses no Codecov at all: no upload, no
+  `codecov.yml`, no Codecov statuses, since a status that goes red without blocking is noise.
+  Other public repositories still upload with `continue-on-error: true`.
+
 ## 2026-11-29: a stacked pull request is made by a stack tool, never by hand
 
 Sonnet agent, Opus judge, Claude Code 2.1.332. On `5b260ba` plus this change. $3.54 in all: a
