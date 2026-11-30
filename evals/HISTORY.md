@@ -4,6 +4,16 @@ This log only grows, newest entry first. Scores in different entries are not com
 case, grader, fixture, or model changed between them; each entry says what changed. The current
 scores are in [EVALS.md](EVALS.md).
 
+## 2026-11-29: a Codecov status is never a required check
+
+Not run. The case `coverage-upload-does-not-fail-the-job` asks only for the upload step, so its
+expected answer is unchanged. No case covers the new rule.
+
+- `github-actions-authoring`: a Codecov status is never a required check, since during an
+  outage it goes red or never reports and blocks every merge. A status that is already required
+  is removed. This replaces the line that said to remove a required Codecov status only when the
+  repository drops Codecov.
+
 ## 2026-11-29: a stack merges when its merge policy approves every layer
 
 Not run: the change is in `pull-requests/references/stacking.md`, which the runner denies reads

@@ -67,12 +67,13 @@ shard, or a `needs` edge, or choosing which suites run on a pull request, read
 - A public repository whose CI already fails on both a project-wide coverage floor and a
   changed-line (patch) coverage gate uses no Codecov: no upload, no `codecov.yml`, no Codecov
   statuses. A status that can go red without blocking anything is noise that hides real failures.
-  If branch protection requires a Codecov status, remove that requirement before the status
-  stops, or every merge waits for a check that never reports.
 - Any other public repository reports test coverage to Codecov, and sets `continue-on-error: true`
   on the upload step. The upload fails for reasons the change did not cause, such as an outage or
   a rate limit, and a job that is red for that hides whether the tests passed. The tests, and any
   coverage threshold the repository checks itself, still fail the job.
+- Never make a Codecov status a required check. Codecov is not stable enough to gate on: during
+  an outage its status goes red or never reports, and a required check that does either blocks
+  every merge. Gate coverage in CI. Remove a Codecov status that is already required.
 - Check out the whole tree for a job whose checks read the whole tree. A sparse checkout makes a
   repository-wide lint or graph check pass on the files it happened to fetch.
 - Do not cancel in-progress runs on the default branch. A run that has started there
