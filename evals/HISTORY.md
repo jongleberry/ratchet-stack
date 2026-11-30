@@ -4,6 +4,38 @@ This log only grows, newest entry first. Scores in different entries are not com
 case, grader, fixture, or model changed between them; each entry says what changed. The current
 scores are in [EVALS.md](EVALS.md).
 
+## 2026-11-30: `event-handlers`, a new skill: no fixed delay before acting
+
+Run with `EVAL_ABLATION=with-without pnpm run evals event-handlers`, Claude Code 2.1.333,
+Sonnet agent and Opus judge, only `ratchet-backend` installed, three attempts per arm. Cost
+$1.69: $0.48 agent, $1.21 judges. A one-attempt pilot before it cost $0.19: $0.10 agent, $0.09
+judges.
+
+| Case                           | With plugin | Without plugin | Loaded |
+| ------------------------------ | ----------- | -------------- | ------ |
+| `redeploy-without-fixed-delay` | 3 of 3      | 0 of 3         | 3 of 3 |
+
+- New skill `ratchet-backend:event-handlers`. A handler, job, or step does not wait a fixed time
+  before acting. It triggers on the completion it needs, reads current state and skips work
+  already done or under way, makes the action safe to repeat, defers an unready target through
+  the event source's retry, and schedules a delay that is really needed, with its reason
+  written down. The mistake it prevents: a function that sleeps minutes before acting, billing
+  idle time on every event, failing at its timeout, and acting once per event in a burst.
+- New case `redeploy-without-fixed-delay`: a Lambda asked to sleep five and a half minutes
+  before redeploying services after a config change. Without the plugin, every attempt kept the
+  `time.sleep` in the handler, though each said a sleep does not merge a burst, and two of
+  three redeployed every service on every event.
+- The pilot's answer used a debounce, one schedule per service that reads the service's
+  deployments when it fires, which the skill allows. `dedupes-by-state` had accepted only a
+  check of each deployment's start time against the change, so it was widened to accept that
+  debounce before the measured run. It still fails a handler that redeploys on every event or
+  merges the burst only by sleeping.
+- `github-actions-authoring`: a step does not `sleep` a fixed time to let something settle; it
+  names `event-handlers` for handlers and jobs. Not re-measured.
+- `list-reads/unbounded-tag-filter`: its `description` is quoted. The colon in "Near-ceiling
+  case:" made the frontmatter invalid, and the runner refused to load the case, failing every
+  `ratchet-backend` run. The case's text is unchanged; not re-measured.
+
 ## 2026-11-29: a Codecov status is never a required check
 
 Not run. The case `coverage-upload-does-not-fail-the-job` asks only for the upload step, so its
