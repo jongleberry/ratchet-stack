@@ -32,6 +32,9 @@ of each arm cost $0.23, and a dropped case (below) cost $0.88 over its pilot and
   `AGENTS.md` requires.
 - After the run, the formatter changed the quotes and line breaks in the prompt's code blocks.
   No words changed.
+- After review, `outcome.md` was reworded without re-judging: a pass also needs both lookups
+  asserted, the query change shown when the test passes the time in, and a relative expiry
+  with a margin far wider than clock skew.
 
 ## 2026-11-30: `evals` reports a pass rate weighted by priority (not run)
 
