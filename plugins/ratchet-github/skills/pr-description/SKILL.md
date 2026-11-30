@@ -9,12 +9,17 @@ Read every applicable `AGENTS.md` first. Repository-local policy overrides these
 repository's pull request template when it has one, and fit these points into it.
 
 A description is read by a reviewer deciding what to check, and later by someone asking why the
-code is this way. Write for both. Build it from the final diff, not from the plan.
+code is this way. Build it from the final diff, not from the plan.
 
 ## What to write
 
-1. **Problem.** What was wrong or missing, and who it affected. One or two sentences. Link the
-   issue when there is one.
+1. **Problem.** What was wrong or missing, and who it affected. One or two sentences. Under it,
+   **related issues**: name each issue this closes, and each it only partly does (`Refs #N`, what
+   remains, no closing keyword; N is an open issue, not a pull request). When it closes and
+   refs none, say why in one plain line: the person asked for it directly in this session (an
+   interactive session only; never invent an issue), or a scheduled or automated run produced it
+   (name the run). A later sweep can then tell why it exists. See
+   [related issues](references/related-issues.md).
 2. **Change.** What the pull request does, at the level of behavior. Name a design decision and
    the alternative it rejected when a reviewer would otherwise ask.
 3. **Impact.** What is different after merge, for users, operators, and callers. State the blast
@@ -33,22 +38,20 @@ from the point of view of a customer or user: what they had, what they did, and 
 back, before and after the change.
 
 - Take the example from a real scenario: the business case or the report that led to the
-  change, with realistic names and data. Do not use a contrived, narrow example such as a
-  minimal fixture with `foo` and `bar`. That shows a code path ran, not that the feature does
-  what its user needs. Replace anything private.
-- The reader should be able to tell from the description alone how the feature works. That is
-  how a feature built wrongly is caught before merge: the reviewer sees what the user gets and
-  it is not what they expected.
+  change, with realistic names and data. Not a contrived fixture with `foo` and `bar`: that shows
+  a code path ran, not that the feature does what its user needs. Replace anything private.
+- The reader should be able to tell from the description alone how the feature works, so a
+  feature built wrongly is caught before merge.
 - Show the inputs and outputs themselves, in code blocks, or in screenshots for an interface.
-  Attach a screenshot to the pull request, in its description or a comment. Do not commit an
-  image to the branch only to show it there: it stays in the repository's history for good.
+  Attach a screenshot to the pull request; do not commit an image to the branch only to show it
+  there, since it stays in history for good.
   A table, a checklist, or a sentence such as "now reports 2 instead of 4" summarizes a run
   and does not replace it. A table may sit beside the run when there are several cases.
 - Copy the output; do not retype or tidy it. Cut a long output only with a visible marker, and
-  keep the lines that differ.
-- When the behavior was not run, say so. Do not write output that was not produced.
+  keep the lines that differ. When the behavior was not run, say so; write no output that was
+  not produced.
 - A change with no behavior to run, such as documentation or a dependency bump, has none to
-  show. For a performance change, the measured numbers and their method are the evidence.
+  show. For a performance change, the measured numbers and method are the evidence.
 
 ## Before and after tables
 
@@ -137,13 +140,10 @@ Worktree: `orders-cursor-api`
 ## Scope
 
 When work is split across pull requests, say in each description what the other parts are and in
-what order they land. Whether to split or stack is in the `pull-requests` skill.
-
-How to post the body and check it afterward is in [pull requests](../pull-requests/SKILL.md),
-"Post a body".
+what order they land; whether to split or stack is in the `pull-requests` skill. How to post the
+body and check it afterward is in [pull requests](../pull-requests/SKILL.md), "Post a body".
 
 ## Title
 
-Say what changes, in the imperative, in under about 70 characters. "Fix the retry on a
-timed-out upload" is a title. Do not put the ticket number alone, and do not use a verb that
-says nothing about the change, such as "Update" or "Changes to".
+Say what changes, in the imperative, in under about 70 characters: "Fix the retry on a
+timed-out upload". Not the ticket number alone, and not a vague verb such as "Update".

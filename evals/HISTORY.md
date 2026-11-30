@@ -4,6 +4,40 @@ This log only grows, newest entry first. Scores in different entries are not com
 case, grader, fixture, or model changed between them; each entry says what changed. The current
 scores are in [EVALS.md](EVALS.md).
 
+## 2026-11-29: a pull request names the issue it closes, or says why it closes none
+
+Sonnet agent, Opus judge, Claude Code 2.1.332. On `5b260ba` plus this change. $2.02 in all: a
+pilot (two drafts, $0.36) and two runs of three per arm ($1.00 and $0.66).
+
+- `pr-description` gains a related-issues rule in item 1 of "What to write", with detail in
+  `references/related-issues.md`: name the issue the pull request closes; when it closes none,
+  say why in one plain line (a direct request in an interactive session, never an invented issue;
+  a scheduled or automated run, named; or part of an issue that stays open, as `Refs #N` with what
+  remains and no closing keyword, where N is an open issue). A later sweep or reviewer can then
+  tell why a pull request exists and that work is left. To fit the 150-line limit, four nearby
+  passages were reworded, and no rule was dropped.
+- `github-issue` gains one sentence in "File an issue" step 4: an issue with no source issue or
+  request says why it exists (a direct request, quoted; a scheduled run; a follow-up found in a
+  named pull request or issue, linked). It names `pr-description` for the pull request side.
+- The marker comments, sentence format, tool parameters, and validator messages that a consuming
+  repository's tooling may check are left out; the format is the repository's to set.
+- New case `pr-description/partial-batch-refs-open-issue`: a branch does two of the three tasks
+  in issue #42, and the repository's template has a `Closes #` line. The case reaches 3 of 3 with
+  the plugin and 3 of 3 without it, so it is a ceiling case. The first draft, which said the
+  issue "stays open", passed unaided too, and was made harder once by dropping that phrase and
+  adding the template line; it still passed unaided. A harder case is in `ROADMAP.md`. The case
+  measures only what `SKILL.md` says, since the runner cannot read `references/`.
+- The first three-attempt run scored 2 of 3 with the plugin. The failing answer wrote `Refs #42`
+  and what remains, and named `Closes #42` only in a remark to the requester saying it had not
+  used it; the grader read that as a closing keyword. The grader now limits the closing-keyword
+  check to the description itself, which is what the skill requires. The rerun scored 3 of 3.
+- Review round: the `SKILL.md` rule now asks for a relation to each issue (closed, or `Refs` with
+  what remains), also when the pull request closes another issue; the reference says a closing
+  keyword is honored only on a pull request into the default branch. The case and grader did not
+  change, and the reworded `SKILL.md` line was not re-measured.
+- The no-source rules (direct request, scheduled run) and the `github-issue` sentence have no
+  case.
+
 ## 2026-11-29: partition retirement holds off new references; `LATERAL` wording narrowed
 
 No run; no case, grader, or fixture changed, and no row was re-measured.

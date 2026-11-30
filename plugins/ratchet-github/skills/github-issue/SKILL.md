@@ -78,6 +78,9 @@ then fetch every touched item again and verify it.
    out of scope, the files or areas involved, how to verify it, and links to outside context.
    Mark the decisions in it **User:** or **Agent:**, per `status-reports`' "Record who
    decided"; do the same in a comment that records a decision.
+   Say why it exists when no issue or request led to it: a direct request (quote what the person
+   asked), a scheduled run (name it), or a follow-up found while working on a named pull request
+   or issue (link it). A pull request's own reason for having no issue is in `pr-description`.
 5. Fetch the live labels and milestones. Apply the ones that match. Omit an optional label rather
    than inventing one.
 6. Read the created issue back and check its labels, milestone, and project. Report the URL and
