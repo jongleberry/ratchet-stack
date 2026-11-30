@@ -215,6 +215,11 @@ Each still gets a loading case and an answer case.
       load; rerun it, with the plugin only, to split the two. A case with no `skill-fired`
       grader, such as the guard `planning/mechanical-change-skips-plan`, has no loading layer
       and keeps its "n/a".
+- [ ] **`github-actions-authoring` loading on workflow-YAML requests.** It loaded in 5 of 6
+      attempts of `step-timeout-covers-the-waiter` and 4 of 6 of
+      `lease-released-when-a-step-fails` on 2026-11-30. Every miss called no skill, and every
+      attempt that loaded passed. Read the traces of the misses, then run a description A/B on
+      these two cases.
 - [ ] **Review the case priorities.** An agent proposed them on 2026-11-25 (3 critical, 26 high,
       22 low, the rest medium) by the cost of the mistake each case catches. The reason for each is
       only in the description of the pull request that added the tags, not in this repository.

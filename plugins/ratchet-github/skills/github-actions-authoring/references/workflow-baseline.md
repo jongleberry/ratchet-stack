@@ -58,6 +58,17 @@ Check these before editing any workflow or composite action. A stricter reposito
   first and `always()` or `cancelled()` cleanup steps still run.
 - Give each long-running, network-bound, or waiting step its own `timeout-minutes`. Bound each
   network call, such as `curl --connect-timeout 5 --max-time 30`.
+- Derive a step or job timeout from the budget of the longest operation it legitimately runs,
+  such as a rebuild, a task, or a wait that the repository's policy allows (see "Reject polling
+  designs" in `SKILL.md`; this rule does not permit a new one), plus its cleanup. Never set it
+  shorter, and add a test that checks it, such as one that fails when the step's
+  `timeout-minutes` is below the script's own deadline. An outer cap that is shorter kills a
+  legitimate operation before the code that handles its own timeout runs, so recovery never
+  starts.
+- Give every CLI or API call its own timeout, inside the step's budget, and make its error name
+  the call. A stuck call then fails as "`aws ecs run-task` timed out after 600s", not as a silent
+  job cap; a per-call timeout longer than the step's leaves the step cap to kill it silently.
+- If the summed budget passes the 30-minute bound, split the job as above. Do not raise the bound.
 
 ## Runners
 

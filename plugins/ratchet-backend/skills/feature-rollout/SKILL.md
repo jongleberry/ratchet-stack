@@ -49,6 +49,9 @@ Code that nothing reaches cannot run in production, so its schema and its interf
 about a caller that does not exist yet, and a review cannot check them against real use. Ship
 one thin path from entry point to table instead of the schema first and the callers later.
 
+New compute, such as a Lambda, also ships with an alarm that a test checks; see
+[infrastructure-as-code](../infrastructure-as-code/SKILL.md).
+
 A rollout or backfill never depends on jobs retained in a queue; a queue is ephemeral and the
 rows hold the state (see [glide-mq](../glide-mq/SKILL.md)).
 

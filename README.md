@@ -109,6 +109,7 @@ Backend design: PostgreSQL, migrations, lists and loops, queues, HTTP APIs, webh
 | [`feature-rollout`](plugins/ratchet-backend/skills/feature-rollout/SKILL.md)                                   | Adding a feature flag, or a table or service that needs an entry point.                                      |
 | [`glide-mq`](plugins/ratchet-backend/skills/glide-mq/SKILL.md)                                                 | Designing glide-mq queues, lanes, concurrency, rate limits, and leases.                                      |
 | [`http-api-design`](plugins/ratchet-backend/skills/http-api-design/SKILL.md)                                   | Shaping an HTTP API: resources, thin handlers, identifiers, secrets.                                         |
+| [`infrastructure-as-code`](plugins/ratchet-backend/skills/infrastructure-as-code/SKILL.md)                     | Writing OpenTofu, IAM policies, and deploy or recovery code that reads infrastructure.                       |
 | [`list-reads`](plugins/ratchet-backend/skills/list-reads/SKILL.md)                                             | Writing a list endpoint, feed, or paginated query.                                                           |
 | [`llm-calls`](plugins/ratchet-backend/skills/llm-calls/SKILL.md)                                               | Calling a language model: one call per decision, untrusted content in prompts, tools.                        |
 | [`postgres-locking`](plugins/ratchet-backend/skills/postgres-locking/SKILL.md)                                 | When PostgreSQL code may take a lock, and what to use instead.                                               |
@@ -144,12 +145,12 @@ Every skill has [eval cases](evals) run with
 
 <!-- evals:headline -->
 
-- **196 cases** across 53 skills.
+- **200 cases** across 54 skills.
 - **With the plugin:** mean score 0.91.
-- **Without it:** mean score 0.37, over the 194 cases measured both ways.
-- **148 cases** are ones the model fails unaided. The other 46 it already gets right: 7 check that a skill stays out of the way, and 39 show at most that the skill loads.
-- **186 of 196 cases** meet their target: critical 3 of 3, high 26 of 26, medium 135 of 143, low 22 of 24. The rows come from different runs, and a row with fewer attempts than planned stopped early: read it as a verdict, not a rate.
-- **Loading** is counted for every case of 52 of 53 skills, and 39 of those load in at least 80% of attempts. For 1 more it is counted for some cases only, which does not show the skill meets the target. Under it on what was counted: `agent-coordination`, `debugging`, `deciding-or-asking`, `implementing-changes`, `llm-calls`, `planning`, `postgres-node-performance-tuning`, `pull-requests`, `resuming-work`, `review-ci-logs`, `service-boundaries`, `skill-authoring`, `status-reports`, `typescript-authoring`.
+- **Without it:** mean score 0.36, over the 198 cases measured both ways.
+- **152 cases** are ones the model fails unaided. The other 46 it already gets right: 7 check that a skill stays out of the way, and 39 show at most that the skill loads.
+- **189 of 200 cases** meet their target: critical 3 of 3, high 26 of 26, medium 138 of 147, low 22 of 24. The rows come from different runs, and a row with fewer attempts than planned stopped early: read it as a verdict, not a rate.
+- **Loading** is counted for every case of 53 of 54 skills, and 39 of those load in at least 80% of attempts. For 1 more it is counted for some cases only, which does not show the skill meets the target. Under it on what was counted: `agent-coordination`, `debugging`, `deciding-or-asking`, `github-actions-authoring`, `implementing-changes`, `llm-calls`, `planning`, `postgres-node-performance-tuning`, `pull-requests`, `resuming-work`, `review-ci-logs`, `service-boundaries`, `skill-authoring`, `status-reports`, `typescript-authoring`.
 
 <!-- /evals:headline -->
 

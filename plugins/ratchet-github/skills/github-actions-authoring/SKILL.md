@@ -46,6 +46,12 @@ shard, or a `needs` edge, or choosing which suites run on a pull request, read
 - Keep the deploys of separate services independent. Do not make one deploy wait for, poll, or
   read the result of another's. Make each change safe against the other service's old and new
   version, so any deploy order works and one stuck deploy blocks nothing else.
+- A component's deploy (web, backend, edge, a Lambda, each infrastructure root) also shares no
+  lease or concurrency group with another's. Scope every lock to its component, and give a
+  deliberately global operation its own path that blocks no component deploy. Otherwise unrelated
+  components serialize behind one workflow, and one stuck run blocks them all. Nor does a deploy
+  silently need a prior apply of another infrastructure root: when it does depend on one, a check
+  fails first and names the exact apply to run.
 - A scheduled reconciliation workflow may repair a missed event. It inspects one snapshot and exits.
 - Do not gate on another workflow by reading its status through `gh` or the API, even once. On a
   tag or branch push that workflow may still be running, so a single lookup races it. Call it with
@@ -71,6 +77,11 @@ shard, or a `needs` edge, or choosing which suites run on a pull request, read
   on the upload step. The upload fails for reasons the change did not cause, such as an outage or
   a rate limit, and a job that is red for that hides whether the tests passed. The tests, and any
   coverage threshold the repository checks itself, still fail the job.
+- A reporter whose output is the job's only result, such as a plan comment, has no
+  `continue-on-error`. It fails loudly when it cannot publish, and it is skipped on a cancelled
+  run. The Codecov upload differs because the job's result is the tests; here the report is the
+  result, and a swallowed failure means reviewers never saw a plan, while a cancelled run that
+  still posts reports a false "Plan failed".
 - Never make a Codecov status a required check. Codecov is not stable enough to gate on: during
   an outage its status goes red or never reports, and a required check that does either blocks
   every merge. Gate coverage in CI. Remove a Codecov status that is already required.

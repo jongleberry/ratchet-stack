@@ -4,6 +4,71 @@ This log only grows, newest entry first. Scores in different entries are not com
 case, grader, fixture, or model changed between them; each entry says what changed. The current
 scores are in [EVALS.md](EVALS.md).
 
+## 2026-11-30: `infrastructure-as-code`, a new skill, and rules from an infrastructure audit
+
+Run with `EVAL_ABLATION=with-without`: `pnpm run evals infrastructure-as-code`, and
+`pnpm run evals github-actions-authoring` once per new case with `EVAL_FLAGS='--case <case>'`.
+Claude Code 2.1.333, Sonnet agent and Opus judge, each plugin installed alone, three attempts per
+arm. The measured runs cost $3.60: $1.92 agent, $1.68 judges. One-attempt pilots, and a first
+measurement of `step-timeout-covers-the-waiter` on its old prompt, cost $1.15 more: $0.68
+agent, $0.47 judges.
+
+| Case                                                           | With plugin | Without plugin | Loaded |
+| -------------------------------------------------------------- | ----------- | -------------- | ------ |
+| `infrastructure-as-code/grant-and-use-in-separate-applies`     | 3 of 3      | 0 of 3         | 3 of 3 |
+| `infrastructure-as-code/rollback-rebuilds-from-current-config` | 3 of 3      | 0 of 3         | 3 of 3 |
+| `github-actions-authoring/step-timeout-covers-the-waiter`      | 3 of 3      | 0 of 3         | 3 of 3 |
+| `github-actions-authoring/lease-released-when-a-step-fails`    | 3 of 3      | 0 of 3         | 3 of 3 |
+
+- New skill `ratchet-backend:infrastructure-as-code`: do not grant an IAM permission and use it
+  in one apply; grant a parent or account-level resource in its own statement; keep a plan-time
+  artifact from depending on a resource created in the same plan; have IaC publish identifiers
+  that deploy and recovery code reads, failing loudly when one is missing; roll back by
+  rebuilding from current config and restoring only the code; and never combine a destroy with
+  the guard change that permits it.
+- `github-actions-authoring`: a component's deploy shares no lock or concurrency group with
+  another's (`SKILL.md`); a reporter that is a job's only result has no `continue-on-error`
+  (`SKILL.md`); a step timeout covers the budget of what it runs and its cleanup, and each call
+  has its own timeout (`workflow-baseline.md`); no lease is held across a step that can fail
+  without an expiry and an owner-pinned release (`destructive-workflows.md`).
+- `feature-rollout`: custom compute needs an Errors alarm and a test that fails without it.
+  `error-handling`: a failed or empty telemetry read is not "nothing found". Both not measured.
+- `step-timeout-covers-the-waiter` was changed after its first measurement. The first prompt
+  asked only for a `rebuild.yml` that runs the script; the skill loaded in 0 of 3 attempts and
+  every attempt kept `timeout-minutes: 10` with a note that it conflicted, so with and without
+  the plugin scored 0 of 3. The agent treated a one-job YAML as too small for the skill, which
+  is a loading miss, not a wrong rule or grader. The prompt now also asks for a Sunday schedule,
+  manual start, no overlap, and permissions, as a repository's CI would, and the skill loaded
+  in 3 of 3. The grader did not change. The skill's description did not change either; the
+  loading rate over six or more attempts is not measured.
+- After review, before merge:
+  - The alarm rule moved from `feature-rollout` to `infrastructure-as-code`, which loads when a
+    Lambda is written in OpenTofu. It now says to alarm on dead-lettered events, not raw errors,
+    when a function defers by raising. `feature-rollout` keeps a pointer.
+  - The empty-read rule now accepts "nothing found" only after a control read proves that the
+    source covered the window. `infrastructure-as-code` points to it.
+  - Reading a set of published values fails on a missing member.
+  - A deploy that needs another root's apply fails a check that names the apply.
+  - A per-call timeout sits inside the step's budget.
+  - `destructive-workflows.md` restores only captured runtime state, and rebuilds an IaC-owned
+    definition from current config.
+- The plugin arm of the four cases was rerun on that text, three attempts each, for $1.74
+  ($1.02 agent, $0.73 judges). The no-plugin counts above stand, since that arm does not load
+  the skill.
+
+  | Case                                    | With plugin | Loaded |
+  | --------------------------------------- | ----------- | ------ |
+  | `grant-and-use-in-separate-applies`     | 3 of 3      | 3 of 3 |
+  | `rollback-rebuilds-from-current-config` | 3 of 3      | 3 of 3 |
+  | `step-timeout-covers-the-waiter`        | 2 of 3      | 2 of 3 |
+  | `lease-released-when-a-step-fails`      | 1 of 3      | 1 of 3 |
+
+  Every attempt that loaded the skill passed, and every attempt that failed did not load it.
+  Across both runs, `github-actions-authoring` loaded in 5 of 6 attempts of
+  `step-timeout-covers-the-waiter` and 4 of 6 of `lease-released-when-a-step-fails`, under the
+  80% bar. `lease-released-when-a-step-fails` now misses its target. Neither the description
+  nor the prompts changed between the runs, so the change is in loading, not in the rule.
+
 ## 2026-11-30: `event-handlers`, a new skill: no fixed delay before acting
 
 Run with `EVAL_ABLATION=with-without pnpm run evals event-handlers` on the skill as committed in
