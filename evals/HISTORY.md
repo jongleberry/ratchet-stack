@@ -31,6 +31,7 @@ each), two of which were drafts of the case and the skill.
   hand-set `--base` as a fallback, because the skill was silent on a missing tool. `SKILL.md` now
   says to install one or ask, and the grader fails an answer that offers the fallback as an
   equal option.
+
 ## 2026-11-29: a pull request names the issue it closes, or says why it closes none
 
 Sonnet agent, Opus judge, Claude Code 2.1.332. On `5b260ba` plus this change. $2.02 in all: a
