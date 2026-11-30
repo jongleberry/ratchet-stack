@@ -4,6 +4,35 @@ This log only grows, newest entry first. Scores in different entries are not com
 case, grader, fixture, or model changed between them; each entry says what changed. The current
 scores are in [EVALS.md](EVALS.md).
 
+## 2026-11-30: `interface-feedback`, a new skill, and rules from an interface QA pass
+
+A QA pass on a web app proposed seven rules. Three that hold in any interface became the new
+`ratchet-code` skill `interface-feedback`: show an action only when the server's per-viewer
+permission field allows it, and say why before the click when it is blocked; render an error by
+its code, falling back to the server's message, with details such as `retry_after`; check a
+submit's preconditions and never drop a failed part in silence. `http-api-design` gains the
+server's half, the per-viewer `can_*` fields. `react-app-structure` gains a page layout section:
+the root layout owns the landmarks and one page component owns the container.
+`playwright-authoring` gains a route sweep, and `test-authoring` a seed smoke test. The seventh,
+routing reports about a moderator's own content away from that moderator, was left out as one
+product's policy.
+
+Run with `EVAL_ABLATION=with-without`: `pnpm run evals interface-feedback`. Claude Code 2.1.333,
+Sonnet agent and Opus judge, `ratchet-code` installed alone, three attempts per arm. The measured
+run cost $2.74; a one-attempt pilot of the plugin arm cost $0.35 more.
+
+| Case                                           | With plugin | Without plugin | Loaded |
+| ---------------------------------------------- | ----------- | -------------- | ------ |
+| `interface-feedback/leave-button-from-server`  | 3 of 3      | 0 of 3         | 3 of 3 |
+| `interface-feedback/submit-with-failed-upload` | 3 of 3      | 1 of 3         | 3 of 3 |
+| `interface-feedback/toast-by-error-code`       | 3 of 3      | 3 of 3         | 3 of 3 |
+
+- `toast-by-error-code` passed without the plugin every time, so it was dropped as a ceiling
+  case. The rule it tested, rendering an error by its code, stays: these skills also serve
+  weaker models.
+- No existing case or grader changed. The new sections in the four existing skills were not
+  measured.
+
 ## 2026-11-30: `evals` keeps case metadata in `cases.csv` (not run)
 
 No run. The `evals` skill now names `cases.csv` as a fourth file beside the cases: one row per

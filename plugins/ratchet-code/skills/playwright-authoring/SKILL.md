@@ -20,6 +20,20 @@ a browser.
 - Do not repeat in the browser what a unit or component test already covers. Cover the flow that
   joins the parts, once.
 
+## Route sweep
+
+Keep one spec that visits every route, once for each persona (signed out, a member, an admin),
+and on each page asserts what every page owes:
+
+- no `console.error` from the app;
+- exactly one `main` landmark;
+- a title specific to the page, not the site default;
+- no horizontal overflow at a phone width, such as 390 pixels.
+
+Signed out, it also asserts that the page made no request to an endpoint scoped to a viewer,
+which would only answer 401. List the routes from the router, not by hand, so a new route is
+swept without anyone adding it.
+
 ## Locators
 
 Select elements the way a user or an assistive tool finds them, in this order:

@@ -81,6 +81,17 @@ resource.
 - A navigation destination is a link, including inside a dropdown menu; only an action is a
   button. A link opens in a new tab, shows its target, and is followed by crawlers.
 
+## Page layout
+
+The root layout owns the landmarks (`header`, one `main`, `footer`). One shared page component
+owns the page container: the heading, the breadcrumb, and the width. A page renders only its
+content inside it. Do not give a page its own centered shell, such as
+`<main className="mx-auto max-w-3xl">`: each copy drifts, pages stop lining up, and a second
+`main` breaks landmark navigation for screen readers.
+
+Which actions a page shows, how it renders an error, and what a submit checks first belong to
+`interface-feedback`.
+
 ## Auth redirects
 
 Decide where signed-out users go in one place: the layout or the middleware that wraps the
