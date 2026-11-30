@@ -1,10 +1,10 @@
-# Measuring a run: cost, intervals, targets, stopping early, tracking
+# Measuring a run: cost, intervals, targets, top-line rates, stopping early, tracking
 
-Read this when choosing how many attempts a case gets, reporting a score or a run's cost, setting
-targets, or writing the script that summarizes a run.
+Read this when choosing how many attempts a case gets, reporting a score, a top-line pass rate, or
+a run's cost, setting targets, or writing the script that summarizes a run.
 
-`scripts/eval_stats.py`, beside this skill, computes the intervals, the passes a target needs, and
-each case's verdict from a CSV of passes and attempts, with the Python standard library only.
+`scripts/eval_stats.py`, beside this skill, computes the intervals, the passes a target needs,
+the plain and weighted suite rates, and each case's verdict from a CSV of passes and attempts, with the Python standard library only.
 Run it, or import it from the script that summarizes a run, before writing the arithmetic again.
 
 ## Cost
@@ -96,6 +96,36 @@ Impact levels and default target pass rates for the arm under test:
   gets no interval: an interval describes variation between attempts, and it has none. Say so
   where its result is shown.
 
+## Top-line pass rate, plain and weighted
+
+Lead a run's results with two numbers for the arm under test, each with its bootstrap interval:
+
+- **Pass rate**: the mean of the per-case rates, every case counting once.
+- **Weighted pass rate**: the same mean with each case weighted by its priority, such as critical
+  4, high 3, medium 2, low 1. That is `sum(weight x case rate) / sum(weight)`.
+
+Example: a critical case at 1 of 3, a high, a medium, and a low case at 3 of 3, and a second medium
+case at 2 of 3. The pass rate is (0.33 + 1 + 1 + 1 + 0.67) / 5 = 80%. The weighted pass rate is
+(4 x 0.33 + 3 + 2 + 1 + 2 x 0.67) / 12 = 72%.
+
+- Read the two together. A weighted rate below the plain rate means the failures weigh more
+  toward the higher-priority cases than the cases themselves do; above it, toward the lower ones.
+  It does not mean most failures are high priority. A suite can rise on the plain rate while the
+  weighted rate falls, which is a regression where it matters.
+- The weights are a choice, not a constant. Any scheme works if every weight is above zero and a
+  higher priority always weighs more: linear (4, 3, 2, 1), doubling (8, 4, 2, 1), or Fibonacci (5, 3, 2, 1). Steeper weights
+  make a critical failure show more, but let a few critical cases dominate the number and widen
+  its interval; avoid weights so steep that one case decides the rate. Pick one scheme, write it in
+  the suite's `AGENTS.md`, and keep it fixed: rates under different weights are not comparable.
+- A required case weighs as much as a critical one.
+- Both are rates, so they need every planned attempt of every case, as does the gap between
+  arms. A run where cases stopped early or did not run reports its verdicts ("11 of 12 cases met their target") and no top-line rate; run the
+  remaining attempts of those cases first when the rates are to be quoted.
+- Weight case rates, not pooled attempts, for the reason the suite interval resamples cases. In
+  the bootstrap, a drawn case carries its weight with it.
+- Give the weights beside the number, so a reader can recompute it, and keep the per-priority
+  target counts: a weighted rate can stay high while one critical case misses its target.
+
 ## Two layers: loading, then passing
 
 Most skills load on demand, so a case can fail in two places: the skill never loaded, or it
@@ -170,8 +200,8 @@ a majority of three votes can stop the same way after two votes that agree.
   count and its verdict, with no interval: the interval assumes the number of attempts was fixed
   before the run. Such a row is a verdict, not a rate to quote.
 - Stop early only when the question is the verdict against a target. When the question is a rate,
-  run every attempt: a loading rate, a description A/B, or a with-vs-without gap a change will
-  quote. A rate from attempts that stopped when they looked good is biased toward the stopping
+  run every attempt: a loading rate, a description A/B, a with-vs-without gap a change will
+  quote, or the top-line pass rates. A rate from attempts that stopped when they looked good is biased toward the stopping
   point.
 - The target belongs to the arm under test, so only that arm stops early. A baseline arm has no
   target; run all of its attempts.
@@ -185,7 +215,7 @@ Keep the latest result of every case in one committed CSV beside the cases, such
 `evals/cases.csv`, with one row per case. A script writes it after each run and replaces only the
 rows of the cases that run covered. Suggested columns:
 
-- case, skill or group, priority, target, attempts planned;
+- case, skill or group, priority, weight, target, attempts planned;
 - run date, commit, agent model, judge model, harness version;
 - for each arm: passed, attempts run, rate, interval low, interval high, and the score when the
   suite's score is not the pass rate, such as a share of graders passed;

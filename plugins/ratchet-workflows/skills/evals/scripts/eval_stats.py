@@ -3,11 +3,15 @@
 and references/workflow-evals.md describe them.
 
 Usage: eval_stats.py results.csv [--planned 3] [--seed 0] [--draws 10000]
+                                 [--weights 4,3,2,1]
                                  [--combine noisy-or|weighted] [--no-stage-floors]
 
 Single-stage CSV: `case`, `passed`, `attempts`, and optionally `priority` (critical, high, medium,
 low, or required; empty means medium), `target` (overrides priority default), `ci_low_target`,
-`planned`, and `baseline_passed` with `baseline_attempts`.
+`planned`, and `baseline_passed` with `baseline_attempts`. The suite line gives the plain pass
+rate and the rate weighted by priority; `--weights` sets critical, high, medium, low in that order,
+and a required case weighs as much as a critical one. When any case stopped before its planned
+attempts, or did not run, the suite and gap lines give no rate.
 
 Workflow CSV (detected by a `stage` column): `case`, `stage`, `passed`, `attempts`, and optionally
 `effectiveness` (for `--combine noisy-or`, in (0, 1], default 1) or `weight` (for `--combine
@@ -23,6 +27,7 @@ sys.dont_write_bytecode = True
 # "required" is a case that must pass every attempt; it is not a priority.
 TARGETS = {"required": 100, "critical": 80, "high": 70, "medium": 60, "low": 50}
 Z = 1.959963984540054  # two-sided 95%
+PRIORITIES = ("critical", "high", "medium", "low")
 
 
 def needed(target, attempts):
@@ -68,16 +73,33 @@ def _rate(rng, passed, attempts):
     return rng.betavariate(passed + 0.5, attempts - passed + 0.5)
 
 
-def suite_interval(cases, seed=0, draws=10000):
+def suite_interval(cases, seed=0, draws=10000, weights=None):
     """Mean pass rate over (passed, attempts) cases, with a 95% bootstrap interval over cases.
+    With weights, one per case, the mean is weighted and a drawn case carries its weight.
     Returns three percentages: mean, low, high."""
+    weights = weights or [1] * len(cases)
+    weighted = list(zip(cases, weights))
     rng = random.Random(seed)
-    means = [
-        sum(_rate(rng, *rng.choice(cases)) for _ in cases) / len(cases) for _ in range(draws)
-    ]
+    means = []
+    for _ in range(draws):
+        drawn = [rng.choice(weighted) for _ in cases]
+        means.append(sum(w * _rate(rng, *case) for case, w in drawn) / sum(w for _, w in drawn))
     low, high = _percentiles(means)
-    mean = sum(passed / attempts for passed, attempts in cases) / len(cases)
+    mean = sum(w * passed / attempts for (passed, attempts), w in weighted) / sum(weights)
     return 100 * mean, 100 * low, 100 * high
+
+
+def parse_weights(text):
+    """Weights for critical, high, medium, and low, given as four numbers that fall in that
+    order, such as 4,3,2,1 or 8,4,2,1. A required case weighs as much as a critical one."""
+    values = [float(value) for value in text.split(",")]
+    finite = all(math.isfinite(value) for value in values)
+    falling = all(a > b for a, b in zip(values, values[1:]))
+    if len(values) != 4 or not finite or values[-1] <= 0 or not falling:
+        raise ValueError(f"--weights needs four numbers above 0, highest first: {text}")
+    weights = dict(zip(PRIORITIES, values))
+    weights["required"] = weights["critical"]
+    return weights
 
 
 def gap_interval(pairs, seed=0, draws=10000):
@@ -250,9 +272,11 @@ def main(argv=None):
     parser.add_argument("--planned", type=int, default=3)
     parser.add_argument("--seed", type=int, default=0)
     parser.add_argument("--draws", type=int, default=10000)
+    parser.add_argument("--weights", default="4,3,2,1")
     parser.add_argument("--combine", choices=("noisy-or", "weighted"), default="noisy-or")
     parser.add_argument("--no-stage-floors", action="store_true")
     args = parser.parse_args(argv)
+    weights = parse_weights(args.weights)
 
     with open(args.csv, newline="") as handle:
         reader = csv.DictReader(handle)
@@ -261,12 +285,13 @@ def main(argv=None):
     if "stage" in fields:
         _run_workflow(rows, args)
         return
-    cases, pairs, met, undecided = [], [], 0, []
+    cases, case_weights, pairs, met, undecided, stopped, short_baselines = [], [], [], 0, [], 0, 0
     for row in rows:
         passed, run = int(row["passed"]), int(row["attempts"])
         planned = int(row.get("planned") or args.planned)
         target = _target(row, "target", "priority")
         ci_low = float(row["ci_low_target"]) if row.get("ci_low_target") else None
+        stopped += run < planned
         if run == 0:
             print(f"{row['case']}: not run")
             undecided.append(row["case"])
@@ -277,12 +302,23 @@ def main(argv=None):
         if result == "undecided":
             undecided.append(row["case"])
         cases.append((passed, run))
+        case_weights.append(weights[row.get("priority") or "medium"])
         if row.get("baseline_attempts"):
+            short_baselines += int(row["baseline_attempts"]) < planned
             pairs.append(((passed, run), (int(row["baseline_passed"]), int(row["baseline_attempts"]))))
     if cases:
-        mean, low, high = suite_interval(cases, args.seed, args.draws)
-        print(f"suite: {mean:.0f} [{low:.0f}-{high:.0f}], {met} of {len(rows)} cases met their target")
-    if pairs:
+        counts = f"{met} of {len(rows)} cases met their target"
+        if stopped:
+            print(f"suite: {counts}")
+            print(f"weighted: not a rate, {stopped} cases did not run every attempt")
+        else:
+            mean, low, high = suite_interval(cases, args.seed, args.draws)
+            print(f"suite: {mean:.0f} [{low:.0f}-{high:.0f}], {counts}")
+            mean, low, high = suite_interval(cases, args.seed, args.draws, case_weights)
+            print(f"weighted: {mean:.0f} [{low:.0f}-{high:.0f}], weights {args.weights}")
+    if pairs and (stopped or short_baselines):
+        print(f"gap: not a rate, {stopped + short_baselines} arms did not run every attempt")
+    elif pairs:
         gap, low, high = gap_interval(pairs, args.seed, args.draws)
         shown = "" if low > 0 or high < 0 else ", does not show a difference"
         print(f"gap: {gap:+.0f} [{low:+.0f} to {high:+.0f}] over {len(pairs)} cases{shown}")

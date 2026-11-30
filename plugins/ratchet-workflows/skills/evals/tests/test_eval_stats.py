@@ -97,6 +97,24 @@ class Intervals(unittest.TestCase):
             eval_stats.suite_interval(cases, seed=7, draws=400),
         )
 
+    def test_weighted_suite_example(self):
+        # The example in references/measuring-runs.md: 80% plain, 72% weighted 4,3,2,1.
+        cases = [(1, 3), (3, 3), (3, 3), (3, 3), (2, 3)]
+        self.assertAlmostEqual(eval_stats.suite_interval(cases, draws=400)[0], 80)
+        mean, low, high = eval_stats.suite_interval(cases, draws=400, weights=[4, 3, 2, 1, 2])
+        self.assertAlmostEqual(mean, 100 * 26 / 36)
+        self.assertLess(low, mean)
+        self.assertLess(mean, high)
+
+    def test_weights_must_fall_by_priority(self):
+        self.assertEqual(
+            eval_stats.parse_weights("5,3,2,1"),
+            {"critical": 5, "high": 3, "medium": 2, "low": 1, "required": 5},
+        )
+        for bad in ("4,3,2", "4,3,3,1", "1,2,3,4", "3,2,1,0", "nan,3,2,1", "inf,3,2,1"):
+            with self.assertRaises(ValueError):
+                eval_stats.parse_weights(bad)
+
     def test_gap_clear_of_zero(self):
         gap, low, high = eval_stats.gap_interval([((3, 3), (0, 3))] * 10, draws=400)
         self.assertEqual(gap, 100)
@@ -235,16 +253,20 @@ class Cli(unittest.TestCase):
                 "migration-is-reversible: 0 of 2, missed, stopped early",
             ],
         )
-        self.assertRegex(lines[5], r"^suite: 60 \[\d+-\d+\], 1 of 5 cases met their target$")
-        self.assertEqual(lines[6], "undecided: no-secret-in-logs summary-is-short")
-        self.assertEqual(len(lines), 7)
+        self.assertEqual(lines[5], "suite: 1 of 5 cases met their target")
+        # Every case stopped before its third attempt, so the weighted rate is not given.
+        self.assertEqual(lines[6], "weighted: not a rate, 5 cases did not run every attempt")
+        self.assertEqual(lines[7], "undecided: no-secret-in-logs summary-is-short")
+        self.assertEqual(len(lines), 8)
 
     def test_default_priority_planned_column_and_unrun_case(self):
         lines = run("case,passed,attempts,planned,target,ci_low_target\na,7,10,10,70,40\nb,0,0,,,\n", "--planned", "3")
         self.assertEqual(lines[0], "a: 70 [40-89], 7 of 10, missed")
         self.assertEqual(lines[1], "b: not run")
-        self.assertRegex(lines[2], r"^suite: 70 \[\d+-\d+\], 0 of 2 cases met their target$")
-        self.assertEqual(lines[3], "undecided: b")
+        # b did not run, so the run is incomplete and gives no rate.
+        self.assertEqual(lines[2], "suite: 0 of 2 cases met their target")
+        self.assertEqual(lines[3], "weighted: not a rate, 1 cases did not run every attempt")
+        self.assertEqual(lines[4], "undecided: b")
 
     def test_gap_between_arms(self):
         header = "case,passed,attempts,baseline_passed,baseline_attempts\n"
@@ -252,6 +274,18 @@ class Cli(unittest.TestCase):
         self.assertRegex(lines[-1], r"^gap: \+100 \[\+\d+ to \+\d+\] over 8 cases$")
         lines = run(header + "a,2,3,2,3\n")
         self.assertRegex(lines[-1], r"^gap: \+0 \[-\d+ to \+\d+\] over 1 cases, does not show a difference$")
+        lines = run(header + "a,2,2,0,3\n")
+        self.assertEqual(lines[-1], "gap: not a rate, 1 arms did not run every attempt")
+        # A baseline arm that ran short also gives no gap.
+        lines = run(header + "a,3,3,0,2\n")
+        self.assertEqual(lines[-1], "gap: not a rate, 1 arms did not run every attempt")
+
+    def test_weighted_rate_with_custom_weights_and_required_case(self):
+        text = "case,priority,passed,attempts\na,required,0,3\nb,low,3,3\n"
+        lines = run(text, "--weights", "8,4,2,1")
+        # required weighs as critical: (8 x 0 + 1 x 1) / 9
+        self.assertRegex(lines[-1], r"^weighted: 11 \[\d+-\d+\], weights 8,4,2,1$")
+        self.assertRegex(lines[-2], r"^suite: 50 ")
 
     def test_no_case_ran(self):
         self.assertEqual(run("case,passed,attempts\na,0,0\n"), ["a: not run", "undecided: a"])
