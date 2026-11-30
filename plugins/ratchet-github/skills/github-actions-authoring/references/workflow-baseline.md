@@ -62,7 +62,7 @@ Check these before editing any workflow or composite action. A stricter reposito
   such as a rebuild, a task, or a provider's wait command on an operation the step started (see
   "Reject polling designs" in `SKILL.md`), plus its cleanup. Never set it
   shorter, and add a test that checks it, such as one that fails when the step's
-  `timeout-minutes` is below the script's own deadline. An outer cap that is shorter kills a
+  `timeout-minutes` is below the script's own deadline plus its cleanup. An outer cap that is shorter kills a
   legitimate operation before the code that handles its own timeout runs, so recovery never
   starts.
 - Give every CLI or API call its own timeout, inside the step's budget, and make its error name

@@ -65,8 +65,9 @@ agent, $0.47 judges.
 
   Every attempt that loaded the skill passed, and every attempt that failed did not load it.
   Across both runs, `github-actions-authoring` loaded in 5 of 6 attempts of
-  `step-timeout-covers-the-waiter` and 4 of 6 of `lease-released-when-a-step-fails`, under the
-  80% bar. `lease-released-when-a-step-fails` now misses its target. Neither the description
+  `step-timeout-covers-the-waiter` (83%, just over the 80% bar) and 4 of 6 of
+  `lease-released-when-a-step-fails` (67%, under it). `lease-released-when-a-step-fails` now
+  misses its target. Neither the description
   nor the prompts changed between the runs, so the change is in loading, not in the rule.
 
 - After the rerun, a second review round changed text without re-measuring: the lease must stay

@@ -276,7 +276,9 @@ The rows are not from one run. [HISTORY.md](HISTORY.md) has the run for each.
 - **The two cases of `infrastructure-as-code` and the new `github-actions-authoring` cases
   `step-timeout-covers-the-waiter` and `lease-released-when-a-step-fails`** were added and run on
   2026-11-30, each with only its plugin installed, both arms, three attempts each; their plugin
-  arm was rerun after review changes that day, and their no-plugin counts are from the first run. The other
+  arm was rerun after review changes that day, and their no-plugin counts are from the first run.
+  Later review rounds that day reworded two of their graders and the lease, timeout, and lock
+  rules without re-measuring them. The other
   `github-actions-authoring` rows were not re-measured after it gained lines on a component's
   lock, a reporter with no `continue-on-error`, step timeouts, and a held lease that day, and
   `feature-rollout` (a pointer) and `error-handling` (a rule) were not re-measured.

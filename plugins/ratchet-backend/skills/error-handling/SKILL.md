@@ -90,8 +90,8 @@ throw new AppError('refund_exceeds_total', 422, 'Refund exceeds the order total'
 
 A failed telemetry read, such as a log query, an API read, or a metrics query, is never "nothing
 found": fail or retry. Treat an empty result as "nothing found" only when a control read proves
-the source covered what you asked about. For example, the same log group and window hold at
-least one line, or a get-item returned a definite not-found. Otherwise, fail or retry. A
+the source covered what you asked about. For example, the same log group holds a line stamped after
+the window ends, or a get-item returned a definite not-found. Otherwise, fail or retry. A
 source that lagged, or a query that matched the wrong window, also returns no rows. Code that
 reacts to "found nothing", such as a self-healing path, a cleanup, or an alert, then never
 fires, and the failure is reported as a clean result.

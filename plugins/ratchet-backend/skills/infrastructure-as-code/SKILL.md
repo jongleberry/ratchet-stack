@@ -59,8 +59,8 @@ resource "terraform_data" "seed" { provisioner "local-exec" { command = "aws ssm
 - Deploy and recovery code does not discover an identifier the IaC owns, such as a task
   definition, a secret, or a host or service name, by tag search, listing, or regex. The IaC
   publishes it as an output or an SSM parameter, and the code reads that directly. Discovery is
-  slow, eventually consistent, and silent: a tag scan once sat quiet for nine minutes and timed
-  out a deploy.
+  slow, eventually consistent, and silent: a scan that finds nothing waits out its timeout and
+  fails the deploy without naming what was missing.
 - When the published value is missing, fail loudly and name it: `SSM parameter /acme/prod/api/task-definition is missing; run the infrastructure apply first`. Do not fall back to a search.
 - When the code reads a set of published values, such as with `get-parameters-by-path`, a missing
   member only shortens the list, and nothing fails. Read the expected members from a published
