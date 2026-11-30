@@ -104,6 +104,8 @@ head that is being checked.
 
 - Do not add a sleep-and-read loop, a repeated query of a run, check, deployment, lease, or
   service, a CLI waiter, or a recursive redispatch whose purpose is to watch remote state change.
+- Do not add a fixed `sleep` before a step to let something settle. Trigger on the event that
+  says it has. `ratchet-backend:event-handlers` covers the same rule for handlers and jobs.
 - A timeout caps cost. It does not make polling event-driven.
 - A job that outgrows its timeout is split, not given a longer one. A raised timeout hides which
   part became slow and lets the next regression through.

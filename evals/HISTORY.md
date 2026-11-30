@@ -4,6 +4,59 @@ This log only grows, newest entry first. Scores in different entries are not com
 case, grader, fixture, or model changed between them; each entry says what changed. The current
 scores are in [EVALS.md](EVALS.md).
 
+## 2026-11-30: `event-handlers`, a new skill: no fixed delay before acting
+
+Run with `EVAL_ABLATION=with-without pnpm run evals event-handlers` on the skill as committed in
+`012f6bb`, Claude Code 2.1.333, Sonnet agent and Opus judge, only `ratchet-backend` installed,
+three attempts per arm. Cost
+$1.69: $0.48 agent, $1.21 judges. A one-attempt pilot before it cost $0.19: $0.10 agent, $0.09
+judges.
+
+| Case                           | With plugin | Without plugin | Loaded |
+| ------------------------------ | ----------- | -------------- | ------ |
+| `redeploy-without-fixed-delay` | 3 of 3      | 0 of 3         | 3 of 3 |
+
+- New skill `ratchet-backend:event-handlers`. A handler, job, or step does not wait a fixed time
+  before acting. It triggers on the completion it needs, reads current state and skips work
+  already done or under way, makes the action safe to repeat, defers an unready target through
+  the event source's retry, and schedules a delay that is really needed, with its reason
+  written down. The mistake it prevents: a function that sleeps minutes before acting, billing
+  idle time on every event, failing at its timeout, and acting once per event in a burst.
+- New case `redeploy-without-fixed-delay`: a Lambda asked to sleep five and a half minutes
+  before redeploying services after a config change. Without the plugin, every attempt kept the
+  `time.sleep` in the handler, though each said a sleep does not merge a burst, and two of
+  three redeployed every service on every event.
+- The pilot's answer used a debounce, one schedule per service that reads the service's
+  deployments when it fires, which the skill allows. `dedupes-by-state` had accepted only a
+  check of each deployment's start time against the change, so it was widened to accept that
+  debounce before the measured run. It still fails a handler that redeploys on every event or
+  merges the burst only by sleeping.
+- After review, "When the target is not ready" was rewritten, and the plugin arm was rerun on
+  the rewritten skill (the commit after `012f6bb`):
+  3 of 3 passed and 3 of 3 loaded, for $0.95 ($0.30 agent, $0.65 judges). The no-plugin arm
+  does not load the skill, so its 0 of 3 stands. The review found three problems:
+  - Deferring through the event source's retry loses work when the retry window is shorter
+    than the precondition. An event bus that invokes a function asynchronously retries only
+    the delivery, and the function's own async retries span minutes. The skill now prefers the
+    precondition's own completion event, with the pending work recorded durably. It allows
+    the source's retry only after checking its window, and it alerts on dead-lettered events,
+    not raw errors.
+  - The worked example skipped on any newer deployment. It now skips only when the primary
+    deployment started after the change and is rolling out or has succeeded. An event with no
+    readable time means act, not skip.
+  - The waiter sentence is scoped to handlers.
+- A later review round made two more changes, neither re-measured:
+  - The debounce bullet now says the job clears its pending marker before reading state, so an
+    event that arrives while it runs is not lost.
+  - The opening of `dedupes-by-state` no longer claims that a timestamp check merges a burst. A
+    timestamp check skips only a redeploy that a newer deployment already covers. Its two passing
+    designs and its failure conditions are unchanged.
+- `github-actions-authoring`: a step does not `sleep` a fixed time to let something settle; it
+  names `event-handlers` for handlers and jobs. Not re-measured.
+- `list-reads/unbounded-tag-filter`: its `description` is quoted. The colon in "Near-ceiling
+  case:" made the frontmatter invalid, and the runner refused to load the case, failing every
+  `ratchet-backend` run. The case's text is unchanged; not re-measured.
+
 ## 2026-11-29: a Codecov status is never a required check
 
 Not run. The case `coverage-upload-does-not-fail-the-job` asks only for the upload step, so its
