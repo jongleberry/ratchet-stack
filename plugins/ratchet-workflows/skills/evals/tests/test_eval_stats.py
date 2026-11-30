@@ -111,7 +111,7 @@ class Intervals(unittest.TestCase):
             eval_stats.parse_weights("5,3,2,1"),
             {"critical": 5, "high": 3, "medium": 2, "low": 1, "required": 5},
         )
-        for bad in ("4,3,2", "4,3,3,1", "1,2,3,4", "3,2,1,0"):
+        for bad in ("4,3,2", "4,3,3,1", "1,2,3,4", "3,2,1,0", "nan,3,2,1", "inf,3,2,1"):
             with self.assertRaises(ValueError):
                 eval_stats.parse_weights(bad)
 
@@ -263,8 +263,9 @@ class Cli(unittest.TestCase):
         lines = run("case,passed,attempts,planned,target,ci_low_target\na,7,10,10,70,40\nb,0,0,,,\n", "--planned", "3")
         self.assertEqual(lines[0], "a: 70 [40-89], 7 of 10, missed")
         self.assertEqual(lines[1], "b: not run")
-        self.assertRegex(lines[2], r"^suite: 70 \[\d+-\d+\], 0 of 2 cases met their target$")
-        self.assertRegex(lines[3], r"^weighted: 70 \[\d+-\d+\], weights 4,3,2,1$")
+        # b did not run, so the run is incomplete and gives no rate.
+        self.assertEqual(lines[2], "suite: 0 of 2 cases met their target")
+        self.assertEqual(lines[3], "weighted: not a rate, 1 cases did not run every attempt")
         self.assertEqual(lines[4], "undecided: b")
 
     def test_gap_between_arms(self):
@@ -273,6 +274,8 @@ class Cli(unittest.TestCase):
         self.assertRegex(lines[-1], r"^gap: \+100 \[\+\d+ to \+\d+\] over 8 cases$")
         lines = run(header + "a,2,3,2,3\n")
         self.assertRegex(lines[-1], r"^gap: \+0 \[-\d+ to \+\d+\] over 1 cases, does not show a difference$")
+        lines = run(header + "a,2,2,0,3\n")
+        self.assertEqual(lines[-1], "gap: not a rate, 1 cases did not run every attempt")
 
     def test_weighted_rate_with_custom_weights_and_required_case(self):
         text = "case,priority,passed,attempts\na,required,0,3\nb,low,3,3\n"

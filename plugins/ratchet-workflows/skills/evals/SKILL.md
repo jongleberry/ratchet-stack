@@ -100,7 +100,7 @@ kinds of eval a skill suite runs and the attempts each needs, and
   critical and high, 2 of 3 for medium and low), or a bar on the 95% interval's lower bound. Report
   the 95% interval and count; lead with the plain and priority-weighted pass rates. When only the
   verdict matters, stop once remaining attempts cannot change it; record the attempts that ran
-  ("2 of 2"). See `references/measuring-runs.md` for matrix, intervals, weights, stopping, cost.
+  ("2 of 2"). See `references/measuring-runs.md` for matrix, intervals, weights, stopping, CSV.
 - When one case runs across workflow stages (planning, code review, QA), give each stage its own
   matrix and floor, and combine them by Noisy-OR (sequential gates) or weighted average (independent
   dimensions) with a 95% credible interval; see `references/workflow-evals.md`.

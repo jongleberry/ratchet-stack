@@ -11,7 +11,7 @@ low, or required; empty means medium), `target` (overrides priority default), `c
 `planned`, and `baseline_passed` with `baseline_attempts`. The suite line gives the plain pass
 rate and the rate weighted by priority; `--weights` sets critical, high, medium, low in that order,
 and a required case weighs as much as a critical one. When any case stopped before its planned
-attempts, the suite line gives only the verdict count and no rate.
+attempts, or did not run, the suite and gap lines give no rate.
 
 Workflow CSV (detected by a `stage` column): `case`, `stage`, `passed`, `attempts`, and optionally
 `effectiveness` (for `--combine noisy-or`, in (0, 1], default 1) or `weight` (for `--combine
@@ -93,7 +93,9 @@ def parse_weights(text):
     """Weights for critical, high, medium, and low, given as four numbers that fall in that
     order, such as 4,3,2,1 or 8,4,2,1. A required case weighs as much as a critical one."""
     values = [float(value) for value in text.split(",")]
-    if len(values) != 4 or values[-1] <= 0 or any(a <= b for a, b in zip(values, values[1:])):
+    finite = all(math.isfinite(value) for value in values)
+    falling = all(a > b for a, b in zip(values, values[1:]))
+    if len(values) != 4 or not finite or values[-1] <= 0 or not falling:
         raise ValueError(f"--weights needs four numbers above 0, highest first: {text}")
     weights = dict(zip(PRIORITIES, values))
     weights["required"] = weights["critical"]
@@ -289,6 +291,7 @@ def main(argv=None):
         planned = int(row.get("planned") or args.planned)
         target = _target(row, "target", "priority")
         ci_low = float(row["ci_low_target"]) if row.get("ci_low_target") else None
+        stopped += run < planned
         if run == 0:
             print(f"{row['case']}: not run")
             undecided.append(row["case"])
@@ -298,7 +301,6 @@ def main(argv=None):
         met += result == "met"
         if result == "undecided":
             undecided.append(row["case"])
-        stopped += run < planned
         cases.append((passed, run))
         case_weights.append(weights[row.get("priority") or "medium"])
         if row.get("baseline_attempts"):
@@ -313,7 +315,9 @@ def main(argv=None):
             print(f"suite: {mean:.0f} [{low:.0f}-{high:.0f}], {counts}")
             mean, low, high = suite_interval(cases, args.seed, args.draws, case_weights)
             print(f"weighted: {mean:.0f} [{low:.0f}-{high:.0f}], weights {args.weights}")
-    if pairs:
+    if pairs and stopped:
+        print(f"gap: not a rate, {stopped} cases did not run every attempt")
+    elif pairs:
         gap, low, high = gap_interval(pairs, args.seed, args.draws)
         shown = "" if low > 0 or high < 0 else ", does not show a difference"
         print(f"gap: {gap:+.0f} [{low:+.0f} to {high:+.0f}] over {len(pairs)} cases{shown}")

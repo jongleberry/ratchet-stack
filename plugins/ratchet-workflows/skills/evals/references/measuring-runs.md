@@ -108,17 +108,18 @@ Example: a critical case at 1 of 3, a high, a medium, and a low case at 3 of 3, 
 case at 2 of 3. The pass rate is (0.33 + 1 + 1 + 1 + 0.67) / 5 = 80%. The weighted pass rate is
 (4 x 0.33 + 3 + 2 + 1 + 2 x 0.67) / 12 = 72%.
 
-- Read the two together. A weighted rate below the plain rate means the failures sit in the
-  higher-priority cases; above it, in the lower ones. A suite can rise on the plain rate while the
+- Read the two together. A weighted rate below the plain rate means the failures weigh more
+  toward the higher-priority cases than the cases themselves do; above it, toward the lower ones.
+  It does not mean most failures are high priority. A suite can rise on the plain rate while the
   weighted rate falls, which is a regression where it matters.
-- The weights are a choice, not a constant. Any scheme works if a higher priority always weighs
-  more: linear (4, 3, 2, 1), doubling (8, 4, 2, 1), or Fibonacci (5, 3, 2, 1). Steeper weights
+- The weights are a choice, not a constant. Any scheme works if every weight is above zero and a
+  higher priority always weighs more: linear (4, 3, 2, 1), doubling (8, 4, 2, 1), or Fibonacci (5, 3, 2, 1). Steeper weights
   make a critical failure show more, but let a few critical cases dominate the number and widen
   its interval; avoid weights so steep that one case decides the rate. Pick one scheme, write it in
   the suite's `AGENTS.md`, and keep it fixed: rates under different weights are not comparable.
 - A required case weighs as much as a critical one.
-- Both are rates, so they need every planned attempt of every case. A run where cases stopped
-  early reports its verdicts ("11 of 12 cases met their target") and no top-line rate; run the
+- Both are rates, so they need every planned attempt of every case, as does the gap between
+  arms. A run where cases stopped early or did not run reports its verdicts ("11 of 12 cases met their target") and no top-line rate; run the
   remaining attempts of those cases first when the rates are to be quoted.
 - Weight case rates, not pooled attempts, for the reason the suite interval resamples cases. In
   the bootstrap, a drawn case carries its weight with it.
