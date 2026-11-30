@@ -11,6 +11,11 @@ Each still gets a loading case and an answer case.
 
 ## Evals
 
+- [ ] **`pr-description/partial-batch-refs-open-issue` passes without the plugin.** Sonnet 3 of 3
+      unaided on 2026-11-29, even with a template whose line reads `Closes #`. Find a harder
+      shape: a scheduled-run or direct-request pull request with no issue, where the template
+      has a required issue line and the tempting fix is to invent a number or to link a pull
+      request as the issue.
 - [ ] **`list-reads/unbounded-tag-filter` passes 2 of 3 without the plugin.** Sonnet already caps
       the tags and puts the cap in the shared function. Find a harder shape: a fixture where
       the cap must also be set from runtime configuration, or where one caller (a saved search
