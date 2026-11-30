@@ -1,7 +1,8 @@
 # Measuring a run: cost, intervals, targets, top-line rates, stopping early, tracking
 
 Read this when choosing how many attempts a case gets, reporting a score, a top-line pass rate, or
-a run's cost, setting targets, or writing the script that summarizes a run.
+a run's cost, setting targets, adding or removing a case's row in `cases.csv`, or writing the
+script that summarizes a run or builds a table from `cases.csv`.
 
 `scripts/eval_stats.py`, beside this skill, computes the intervals, the passes a target needs,
 the plain and weighted suite rates, and each case's verdict from a CSV of passes and attempts, with the Python standard library only.
@@ -209,13 +210,25 @@ a majority of three votes can stop the same way after two votes that agree.
   undecided cases and merges their results. If neither exists, say so rather than reporting a
   partial run as a full one.
 
-## Tracking file
+## Tracking file: `cases.csv`
 
-Keep the latest result of every case in one committed CSV beside the cases, such as
-`evals/cases.csv`, with one row per case. A script writes it after each run and replaces only the
-rows of the cases that run covered. Suggested columns:
+Keep every case's metadata and latest result in one committed CSV beside the cases, such as
+`evals/cases.csv`, with one row per case. It is the one source of case data: a Markdown file that
+shows cases, such as the `README.md` results table or a list of what each case checks, is a copy
+of it or a summary of it, built by a script and never edited by hand. A summary may roll rows up,
+such as one row per group or a count per priority, but adds no number the CSV does not hold.
 
-- case, skill or group, priority, weight, target, attempts planned;
+- Add a row when a case is added, with its metadata and empty results, and delete it when the
+  case is removed. A run's script replaces only the result columns of the cases that run covered.
+- When the runner needs a value inside the case itself, such as a priority tag to filter on, the
+  case and the CSV both hold it. A check fails when they differ, or when a case has no row.
+- A check also fails when a generated Markdown table differs from what the script would build
+  from the CSV, so a hand edit cannot survive.
+
+Columns:
+
+- metadata: case, skill or group, priority, weight, target, attempts planned, and a one-line
+  description of what the case checks, in plain words;
 - run date, commit, agent model, judge model, harness version;
 - for each arm: passed, attempts run, rate, interval low, interval high, and the score when the
   suite's score is not the pass rate, such as a share of graders passed;
@@ -232,6 +245,5 @@ ones. Mark them, and rerun them in order of priority, critical and high first, i
 paying for the whole suite at once. Say in `README.md` which rows still use the old count.
 
 The CSV holds the current state, and its git history shows each row's changes; `HISTORY.md` is
-still where a run is explained. Generate the `README.md` table from the CSV rather than copying
-numbers by hand, and mark any row whose run differs from the newest, so each score has one
-source.
+still where a run is explained. In a generated table, mark any row whose run differs from the
+newest.
