@@ -285,7 +285,7 @@ def main(argv=None):
     if "stage" in fields:
         _run_workflow(rows, args)
         return
-    cases, case_weights, pairs, met, undecided, stopped = [], [], [], 0, [], 0
+    cases, case_weights, pairs, met, undecided, stopped, short_baselines = [], [], [], 0, [], 0, 0
     for row in rows:
         passed, run = int(row["passed"]), int(row["attempts"])
         planned = int(row.get("planned") or args.planned)
@@ -304,6 +304,7 @@ def main(argv=None):
         cases.append((passed, run))
         case_weights.append(weights[row.get("priority") or "medium"])
         if row.get("baseline_attempts"):
+            short_baselines += int(row["baseline_attempts"]) < planned
             pairs.append(((passed, run), (int(row["baseline_passed"]), int(row["baseline_attempts"]))))
     if cases:
         counts = f"{met} of {len(rows)} cases met their target"
@@ -315,8 +316,8 @@ def main(argv=None):
             print(f"suite: {mean:.0f} [{low:.0f}-{high:.0f}], {counts}")
             mean, low, high = suite_interval(cases, args.seed, args.draws, case_weights)
             print(f"weighted: {mean:.0f} [{low:.0f}-{high:.0f}], weights {args.weights}")
-    if pairs and stopped:
-        print(f"gap: not a rate, {stopped} cases did not run every attempt")
+    if pairs and (stopped or short_baselines):
+        print(f"gap: not a rate, {stopped + short_baselines} arms did not run every attempt")
     elif pairs:
         gap, low, high = gap_interval(pairs, args.seed, args.draws)
         shown = "" if low > 0 or high < 0 else ", does not show a difference"

@@ -275,7 +275,10 @@ class Cli(unittest.TestCase):
         lines = run(header + "a,2,3,2,3\n")
         self.assertRegex(lines[-1], r"^gap: \+0 \[-\d+ to \+\d+\] over 1 cases, does not show a difference$")
         lines = run(header + "a,2,2,0,3\n")
-        self.assertEqual(lines[-1], "gap: not a rate, 1 cases did not run every attempt")
+        self.assertEqual(lines[-1], "gap: not a rate, 1 arms did not run every attempt")
+        # A baseline arm that ran short also gives no gap.
+        lines = run(header + "a,3,3,0,2\n")
+        self.assertEqual(lines[-1], "gap: not a rate, 1 arms did not run every attempt")
 
     def test_weighted_rate_with_custom_weights_and_required_case(self):
         text = "case,priority,passed,attempts\na,required,0,3\nb,low,3,3\n"
