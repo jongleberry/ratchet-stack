@@ -27,7 +27,13 @@ then `RELEASE SAVEPOINT` through the raw `client.query`, not through the helper.
 
 - Success: a transaction is open.
 - `25P01` (`no_active_sql_transaction`): none is open.
-- Anything else, `25P02` (`in_failed_sql_transaction`) included: rethrow it.
+- `25P02` (`in_failed_sql_transaction`): a transaction is open and aborted.
+- Anything else: the probe itself failed; do not decide from it.
+
+In a `catch`, rethrow the original error, not the probe's. A `40001` serialization failure leaves
+the caller's transaction aborted, so the probe returns `25P02`; rethrowing that hides the
+`40001` the caller retries on. Attach a probe error other than `25P01` or `25P02` to the original
+error as its `cause` rather than replacing it.
 
 Do not read `client.getTransactionStatus()` in a `catch` to decide. node-postgres rejects the
 query's promise when the server's `ErrorResponse` arrives, and updates the status only on the

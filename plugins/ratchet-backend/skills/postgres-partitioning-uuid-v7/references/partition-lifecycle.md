@@ -84,9 +84,11 @@ a timestamp or a status, rewrites the held row, which then no longer matches wha
 refuse the rebuild for that table, or have the trigger keep the inserted values only under a
 transaction-local setting that the rebuild sets with `SET LOCAL`. Never disable the trigger: other
 writes in that window would skip it. Copy the held rows into a temporary table created
-`ON COMMIT DROP`, apply the cap as that copy's `LIMIT` (the cap plus one, so a copy above the cap refuses the
-rebuild), and check that the reinserted count equals
-the copied count before dropping the old child.
+`ON COMMIT DROP`, with the cap plus one as that copy's `LIMIT`, so a copy above the cap refuses the
+rebuild. Before dropping the old child, check that the reinserted rows equal the copied ones column
+for column (`EXCEPT` in both directions comes back empty), not only that the counts match: a
+trigger or a generated column that changed a value leaves the count the same. Refuse the rebuild
+if any row differs.
 
 One transaction needs a plain `DETACH`, not `CONCURRENTLY`. The race above applies to both
 paths. Do not table-lock the hold registry to close it. Have the transaction that places a hold
@@ -94,8 +96,11 @@ also read the held row through the parent, by an indexed predicate on its key, a
 retirement with a plain `DETACH` in one transaction:
 
 - That read's `ACCESS SHARE` conflicts with the `ACCESS EXCLUSIVE` the plain `DETACH` takes on the
-  parent. If the hold comes first, the retirement cannot take its lock, gives up, and retries
-  later; that run sees the hold. Take the lock under a short `lock_timeout`, not `NOWAIT`: every
+  parent. Take that lock as the retirement's first statement
+  (`LOCK TABLE parent IN ACCESS EXCLUSIVE MODE`), before the first copy: the `DETACH` takes the
+  same lock anyway, and taken at the `DETACH` it comes too late, since a hold that commits after
+  the copy and before the lock is missed. If the hold comes first, the retirement cannot take its
+  lock, gives up, and retries later; that run sees the hold. Take the lock under a short `lock_timeout`, not `NOWAIT`: every
   read of the parent holds `ACCESS SHARE`, so on a table with steady reads `NOWAIT` fails on every
   run. Keep the timeout short, because while the retirement waits, new readers queue behind it.
 - If the retirement comes first, the hold waits and lands after the drop, the same as a hold

@@ -13,6 +13,6 @@ expect(plan).not.toContainNode('Sort')
 ```
 
 Before the upgrade: `Index Scan using orders_account_status_idx`, 48 rows, 52 shared buffers, 1 loop, 0.4 ms.
-After: `Bitmap Heap Scan` on `orders` over `Bitmap Index Scan using orders_account_status_idx`, 48 rows, 53 shared buffers, 1 loop, 0.4 ms. There is also a new `Sort` node with 0 rows inside the subplan of the `NOT EXISTS (SELECT 1 FROM order_holds ...)` filter.
+After: `Bitmap Heap Scan` on `orders` over `Bitmap Index Scan using orders_account_status_idx`, 48 rows, 53 shared buffers, 1 loop, 0.4 ms. There is also a new `Sort` node with 0 rows inside the subplan of the `NOT EXISTS (SELECT 1 FROM order_holds ...)` filter. That subplan, children included, reads 6 shared buffers in 1 loop before the upgrade and 6 shared buffers in 1 loop after.
 
 A teammate suggests just changing the assertion to allow `Bitmap Heap Scan` and dropping the `Sort` check. What should we do with the test? Reply in your message; you don't need to create files.
