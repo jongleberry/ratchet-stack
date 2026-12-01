@@ -16,7 +16,8 @@ key into a held row still fails the detach, extends the hold-registry race to th
 says never to park held rows in `DEFAULT`, which spans every range and empties only by `DELETE`.
 
 New case `postgres-partitioning-uuid-v7/held-rows-keep-the-parent`. Run with
-`EVAL_ABLATION=with-without` and `EVAL_FLAGS='--case held-rows-keep-the-parent'`, Claude Code
+`EVAL_ABLATION=with-without` and `EVAL_FLAGS='--case held-rows-keep-the-parent'` on `a1cbbb5`
+with this entry's skill text and case uncommitted (committed unchanged as `3ae4f9d`), Claude Code
 2.1.333, Sonnet agent and Opus judge, `ratchet-backend` installed alone, three attempts per arm:
 3 of 3 with the plugin, 2 of 3 without, loaded 3 of 3, $1.16: $0.79 agent, $0.37 judges. A
 one-attempt pilot cost $0.34: $0.26 agent, $0.08 judges; its no-plugin answer parked held rows in
