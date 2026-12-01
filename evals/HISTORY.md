@@ -23,7 +23,8 @@ Three rules, and one correction to a rule added the same day:
   `catch`, which can be stale until `ReadyForQuery`.
 - Correction: the hold-registry race was closed by taking `SHARE` on the hold registry, a table
   lock. Now the hold writer reads the held row through the parent, so its `ACCESS SHARE` conflicts
-  with the retirement's plain `DETACH`, and the retirement takes its lock with `NOWAIT` and retries.
+  with the retirement's plain `DETACH`, and the retirement takes its lock under a short `lock_timeout` and retries (not `NOWAIT`, which
+  fails on any reader of a busy parent).
   `DETACH ... CONCURRENTLY` keeps rejecting new holds instead.
 
 Run on `5fab294` with this entry's changes uncommitted, `EVAL_ABLATION=with-without`, one

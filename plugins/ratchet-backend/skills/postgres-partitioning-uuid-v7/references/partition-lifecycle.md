@@ -94,8 +94,10 @@ also read the held row through the parent, by an indexed predicate on its key, a
 retirement with a plain `DETACH` in one transaction:
 
 - That read's `ACCESS SHARE` conflicts with the `ACCESS EXCLUSIVE` the plain `DETACH` takes on the
-  parent. If the hold comes first, the retirement takes its lock with `NOWAIT`, fails, and retries
-  later; that run sees the hold.
+  parent. If the hold comes first, the retirement cannot take its lock, gives up, and retries
+  later; that run sees the hold. Take the lock under a short `lock_timeout`, not `NOWAIT`: every
+  read of the parent holds `ACCESS SHARE`, so on a table with steady reads `NOWAIT` fails on every
+  run. Keep the timeout short, because while the retirement waits, new readers queue behind it.
 - If the retirement comes first, the hold waits and lands after the drop, the same as a hold
   placed after the data expired, and finds no row to protect.
 - Index the held key on every partitioned table a hold protects, so the read touches one row.
