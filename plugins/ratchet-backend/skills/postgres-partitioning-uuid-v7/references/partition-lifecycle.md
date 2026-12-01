@@ -64,10 +64,11 @@ transactions and no one lock covers it. A foreign key on the parent fails the de
   and empties only by `DELETE`. A row parked there also blocks attaching any partition whose range
   it falls in.
 
-Both destinations keep the steps above. A foreign key into a held row still fails the detach,
-though the replacement copy keeps the same key: clear those pointers before the detach and restore
-them after the copy, in the same transaction, which needs a plain `DETACH`, not `CONCURRENTLY`.
-The race above applies too. Block hold writes from the copy through the drop in
+Both destinations keep the steps above, including clearing the pointers into the partition
+before the detach. On the hold-table path they stay cleared: the held row has left the parent,
+so a pointer restored to it would fail its foreign key. On the replacement path the copy keeps
+the same key in the parent, so restore the pointers to held rows after the copy, in the same
+transaction, which needs a plain `DETACH`, not `CONCURRENTLY`. The race above applies to both. Block hold writes from the copy through the drop in
 the same transaction, for example by taking `SHARE` on the hold registry, so a hold recorded
 mid-retirement is not lost with the old child.
 
