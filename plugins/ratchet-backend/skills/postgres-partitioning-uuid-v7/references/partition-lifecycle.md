@@ -88,7 +88,8 @@ writes in that window would skip it. Copy the held rows into a temporary table c
 rebuild. Before dropping the old child, check that the reinserted rows equal the copied ones column
 for column (`EXCEPT` in both directions comes back empty), not only that the counts match: a
 trigger or a generated column that changed a value leaves the count the same. Refuse the rebuild
-if any row differs.
+if any row differs. `EXCEPT` needs an equality operator for every column, so compare a column of a
+type without one, such as `json`, `xml`, or `point`, cast to `text`.
 
 One transaction needs a plain `DETACH`, not `CONCURRENTLY`. The race above applies to both
 paths. Do not table-lock the hold registry to close it. Have the transaction that places a hold
@@ -102,7 +103,9 @@ retirement with a plain `DETACH` in one transaction:
   the copy and before the lock is missed. It must come before any other statement, including
   saving the pointers: under `REPEATABLE READ` or `SERIALIZABLE` the first statement fixes the
   snapshot, so a hold that commits while the lock waits stays invisible to the copy. Under
-  `READ COMMITTED`, each statement after the lock sees it. If the hold comes first, the retirement cannot take its
+  `READ COMMITTED`, each statement after the lock sees it. Taken first, the lock blocks every
+  read of the parent for the whole retirement, not only the `DETACH`; the cap on held rows bounds
+  that. If the hold comes first, the retirement cannot take its
   lock, gives up, and retries later; that run sees the hold. Take the lock under a short `lock_timeout`, not `NOWAIT`: every
   read of the parent holds `ACCESS SHARE`, so on a table with steady reads `NOWAIT` fails on every
   run. Keep the timeout short, because while the retirement waits, new readers queue behind it.
