@@ -4,6 +4,61 @@ This log only grows, newest entry first. Scores in different entries are not com
 case, grader, fixture, or model changed between them; each entry says what changed. The current
 scores are in [EVALS.md](EVALS.md).
 
+## 2026-12-01: Plan gates, rebuild triggers, and a new `node-postgres-transactions` skill
+
+Three rules, and one correction to a rule added the same day:
+
+- `postgres-node-performance-tuning`, in its plan reference: a test that gates a change on its
+  plan fails on the work (rows, buffers, loops, time), not on node types. When it fails, compare
+  that work. Fix a plan that does more of it; narrow a gate that fails on the same work to the part
+  it protects, keeping its caps, and never widen it.
+- `postgres-partitioning-uuid-v7`, in the partition-lifecycle reference: before rebuilding a
+  partition to keep held rows, check `BEFORE INSERT` triggers and generated columns. A trigger
+  that stamps current state rewrites a held row on reinsert, so refuse the rebuild or honour a
+  `SET LOCAL` flag, and never disable the trigger. Copy through an `ON COMMIT DROP` temporary
+  table with the cap plus one as its `LIMIT`, and check that the reinserted rows equal the
+  copied ones column for column.
+- New skill `node-postgres-transactions`: the one-transaction-helper rule moves there from
+  `postgres-node-performance-tuning`. It adds that a borrowed client's transaction state is
+  learned by a `SAVEPOINT` probe (`25P01` is none open), not by `getTransactionStatus()` in a
+  `catch`, which can be stale until `ReadyForQuery`. A `catch` rethrows the original error, so a
+  `40001` that leaves the transaction aborted (`25P02`) stays retryable.
+- Correction: the hold-registry race was closed by taking `SHARE` on the hold registry, a table
+  lock. Now the hold writer reads the held row through the parent, so its `ACCESS SHARE` conflicts
+  with the retirement's plain `DETACH`, and the retirement takes that lock as its first statement, before the first copy, under a short `lock_timeout` and retries (not `NOWAIT`, which
+  fails on any reader of a busy parent).
+  `DETACH ... CONCURRENTLY` keeps rejecting new holds instead.
+
+Run on `5fab294` with this entry's changes uncommitted, `EVAL_ABLATION=with-without`, one
+`--case` per invocation, Claude Code 2.1.333, Sonnet agent and Opus judge, `ratchet-backend`
+installed alone, three attempts per arm:
+
+| Case                                                           | With plugin | Without plugin | Loaded | Cost (agent, judges) |
+| -------------------------------------------------------------- | ----------- | -------------- | ------ | -------------------- |
+| `postgres-node-performance-tuning/plan-gate-judges-work`       | 3 of 3      | 1 of 3         | 3 of 3 | $1.10 ($0.46, $0.64) |
+| `postgres-partitioning-uuid-v7/held-row-rebuild-trigger`       | 2 of 3      | 0 of 3         | 2 of 3 | $1.32 ($0.55, $0.78) |
+| `node-postgres-transactions/borrowed-client-transaction-probe` | 3 of 3      | 0 of 3         | 3 of 3 | $0.65 ($0.39, $0.26) |
+
+The probe case first ran with the rule inside `postgres-node-performance-tuning`: 0 of 3 in both
+arms, loaded 0 of 3, $1.08 ($0.42 agent, $0.66 judges). The rule moved to its own skill, whose
+description names pg clients and transactions, and the case was rerun. Earlier one-attempt pilots
+of the three cases cost $0.72 ($0.49 agent, $0.24 judges); in the probe pilot, both arms said
+`getTransactionStatus()` does not exist, so the prompt now names a version that has it
+(node-postgres 8.23, checked in its source). The registry-lock correction has no case; the
+other rows of these skills were not re-measured.
+
+After review, on `c724131` with the fixes uncommitted: the plan-gate prompt gives the filter
+subplan's buffers and loops too, and its grader no longer passes a cap on rows returned alone; the
+probe grader fails a `ROLLBACK` of a transaction the helper did not open. Plan gate, both arms:
+3 of 3 with the plugin, 2 of 3 without, loaded 2 of 3, $1.31 ($0.43 agent, $0.88 judges); with
+the subplan's numbers given, the no-plugin arm compares the work more often. Probe, plugin arm
+only, since a stricter grader cannot raise the no-plugin arm's 0 of 3: 3 of 3, loaded 3 of 3,
+$0.46 ($0.22 agent, $0.25 judges). A later review made the probe grader also fail an answer that
+rethrows the probe's error in place of the write's, and the reference compares rows by their text
+form and locks only the parent; the probe case was rerun in the plugin arm on `5d2d12e` with
+those changes uncommitted: 3 of 3, loaded 3 of 3, $0.43 ($0.21 agent, $0.21 judges). The CSV rows
+hold these reruns.
+
 ## 2026-12-01: `postgres-partitioning-uuid-v7`: held rows can go to a replacement partition
 
 A row under legal hold could only be copied to a hold table before its partition dropped. That

@@ -78,10 +78,48 @@ transaction:
 - recreate on the replacement child any foreign key that referenced the old child directly,
   since it was dropped with the old child.
 
+Reinserting a held row runs the parent's `BEFORE INSERT` triggers and recomputes its generated
+columns, so check both before rebuilding. A trigger that sets a column from current state, such as
+a timestamp or a status, rewrites the held row, which then no longer matches what was held. Either
+refuse the rebuild for that table, or have the trigger keep the inserted values only under a
+transaction-local setting that the rebuild sets with `SET LOCAL`. Never disable the trigger: other
+writes in that window would skip it. Copy the held rows into a temporary table created
+`ON COMMIT DROP`, with the cap plus one as that copy's `LIMIT`, so a copy above the cap refuses the
+rebuild. Before dropping the old child, check that the reinserted rows equal the copied ones, not
+only that the counts match: a trigger or a generated column that changed a value leaves the count
+the same. Compare each row's text form (`t::text`), joined on the key, and refuse the rebuild if
+any row differs. Type equality would miss a change: `citext` equality ignores case, and `json`,
+`xml`, and `point` have no equality operator. The text form keeps case and, with
+`extra_float_digits` at 1 (the default since PostgreSQL 12), every float digit; set it with
+`SET LOCAL` if the session lowers it.
+
 One transaction needs a plain `DETACH`, not `CONCURRENTLY`. The race above applies to both
-paths. Block hold writes from the copy through the drop in the same transaction, for example by
-taking `SHARE` on the hold registry, so a hold recorded mid-retirement is not lost with the old
-child.
+paths. Do not table-lock the hold registry to close it. Have the transaction that places a hold
+also read the held row through the parent, by an indexed predicate on its key, and run the
+retirement with a plain `DETACH` in one transaction:
+
+- That read's `ACCESS SHARE` conflicts with the `ACCESS EXCLUSIVE` the plain `DETACH` takes on the
+  parent. Take that lock as the retirement's first statement
+  (`LOCK TABLE ONLY parent IN ACCESS EXCLUSIVE MODE`, so it does not also lock every sibling
+  partition), before the first copy: the `DETACH` takes the
+  same lock anyway, and taken at the `DETACH` it comes too late, since a hold that commits after
+  the copy and before the lock is missed. It must come before any other statement, including
+  saving the pointers: under `REPEATABLE READ` or `SERIALIZABLE` the first statement fixes the
+  snapshot, so a hold that commits while the lock waits stays invisible to the copy. Under
+  `READ COMMITTED`, each statement after the lock sees it. Taken first, the lock blocks every
+  read of the parent for the whole retirement, not only the `DETACH`; the cap on held rows bounds
+  that. If the hold comes first, the retirement cannot take its
+  lock, gives up, and retries later; that run sees the hold. Take the lock under a short `lock_timeout`, not `NOWAIT`: every
+  read of the parent holds `ACCESS SHARE`, so on a table with steady reads `NOWAIT` fails on every
+  run. Keep the timeout short, because while the retirement waits, new readers queue behind it.
+- If the retirement comes first, the hold waits and lands after the drop, the same as a hold
+  placed after the data expired, and finds no row to protect.
+- Index the held key on every partitioned table a hold protects, so the read touches one row.
+
+`SERIALIZABLE` does not close this race: it does not track `DETACH` or `DROP`, and the hold writer
+does not read the rows the retirement copies. `DETACH ... CONCURRENTLY` takes no lock that
+conflicts with that read, so on that path reject new holds on the partition's rows until the drop,
+as above.
 
 ## Parent lower bound
 

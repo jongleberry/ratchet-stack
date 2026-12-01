@@ -97,6 +97,19 @@ statistics target, or extended statistics for correlated columns within one tabl
 statistics do not improve join selectivity, so for a join misestimate look at the join keys'
 statistics, the filters feeding the join, or the query shape before changing the query.
 
+## Plan gates
+
+A test that fails a change on its query plan protects against slow or wasteful work, so it fails on
+work, not shape: rows, buffers, loops, and time, not a node type or the plan's text. When it fails,
+compare those numbers between the failing plan and the passing one.
+
+- **The failing plan does more work:** fix the query. Never widen the gate to let it through.
+- **It does the same work in a different shape:** narrow the gate to the part it protects, keep its
+  row, buffer, and call caps, and seed data that exercises that path, so the gate still sees the
+  work it exists to catch.
+
+A `Sort` of zero rows inside a filter subplan is not a failure.
+
 ## Checklist
 
 1. Total rows per node versus rows kept; `Rows Removed by ...`.
