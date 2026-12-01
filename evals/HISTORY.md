@@ -4,6 +4,15 @@ This log only grows, newest entry first. Scores in different entries are not com
 case, grader, fixture, or model changed between them; each entry says what changed. The current
 scores are in [EVALS.md](EVALS.md).
 
+## 2026-12-01: `review-ci-logs` fetches a download again after a checksum mismatch (not run)
+
+No run. A CI download that fails its checksum is now retried, within the same two attempts: the
+cached file is deleted first, so the second attempt fetches it again. A mismatch is usually a
+truncated or corrupt transfer. A second mismatch fails and prints the expected digest and each
+attempt's actual one, so tampering or a wrong pinned digest is not masked. A 408 or a 429 is
+retried too; any other 4xx still is not. No case tests the download rule, and no case or grader
+changed.
+
 ## 2026-11-30: `interface-feedback`, a new skill, and rules from an interface QA pass
 
 A QA pass on a web app proposed seven rules. Three that hold in any interface became the new

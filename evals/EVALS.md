@@ -294,6 +294,8 @@ The rows are not from one run. [HISTORY.md](HISTORY.md) has the run for each.
   `github-actions-authoring` rows were not re-measured after it gained lines on a component's
   lock, a reporter with no `continue-on-error`, step timeouts, and a held lease that day, and
   `feature-rollout` (a pointer) and `error-handling` (a rule) were not re-measured.
+- **The rows of `review-ci-logs`** were not re-measured after its download retry began
+  fetching again after a checksum mismatch on 2026-12-01.
 - **The two cases of `interface-feedback`**, a new skill, were added and run on 2026-11-30 with
   only `ratchet-code` installed, both arms, three attempts each; their plugin arm was rerun after
   their graders were tightened that day, and their no-plugin counts are from the first run. The
