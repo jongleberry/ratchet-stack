@@ -22,8 +22,10 @@ with this entry's skill text and case uncommitted (committed unchanged as `3ae4f
 3 of 3 with the plugin, 2 of 3 without, loaded 3 of 3, $1.16: $0.79 agent, $0.37 judges. A
 one-attempt pilot cost $0.34: $0.26 agent, $0.08 judges; its no-plugin answer parked held rows in
 `DEFAULT`. No existing case or grader changed; the other rows of the skill were not re-measured. After review, the
-reference scoped restoring the cleared pointers to the replacement path; the case does not test
-it, so it was not rerun.
+reference scoped restoring the cleared pointers to the replacement path, has that path save the
+old pointers before the clear and recreate a foreign key on the old child, and says it copies
+held rows from the old child, not to a hold table. The case does not test these, so it was not
+rerun.
 
 ## 2026-12-01: `review-ci-logs` fetches a download again after a checksum mismatch (run, skill not loaded)
 
