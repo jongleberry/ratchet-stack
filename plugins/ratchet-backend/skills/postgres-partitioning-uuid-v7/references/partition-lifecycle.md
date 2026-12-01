@@ -85,11 +85,13 @@ refuse the rebuild for that table, or have the trigger keep the inserted values 
 transaction-local setting that the rebuild sets with `SET LOCAL`. Never disable the trigger: other
 writes in that window would skip it. Copy the held rows into a temporary table created
 `ON COMMIT DROP`, with the cap plus one as that copy's `LIMIT`, so a copy above the cap refuses the
-rebuild. Before dropping the old child, check that the reinserted rows equal the copied ones column
-for column (`EXCEPT` in both directions comes back empty), not only that the counts match: a
-trigger or a generated column that changed a value leaves the count the same. Refuse the rebuild
-if any row differs. `EXCEPT` needs an equality operator for every column, so compare a column of a
-type without one, such as `json`, `xml`, or `point`, cast to `text`.
+rebuild. Before dropping the old child, check that the reinserted rows equal the copied ones, not
+only that the counts match: a trigger or a generated column that changed a value leaves the count
+the same. Compare each row's text form (`t::text`), joined on the key, and refuse the rebuild if
+any row differs. Type equality would miss a change: `citext` equality ignores case, and `json`,
+`xml`, and `point` have no equality operator. The text form keeps case and, with
+`extra_float_digits` at 1 (the default since PostgreSQL 12), every float digit; set it with
+`SET LOCAL` if the session lowers it.
 
 One transaction needs a plain `DETACH`, not `CONCURRENTLY`. The race above applies to both
 paths. Do not table-lock the hold registry to close it. Have the transaction that places a hold
@@ -98,7 +100,8 @@ retirement with a plain `DETACH` in one transaction:
 
 - That read's `ACCESS SHARE` conflicts with the `ACCESS EXCLUSIVE` the plain `DETACH` takes on the
   parent. Take that lock as the retirement's first statement
-  (`LOCK TABLE parent IN ACCESS EXCLUSIVE MODE`), before the first copy: the `DETACH` takes the
+  (`LOCK TABLE ONLY parent IN ACCESS EXCLUSIVE MODE`, so it does not also lock every sibling
+  partition), before the first copy: the `DETACH` takes the
   same lock anyway, and taken at the `DETACH` it comes too late, since a hold that commits after
   the copy and before the lock is missed. It must come before any other statement, including
   saving the pointers: under `REPEATABLE READ` or `SERIALIZABLE` the first statement fixes the

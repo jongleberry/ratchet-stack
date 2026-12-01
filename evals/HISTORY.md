@@ -53,7 +53,11 @@ probe grader fails a `ROLLBACK` of a transaction the helper did not open. Plan g
 3 of 3 with the plugin, 2 of 3 without, loaded 2 of 3, $1.31 ($0.43 agent, $0.88 judges); with
 the subplan's numbers given, the no-plugin arm compares the work more often. Probe, plugin arm
 only, since a stricter grader cannot raise the no-plugin arm's 0 of 3: 3 of 3, loaded 3 of 3,
-$0.46 ($0.22 agent, $0.25 judges). The CSV rows hold these reruns.
+$0.46 ($0.22 agent, $0.25 judges). A later review made the probe grader also fail an answer that
+rethrows the probe's error in place of the write's, and the reference compares rows by their text
+form and locks only the parent; the probe case was rerun in the plugin arm on `5d2d12e` with
+those changes uncommitted: 3 of 3, loaded 3 of 3, $0.43 ($0.21 agent, $0.21 judges). The CSV rows
+hold these reruns.
 
 ## 2026-12-01: `postgres-partitioning-uuid-v7`: held rows can go to a replacement partition
 
