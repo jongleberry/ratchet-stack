@@ -4,6 +4,46 @@ This log only grows, newest entry first. Scores in different entries are not com
 case, grader, fixture, or model changed between them; each entry says what changed. The current
 scores are in [EVALS.md](EVALS.md).
 
+## 2026-12-01: Plan gates, rebuild triggers, and a new `node-postgres-transactions` skill
+
+Three rules, and one correction to a rule added the same day:
+
+- `postgres-node-performance-tuning`, in its plan reference: a test that gates a change on its
+  plan fails on the work (rows, buffers, loops, time), not on node types. When it fails, compare
+  that work. Fix a plan that does more of it; narrow a gate that fails on the same work to the part
+  it protects, keeping its caps, and never widen it.
+- `postgres-partitioning-uuid-v7`, in the partition-lifecycle reference: before rebuilding a
+  partition to keep held rows, check `BEFORE INSERT` triggers and generated columns. A trigger
+  that stamps current state rewrites a held row on reinsert, so refuse the rebuild or honour a
+  `SET LOCAL` flag, and never disable the trigger. Copy through an `ON COMMIT DROP` temporary
+  table with the cap as its `LIMIT`, and compare the counts.
+- New skill `node-postgres-transactions`: the one-transaction-helper rule moves there from
+  `postgres-node-performance-tuning`. It adds that a borrowed client's transaction state is
+  learned by a `SAVEPOINT` probe (`25P01` is none open), not by `getTransactionStatus()` in a
+  `catch`, which can be stale until `ReadyForQuery`.
+- Correction: the hold-registry race was closed by taking `SHARE` on the hold registry, a table
+  lock. Now the hold writer reads the held row through the parent, so its `ACCESS SHARE` conflicts
+  with the retirement's plain `DETACH`, and the retirement takes its lock with `NOWAIT` and retries.
+  `DETACH ... CONCURRENTLY` keeps rejecting new holds instead.
+
+Run on `5fab294` with this entry's changes uncommitted, `EVAL_ABLATION=with-without`, one
+`--case` per invocation, Claude Code 2.1.333, Sonnet agent and Opus judge, `ratchet-backend`
+installed alone, three attempts per arm:
+
+| Case                                                           | With plugin | Without plugin | Loaded | Cost (agent, judges) |
+| -------------------------------------------------------------- | ----------- | -------------- | ------ | -------------------- |
+| `postgres-node-performance-tuning/plan-gate-judges-work`       | 3 of 3      | 1 of 3         | 3 of 3 | $1.10 ($0.46, $0.64) |
+| `postgres-partitioning-uuid-v7/held-row-rebuild-trigger`       | 2 of 3      | 0 of 3         | 2 of 3 | $1.32 ($0.55, $0.78) |
+| `node-postgres-transactions/borrowed-client-transaction-probe` | 3 of 3      | 0 of 3         | 3 of 3 | $0.65 ($0.39, $0.26) |
+
+The probe case first ran with the rule inside `postgres-node-performance-tuning`: 0 of 3 in both
+arms, loaded 0 of 3, $1.08 ($0.42 agent, $0.66 judges). The rule moved to its own skill, whose
+description names pg clients and transactions, and the case was rerun. Earlier one-attempt pilots
+of the three cases cost $0.72 ($0.49 agent, $0.24 judges); in the probe pilot, both arms said
+`getTransactionStatus()` does not exist, so the prompt now names a version that has it
+(node-postgres 8.23, checked in its source). The registry-lock correction has no case; the
+other rows of these skills were not re-measured.
+
 ## 2026-12-01: `postgres-partitioning-uuid-v7`: held rows can go to a replacement partition
 
 A row under legal hold could only be copied to a hold table before its partition dropped. That

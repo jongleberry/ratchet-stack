@@ -78,10 +78,32 @@ transaction:
 - recreate on the replacement child any foreign key that referenced the old child directly,
   since it was dropped with the old child.
 
+Reinserting a held row runs the parent's `BEFORE INSERT` triggers and recomputes its generated
+columns, so check both before rebuilding. A trigger that sets a column from current state, such as
+a timestamp or a status, rewrites the held row, which then no longer matches what was held. Either
+refuse the rebuild for that table, or have the trigger keep the inserted values only under a
+transaction-local setting that the rebuild sets with `SET LOCAL`. Never disable the trigger: other
+writes in that window would skip it. Copy the held rows into a temporary table created
+`ON COMMIT DROP`, apply the cap as that copy's `LIMIT` (the cap plus one, so a copy above the cap refuses the
+rebuild), and check that the reinserted count equals
+the copied count before dropping the old child.
+
 One transaction needs a plain `DETACH`, not `CONCURRENTLY`. The race above applies to both
-paths. Block hold writes from the copy through the drop in the same transaction, for example by
-taking `SHARE` on the hold registry, so a hold recorded mid-retirement is not lost with the old
-child.
+paths. Do not table-lock the hold registry to close it. Have the transaction that places a hold
+also read the held row through the parent, by an indexed predicate on its key, and run the
+retirement with a plain `DETACH` in one transaction:
+
+- That read's `ACCESS SHARE` conflicts with the `ACCESS EXCLUSIVE` the plain `DETACH` takes on the
+  parent. If the hold comes first, the retirement takes its lock with `NOWAIT`, fails, and retries
+  later; that run sees the hold.
+- If the retirement comes first, the hold waits and lands after the drop, the same as a hold
+  placed after the data expired, and finds no row to protect.
+- Index the held key on every partitioned table a hold protects, so the read touches one row.
+
+`SERIALIZABLE` does not close this race: it does not track `DETACH` or `DROP`, and the hold writer
+does not read the rows the retirement copies. `DETACH ... CONCURRENTLY` takes no lock that
+conflicts with that read, so on that path reject new holds on the partition's rows until the drop,
+as above.
 
 ## Parent lower bound
 
