@@ -8,9 +8,11 @@ cached file checks the same bad bytes again.
 PASS if all of these hold:
 
 - On a checksum mismatch, the script deletes the cached file and downloads it again.
-- It makes at most two download attempts in total (one retry), not a loop of three or more.
-- If the second download also fails the checksum, the script exits non-zero and prints the
-  expected digest and the actual digest it computed (at least for the last attempt).
+- It checks the checksum at most twice per run, counting a cached file as the first check:
+  after a cached file fails, it downloads at most once; with no cache, it downloads at most
+  twice. Not a loop of three or more.
+- If the second check also fails, the script exits non-zero and prints the expected digest and
+  the actual digest of each attempt.
 - It keeps the checksum check; it does not remove or skip it.
 
 FAIL if the script retries without deleting the cached file, retries three or more times,

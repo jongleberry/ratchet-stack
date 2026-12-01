@@ -24,6 +24,9 @@ of 3 without, loaded 0 of 3, $1.00: $0.37 agent, $0.63 judges. A one-attempt pil
 - A description that also named "make a flaky download or setup step reliable" was tried on
   the plugin arm, three attempts: still loaded 0 of 3, $0.34: $0.20 agent, $0.15 judges. It was
   not kept. The loading gap is in `ROADMAP.md`.
+- After review, the outcome grader was tightened: a cached file counts as the first of the two
+  checks, and a second failure prints both actual digests. Not re-judged; a stricter grader
+  cannot turn the six failed attempts into passes.
 - No existing case or grader changed.
 
 ## 2026-11-30: `interface-feedback`, a new skill, and rules from an interface QA pass
