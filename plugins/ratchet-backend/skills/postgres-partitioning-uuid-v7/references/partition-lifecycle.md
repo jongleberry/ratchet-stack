@@ -99,7 +99,10 @@ retirement with a plain `DETACH` in one transaction:
   parent. Take that lock as the retirement's first statement
   (`LOCK TABLE parent IN ACCESS EXCLUSIVE MODE`), before the first copy: the `DETACH` takes the
   same lock anyway, and taken at the `DETACH` it comes too late, since a hold that commits after
-  the copy and before the lock is missed. If the hold comes first, the retirement cannot take its
+  the copy and before the lock is missed. It must come before any other statement, including
+  saving the pointers: under `REPEATABLE READ` or `SERIALIZABLE` the first statement fixes the
+  snapshot, so a hold that commits while the lock waits stays invisible to the copy. Under
+  `READ COMMITTED`, each statement after the lock sees it. If the hold comes first, the retirement cannot take its
   lock, gives up, and retries later; that run sees the hold. Take the lock under a short `lock_timeout`, not `NOWAIT`: every
   read of the parent holds `ACCESS SHARE`, so on a table with steady reads `NOWAIT` fails on every
   run. Keep the timeout short, because while the retirement waits, new readers queue behind it.
