@@ -25,7 +25,10 @@ loaded 3 of 3, $0.57 ($0.36 agent, $0.22 judges). Every no-plugin answer opened 
 directly. After review, the grader also fails a URL assertion that omits a parameter set by a
 control the test used, and the review step keeps a `goto` whose comment gives one of the
 reasons; the plugin arm was rerun on `7c50d27` with those changes uncommitted: 3 of 3, loaded
-3 of 3, $0.33 ($0.21 agent, $0.12 judges). The CSV row holds that rerun and the no-plugin score
+3 of 3, $0.33 ($0.21 agent, $0.12 judges). A second review round made the grader require that the test choose
+newest first or assert it, and say that the one-page exception does not cover a view reached by
+the page's own controls; rerun on `1086828` with those changes uncommitted: 3 of 3, loaded 3 of
+3, $0.34 ($0.21 agent, $0.13 judges). The CSV row holds the last rerun and the no-plugin score
 above. The other rows of the skill were not re-measured.
 
 ## 2026-12-01: Plan gates, rebuild triggers, and a new `node-postgres-transactions` skill
