@@ -49,6 +49,28 @@ caught and dangles once the key and the table are dropped; that is why writers a
 the drop, by whatever mechanism the application has, since `DETACH ... CONCURRENTLY` spans
 transactions and no one lock covers it. A foreign key on the parent fails the detach instead.
 
+### Where held rows go
+
+- **A hold table.** Readers of held data read it as well as the parent, and releasing a hold
+  deletes the row from it, unless the hold table is itself partitioned and retired the same way.
+- **A replacement partition.** In the retirement transaction, detach the old child, create a
+  child with the same range, attach it, copy the held rows back through the parent, and drop the
+  old child. Readers keep reading the parent, and no row is deleted. Each later retirement run
+  rebuilds the child again while it holds rows whose hold was released, and drops it once no
+  hold remains. The plain detach holds an `ACCESS EXCLUSIVE` lock on the parent until the
+  transaction ends, so every read and write of the table waits for the copy: cap the held rows
+  copied per run, and refuse the rebuild above the cap.
+- **Never `DEFAULT`.** The default partition spans every range, so it never drops as a range does
+  and empties only by `DELETE`. A row parked there also blocks attaching any partition whose range
+  it falls in.
+
+Both destinations keep the steps above. A foreign key into a held row still fails the detach,
+though the replacement copy keeps the same key: clear those pointers before the detach and restore
+them after the copy, in the same transaction, which needs a plain `DETACH`, not `CONCURRENTLY`.
+The race above applies too. Block hold writes from the copy through the drop in
+the same transaction, for example by taking `SHARE` on the hold registry, so a hold recorded
+mid-retirement is not lost with the old child.
+
 ## Parent lower bound
 
 A child table partitioned `RANGE (id)` prunes when a reader bounds the child id. A reader that

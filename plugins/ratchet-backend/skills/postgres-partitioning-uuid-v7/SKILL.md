@@ -27,8 +27,11 @@ Partition only after lifecycle, retention, and query predicates show that it hel
   a pointer with no FK that readers tolerate going missing, with the reason stated.
   Never `RESTRICT` into history that will be dropped. See
   [retiring a partition](references/partition-lifecycle.md#retiring-a-partition).
-- A row under legal hold is copied to a hold table before its partition drops; it never stays
-  behind to block the drop. A bounded `DELETE` sweep is for a table too small or too short-lived
+- A row under legal hold is copied out before its partition drops; it never stays behind to
+  block the drop. Copy it to a hold table, or, where readers must keep reading the parent and
+  nothing may delete rows, to a fresh partition of the same range that replaces the old one.
+  Never to `DEFAULT`, which spans every range and empties only by `DELETE`. See
+  [retiring a partition](references/partition-lifecycle.md#retiring-a-partition). A bounded `DELETE` sweep is for a table too small or too short-lived
   to be worth partitioning, and the table `COMMENT` states that reason.
 
 - Treat a UUIDv7 as time ordered. Where the meaning matters, keep an explicit business timestamp.

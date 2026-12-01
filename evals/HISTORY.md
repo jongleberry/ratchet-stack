@@ -4,6 +4,24 @@ This log only grows, newest entry first. Scores in different entries are not com
 case, grader, fixture, or model changed between them; each entry says what changed. The current
 scores are in [EVALS.md](EVALS.md).
 
+## 2026-12-01: `postgres-partitioning-uuid-v7`: held rows can go to a replacement partition
+
+A row under legal hold could only be copied to a hold table before its partition dropped. That
+table is a second place for readers to search, and releasing a hold deletes from it. The skill
+now also allows a replacement partition of the same range: in the retirement transaction, detach
+the old child, create its replacement, copy the held rows back through the parent, and drop the
+old child, rebuilding again as holds are released. The reference gives its cost (the plain
+detach locks the whole parent until the copy ends, so cap the held rows per run), says a foreign
+key into a held row still fails the detach, extends the hold-registry race to this path, and
+says never to park held rows in `DEFAULT`, which spans every range and empties only by `DELETE`.
+
+New case `postgres-partitioning-uuid-v7/held-rows-keep-the-parent`. Run with
+`EVAL_ABLATION=with-without` and `EVAL_FLAGS='--case held-rows-keep-the-parent'`, Claude Code
+2.1.333, Sonnet agent and Opus judge, `ratchet-backend` installed alone, three attempts per arm:
+3 of 3 with the plugin, 2 of 3 without, loaded 3 of 3, $1.16: $0.79 agent, $0.37 judges. A
+one-attempt pilot cost $0.34: $0.26 agent, $0.08 judges; its no-plugin answer parked held rows in
+`DEFAULT`. No existing case or grader changed; the other rows of the skill were not re-measured.
+
 ## 2026-12-01: `review-ci-logs` fetches a download again after a checksum mismatch (run, skill not loaded)
 
 A CI download that fails its checksum is now retried, within the same two attempts: the
