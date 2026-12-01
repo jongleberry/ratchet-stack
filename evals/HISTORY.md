@@ -22,7 +22,11 @@ with this entry's changes uncommitted, `EVAL_ABLATION=with-without`,
 `EVAL_FLAGS='--case navigate-by-action'`, Claude Code 2.1.333, Sonnet agent and Opus judge,
 `ratchet-code` installed alone, three attempts per arm: 3 of 3 with the plugin, 0 of 3 without,
 loaded 3 of 3, $0.57 ($0.36 agent, $0.22 judges). Every no-plugin answer opened the filtered URL
-directly. The other rows of the skill were not re-measured.
+directly. After review, the grader also fails a URL assertion that omits a parameter set by a
+control the test used, and the review step keeps a `goto` whose comment gives one of the
+reasons; the plugin arm was rerun on `7c50d27` with those changes uncommitted: 3 of 3, loaded
+3 of 3, $0.33 ($0.21 agent, $0.12 judges). The CSV row holds that rerun and the no-plugin score
+above. The other rows of the skill were not re-measured.
 
 ## 2026-12-01: Plan gates, rebuild triggers, and a new `node-postgres-transactions` skill
 

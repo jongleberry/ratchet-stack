@@ -103,4 +103,5 @@ Select elements the way a user or an assistive tool finds them, in this order:
 
 For each new browser test, ask whether an HTTP test or a component test would catch the same
 failure. For each locator, ask whether a restyle or a copy change would break it. For each
-`goto` after the first, ask whether a control leads there, and if one does, click it instead.
+`goto` after the first, ask whether a control leads there, and if one does, click it instead,
+unless the comment beside it gives one of the reasons above.
