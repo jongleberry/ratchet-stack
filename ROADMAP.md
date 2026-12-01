@@ -171,6 +171,10 @@ Each still gets a loading case and an answer case.
       one block or change one call, with the code pasted in, loaded `structured-logging` in
       0 of 3 and `github-actions-authoring` in 2 of 9 until their descriptions named the
       request. Try such prompts on other skills.
+- [ ] **`review-ci-logs` does not load for a flaky download script.** On 2026-12-01 a request to
+      make a cached CI download that fails its checksum reliable loaded it in 0 of 3, and 0 of 3
+      again with "make a flaky download or setup step reliable" in its description. Find what
+      the request needs, or move the download rule to a skill that loads for it.
 - [ ] **The two shard cases in `github-actions-authoring` load unevenly.** On 2026-11-24
       `working-shards-stay-parallel` loaded the skill in 1 of 3, 2 of 3 and 6 of 6 across runs
       and `short-shards-are-merged` in 1 of 3; every loaded answer passed.

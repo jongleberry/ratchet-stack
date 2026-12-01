@@ -4,6 +4,31 @@ This log only grows, newest entry first. Scores in different entries are not com
 case, grader, fixture, or model changed between them; each entry says what changed. The current
 scores are in [EVALS.md](EVALS.md).
 
+## 2026-12-01: `review-ci-logs` fetches a download again after a checksum mismatch (run, skill not loaded)
+
+A CI download that fails its checksum is now retried, within the same two attempts: the
+cached file is deleted first, so the second attempt fetches it again. A mismatch is usually a
+truncated or corrupt transfer. A second mismatch fails and prints the expected digest and each
+attempt's actual one, so tampering or a wrong pinned digest is not masked. A 408 or a 429 is
+retried too; any other 4xx still is not.
+
+New case `review-ci-logs/checksum-mismatch-fetches-again`: a cached download script that fails
+its checksum once a week, asked to handle it. Run with `EVAL_ABLATION=with-without` and
+`EVAL_FLAGS='--case checksum-mismatch-fetches-again'`, Claude Code 2.1.333, Sonnet agent and
+Opus judge, `ratchet-github` installed alone, three attempts per arm: 0 of 3 with the plugin, 0
+of 3 without, loaded 0 of 3, $1.00: $0.37 agent, $0.63 judges. A one-attempt pilot cost $0.20.
+
+- The skill never loaded, so the case measures the model alone in both arms. Every answer
+  already deleted the bad file and fetched again; each failed on three or four attempts
+  instead of two.
+- A description that also named "make a flaky download or setup step reliable" was tried on
+  the plugin arm, three attempts: still loaded 0 of 3, $0.34: $0.20 agent, $0.15 judges. It was
+  not kept. The loading gap is in `ROADMAP.md`.
+- After review, the outcome grader was tightened: a cached file counts as the first of the two
+  checks, and a second failure prints both actual digests. Not re-judged; a stricter grader
+  cannot turn the six failed attempts into passes.
+- No existing case or grader changed.
+
 ## 2026-11-30: `interface-feedback`, a new skill, and rules from an interface QA pass
 
 A QA pass on a web app proposed seven rules. Three that hold in any interface became the new

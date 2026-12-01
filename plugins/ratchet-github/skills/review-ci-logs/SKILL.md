@@ -44,10 +44,15 @@ commands, read its [cookbook](../github-ci-operations/references/cookbook.md).
 
    A download in CI is that case: a tool, a package, or a test dependency fetched during setup.
    Retry it once, so two attempts in total, and give each attempt a short timeout, a small
-   multiple of what a healthy download takes. Retry only when the attempt timed out or the
-   connection failed, not on a checksum mismatch or a 4xx response, which a second attempt
-   repeats. A long timeout with several retries turns one stalled host into minutes on every
-   shard. This does not allow retrying a test.
+   multiple of what a healthy download takes. Retry when the attempt timed out, the connection
+   failed, the response was a 408 or a 429, or the file failed its checksum. On a
+   checksum mismatch, delete the cached download before the second attempt, so the retry
+   fetches it again instead of checking the same bad file. A mismatch is usually a truncated or
+   corrupt transfer, and a fresh fetch fixes that. If the second download also mismatches,
+   fail and print the expected digest and each attempt's actual one: tampering or a wrong
+   pinned digest still fails loudly, and the log shows which. Never retry any other 4xx, which
+   a second attempt repeats. A long timeout with several retries turns one stalled host into
+   minutes on every shard. This does not allow retrying a test.
 
 6. Add a focused regression check, run the workflow checker, and compare the output before and
    after where that means something. Report what was left alone. Do not file issues unless asked;
