@@ -4,6 +4,26 @@ This log only grows, newest entry first. Scores in different entries are not com
 case, grader, fixture, or model changed between them; each entry says what changed. The current
 scores are in [EVALS.md](EVALS.md).
 
+## 2026-12-01: `playwright-authoring`: reach later pages by action, then assert the URL
+
+A browser test opened a later page by typing its URL, such as a filtered list's query string, and
+passed although the page had no control that led there. The skill now has a "Navigation" section:
+open the starting page by URL once, reach later pages by clicking the link or control a user
+would, and assert the URL each lands on, so the `goto` becomes a URL assertion. Opening a later
+page by URL needs a reason in a comment: the URL itself is under test (an emailed or shared link),
+or the test checks how one page behaves rather than how it is reached (the route sweep, or a page
+loaded right after seeding its state). The review step asks the same of each later `goto`.
+
+New case `playwright-authoring/navigate-by-action`. A first version described the tab and sort
+controls and said they update the URL; it passed 3 of 3 in both arms, loaded 3 of 3, $0.72
+($0.34 agent, $0.38 judges), and was rewritten as a ceiling case. The kept version gives the
+filtered URL and the page's component, and does not say how to reach the view. Run on `5fab294`
+with this entry's changes uncommitted, `EVAL_ABLATION=with-without`,
+`EVAL_FLAGS='--case navigate-by-action'`, Claude Code 2.1.333, Sonnet agent and Opus judge,
+`ratchet-code` installed alone, three attempts per arm: 3 of 3 with the plugin, 0 of 3 without,
+loaded 3 of 3, $0.57 ($0.36 agent, $0.22 judges). Every no-plugin answer opened the filtered URL
+directly. The other rows of the skill were not re-measured.
+
 ## 2026-12-01: Plan gates, rebuild triggers, and a new `node-postgres-transactions` skill
 
 Three rules, and one correction to a rule added the same day:
