@@ -49,6 +49,40 @@ caught and dangles once the key and the table are dropped; that is why writers a
 the drop, by whatever mechanism the application has, since `DETACH ... CONCURRENTLY` spans
 transactions and no one lock covers it. A foreign key on the parent fails the detach instead.
 
+### Where held rows go
+
+- **A hold table.** Readers of held data read it as well as the parent, and releasing a hold
+  deletes the row from it, unless the hold table is itself partitioned and retired the same way.
+- **A replacement partition.** In the retirement transaction, detach the old child, create a
+  child with the same range, attach it, copy the held rows back through the parent, and drop the
+  old child. Readers keep reading the parent, and no row is deleted. Each later retirement run
+  rebuilds the child again while it holds rows whose hold was released, and drops it once no
+  hold remains. The plain detach holds an `ACCESS EXCLUSIVE` lock on the parent until the
+  transaction ends, so every read and write of the table waits for the copy: cap the held rows
+  copied per run, and refuse the rebuild above the cap.
+- **Never `DEFAULT`.** The default partition spans every range, so it never drops as a range does
+  and empties only by `DELETE`. A row parked there also blocks attaching any partition whose range
+  it falls in.
+
+Both destinations follow the steps above except where the held rows are copied from. The
+hold-table path copies them to the hold table before the detach and again after it. The
+replacement path copies them once, from the detached old child back through the parent.
+
+Both clear the pointers into the partition before the detach. On the hold-table path they stay
+cleared: the held row has left the parent, so a pointer restored to it would fail its foreign
+key. On the replacement path the copy keeps the same key in the parent, so in the same
+transaction:
+
+- before the clear, save each cleared row's key and its old pointer;
+- after the copy, restore the saved pointers whose target is still held;
+- recreate on the replacement child any foreign key that referenced the old child directly,
+  since it was dropped with the old child.
+
+One transaction needs a plain `DETACH`, not `CONCURRENTLY`. The race above applies to both
+paths. Block hold writes from the copy through the drop in the same transaction, for example by
+taking `SHARE` on the hold registry, so a hold recorded mid-retirement is not lost with the old
+child.
+
 ## Parent lower bound
 
 A child table partitioned `RANGE (id)` prunes when a reader bounds the child id. A reader that
