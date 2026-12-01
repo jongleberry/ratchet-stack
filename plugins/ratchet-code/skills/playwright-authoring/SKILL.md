@@ -34,6 +34,28 @@ Signed out, it also asserts that the page made no request to an endpoint scoped 
 which would only answer 401. List the routes from the router, not by hand, so a new route is
 swept without anyone adding it.
 
+## Navigation
+
+Open the starting page by URL once, then reach every later page the way a user does: click the
+link, button, or control that leads there. Then assert the URL it landed on, so the `goto` the
+test would have typed becomes an assertion.
+
+```ts
+await page.goto('/reports')
+await page.getByRole('link', { name: 'Dismissed' }).click()
+await expect(page).toHaveURL('/reports?status=dismissed')
+```
+
+A test that types a later page's URL (`page.goto`, a navigation helper, a query string such as
+`?status=dismissed`) passes even when no control in the interface leads there, and that missing
+control is the failure the test exists to catch.
+
+Open a later page by URL only for a reason, and write the reason in a comment beside the `goto`:
+
+- The URL is itself what is under test, such as a link sent by email or a shared URL.
+- The test checks how one page behaves, not how a user reaches it, such as the route sweep above
+  or a page loaded right after seeding its state.
+
 ## Locators
 
 Select elements the way a user or an assistive tool finds them, in this order:
@@ -80,4 +102,6 @@ Select elements the way a user or an assistive tool finds them, in this order:
 ## Review
 
 For each new browser test, ask whether an HTTP test or a component test would catch the same
-failure. For each locator, ask whether a restyle or a copy change would break it.
+failure. For each locator, ask whether a restyle or a copy change would break it. For each
+`goto` after the first, ask whether a control leads there, and if one does, click it instead,
+unless the comment beside it gives one of the reasons above.
