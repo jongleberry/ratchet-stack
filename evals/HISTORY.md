@@ -4,6 +4,24 @@ This log only grows, newest entry first. Scores in different entries are not com
 case, grader, fixture, or model changed between them; each entry says what changed. The current
 scores are in [EVALS.md](EVALS.md).
 
+## 2026-12-01: Connection pools: size by how long each job holds a connection
+
+A queue job held a pooled connection for its whole run to use a session temp table, and kept it
+while it enqueued. Eight of them took a pool of 8, and the other jobs in that process timed out
+waiting for a connection. The proposed fix, clamping the worker's concurrency to the pool size,
+throttles every job family to fix one.
+
+- `postgres-node-performance-tuning`: under the pool bullet, a pool runs out by how long callers
+  hold a connection, with the arithmetic; borrow per query or per short transaction; never check
+  out a second connection while holding one; a session temp table pins its connection; a larger
+  pool does not cure held connections; watch the waiting count.
+- `glide-mq`: rule 5, size concurrency by what each job holds; cap the holding family with its
+  own lane below the pool size, and do not clamp the whole worker.
+- `bounded-iteration`: rule 4, a cursor holds its connection until closed, so enqueue or call out
+  after closing it.
+
+New case `glide-mq/cap-jobs-that-hold-a-connection`, not yet run.
+
 ## 2026-12-01: `playwright-authoring`: reach later pages by action, then assert the URL
 
 A browser test opened a later page by typing its URL, such as a filtered list's query string, and

@@ -55,8 +55,8 @@ feeds, and pagination are in [list-reads](../list-reads/SKILL.md).
    `postgres-locking` says when such a guard needs a lock. `FOR UPDATE SKIP LOCKED` is only for a
    work-item claim, where two workers must not do the same non-idempotent work.
    ([postgres-locking](../postgres-locking/SKILL.md))
-4. **A stream is not a bound.** A cursor or stream bounds memory, not work. Cap the rows streamed
-   per run.
+4. **A stream is not a bound.** A cursor or stream bounds memory, not work, and holds its
+   connection until closed. Cap the rows streamed per run; enqueue or call out after closing it.
 5. **Resume without restarting.** Keep a keyset position on the UUIDv7 key or a `(time, id)`
    position on a time only the database sets and that only moves forward (`<verb>_through_at`;
    see [sweep patterns](references/sweep-patterns.md#high-water-mark-window-with-an-overlap)), fix the sweep's end when it starts, and rescan an overlap

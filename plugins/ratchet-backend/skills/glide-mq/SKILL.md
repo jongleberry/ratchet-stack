@@ -85,6 +85,11 @@ option `concurrency`, `lockDuration`, `limiter: { max, duration }`, `job.moveToD
 4. **Job count is not a KPI.** Many small jobs with a dispatcher and a sweep are fine. Do not
    merge or remove jobs to cut the count. Judge a design by model calls or spend per item and by
    how simply the jobs share a lifecycle.
+5. **Size concurrency by what each job holds.** A job that holds a database connection across
+   statements, or for its whole run, gets its own lane whose `ordering.concurrency` stays below the
+   per-process pool size, so it cannot take every connection. Jobs that borrow a connection per
+   query share a small pool well. Do not clamp a whole worker's `concurrency` to the pool size;
+   that throttles every family to fix one. `postgres-node-performance-tuning` owns the pool rules.
 
 Read [worker tuning](references/worker-tuning.md) for `globalConcurrency`, mixing ranked and
 priority-0 jobs, and `lockDuration`. Read [lease patterns](references/lease-patterns.md) for a job
