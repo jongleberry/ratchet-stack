@@ -78,9 +78,10 @@ it beats that simple query, not merely the previous version; see
   skill sets.
 - Keep connection-pool usage bounded. Pool maxima are ceilings, so the worst case is their sum per
   process times every process and test worker, and it must fit the server's `max_connections`.
-  A pool runs out because of how long each caller holds a connection, not how many callers there
-  are: ten 5 ms queries in a 2 s job hold one for 50 ms, so 8 connections serve about 320 such
-  jobs at once, but only 8 jobs that hold one for their whole run.
+  How long each caller holds a connection sets a pool's steady capacity: ten 5 ms queries in a
+  2 s job hold one for 50 ms, so 8 connections serve about 320 such jobs running at once, but only
+  8 jobs that hold one for their whole run. A burst above that capacity still queues for a
+  checkout.
   - Borrow a connection per query or per short transaction. Hold a client across statements only
     inside one short transaction, and never across an external call such as an enqueue or HTTP.
   - Never check out a second connection from a pool while holding one from it, as when a

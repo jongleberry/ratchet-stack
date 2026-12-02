@@ -11,12 +11,13 @@ while it enqueued. Eight of them took a pool of 8, and the other jobs in that pr
 waiting for a connection. The proposed fix, clamping the worker's concurrency to the pool size,
 throttles every job family to fix one.
 
-- `postgres-node-performance-tuning`: under the pool bullet, a pool runs out by how long callers
-  hold a connection, with the arithmetic; borrow per query or per short transaction; never check
+- `postgres-node-performance-tuning`: under the pool bullet, how long callers hold a connection
+  sets a pool's steady capacity, with the arithmetic, and a burst above it still queues; borrow per query or per short transaction; never check
   out a second connection while holding one; a session temp table pins its connection; a larger
   pool does not cure held connections; watch the waiting count.
-- `glide-mq`: rule 5, size concurrency by what each job holds; cap the holding family with its
-  own lane below the pool size, and do not clamp the whole worker.
+- `glide-mq`: rule 5, size concurrency by what each job holds; give each holding family its own
+  lane, keep the caps of all holding lanes in one process below its pool size together, and do
+  not clamp the whole worker.
 - `bounded-iteration`: rule 4, a cursor holds its connection until closed, so enqueue or call out
   after closing it.
 
@@ -25,7 +26,9 @@ New case `glide-mq/cap-jobs-that-hold-a-connection`. Run on `dda9c40`, `EVAL_ABL
 judge, `ratchet-backend` installed alone, three attempts per arm: 3 of 3 with the plugin, 3 of 3
 without, loaded 3 of 3, $1.18 ($0.63 agent, $0.55 judges). The prompt names the holding job and
 its temp table, which is enough for the model unaided, so this is a ceiling case. The rules stay,
-for weaker models. The other rows of the three skills were not re-measured.
+for weaker models. After review, the capacity sentence and glide-mq rule 5 were reworded as above
+(steady capacity, holding caps summed per process); the case was not rerun, since it passes
+without the skill. The other rows of the three skills were not re-measured.
 
 ## 2026-12-01: `playwright-authoring`: reach later pages by action, then assert the URL
 

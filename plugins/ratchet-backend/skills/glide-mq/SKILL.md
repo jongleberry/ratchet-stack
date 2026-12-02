@@ -86,8 +86,9 @@ option `concurrency`, `lockDuration`, `limiter: { max, duration }`, `job.moveToD
    merge or remove jobs to cut the count. Judge a design by model calls or spend per item and by
    how simply the jobs share a lifecycle.
 5. **Size concurrency by what each job holds.** A job that holds a database connection across
-   statements, or for its whole run, gets its own lane whose `ordering.concurrency` stays below the
-   per-process pool size, so it cannot take every connection. Jobs that borrow a connection per
+   statements, or for its whole run, gets its own lane with an `ordering.concurrency` cap. The caps
+   of every holding lane that can run in one process add up to less than that process's pool size,
+   so the other jobs always find a connection. Jobs that borrow a connection per
    query share a small pool well. Do not clamp a whole worker's `concurrency` to the pool size;
    that throttles every family to fix one. `postgres-node-performance-tuning` owns the pool rules.
 
