@@ -88,8 +88,8 @@ option `concurrency`, `lockDuration`, `limiter: { max, duration }`, `job.moveToD
 5. **Size concurrency by what each job holds.** A job that holds a database connection across
    statements, or for its whole run, gets its own lane with an `ordering.concurrency` cap. The caps
    of every holding lane that can run in one process add up to less than that process's pool size,
-   so the other jobs always find a connection. Jobs that borrow a connection per
-   query share a small pool well. Do not clamp a whole worker's `concurrency` to the pool size;
+   and the connections left over are sized for the other jobs' load, since those jobs share them.
+   Jobs that borrow a connection per query share a small pool well. Do not clamp a whole worker's `concurrency` to the pool size;
    that throttles every family to fix one. `postgres-node-performance-tuning` owns the pool rules.
 
 Read [worker tuning](references/worker-tuning.md) for `globalConcurrency`, mixing ranked and

@@ -16,8 +16,8 @@ throttles every job family to fix one.
   out a second connection while holding one; a session temp table pins its connection; a larger
   pool does not cure held connections; watch the waiting count.
 - `glide-mq`: rule 5, size concurrency by what each job holds; give each holding family its own
-  lane, keep the caps of all holding lanes in one process below its pool size together, and do
-  not clamp the whole worker.
+  lane, keep the caps of all holding lanes in one process below its pool size together, leaving
+  enough connections for the other jobs' load, and do not clamp the whole worker.
 - `bounded-iteration`: rule 4, a cursor holds its connection until closed, so enqueue or call out
   after closing it.
 
