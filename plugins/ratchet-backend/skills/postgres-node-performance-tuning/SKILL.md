@@ -78,6 +78,21 @@ it beats that simple query, not merely the previous version; see
   skill sets.
 - Keep connection-pool usage bounded. Pool maxima are ceilings, so the worst case is their sum per
   process times every process and test worker, and it must fit the server's `max_connections`.
+  How long each caller holds a connection sets a pool's steady capacity: ten 5 ms queries in a
+  2 s job hold one for 50 ms, so 8 connections serve about 320 such jobs running at once, but only
+  8 jobs that hold one for their whole run. A burst above that capacity still queues for a
+  checkout.
+  - Borrow a connection per query or per short transaction. Hold a client across statements only
+    inside one short transaction, and never across an external call such as an enqueue or HTTP.
+  - Never check out a second connection from a pool while holding one from it, as when a
+    module-level query helper runs inside a transaction body. Under load every holder waits for a
+    connection none will release, or the server ends the idle transaction. Pass the client in.
+  - A session temp table pins its connection for as long as the table is used. Pass the set as
+    arrays through `unnest`, or run one keyset statement per batch; keep a temp table inside one
+    short transaction.
+  - Raising the pool maximum does not cure starvation from held connections; it only moves the
+    limit closer to `max_connections`. Shorten the holds.
+  - Watch the pool's waiting count. Sustained waits come before checkout timeouts.
 - Validate a query change at representative cardinality. Watch latency, memory, lock time, and
   connection pressure together.
 - Cut round trips without weakening correctness: fold dependent reads, batch per-item lookups, and
