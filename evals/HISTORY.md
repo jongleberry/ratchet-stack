@@ -20,7 +20,12 @@ throttles every job family to fix one.
 - `bounded-iteration`: rule 4, a cursor holds its connection until closed, so enqueue or call out
   after closing it.
 
-New case `glide-mq/cap-jobs-that-hold-a-connection`, not yet run.
+New case `glide-mq/cap-jobs-that-hold-a-connection`. Run on `dda9c40`, `EVAL_ABLATION=with-without`,
+`EVAL_FLAGS='--case cap-jobs-that-hold-a-connection'`, Claude Code 2.1.333, Sonnet agent and Opus
+judge, `ratchet-backend` installed alone, three attempts per arm: 3 of 3 with the plugin, 3 of 3
+without, loaded 3 of 3, $1.18 ($0.63 agent, $0.55 judges). The prompt names the holding job and
+its temp table, which is enough for the model unaided, so this is a ceiling case. The rules stay,
+for weaker models. The other rows of the three skills were not re-measured.
 
 ## 2026-12-01: `playwright-authoring`: reach later pages by action, then assert the URL
 
