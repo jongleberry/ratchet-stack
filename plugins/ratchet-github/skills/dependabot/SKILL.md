@@ -86,8 +86,10 @@ See the [group example](references/group-example.md) for a `dependabot.yml` frag
   before review. Give it a write-capable Dependabot secret, such as a token for auto-merge, only
   when every update entry has the seven-day cooldown above, and first-party exclusions are
   verified. Without that cooldown, split it in two: credential-free checks on `pull_request`, then
-  a default-branch `workflow_run` or `pull_request_target` job that holds the token, reads only
-  pull-request metadata, and never checks out the pull request.
+  a default-branch `workflow_run` job that holds the token, reads only pull-request metadata, and
+  never checks out the pull request. Use `pull_request_target` there only after allowing the
+  workflow file in an Actions event policy, since GitHub blocks it by default in affected public
+  repositories.
 - A Dependabot-triggered workflow cannot assume ordinary Actions secrets or trusted OIDC access.
   Copy only the narrow credentials mandatory tests need into Dependabot secret scope.
 - For cloud, deployment, production, or other privileged checks, keep credential-free validation

@@ -16,6 +16,9 @@ changes and none was re-measured.
   never skips forks, because a skipped required check counts as passing. `pull_request_target`
   stays for a workflow that must write to fork pull requests, and needs the workflow file allowed
   in an applicable Actions event policy first.
+- `dependabot`: the token-holding half of the split names a default-branch `workflow_run` job;
+  `pull_request_target` is allowed there only after the workflow file is allowed in an Actions
+  event policy. Not re-measured.
 
 ## 2026-12-01: Connection pools: size by how long each job holds a connection
 
