@@ -4,6 +4,22 @@ This log only grows, newest entry first. Scores in different entries are not com
 case, grader, fixture, or model changed between them; each entry says what changed. The current
 scores are in [EVALS.md](EVALS.md).
 
+## 2026-12-02: labeling runs on `pull_request`, with a fork skip
+
+Not run. No `github-actions-authoring` case covers the trigger rule, so no row in `cases.csv`
+changes and none was re-measured.
+
+- `github-actions-authoring`: `references/workflow-baseline.md` now says to use `pull_request` for
+  labeling too, because GitHub blocks `pull_request_target` by default in affected public
+  repositories from 2026-12-02 and its runs fail with `startup_failure`. A job that writes to the
+  pull request skips forks, since their token is read-only; a required test or validation job
+  never skips forks, because a skipped required check counts as passing. `pull_request_target`
+  stays for a workflow that must write to fork pull requests, and needs the workflow file allowed
+  in an applicable Actions event policy first.
+- `dependabot`: the token-holding half of the split names a default-branch `workflow_run` job;
+  `pull_request_target` is allowed there only after the workflow file is allowed in an Actions
+  event policy. Not re-measured.
+
 ## 2026-12-01: Connection pools: size by how long each job holds a connection
 
 A queue job held a pooled connection for its whole run to use a session temp table, and kept it

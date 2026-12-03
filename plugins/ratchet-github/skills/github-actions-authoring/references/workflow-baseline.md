@@ -4,8 +4,14 @@ Check these before editing any workflow or composite action. A stricter reposito
 
 ## Triggers and required checks
 
-- Use `pull_request` for pull-request workflows. Reserve `pull_request_target` for a workflow that
-  only uses base-branch code, such as labeling.
+- Use `pull_request` for pull-request workflows, labeling included. Skip forks only in a job that
+  writes to the pull request, such as a labeler or commenter
+  (`if: github.event.pull_request.head.repo.full_name == github.repository`), because their token
+  is read-only. Never skip a required test or validation job for forks; a skipped required check
+  counts as passing. Use `pull_request_target` only when a workflow must write to fork pull
+  requests, and then never check out or run their code. Since December 2, 2026, GitHub blocks it
+  by default in affected public repositories, so first allow the specific workflow file in an
+  applicable Actions event policy.
 - A privileged workflow must not check out or execute untrusted pull-request content.
 - Do not subscribe a pull-request CI workflow to `ready_for_review` or `converted_to_draft` unless
   a job changes what it does on that transition. Each of those starts another run for the same
