@@ -1,5 +1,5 @@
 ---
-description: A click that sends no request and changes nothing is diagnosed as a hydration race, fixed by waiting on the app's hydration signal in the shared navigation helper, not by gating the one control.
+description: A click that sends no request and changes nothing is diagnosed as a hydration race, fixed by waiting on the app's hydration signal in the shared navigation helper, not by gating the one control. Ceiling case, kept for loading.
 tags: [playwright-authoring, skill-fired]
 max_turns: 10
 allowed_tools: [Read, Glob, Grep, Skill]
