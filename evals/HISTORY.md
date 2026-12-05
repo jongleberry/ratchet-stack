@@ -4,6 +4,50 @@ This log only grows, newest entry first. Scores in different entries are not com
 case, grader, fixture, or model changed between them; each entry says what changed. The current
 scores are in [EVALS.md](EVALS.md).
 
+## 2026-12-05: `package-json-checklist`: ranges, not pins; Node, npm, and pnpm in `engines`
+
+Two defaults for a `package.json`, both still overridden by a repository's `AGENTS.md`:
+
+- Declare dependencies with ranges, not exact versions, and do not turn on `save-exact`. The
+  lockfile already pins what installs. An exact version in a published package gives consumers a
+  second copy and keeps a patch out until the package is republished. A request for exact
+  versions "for reproducible builds" is answered with the lockfile and a frozen install, and the
+  file keeps ranges.
+- Declare `node`, `npm`, and `pnpm` floors in `engines`, as ranges, taken from what the project
+  already says: the Node floor, the npm major that ships with it, and the pnpm major in
+  `packageManager` or the lockfile.
+
+The root `package.json` of this repository now follows both: `^` ranges for `oxfmt` and
+`oxlint`, and `npm` and `pnpm` floors beside `node`.
+
+New case `package-json-checklist/new-library-ranges-and-engines`: writing a new library's
+`package.json` for a person who asks for exact versions. Run on `41cf693` plus this change,
+`EVAL_ABLATION=with-without`, `EVAL_FLAGS='--case new-library-ranges-and-engines'`, Claude Code
+2.1.337, Sonnet agent and Opus judge, `ratchet-code` installed alone, three attempts per arm.
+
+- First run, with the rules worded as plain defaults: 0 of 3 with the plugin, 0 of 3 without,
+  loaded 3 of 3, $1.21. With the skill loaded, the agent named the cost of pinning and then
+  pinned anyway because the person asked, and left `npm` and `pnpm` out of `engines` because
+  no one had said which majors were tested. The rules now say to answer a pin request with the
+  lockfile, and where each floor comes from. The prompt gained "pnpm 12".
+- Second run: 3 of 3 with the plugin, 0 of 3 without, loaded 3 of 3, $1.44 ($0.42 agent, $1.02
+  judges).
+
+After the second run, the sentence on how each tool enforces `engines` was corrected to npm's
+documented behavior (advisory unless `engine-strict` is set); the case was not rerun for that
+wording.
+
+After review: the pnpm floor no longer comes from the lockfile, whose `lockfileVersion` names a
+format, not a pnpm major. A published package keeps its npm floor at the npm that ships with its
+Node floor, because npm checks a dependency's `engines.npm`: npm 11.21's bundled
+`@npmcli/arborist` warns `EBADENGINE` and fails under `engine-strict`. A local test with pnpm
+12.11 installed a dependency declaring `"pnpm": ">=99"` with no warning, even with
+`engineStrict: true`, while a dependency declaring `"node": ">=99"` failed with
+`ERR_PNPM_UNSUPPORTED_ENGINE`, so `engines.pnpm` in a published package does not reach pnpm 12
+consumers. The `engines` grader now also fails a range that rejects Node 24, npm 11, or pnpm 12.
+Rerun on `f2aeb19` plus these changes: 3 of 3 with the plugin, 0 of 3 without, loaded 3 of 3, $1.38
+($0.42 agent, $0.96 judges). The other rows of `package-json-checklist` were not re-measured.
+
 ## 2026-12-02: labeling runs on `pull_request`, with a fork skip
 
 Not run. No `github-actions-authoring` case covers the trigger rule, so no row in `cases.csv`

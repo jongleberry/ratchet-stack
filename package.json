@@ -15,11 +15,13 @@
     "test": "./scripts/test-skill-scripts.sh"
   },
   "devDependencies": {
-    "oxfmt": "0.80.0",
-    "oxlint": "1.95.0"
+    "oxfmt": "^0.80.0",
+    "oxlint": "^1.95.0"
   },
   "engines": {
-    "node": ">=24"
+    "node": ">=24",
+    "npm": ">=11",
+    "pnpm": ">=12"
   },
   "packageManager": "pnpm@12.18.0"
 }
