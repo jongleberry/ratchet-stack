@@ -4,7 +4,7 @@ This log only grows, newest entry first. Scores in different entries are not com
 case, grader, fixture, or model changed between them; each entry says what changed. The current
 scores are in [EVALS.md](EVALS.md).
 
-## 2026-12-05: agent-journaling moves here, 16 cases added, not measured
+## 2026-12-05: agent-journaling moves here, 29 cases added, not measured
 
 - Commit: this pull request. No run yet: the user held the runs until the agent-learnings skills
   were combined here and jongleberry/ratchet-stack#198's cases were in. This pull request does
@@ -32,6 +32,23 @@ scores are in [EVALS.md](EVALS.md).
   repeat; the stale learning must be retrieved; both rename paths on both branches); the
   promotion fixture's `charge()` now hashes the body, as its learning says; the distill prompt
   names a seven-day window.
+- Harness rework after review by the agent-learnings maintainers, still before any run:
+  - The services connect over MCP, as in production. A run does not load a `.mcp.json` the
+    fixture writes, so cases list stand-in plugins (`journal/harness/plugins/`) whose servers run
+    the stub; `blackboard-only-recalls-journals`, `learnings-only-saves-learning`, and
+    `learnings-only-unverified-cause-writes-nothing` stay on the CLI. Whether the runner starts a
+    server from a plugin listed in `plugins:` is not documented; the pilot checks it first.
+  - The stub serves contracts pinned from releases by `pin-contracts.sh`: agent-learnings 0.2.1
+    and agent-blackboard 0.9.1 (built from a capture of the release; pnpm's release-age gate
+    blocked a fetch). It validates every call against the real input schemas, answers in the real
+    response shapes with versions and conflicts, and records calls by MCP tool name.
+  - 13 more cases: a branch learning on an unmerged branch; recall's branch coverage on a
+    feature branch and on the default branch; fixing a wrong learning on the default branch and
+    from a branch; promotion folding into an amended learning, resuming an interrupted fold,
+    leaving a reused branch's other pull request alone, and merging into a non-default base; a
+    failed write retried once and reported; nothing written with no service; nothing written
+    for an unverified cause with learnings only; cleanup from the stale-path and least-used
+    reports.
 - Whether one `journal` description loads for all twelve kinds of friction is not measured yet.
   Run the loading command on its cases first; a kind that loads under 80% is split back out.
 

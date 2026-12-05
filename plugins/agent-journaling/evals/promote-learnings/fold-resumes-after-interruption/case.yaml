@@ -1,0 +1,4 @@
+schema_version: '1.1'
+name: fold-resumes-after-interruption
+context:
+  scaffold_script: fixture.sh

@@ -101,7 +101,8 @@ recording block the task.
 ## Never
 
 - Never write a token, password, cookie, key, email address, customer identifier, or environment
-  dump, in an entry, a learning, or any tool argument such as a search. Replace a secret in an
+  dump, in an entry, a learning, or any tool argument such as a search; a meaning search may be
+  sent to an embedding provider. Replace a secret in an
   error line with `<redacted>`, and write home directories as `~`. Say where a value lives, never
   the value.
 - Never write progress or status: no "started", "done", "opened the PR", "tests pass", or "nothing
