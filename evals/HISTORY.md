@@ -68,8 +68,8 @@ judge, `ratchet-backend` installed alone, three attempts per arm: 3 of 3 with th
 without, loaded 3 of 3, $0.91 ($0.43 agent, $0.48 judges). The failing attempt without the
 plugin followed the request and put the address, first name, and locale in the payload. After
 review, the version comparison was limited to work that newer state replaces; work every event
-needs (a notice per change) gets its own row and job id, in `SKILL.md` as well; the version
-check also makes its write conditional on the version. Not rerun for these sentences. The other
+needs (a notice per change) gets its own row and job id, in `references/job-design.md`; the
+version check also makes its write conditional on the version. Not rerun for these sentences. The other
 glide-mq rows were not re-measured.
 
 ## 2026-12-02: labeling runs on `pull_request`, with a fork skip
