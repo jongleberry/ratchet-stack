@@ -2,6 +2,37 @@
 
 Detail for the rules in [SKILL.md](../SKILL.md#payloads-and-replay).
 
+## Payloads
+
+The producer passes ids, and the processor reads the rows when the job starts:
+
+```ts
+// Rejected: the email was read at enqueue. A user who changed it before the job ran, or before
+// a retry, gets the receipt at the old address.
+await billing.add('send-receipt', { userId, email: user.email, plan: user.plan, amount })
+
+// Accepted: the job re-reads current state and exits when there is nothing to do.
+await billing.add('send-receipt', { invoiceId }, { jobId: `receipt-${invoiceId}` /* ... */ })
+
+async function sendReceipt(job: Job<{ invoiceId: string }>) {
+  const invoice = await invoices.findWithCustomer(job.data.invoiceId)
+  if (!invoice || invoice.receiptSentAt) return // deleted, or already done
+  await mailer.sendReceipt(invoice)
+  await invoices.markReceiptSent(invoice.id)
+}
+```
+
+- Copying fields "to save a query" saves one read by primary key and acts on whatever was true
+  at enqueue. A retry hours later acts on it again.
+- A job enqueued for one change carries that change's version or sequence number. The processor
+  exits when the row has moved past it, and makes its write conditional on the version
+  (`UPDATE … WHERE id = $1 AND version = $2`), treating zero updated rows as stale, so an older
+  job never overwrites newer state even when the row changes between the read and the write.
+  This is for work that newer state replaces, such as syncing a row or recomputing a value.
+- Work that every event needs, such as a notice for each email change, gets its own row or event
+  record and a job id keyed to it, as the receipt job does. A version check against the shared
+  row would drop the first of two quick changes.
+
 ## Job ids and deduplication
 
 - A custom `jobId` is a hard uniqueness key. Keep colons, curly braces, and control characters
