@@ -24,7 +24,9 @@ the second time, so a sweep need not know what the merger already did.
 1. Get the branch, its base, the pull request number, and the outcome:
    `gh pr view <N> --json mergeCommit,headRefName,baseRefName,state`. A merged pull request has a
    merge commit on its base; a closed one does not.
-2. Search the repository's learnings on that branch alone, and page until the last page.
+2. Search the repository's learnings on that branch alone, and page until the last page. Ask every
+   search and `get` in this skill to count no usage: promotion is not use, and counting it would
+   hide which learnings agents actually rely on.
 3. `get` every result: a search result can leave out the source and notes that say who owns it.
    Keep the learnings this pull request owns. A branch name can be reused, so the branch alone
    does not prove it:

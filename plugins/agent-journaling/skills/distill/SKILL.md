@@ -69,7 +69,8 @@ Clean up at the end no matter what happens: success, an empty result, or an erro
      the next agent would hit again becomes a `learning`. When observations carry a `learningId`,
      that learning exists already: propose an update to it, not a new one.
    - When the `agent-learnings` tools are connected, check each `learning` follow-up against the
-     repository's learnings, as the `recall` skill searches, and name the one it would update.
+     repository's learnings, as the `recall` skill searches but counting no usage, and name the
+     one it would update.
      When a cited entry shows that a merged change removed a cause a learning warns about, propose
      archiving that learning, naming the change.
 4. **Return the follow-ups** in the shape in [output-schema.md](references/output-schema.md). Do

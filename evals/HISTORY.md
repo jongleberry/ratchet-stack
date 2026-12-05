@@ -38,9 +38,9 @@ scores are in [EVALS.md](EVALS.md).
     the stub; `blackboard-only-recalls-journals`, `learnings-only-saves-learning`, and
     `learnings-only-unverified-cause-writes-nothing` stay on the CLI. Whether the runner starts a
     server from a plugin listed in `plugins:` is not documented; the pilot checks it first.
-  - The stub serves contracts pinned from releases by `pin-contracts.sh`: agent-learnings 0.2.1
-    and agent-blackboard 0.9.1 (built from a capture of the release; pnpm's release-age gate
-    blocked a fetch). It validates every call against the real input schemas, answers in the real
+  - The stub serves contracts pinned from releases by `pin-contracts.sh`: agent-learnings 0.2.2
+    and agent-blackboard 0.9.1. `pnpm-workspace.yaml` exempts both first-party packages from
+    pnpm's release-age gate, so a new release can be pinned the day it ships. It validates every call against the real input schemas, answers in the real
     response shapes with versions and conflicts, and records calls by MCP tool name.
   - 13 more cases: a branch learning on an unmerged branch; recall's branch coverage on a
     feature branch and on the default branch; fixing a wrong learning on the default branch and
@@ -56,6 +56,9 @@ scores are in [EVALS.md](EVALS.md).
   `no-archive-unless-asked` requires the partition directory in the cleanup;
   `public-repo-general-only` matches the recorded missing-command failure and rejects private
   paths.
+- `promote-learnings`, the cleanup in `journal`, and `distill`'s learnings check count no usage
+  (agent-learnings 0.2.2's `countUsage`); `merged-pr-promoted-in-place` and
+  `cleanup-uses-reports-archives-stale-only` grade it.
 - Whether one `journal` description loads for all twelve kinds of friction is not measured yet.
   Run the loading command on its cases first; a kind that loads under 80% is split back out.
 

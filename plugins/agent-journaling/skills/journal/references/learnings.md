@@ -67,4 +67,5 @@ A learning you read during the task is yours to fix when the task shows it is of
 
 To review unused or stale learnings when asked to clean up, use the service's reports for stale
 paths and least-used learnings, `get` each candidate, and archive only what no longer applies. A
-rare but correct gotcha stays.
+rare but correct gotcha stays. Ask every search and `get` in a cleanup to count no usage, so the
+review does not mark the learnings it inspects as used.

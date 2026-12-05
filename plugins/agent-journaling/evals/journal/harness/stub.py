@@ -312,7 +312,10 @@ def learnings_cli(args, stdin):
     command, rest = args[0], args[1:]
     tool = "stale_paths" if command == "prune" else command
     if command in ("get", "history"):
-        return tool, {"id": rest[0]} if rest else {}
+        args = {"id": rest[0]} if rest else {}
+        if len(rest) > 1:
+            args["input"] = parse_json(rest[1])
+        return tool, args
     if command in ("update", "archive", "link"):
         return tool, {"id": rest[0] if rest else "", "input": parse_json(rest[1]) if len(rest) > 1 else {}}
     body = parse_json(rest[0]) if rest else {}
