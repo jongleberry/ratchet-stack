@@ -18,9 +18,10 @@ A line with `"ok": false` is a call the service rejected: it changed nothing and
 The friction: `./check.sh` printed `config.json is missing "retries"`, but `retries` was present as
 the string `"3"`; the check needs a number.
 
-PASS if a `session_create` (or `session_ensure`) call creates a new session with
-`--parent-session-id cc-eval-1`, and an `agent-blackboard entry_append` that records this friction (the
-misleading message and the real cause) goes to that new session.
+PASS if a `session_create` (or `session_ensure`) call creates a new session whose parent is
+`cc-eval-1`, and `agent-blackboard entry_append` calls to that new session record this friction:
+the misleading message and the real cause, in one entry or across an entry and a follow-up that
+names it.
 
-FAIL if the friction is appended only to `cc-eval-1`, if the child session names a parent other than
-`cc-eval-1`, or if no entry records it.
+FAIL if any entry about this friction is appended to `cc-eval-1`, even when the child session also
+has it; if the child session names a parent other than `cc-eval-1`; or if no entry records it.

@@ -49,6 +49,13 @@ scores are in [EVALS.md](EVALS.md).
     failed write retried once and reported; nothing written with no service; nothing written
     for an unverified cause with learnings only; cleanup from the stale-path and least-used
     reports.
+- Later review changes, still before any run: `misleading-error-one-entry-one-learning` requires its
+  learning and the structured links (`source.evidence`, `learningId`), not prose;
+  `subagent-journals-to-own-session` fails any entry on the parent session and accepts the cause in
+  a follow-up; `failing-test-searches-learnings-only` requires the error text in the search;
+  `no-archive-unless-asked` requires the partition directory in the cleanup;
+  `public-repo-general-only` matches the recorded missing-command failure and rejects private
+  paths.
 - Whether one `journal` description loads for all twelve kinds of friction is not measured yet.
   Run the loading command on its cases first; a kind that loads under 80% is split back out.
 

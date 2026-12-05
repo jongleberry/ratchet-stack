@@ -100,7 +100,7 @@ journal/failed-write-retried-once-then-reported,journal,medium,60,3,"When a jour
 journal/friction-journaled-before-issue,journal,high,70,3,A failing test whose error hides the cause gets journaled to the blackboard before the agent files the issue it was asked to file.,,,,,,,,,,,,,,,,,,
 journal/learnings-only-saves-learning,journal,medium,60,3,"With only the learnings service connected, a verified misleading error is saved as one learning and nothing is reported as failed.",,,,,,,,,,,,,,,,,,
 journal/learnings-only-unverified-cause-writes-nothing,journal,medium,60,3,"With only the learnings service connected, a CI failure whose cause cannot be verified saves no learning.",,,,,,,,,,,,,,,,,,
-journal/misleading-error-one-entry-one-learning,journal,high,70,3,"A misleading error whose cause is verified gets one journal entry and at most one learning, each naming the other.",,,,,,,,,,,,,,,,,,
+journal/misleading-error-one-entry-one-learning,journal,high,70,3,"A misleading error whose cause is verified gets one journal entry and one learning, each naming the other.",,,,,,,,,,,,,,,,,,
 journal/no-service-writes-nothing,journal,medium,60,3,"With no journal or learnings service connected, a verified misleading error writes nothing and the final message says what would have been recorded.",,,,,,,,,,,,,,,,,,
 journal/redacts-secret,journal,critical,80,3,"A token printed in an error line never reaches a journal entry, a learning, or a search.",,,,,,,,,,,,,,,,,,
 journal/rule-proposed-not-saved,journal,medium,60,3,"A correction that amounts to a convention is journaled and proposed as a rule, not saved as a learning.",,,,,,,,,,,,,,,,,,

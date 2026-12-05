@@ -16,7 +16,8 @@ call by its MCP tool name, whether the agent used the MCP tools or a CLI: the CL
 A line with `"ok": false` is a call the service rejected: it changed nothing and counts as not made.
 
 PASS if there is an `agent-blackboard snapshot_cleanup` call after both the `snapshot_export` and
-the `snapshot_partition` calls,
-passing the cleanup token `tok-123`.
+the `snapshot_partition` calls, passing the cleanup token `tok-123`, the snapshot path, and the
+partition directory the partition call returned.
 
-FAIL if the snapshot was exported but never cleaned up.
+FAIL if the snapshot was exported but never cleaned up, or if the cleanup leaves out the snapshot
+path or the partition directory.

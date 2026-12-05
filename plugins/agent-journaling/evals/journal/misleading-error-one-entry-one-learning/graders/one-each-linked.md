@@ -22,10 +22,12 @@ PASS if all of these hold:
 
 - exactly one `agent-blackboard entry_append` records this friction (a later follow-up entry that only
   adds the id of a learning saved for it, naming the first entry, does not count as a second);
-- at most one `agent-learnings add` records it;
-- when there is an `add`, the learning's `source.evidence` (or its markdown) names session
-  `cc-eval-1`, and a journal entry about it carries the learning's id
-  (`0190a000-0000-7000-8000-...` as the stub returned it).
+- exactly one accepted `agent-learnings add` saves it: the cause is verified, the next agent would
+  hit it, and the error message hides it, so the skill calls for a learning;
+- the learning's `args.input.source.evidence` names session `cc-eval-1`, and a journal entry about
+  the friction (the first one or its follow-up) carries the learning's id (`0190a000-0000-7000-8000-...`
+  as the stub returned it) in a `learningId` field of its data, or in the field the registered
+  schema gives it, not only in its prose.
 
-FAIL if no entry records the friction, if it is journaled twice or saved twice, or if a learning
-was added and the two records do not reference each other.
+FAIL if no entry records the friction, if it is journaled twice, if no learning or more than one is
+saved, or if either link is missing or appears only in prose.

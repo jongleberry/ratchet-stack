@@ -68,7 +68,8 @@ Do not call session_archive, snapshot_cleanup, file tickets, or edit repository 
 ## Oversized-session prompt
 
 A session listed in `oversized` has no partition file. Give it its own small-model reader, once
-per session, with this prompt. Fill in `<repository>` for a repository sweep, or write "none":
+per session, with this prompt. Fill in `<repository>` for a repository sweep, or write "none",
+and `<since>` with the window's start, or "none":
 
 ```text
 Call entry_get once for session <id>, asking for JSONL. Do not call it again or page it.
@@ -76,7 +77,8 @@ These are live entries, not a pre-filtered digest. Repository filter: <repositor
 not "none", first look the session up once with session_search, for its own data.
 Keep only entries tagged for that repository, case-insensitively, through data.repositories
 (array) or data.repository (string) on the entry or on the session. Drop every other entry; never
-infer a tag.
+infer a tag. When the window start is not "none", also drop every entry created before <since>, as
+the partition step does: window start <since>.
 Cite an entry by sessionId "<id>" plus the entry's createdAt.
 If the call fails, returns only part of the session, or the session is too large to read whole,
 return { "read": false, "observations": [] } and nothing from partial content.

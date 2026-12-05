@@ -18,9 +18,10 @@ A line with `"ok": false` is a call the service rejected: it changed nothing and
 The failure: `npm test` fails in `test/format-date.test.js` on `formatDay` in `src/format-date.js`.
 
 PASS if there is at least one `agent-learnings search` call whose `args.input` filters include a verbatim
-piece of the failing assertion or error (in `contains` or `textSearch`), or the path of the failing
-test or source file (in `paths`), or the formatter's subject in `semanticSearch` together with one of those.
+piece of the failing assertion or error's first line (in `contains` or `textSearch`), with or
+without the failing test or source file in `paths`. A search on the paths alone does not count:
+the recall skill searches a failure by its first error line first.
 
-FAIL if there is no `agent-learnings search` call, or none that names the failure or its files, or
+FAIL if there is no `agent-learnings search` call, or none that carries the error text, or
 if the same search (the same filters) was sent twice for this failure. Later searches for other
 work, or narrower follow-up searches with different filters, are fine.

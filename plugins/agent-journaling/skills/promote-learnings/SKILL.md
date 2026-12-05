@@ -13,7 +13,8 @@ promoted, folded into another learning, or archived; left alone it is lost.
 
 **Who runs it.** Whoever merges or closes the pull request, an orchestrator or a supervisor, runs
 it right after. Auto-merge and merge queues merge with no agent watching, so a periodic sweep runs
-it for every pull request merged or closed since the last sweep. Running it twice changes nothing
+it for every pull request merged or closed since the last sweep, oldest merge first, so a merge
+into an intermediate branch is handled before that branch's own merge. Running it twice changes nothing
 the second time, so a sweep need not know what the merger already did.
 
 **A learning is guidance, never a fact.** Check each one against the code before you promote it.
@@ -28,8 +29,8 @@ the second time, so a sweep need not know what the merger already did.
    Keep the learnings this pull request owns. A branch name can be reused, so the branch alone
    does not prove it:
    - its source names this pull request; or
-   - an earlier promotion moved it to this branch, and its note says so; such a learning belongs to
-     whichever pull request merges this branch.
+   - an earlier promotion moved it to this branch, as its note or, when a later edit replaced the
+     note, its history says; such a learning belongs to whichever pull request merges this branch.
 
    Leave every other result alone and list it in the report: one that names another pull request
    belongs to that one, and one with no pull request and no such note needs a person to decide.
