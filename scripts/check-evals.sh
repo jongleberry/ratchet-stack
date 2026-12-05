@@ -42,7 +42,12 @@ import glob, re, sys
 bad = False
 for fixture in sorted(glob.glob("plugins/agent-journaling/evals/*/*/fixture.sh")):
     case = fixture.rsplit("/", 1)[0]
-    words = (re.search(r'setup\.sh"((?: [a-z-]+)*)', open(fixture).read()) or re.match("", "")).group(1).split()
+    call = re.search(r'setup\.sh"((?: [a-z-]+)*)', open(fixture).read())
+    if call is None:
+        print(f"::error::{case}: could not read the setup.sh call", file=sys.stderr)
+        bad = True
+        continue
+    words = call.group(1).split()
     mcp = set() if "--cli" in words else {w for w in words if w in ("agent-learnings", "agent-blackboard")}
     listed = set(re.findall(r"journal/harness/plugins/([a-z-]+)", open(f"{case}/prompt.md").read()))
     if mcp != listed:
