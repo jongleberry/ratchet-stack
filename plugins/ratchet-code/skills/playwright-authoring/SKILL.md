@@ -85,6 +85,11 @@ Select elements the way a user or an assistive tool finds them, in this order:
 - Never wait an arbitrary time. Use an auto-waiting assertion, or wait for a precise URL,
   request, response, or visible completion signal. Register a response wait before the action
   that triggers it.
+- A click that sends no request and changes no interface is a hydration race, not a missing
+  wait: the button was clicked before the framework attached its handler. Wait on the app's
+  hydration signal once, in the navigation helper every test uses, such as an attribute the app
+  sets on `<html>` when it has hydrated. Do not gate each control with its own wait or retry the
+  click.
 - To load more of an infinite list, scroll the page or the container. `scrollIntoViewIfNeeded()`
   does nothing when the sentinel is already in view, so the next page may never load.
 - Do not raise the test deadline inside a spec. A test that needs longer is too long: shorten

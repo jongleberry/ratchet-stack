@@ -112,6 +112,10 @@ or gate. Two more disguises:
   callers, so a person decides it. One suite that needs a quiet database for a specific
   assertion, such as a query plan, is not this.
 
+A test or step that uses more than half its timeout on a healthy CI run will become a flake: a
+slower runner or a busier machine pushes it over. Cut the work or split the test; do not raise
+the limit.
+
 A change called test-only touches no production code. When the fix needed a production change,
 the defect was in the code: say so, and describe the change as a fix.
 
@@ -120,8 +124,10 @@ the defect was in the code: say so, and describe the change as a fix.
 After the rules above, read the one file for the runner in use:
 
 - Vitest, including backend integration tests and Next.js tests: [vitest](references/vitest.md)
-- Backend integration tests that start processes or share a database:
+- Backend integration tests that start processes, bind ports, or share a database:
   [backend integration](references/backend-integration.md)
+- A test that asserts a query plan, or a change to a seed such a test reads, under any runner:
+  the backend section of [vitest](references/vitest.md)
 - Storybook stories: [storybook](references/storybook.md)
 - Swift and SwiftUI tests: [swift](references/swift.md)
 - .NET tests, including MAUI: [dotnet](references/dotnet.md)

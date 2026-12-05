@@ -86,11 +86,25 @@ These rules add to the general ones in the skill.
   timestamps and page size alone do not make rows yours. An exact aggregate over shared rows needs
   a reserved window, released when the test ends. A helper's module-level state is per test, or
   append-only and keyed by test; a shared singleton with a reset lets one file wipe another's data.
+- Never insert a row whose ordering key is an extreme value outside a helper that reserves the
+  range and registers its cleanup. Extreme values include a terminal UUID such as
+  `ffffffff-ffff-7fff-…`, a timestamp after the year 2200 or at the epoch, and an all-zero hash.
+  A paged or ordered read reaches the extreme first, so the row belongs to every test that reads
+  the table, and a leftover from a failed run breaks them all. A reserved window must not overlap
+  any fixture that writes the table. A default in a shared helper counts: a helper that fills a
+  hash with zeros puts every test's row at the extreme.
 - Inject a write failure through the query layer the code already accepts, scoped to the one call,
   not with a trigger or other schema object: it locks tables other tests use and outlives a failed
   cleanup.
 - A plan assertion (join order, index use) flakes in a shared database, because concurrent writers
   shift planner statistics. Run it in a suite with its own database and no concurrent writers.
+- A table a plan gate reads stays within `ANALYZE`'s sample, 300 × `default_statistics_target`
+  rows (30,000 at the default of 100), or the columns the gate depends on get a raised statistics
+  target (`ALTER TABLE … ALTER COLUMN … SET STATISTICS`). Past the sample, `ANALYZE` reads a
+  random subset, the estimates change from run to run, and the plan flips with them. A change to a
+  seed's row count changes the statistics of every gate that reads the table: run them all, not
+  only the one the change was for.
+  How a plan gate measures work is in `ratchet-backend:postgres-node-performance-tuning`.
 - An in-memory queue stand-in does not prove production ordering, retry backoff, or
   deduplication. Assert the queue options the code sets, and test transport behavior against the
   real queue under an isolated key prefix and random queue names.
