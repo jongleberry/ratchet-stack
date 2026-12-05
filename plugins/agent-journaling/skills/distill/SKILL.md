@@ -29,9 +29,11 @@ Confirm these before starting:
 ## Before you export
 
 Archived sessions are not in a snapshot, so an entry appended after an earlier run archived its
-session would never be read. At the start of each run, search archived sessions in the window and
-read the entries of any whose last entry is newer than when it was archived. Treat them as part of
-this run's evidence; they are already archived, so never archive them again.
+session would never be read. At the start of each run, search archived sessions in the window, and
+for any whose last entry is newer than when it was archived, read only the entries created after
+the archive time. Apply the sweep's repository filter to them as the partition step would, and
+give them to a reader as one more partition. They are already archived, so never archive them
+again.
 
 ## Procedure
 
