@@ -35,7 +35,18 @@ New case `package-json-checklist/new-library-ranges-and-engines`: writing a new 
 
 After the second run, the sentence on how each tool enforces `engines` was corrected to npm's
 documented behavior (advisory unless `engine-strict` is set); the case was not rerun for that
-wording. The other rows of `package-json-checklist` were not re-measured.
+wording.
+
+After review: the pnpm floor no longer comes from the lockfile, whose `lockfileVersion` names a
+format, not a pnpm major. A published package keeps its npm floor at the npm that ships with its
+Node floor, because npm checks a dependency's `engines.npm`: npm 11.21's bundled
+`@npmcli/arborist` warns `EBADENGINE` and fails under `engine-strict`. A local test with pnpm
+12.11 installed a dependency declaring `"pnpm": ">=99"` with no warning, even with
+`engineStrict: true`, while a dependency declaring `"node": ">=99"` failed with
+`ERR_PNPM_UNSUPPORTED_ENGINE`, so `engines.pnpm` in a published package does not reach pnpm 12
+consumers. The `engines` grader now also fails a range that rejects Node 24, npm 11, or pnpm 12.
+Rerun on `f2aeb19` plus these changes: 3 of 3 with the plugin, 0 of 3 without, loaded 3 of 3, $1.38
+($0.42 agent, $0.96 judges). The other rows of `package-json-checklist` were not re-measured.
 
 ## 2026-12-02: labeling runs on `pull_request`, with a fork skip
 

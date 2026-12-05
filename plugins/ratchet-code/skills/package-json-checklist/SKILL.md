@@ -30,7 +30,10 @@ workspace topology, registry, release process, and package layout.
    the install when `engines.pnpm` rejects the running pnpm and warns on `engines.node`; npm
    treats `engines` as advisory unless `engine-strict` is set. Take each floor from what the project already says: the Node
    floor, the npm major that ships with that Node (npm 11 with Node 24), and the pnpm major in
-   `packageManager` or the lockfile. Keep each at or below what the update bot runs
+   `packageManager` or the CI setup; a lockfile's `lockfileVersion` names a format, not a pnpm
+   major. npm also checks a dependency's `engines.npm` and warns a consumer whose npm is older,
+   so a published package keeps its npm floor at the npm that ships with its Node floor; pnpm 12
+   does not check a dependency's `engines.pnpm`. Keep each at or below what the update bot runs
    (`ratchet-github:dependabot`). Do not leave npm or pnpm out because no one named a version.
    `packageManager`, where the repository uses it, still names the exact pnpm that runs;
    `engines` is the floor.
