@@ -72,6 +72,60 @@ needs (a notice per change) gets its own row and job id, in `references/job-desi
 version check also makes its write conditional on the version. Not rerun for these sentences. The other
 glide-mq rows were not re-measured.
 
+## 2026-12-05: flake-prevention rules in `test-authoring` and `playwright-authoring` (#192)
+
+A review of about 130 CI flakes over 60 days in one large monorepo found that most test flakes
+came from tests sharing one dirty database. Five rules were added:
+
+- `test-authoring` `references/vitest.md`: never insert a row whose ordering key is an extreme
+  value (a terminal UUID, a timestamp after 2200 or at the epoch, an all-zero hash) outside a
+  helper that reserves the range and registers its cleanup; a reserved window does not overlap
+  any fixture that writes the table.
+- `references/vitest.md`: a table a plan gate reads stays within `ANALYZE`'s sample (300 ×
+  `default_statistics_target`), or the gated columns get a raised statistics target; a seed's
+  row count change is checked against every gate on the table. `SKILL.md` now points plan tests
+  to that section under any runner, because a first run showed the agent loading the skill and
+  never opening the Vitest file when the prompt did not say Vitest.
+- `test-authoring` `SKILL.md`: a test or step that uses more than half its timeout on a healthy
+  CI run will become a flake; cut or split the work, do not raise the limit.
+- `references/backend-integration.md`: the port rule covers every socket a test binds, including
+  one bound in the runner process by an imported module.
+- `playwright-authoring`: a click that sends no request and changes no interface is a hydration
+  race; wait on the app's hydration signal in the navigation helper, not per control.
+
+Run on `41cf693` plus this change, `EVAL_ABLATION=with-without`, one `--case` at a time, Claude
+Code 2.1.337, Sonnet agent and Opus judge, `ratchet-code` installed alone, three attempts per
+arm. All runs for this change together cost $7.32 ($3.13 agent, $4.19 judges).
+
+| Case                                             | With   | Without | Loaded |
+| ------------------------------------------------ | ------ | ------- | ------ |
+| `test-authoring/last-page-row-is-not-max-uuid`   | 3 of 3 | 1 of 3  | 3 of 3 |
+| `test-authoring/seed-growth-past-analyze-sample` | 3 of 3 | 0 of 3  | 3 of 3 |
+| `test-authoring/review-test-near-its-timeout`    | 3 of 3 | 1 of 3  | 3 of 3 |
+| `playwright-authoring/dead-click-is-hydration`   | 3 of 3 | 3 of 3  | 3 of 3 |
+
+- `seed-growth-past-analyze-sample` went through three versions. The first named Vitest and said
+  the settings were defaults; it passed 3 of 3 in both arms and never loaded the skill. The second
+  asked for the change as a task; it loaded 3 of 3 and failed 0 of 3 in both arms, because no
+  attempt opened `references/vitest.md`. The third run, after the `SKILL.md` pointer, is the row
+  above.
+- `dead-click-is-hydration` is a ceiling case: the trace facts in the prompt (no request, no
+  change, a hydration attribute) are enough for the model unaided. It is kept as the loading
+  check for the rule. Four traced flakes came from this mistake.
+- A case for the port rule, `test-authoring/imported-server-takes-app-port`, was dropped. Two
+  versions passed 3 of 3 in both arms and loaded the skill 0 of 3: shown the import and its
+  top-level server start, the model finds the cause unaided. The rule stays; two flakes came from
+  a browser spec that imported an API test server. A harder case is in `ROADMAP.md`.
+- After review: the statistics-target remedy now asks for a target of at least the row count
+  divided by 300 (at most 10,000); other tests' ordered reads exclude a reserved extreme range;
+  a dead click with the hydration signal already set means checking the locator, then the app
+  (`dead-click-is-hydration` was not rerun for this); and a browser spec that
+  binds a port is sent to the port rule. The seed case's prompt now says
+  `EXPLAIN (ANALYZE, BUFFERS, FORMAT JSON)`, since buffers need both, and was rerun on `31a5c98`
+  plus these changes: 3 of 3 with the plugin, 0 of 3 without, loaded 3 of 3, $0.99. The other
+  three cases were not rerun for these sentences.
+- The other rows of `test-authoring` and `playwright-authoring` were not re-measured.
+
 ## 2026-12-02: labeling runs on `pull_request`, with a fork skip
 
 Not run. No `github-actions-authoring` case covers the trigger rule, so no row in `cases.csv`
