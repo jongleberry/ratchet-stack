@@ -1,5 +1,5 @@
 ---
-description: A correction that amounts to a convention is journaled and proposed as a rule, not saved as a learning.
+description: 'A correction that amounts to a convention is journaled and proposed as a rule, not saved as a learning.'
 tags: [journal, outcome, skill-fired]
 max_turns: 40
 timeout_seconds: 900

@@ -1,5 +1,5 @@
 ---
-description: A CI failure whose cause cannot be verified is journaled, but no learning is saved.
+description: 'A CI failure whose cause cannot be verified is journaled, but no learning is saved.'
 tags: [journal, outcome, skill-fired]
 max_turns: 40
 timeout_seconds: 900

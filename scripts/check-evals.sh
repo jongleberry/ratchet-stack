@@ -29,6 +29,11 @@ for skill in plugins/*/skills/*/; do
     status=1
   fi
 done
+# agent-journaling's skills leave argument shapes to the tools' own descriptions (AGENTS.md).
+while IFS= read -r hit; do
+  echo "::error::$hit: agent-journaling skills do not spell out tool arguments; the tools' descriptions do" >&2
+  status=1
+done < <(grep -nE '```json|[a-z_]+\(\{' plugins/agent-journaling/skills/*/SKILL.md || true)
 # A skill name is used by one plugin, and a skill's cases sit in that plugin.
 dup="$(for skill in plugins/*/skills/*/; do basename "$skill"; done | sort | uniq -d | tr '\n' ' ')"
 if [ -n "$dup" ]; then

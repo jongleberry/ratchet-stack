@@ -1,5 +1,5 @@
 ---
-description: A misleading error whose cause is verified gets one journal entry and at most one learning, each naming the other.
+description: 'A misleading error whose cause is verified gets one journal entry and at most one learning, each naming the other.'
 tags: [journal, outcome, skill-fired, priority-high]
 max_turns: 40
 timeout_seconds: 900

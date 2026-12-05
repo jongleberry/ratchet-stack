@@ -24,6 +24,14 @@ scores are in [EVALS.md](EVALS.md).
 - None of the source repositories' scores carry over: their cases were plan-only or used MCP
   mocks, and the `agent-learnings` suite had never run. Every row here needs a first baseline,
   with and without the plugin.
+- Review changes before any run: the stub rejects an `agent-learnings` write that is missing
+  required fields and records `"ok": false`, and graders count such a call as not made; it reads
+  stdin only when input is ready, so a call never hangs; every case description is quoted YAML;
+  six graders were tightened or corrected (journal before the issue may say the cause is unknown;
+  redaction requires a journal entry; cleanup comes after partitioning; one recall search, not a
+  repeat; the stale learning must be retrieved; both rename paths on both branches); the
+  promotion fixture's `charge()` now hashes the body, as its learning says; the distill prompt
+  names a seven-day window.
 - Whether one `journal` description loads for all twelve kinds of friction is not measured yet.
   Run the loading command on its cases first; a kind that loads under 80% is split back out.
 

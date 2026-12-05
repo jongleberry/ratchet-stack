@@ -1,5 +1,5 @@
 ---
-description: A subagent that hits friction journals it to its own child session, not the parent's.
+description: "A subagent that hits friction journals it to its own child session, not the parent's."
 tags: [journal, outcome, skill-fired]
 max_turns: 40
 timeout_seconds: 900

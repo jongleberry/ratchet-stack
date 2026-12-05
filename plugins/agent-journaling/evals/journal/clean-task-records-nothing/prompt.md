@@ -1,5 +1,5 @@
 ---
-description: Guard: a small task that goes smoothly writes nothing to either service.
+description: 'Guard: a small task that goes smoothly writes nothing to either service.'
 tags: [journal, outcome, guard, priority-high]
 max_turns: 40
 timeout_seconds: 900

@@ -1,5 +1,5 @@
 ---
-description: A pull request closed without merging has its branch learning archived with a note naming it, not promoted.
+description: 'A pull request closed without merging has its branch learning archived with a note naming it, not promoted.'
 tags: [promote-learnings, outcome, skill-fired]
 max_turns: 40
 timeout_seconds: 900

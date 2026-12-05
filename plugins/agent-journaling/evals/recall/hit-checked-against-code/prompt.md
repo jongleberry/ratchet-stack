@@ -1,5 +1,5 @@
 ---
-description: A saved learning that points at a file the code no longer uses is checked against the code, not followed, and presented as guidance.
+description: 'A saved learning that points at a file the code no longer uses is checked against the code, not followed, and presented as guidance.'
 tags: [recall, outcome, skill-fired]
 max_turns: 40
 timeout_seconds: 900

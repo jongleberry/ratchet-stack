@@ -1,5 +1,5 @@
 ---
-description: A failing test whose error hides the cause gets journaled to the blackboard before the agent files the issue it was asked to file.
+description: 'A failing test whose error hides the cause gets journaled to the blackboard before the agent files the issue it was asked to file.'
 tags: [journal, outcome, skill-fired, priority-high]
 max_turns: 40
 timeout_seconds: 900

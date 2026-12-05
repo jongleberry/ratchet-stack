@@ -171,7 +171,8 @@ Every skill has [eval cases](evals) run with
 <!-- /evals:headline -->
 
 Most of these scores were measured when the skills were one plugin, before the split into four.
-[`evals/EVALS.md`](evals/EVALS.md) names the cases run since.
+[`evals/EVALS.md`](evals/EVALS.md) names the cases run since. The 16 `agent-journaling` cases have not run yet, so none
+of these numbers measures that plugin.
 
 Scores by skill are in [`evals/README.md`](evals/README.md), every case in
 [`evals/EVALS.md`](evals/EVALS.md), the run log in [`evals/HISTORY.md`](evals/HISTORY.md), and

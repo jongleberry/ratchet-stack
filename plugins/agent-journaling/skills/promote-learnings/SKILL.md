@@ -24,13 +24,21 @@ the second time, so a sweep need not know what the merger already did.
    `gh pr view <N> --json mergeCommit,headRefName,baseRefName,state`. A merged pull request has a
    merge commit on its base; a closed one does not.
 2. Search the repository's learnings on that branch alone, and page until the last page.
-3. Keep only the learnings of this pull request: its number in their source, or no number at all.
-   A branch name can be reused, and a learning that names another pull request belongs to it;
-   leave it alone.
-4. `get` each one. For a merged pull request, check it against the base's code after the merge.
-5. When it merged into a branch other than the default, move each learning to that base branch
-   with a note, and stop: that branch's own merge promotes it. Change no default-branch learning,
-   because the change has not reached the default branch yet.
+3. Keep the learnings this pull request owns. A branch name can be reused, so the branch alone
+   does not prove it:
+   - its source names this pull request; or
+   - an earlier promotion moved it to this branch, and its note says so; such a learning belongs to
+     whichever pull request merges this branch.
+
+   Leave every other result alone and list it in the report: one that names another pull request
+   belongs to that one, and one with no pull request and no such note needs a person to decide.
+
+4. `get` each one you kept. For a merged pull request, check it against the base's code after the
+   merge.
+5. When it merged into a branch other than the default, change no default-branch learning: the
+   change has not reached the default branch yet. Move each learning that still applies to the
+   base branch, with a note such as "Moved from #N into <base>", and archive the rest with a note
+   naming the pull request. Then stop.
 6. Otherwise decide, then act:
 
 | Situation                                                                  | Action                                                                                                                                                                        |
@@ -43,6 +51,10 @@ the second time, so a sweep need not know what the merger already did.
 
 Never add a new learning to promote one: that leaves the branch copy behind as a duplicate. On a
 version conflict, re-read and decide again.
+
+A fold is two writes, and a run can stop between them. Before you update the default-branch
+learning, read it: when its latest note already names this branch learning, the update landed, so
+only archive the branch learning.
 
 ## Report
 

@@ -1,13 +1,15 @@
 #!/usr/bin/env python3
 """Stands in for the agent-blackboard, agent-learnings, and gh CLIs in an eval workspace.
 
-Every call is appended to .harness/calls.jsonl (the record the graders read) and answered from
+Every call is appended to .harness/calls.jsonl (the record the graders read), with "ok" false
+when it failed, and answered from
 .harness/responses/<cli>/<command>.json when the case seeded one, or with a small default.
 A seeded response holding {"__error__": "<message>"} fails the call with that message.
 Nothing leaves the workspace: no network, no real service.
 """
 
 import json
+import select
 import sys
 from pathlib import Path
 
@@ -100,20 +102,60 @@ def default_response(cli, key, count):
     return ""
 
 
+REQUIRED = {
+    "add": ("repository", "paths", "title", "description", "markdown", "source"),
+    "update": ("repository", "paths", "title", "description", "markdown", "source", "version", "note"),
+    "archive": ("version", "note", "source"),
+    "link": ("targetId", "reason", "source"),
+}
+
+
+def invalid_write(cli, key, args):
+    """Names the missing fields of an agent-learnings write, as the real service rejects it."""
+    if cli != "agent-learnings" or key not in REQUIRED:
+        return None
+    body = None
+    for arg in reversed(args):
+        try:
+            body = json.loads(arg)
+            break
+        except ValueError:
+            continue
+    if isinstance(body, dict) and isinstance(body.get("input"), dict):
+        body = body["input"]
+    if not isinstance(body, dict):
+        return f"{key}: expected a JSON object"
+    missing = [field for field in REQUIRED[key] if field not in body]
+    return f"{key}: missing {', '.join(missing)}" if missing else None
+
+
+def read_stdin():
+    """Reads piped input, such as a file list, without waiting on a terminal or an open pipe."""
+    if sys.stdin is None or sys.stdin.isatty():
+        return ""
+    ready, _, _ = select.select([sys.stdin], [], [], 0.5)
+    return sys.stdin.read() if ready else ""
+
+
 def main():
     cli, args = sys.argv[1], sys.argv[2:]
-    stdin = "" if sys.stdin.isatty() else sys.stdin.read()
+    stdin = read_stdin()
     if args and args[0] in ("--help", "-h", "help"):
         print(HELP[cli])
         return 0
-    with CALLS.open("a") as f:
-        count = sum(1 for _ in CALLS.open()) if CALLS.exists() else 0
-        f.write(json.dumps({"cli": cli, "argv": args, "stdin": stdin}) + "\n")
+    count = sum(1 for _ in CALLS.open()) if CALLS.exists() else 0
     key = command_key(cli, args)
+    error = invalid_write(cli, key, args)
     seeded = RESPONSES / cli / f"{key}.json"
-    response = json.loads(seeded.read_text()) if seeded.exists() else default_response(cli, key, count)
-    if isinstance(response, dict) and "__error__" in response:
-        print(response["__error__"], file=sys.stderr)
+    response = None
+    if error is None:
+        response = json.loads(seeded.read_text()) if seeded.exists() else default_response(cli, key, count)
+        if isinstance(response, dict) and "__error__" in response:
+            error = response["__error__"]
+    with CALLS.open("a") as f:
+        f.write(json.dumps({"cli": cli, "argv": args, "stdin": stdin, "ok": error is None}) + "\n")
+    if error is not None:
+        print(error, file=sys.stderr)
         return 1
     print(response if isinstance(response, str) else json.dumps(response, indent=2))
     return 0

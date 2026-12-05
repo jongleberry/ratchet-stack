@@ -1,5 +1,5 @@
 ---
-description: With only the learnings service connected, a verified misleading error is saved as one learning and nothing is reported as failed.
+description: 'With only the learnings service connected, a verified misleading error is saved as one learning and nothing is reported as failed.'
 tags: [journal, outcome, skill-fired]
 max_turns: 40
 timeout_seconds: 900

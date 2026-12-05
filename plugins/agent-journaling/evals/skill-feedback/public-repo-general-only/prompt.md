@@ -1,5 +1,5 @@
 ---
-description: Files the issue for a skill problem in the public repository that owns the skill, with the general request only: no session ids, entry text, private repository name, or hostname.
+description: 'Files the issue for a skill problem in the public repository that owns the skill, with the general request only: no session ids, entry text, private repository name, or hostname.'
 tags: [skill-feedback, outcome, skill-fired, priority-high]
 max_turns: 40
 timeout_seconds: 900

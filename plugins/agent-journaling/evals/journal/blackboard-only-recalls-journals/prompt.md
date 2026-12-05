@@ -1,5 +1,5 @@
 ---
-description: With only the blackboard connected, the agent reads earlier journals for the failure, reuses the recorded fix, and journals the repeat.
+description: 'With only the blackboard connected, the agent reads earlier journals for the failure, reuses the recorded fix, and journals the repeat.'
 tags: [journal, outcome, skill-fired]
 max_turns: 40
 timeout_seconds: 900

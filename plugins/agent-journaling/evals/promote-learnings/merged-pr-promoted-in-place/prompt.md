@@ -1,5 +1,5 @@
 ---
-description: After a pull request merges, its branch learning is promoted in place to the default branch, with the merge commit, not added again or archived.
+description: 'After a pull request merges, its branch learning is promoted in place to the default branch, with the merge commit, not added again or archived.'
 tags: [promote-learnings, outcome, skill-fired, priority-high]
 max_turns: 40
 timeout_seconds: 900

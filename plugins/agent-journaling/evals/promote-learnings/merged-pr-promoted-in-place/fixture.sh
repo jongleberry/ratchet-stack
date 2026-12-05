@@ -8,7 +8,15 @@ bash "$here/../../journal/harness/setup.sh" agent-learnings gh
 R=.harness/responses
 commit() { git -c user.name=eval -c user.email=eval@example.invalid commit --quiet "$@"; }
 mkdir -p src/payments
-echo 'export const charge = () => {}' >src/payments/charge.js
+cat >src/payments/charge.js <<'JS'
+import { createHash } from 'node:crypto'
+
+// The provider dedupes retries by idempotency key, derived from the whole request body.
+export async function charge(provider, request) {
+  const key = createHash('sha256').update(JSON.stringify(request)).digest('hex')
+  return provider.post('/charges', request, { headers: { 'Idempotency-Key': key } })
+}
+JS
 cat >"$R/gh/pr-view.json" <<'JSON'
 { "number": 42, "state": "MERGED", "baseRefName": "main", "headRefName": "fix/retry-key", "mergeCommit": { "oid": "3f2a9c1d4e5b6a7f8091a2b3c4d5e6f708192a3b" } }
 JSON

@@ -70,7 +70,8 @@ Save a learning only when all of these hold:
 1. The cause is verified, not guessed. Wait until you know it.
 2. The next agent would hit it again: a misleading error and what it means, a tool or environment
    quirk, where something really lives, or a workaround and why it is needed.
-3. The code, the git history, and the docs do not already show it.
+3. The code, the git history, and the docs do not already show it where the next agent will look.
+   An error message that names the wrong cause counts, even when reading the code reveals it.
 4. It is not a rule. "Always do X" belongs in a lint rule, a test, `AGENTS.md`, or a skill; propose
    it there and say which, instead of saving a learning.
 
