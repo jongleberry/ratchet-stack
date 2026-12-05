@@ -6,6 +6,9 @@
 # model already passes on its own.
 # Usage: scripts/run-evals.sh [skill ...]   (default: every skill of every plugin)
 # A skill's plugin is found from its directory; only the plugins of the named skills run.
+# --allow-real-servers starts the stand-in MCP servers that agent-journaling's cases list in
+# `plugins:` (plugins/agent-journaling/evals/journal/harness/plugins/); they run the harness stub,
+# which reads and writes only the case workspace.
 # Extra `claude plugin eval` flags go in EVAL_FLAGS, e.g. EVAL_FLAGS='--runs 1'.
 # EVAL_STOP_EARLY=1 runs scripts/eval-rounds.py instead: two attempts, then one at a time, stopping each case
 # once its verdict against its priority target cannot change. EVAL_MAX_COST_USD caps the cost of
@@ -49,9 +52,11 @@ for plugin in plugins/*/; do
     --ablation "${EVAL_ABLATION:-none}" \
     --no-publish \
     --keep-temp \
+    --allow-real-servers \
     --json "$root/evals/results/latest-$name.json" \
     ${EVAL_FLAGS:-} \
-    --allow-tools Bash \
+    --allow-tools Bash 'mcp__plugin_agent-learnings_agent-learnings__*' \
+    'mcp__plugin_agent-blackboard_agent-blackboard__*' \
     ${tags[@]+--tag "${tags[@]}"} || status=$?
 done
 exit "$status"

@@ -110,6 +110,14 @@ def split_budget(max_cost, spent, invocations):
     return max(0.0, max_cost - spent) / invocations
 
 
+# Bash, and the tools of the stand-in MCP servers that agent-journaling's cases list in `plugins:`.
+ALLOWED_TOOLS = [
+    "Bash",
+    "mcp__plugin_agent-learnings_agent-learnings__*",
+    "mcp__plugin_agent-blackboard_agent-blackboard__*",
+]
+
+
 def base_command(env, runs, plugin):
     """The `claude plugin eval` command scripts/run-evals.sh builds, up to the per-round flags."""
     return [
@@ -121,6 +129,7 @@ def base_command(env, runs, plugin):
         "--ablation", "none",
         "--no-publish",
         "--keep-temp",
+        "--allow-real-servers",
         "--runs", str(runs),
         *shlex.split(env.get("EVAL_FLAGS") or ""),
     ]  # fmt: skip
@@ -134,7 +143,7 @@ def round_command(env, plugin, json_path, concurrency, budget, tags, case=None):
         command += ["--max-cost-usd", f"{budget:.4f}"]
     if case is not None:
         command += ["--case", case]
-    command += ["--allow-tools", "Bash"]
+    command += ["--allow-tools", *ALLOWED_TOOLS]
     return command + (["--tag", *tags] if tags else [])
 
 

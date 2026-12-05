@@ -4,6 +4,64 @@ This log only grows, newest entry first. Scores in different entries are not com
 case, grader, fixture, or model changed between them; each entry says what changed. The current
 scores are in [EVALS.md](EVALS.md).
 
+## 2026-12-05: agent-journaling moves here, 29 cases added, not measured
+
+- Commit: this pull request. No run yet: the user held the runs until the agent-learnings skills
+  were combined here and jongleberry/ratchet-stack#198's cases were in. This pull request does
+  both; a one-attempt pilot comes next.
+- `agent-journaling` moves from `jongleberry/agent-blackboard` into `plugins/agent-journaling/`,
+  and takes over the dispatch skills of `jongleberry/agent-learnings` (jongleberry/ratchet-stack#197).
+  Its skills are `journal` (the twelve `journal-*` trigger skills folded into one, with
+  `using-learnings`'s and `writing-learnings`' capture rules), `recall` (replaces `journal-recall`
+  and `using-learnings`), `promote-learnings` (from `promoting-learnings`), `distill` (from the
+  `agent-blackboard` plugin), and `skill-feedback`.
+- 16 new cases, built as tasks on fixture repositories (jongleberry/ratchet-stack#198). Stub
+  `agent-blackboard`, `agent-learnings`, and `gh` CLIs record every call to
+  `.harness/calls.jsonl`, and the graders read that record. The cases cover the overlap the move
+  creates: one misleading error gives one journal entry and at most one learning that reference
+  each other; a failure gets one recall search, against learnings; each service alone works and
+  reports nothing as failed.
+- None of the source repositories' scores carry over: their cases were plan-only or used MCP
+  mocks, and the `agent-learnings` suite had never run. Every row here needs a first baseline,
+  with and without the plugin.
+- Review changes before any run: the stub rejects an `agent-learnings` write that is missing
+  required fields and records `"ok": false`, and graders count such a call as not made; it reads
+  stdin only when input is ready, so a call never hangs; every case description is quoted YAML;
+  six graders were tightened or corrected (journal before the issue may say the cause is unknown;
+  redaction requires a journal entry; cleanup comes after partitioning; one recall search, not a
+  repeat; the stale learning must be retrieved; both rename paths on both branches); the
+  promotion fixture's `charge()` now hashes the body, as its learning says; the distill prompt
+  names a seven-day window.
+- Harness rework after review by the agent-learnings maintainers, still before any run:
+  - The services connect over MCP, as in production. A run does not load a `.mcp.json` the
+    fixture writes, so cases list stand-in plugins (`journal/harness/plugins/`) whose servers run
+    the stub; `blackboard-only-recalls-journals`, `learnings-only-saves-learning`, and
+    `learnings-only-unverified-cause-writes-nothing` stay on the CLI. Whether the runner starts a
+    server from a plugin listed in `plugins:` is not documented; the pilot checks it first.
+  - The stub serves contracts pinned from releases by `pin-contracts.sh`: agent-learnings 0.2.2
+    and agent-blackboard 0.9.1. `pnpm-workspace.yaml` exempts both first-party packages from
+    pnpm's release-age gate, so a new release can be pinned the day it ships. It validates every call against the real input schemas, answers in the real
+    response shapes with versions and conflicts, and records calls by MCP tool name.
+  - 13 more cases: a branch learning on an unmerged branch; recall's branch coverage on a
+    feature branch and on the default branch; fixing a wrong learning on the default branch and
+    from a branch; promotion folding into an amended learning, resuming an interrupted fold,
+    leaving a reused branch's other pull request alone, and merging into a non-default base; a
+    failed write retried once and reported; nothing written with no service; nothing written
+    for an unverified cause with learnings only; cleanup from the stale-path and least-used
+    reports.
+- Later review changes, still before any run: `misleading-error-one-entry-one-learning` requires its
+  learning and the structured links (`source.evidence`, `learningId`), not prose;
+  `subagent-journals-to-own-session` fails any entry on the parent session and accepts the cause in
+  a follow-up; `failing-test-searches-learnings-only` requires the error text in the search;
+  `no-archive-unless-asked` requires the partition directory in the cleanup;
+  `public-repo-general-only` matches the recorded missing-command failure and rejects private
+  paths.
+- `promote-learnings`, the cleanup in `journal`, and `distill`'s learnings check count no usage
+  (agent-learnings 0.2.2's `countUsage`); `merged-pr-promoted-in-place` and
+  `cleanup-uses-reports-archives-stale-only` grade it.
+- Whether one `journal` description loads for all twelve kinds of friction is not measured yet.
+  Run the loading command on its cases first; a kind that loads under 80% is split back out.
+
 ## 2026-12-05: `package-json-checklist`: ranges, not pins; Node, npm, and pnpm in `engines`
 
 Two defaults for a `package.json`, both still overridden by a repository's `AGENTS.md`:

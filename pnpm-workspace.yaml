@@ -1,0 +1,5 @@
+# First-party packages have no minimum release age. The eval harness pins their contracts
+# (plugins/agent-journaling/evals/journal/harness/pin-contracts.sh) as soon as they are released.
+minimumReleaseAgeExclude:
+  - agent-blackboard
+  - agent-learnings

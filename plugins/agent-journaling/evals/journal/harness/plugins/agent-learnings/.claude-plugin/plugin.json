@@ -1,0 +1,5 @@
+{
+  "name": "agent-learnings",
+  "version": "0.0.0-eval",
+  "description": "Eval stand-in for the agent-learnings plugin: registers its MCP server, served by the harness stub from the pinned contract."
+}

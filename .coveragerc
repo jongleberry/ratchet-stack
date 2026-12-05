@@ -1,7 +1,9 @@
 [run]
 source = plugins
 branch = true
-omit = plugins/*/skills/*/tests/*
+omit =
+    plugins/*/skills/*/tests/*
+    plugins/*/evals/*
 
 [report]
 fail_under = 100

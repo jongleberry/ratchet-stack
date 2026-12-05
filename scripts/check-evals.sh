@@ -29,6 +29,35 @@ for skill in plugins/*/skills/*/; do
     status=1
   fi
 done
+# agent-journaling's skills leave argument shapes to the tools' own descriptions (AGENTS.md).
+while IFS= read -r hit; do
+  echo "::error::$hit: agent-journaling skills do not spell out tool arguments; the tools' descriptions do" >&2
+  status=1
+done < <(grep -nE '```json|[a-z_]+\(\{' plugins/agent-journaling/skills/*/SKILL.md || true)
+# An agent-journaling case that connects a service over MCP lists its stand-in plugin in `plugins:`,
+# with the plugin under test; one that connects nothing over MCP lists none. Otherwise the agent sees
+# tools the fixture never set up, or none of the tools it did.
+python3 - <<'PY' || status=1
+import glob, re, sys
+bad = False
+for fixture in sorted(glob.glob("plugins/agent-journaling/evals/*/*/fixture.sh")):
+    case = fixture.rsplit("/", 1)[0]
+    call = re.search(r'setup\.sh"((?: [a-z-]+)*)', open(fixture).read())
+    if call is None:
+        print(f"::error::{case}: could not read the setup.sh call", file=sys.stderr)
+        bad = True
+        continue
+    words = call.group(1).split()
+    mcp = set() if "--cli" in words else {w for w in words if w in ("agent-learnings", "agent-blackboard")}
+    listed = set(re.findall(r"journal/harness/plugins/([a-z-]+)", open(f"{case}/prompt.md").read()))
+    if mcp != listed:
+        print(f"::error::{case}: the fixture connects {sorted(mcp)} over MCP but prompt.md lists {sorted(listed)}", file=sys.stderr)
+        bad = True
+    if mcp and "'../../..'" not in open(f"{case}/prompt.md").read():
+        print(f"::error::{case}: plugins: must list the plugin under test, '../../..'", file=sys.stderr)
+        bad = True
+sys.exit(1 if bad else 0)
+PY
 # A skill name is used by one plugin, and a skill's cases sit in that plugin.
 dup="$(for skill in plugins/*/skills/*/; do basename "$skill"; done | sort | uniq -d | tr '\n' ' ')"
 if [ -n "$dup" ]; then

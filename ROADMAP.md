@@ -11,6 +11,12 @@ Each still gets a loading case and an answer case.
 
 ## Evals
 
+- [ ] **Measure the agent-journaling suite.** Pilot its 29 cases with one attempt, then run them
+      with and without the plugin, then the loading command on the `journal` cases. Add
+      loading cases for the kinds of friction with none yet (`dev-setup`, `tool-friction`,
+      `slow-loop`, `ambiguity`, `asked-human`, `abandoned-approach`, `review-churn`,
+      `lost-context`, `roundtrips`), and split a kind back into its own skill if it loads under
+      80% (jongleberry/ratchet-stack#197).
 - [ ] **Show the weighted pass rate in this suite's headline.** `scripts/eval-docs.py` builds the
       headline from a plain mean score. Add the pass rate weighted by priority (the weights in
       `evals/AGENTS.md`) beside it, from rows that ran every planned attempt.

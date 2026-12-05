@@ -5,25 +5,26 @@ once, then install any plugin from it.
 
 ## Plugins
 
-| Plugin                                                                                                 | Type                                 | What it does                                                                                                                                                                                          |
-| ------------------------------------------------------------------------------------------------------ | ------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| [ratchet-workflows](plugins/ratchet-workflows)                                                         | Skills                               | How an agent works on a task: planning, deciding or asking, debugging, review, status, docs, and evals.                                                                                               |
-| [ratchet-github](plugins/ratchet-github)                                                               | Skills                               | Git and GitHub work: commits, pull requests, issues, Actions, CI, Dependabot, and repository settings.                                                                                                |
-| [ratchet-backend](plugins/ratchet-backend)                                                             | Skills                               | Backend design: PostgreSQL, migrations, lists and loops, queues, HTTP APIs, webhooks, errors, and logging.                                                                                            |
-| [ratchet-code](plugins/ratchet-code)                                                                   | Skills                               | Writing code and its checks: TypeScript, Rust, React and native apps, tests, packages, and static analysis.                                                                                           |
-| [supervisor](https://github.com/jongleberry/supervisor)                                                | Skills + CLI + MCP server            | Supervises coding agents across GitHub repositories: routes work to each repository's owner, takes the work no one owns, unblocks stuck agents, and records every merge it makes.                     |
-| [no-mistakes](https://github.com/jongleberry/no-mistakes)                                              | Skill + CLI                          | Deterministic checks for agents and CI: which files, tests, and routes a change reaches, the test plan to run, and static checks that keep those answers true. No model, no running app.              |
-| [no-mistakes-rules](https://github.com/jongleberry/no-mistakes/tree/main/plugins/no-mistakes-rules)    | Skills                               | MUST NOT / SHOULD NOT rules, per area, for the mistakes no check can catch; `no-mistakes` checks against them.                                                                                        |
-| [pr-shepherd](https://github.com/jongleberry/pr-shepherd)                                              | Skills + hooks + CLI                 | Takes a pull request through CI, review comments, and merge.                                                                                                                                          |
-| [code-reviewer](https://github.com/jongleberry/code-reviewer)                                          | Skills + CLI                         | Standing multi-pillar code reviewer with label intake and follow-up reviews.                                                                                                                          |
-| [hook-harness](https://github.com/jongleberry/hook-harness)                                            | Skill + CLI + MCP server + AWS relay | Delivers GitHub events to a waiting agent: failed CI, merge-queue ejections, reviews, and slash commands. Events are buffered for a day, so an agent that restarts or hits a usage limit misses none. |
-| [agent-blackboard](https://github.com/jongleberry/agent-blackboard)                                    | Skills + MCP server + service        | Records what agents do, session by session, so a later agent can review it and turn it into fixes.                                                                                                    |
-| [agent-learnings](https://github.com/jongleberry/agent-learnings)                                      | MCP server + CLI + service           | Saves the gotchas agents hit, scoped by repository path and branch, so the next agent finds them before it hits them.                                                                                 |
-| [agent-journaling](https://github.com/jongleberry/agent-blackboard/tree/main/plugins/agent-journaling) | Skills                               | Tells an agent when to journal friction to `agent-blackboard` (CI failures, unclear failures, setup, ambiguity, corrections) and what to write.                                                       |
-| [service-status](https://github.com/jongleberry/service-status)                                        | Skill + hooks                        | Tells an agent when a failure is a third-party outage and not its bug.                                                                                                                                |
+| Plugin                                                                                              | Type                                 | What it does                                                                                                                                                                                                  |
+| --------------------------------------------------------------------------------------------------- | ------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| [ratchet-workflows](plugins/ratchet-workflows)                                                      | Skills                               | How an agent works on a task: planning, deciding or asking, debugging, review, status, docs, and evals.                                                                                                       |
+| [ratchet-github](plugins/ratchet-github)                                                            | Skills                               | Git and GitHub work: commits, pull requests, issues, Actions, CI, Dependabot, and repository settings.                                                                                                        |
+| [ratchet-backend](plugins/ratchet-backend)                                                          | Skills                               | Backend design: PostgreSQL, migrations, lists and loops, queues, HTTP APIs, webhooks, errors, and logging.                                                                                                    |
+| [ratchet-code](plugins/ratchet-code)                                                                | Skills                               | Writing code and its checks: TypeScript, Rust, React and native apps, tests, packages, and static analysis.                                                                                                   |
+| [agent-journaling](plugins/agent-journaling)                                                        | Skills                               | Records and reuses what agents learn from friction: recalls saved learnings before work, journals friction to `agent-blackboard`, saves verified gotchas to `agent-learnings`, and promotes or distills them. |
+| [supervisor](https://github.com/jongleberry/supervisor)                                             | Skills + CLI + MCP server            | Supervises coding agents across GitHub repositories: routes work to each repository's owner, takes the work no one owns, unblocks stuck agents, and records every merge it makes.                             |
+| [no-mistakes](https://github.com/jongleberry/no-mistakes)                                           | Skill + CLI                          | Deterministic checks for agents and CI: which files, tests, and routes a change reaches, the test plan to run, and static checks that keep those answers true. No model, no running app.                      |
+| [no-mistakes-rules](https://github.com/jongleberry/no-mistakes/tree/main/plugins/no-mistakes-rules) | Skills                               | MUST NOT / SHOULD NOT rules, per area, for the mistakes no check can catch; `no-mistakes` checks against them.                                                                                                |
+| [pr-shepherd](https://github.com/jongleberry/pr-shepherd)                                           | Skills + hooks + CLI                 | Takes a pull request through CI, review comments, and merge.                                                                                                                                                  |
+| [code-reviewer](https://github.com/jongleberry/code-reviewer)                                       | Skills + CLI                         | Standing multi-pillar code reviewer with label intake and follow-up reviews.                                                                                                                                  |
+| [hook-harness](https://github.com/jongleberry/hook-harness)                                         | Skill + CLI + MCP server + AWS relay | Delivers GitHub events to a waiting agent: failed CI, merge-queue ejections, reviews, and slash commands. Events are buffered for a day, so an agent that restarts or hits a usage limit misses none.         |
+| [agent-blackboard](https://github.com/jongleberry/agent-blackboard)                                 | Skills + MCP server + service        | Records what agents do, session by session, so a later agent can review it and turn it into fixes.                                                                                                            |
+| [agent-learnings](https://github.com/jongleberry/agent-learnings)                                   | MCP server + CLI + service           | Saves the gotchas agents hit, scoped by repository path and branch, so the next agent finds them before it hits them.                                                                                         |
+| [service-status](https://github.com/jongleberry/service-status)                                     | Skill + hooks                        | Tells an agent when a failure is a third-party outage and not its bug.                                                                                                                                        |
 
-The four `ratchet-*` plugins are generic skills and live in this repository; their skills are
-listed [below](#skills). Each other plugin lives in its own repository, and the marketplace points
+The four `ratchet-*` plugins and `agent-journaling` are skills that live in this repository; their
+skills are listed [below](#skills). `agent-journaling` needs the `agent-blackboard` or
+`agent-learnings` tools, or both. Each other plugin lives in its own repository, and the marketplace points
 at it.
 
 ## Install
@@ -141,6 +142,18 @@ Writing code and its checks: TypeScript, Rust, React and native apps, tests, pac
 | [`test-authoring`](plugins/ratchet-code/skills/test-authoring/SKILL.md)                       | Which tests to write; fixtures, mocks, guards; Vitest, Storybook, Swift, .NET.            |
 | [`typescript-authoring`](plugins/ratchet-code/skills/typescript-authoring/SKILL.md)           | Writing TypeScript without aliases, shims, or hidden calls.                               |
 
+### agent-journaling
+
+Recording and reusing what agents learn from friction, through `agent-blackboard` and `agent-learnings`.
+
+| Skill                                                                             | Use it when                                                                                      |
+| --------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------ |
+| [`distill`](plugins/agent-journaling/skills/distill/SKILL.md)                     | Turning journal entries into tickets, rules, tests, and learnings to save or archive.            |
+| [`journal`](plugins/agent-journaling/skills/journal/SKILL.md)                     | Something cost time or a retry: journal it, and save a learning once its cause is verified.      |
+| [`promote-learnings`](plugins/agent-journaling/skills/promote-learnings/SKILL.md) | A pull request merged or closed: promote, fold, or archive its branch learnings.                 |
+| [`recall`](plugins/agent-journaling/skills/recall/SKILL.md)                       | Before planning, reviewing, or debugging: search saved learnings once, or journals without them. |
+| [`skill-feedback`](plugins/agent-journaling/skills/skill-feedback/SKILL.md)       | Turning journal friction into changes to the skill, `AGENTS.md`, or doc at fault.                |
+
 ### Evals
 
 Every skill has [eval cases](evals) run with
@@ -158,7 +171,7 @@ Every skill has [eval cases](evals) run with
 <!-- /evals:headline -->
 
 Most of these scores were measured when the skills were one plugin, before the split into four.
-[`evals/EVALS.md`](evals/EVALS.md) names the cases run since.
+[`evals/EVALS.md`](evals/EVALS.md) names the cases run since. It also shows which `agent-journaling` cases have run.
 
 Scores by skill are in [`evals/README.md`](evals/README.md), every case in
 [`evals/EVALS.md`](evals/EVALS.md), the run log in [`evals/HISTORY.md`](evals/HISTORY.md), and
