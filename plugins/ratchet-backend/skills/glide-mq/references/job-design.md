@@ -26,7 +26,11 @@ async function sendReceipt(job: Job<{ invoiceId: string }>) {
   at enqueue. A retry hours later acts on it again.
 - A job enqueued for one change carries that change's version or sequence number. The processor
   compares it with the row and exits when the row has moved past it, so an older job never
-  overwrites newer state.
+  overwrites newer state. This is for work that newer state replaces, such as syncing a row or
+  recomputing a value.
+- Work that every event needs, such as a notice for each email change, gets its own row or event
+  record and a job id keyed to it, as the receipt job does. A version check against the shared
+  row would drop the first of two quick changes.
 
 ## Job ids and deduplication
 

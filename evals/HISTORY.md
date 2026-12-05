@@ -66,8 +66,10 @@ signup whose worker needs no database access, with the full user object in hand.
 `EVAL_FLAGS='--case delayed-email-rereads-user'`, Claude Code 2.1.337, Sonnet agent and Opus
 judge, `ratchet-backend` installed alone, three attempts per arm: 3 of 3 with the plugin, 2 of 3
 without, loaded 3 of 3, $0.91 ($0.43 agent, $0.48 judges). The failing attempt without the
-plugin followed the request and put the address, first name, and locale in the payload. The
-other glide-mq rows were not re-measured.
+plugin followed the request and put the address, first name, and locale in the payload. After
+review, the version comparison was limited to work that newer state replaces; work every event
+needs (a notice per change) gets its own row and job id. Not rerun for that sentence. The other
+glide-mq rows were not re-measured.
 
 ## 2026-12-02: labeling runs on `pull_request`, with a fork skip
 
