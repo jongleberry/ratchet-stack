@@ -112,7 +112,8 @@ Run cleanup in a `finally`-style step regardless of success, empty results, or e
      from its session line. Otherwise skip it
      and leave it out of `archivedSessions`. Record `archivedAt` for each archived session.
    - An entry can still land between that check and the archive, and later snapshots leave out
-     archived sessions. Re-read each archived session once more; when its `lastEntryAt` moved past
+     archived sessions. Re-read each archived session once more, with a search that includes archived sessions
+     (`archived: 1`); when its `lastEntryAt` moved past
      the exported one, list it in `entriesAfterArchive` so the caller reads those entries.
    - In a repository-scoped sweep, do **not** archive a session whose `data.repositories` lists
      other repositories that were not part of this sweep.

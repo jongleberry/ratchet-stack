@@ -28,16 +28,18 @@ the second time, so a sweep need not know what the merger already did.
    A branch name can be reused, and a learning that names another pull request belongs to it;
    leave it alone.
 4. `get` each one. For a merged pull request, check it against the base's code after the merge.
-5. Decide, then act:
+5. When it merged into a branch other than the default, move each learning to that base branch
+   with a note, and stop: that branch's own merge promotes it. Change no default-branch learning,
+   because the change has not reached the default branch yet.
+6. Otherwise decide, then act:
 
-| Situation                                                                                          | Action                                                                                                                                                                        |
-| -------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Merged into the default branch, still true, and it does not amend a linked default-branch learning | **Promote in place**: update it to the default branch, with the merge commit, the pull request, and a note such as "Promoted after #N merged as <sha>". Keep its id and links |
-| Merged, and it amends a linked default-branch learning                                             | Update the default-branch learning with the corrected content and a note, then archive the branch learning, pointing at it                                                    |
-| Merged into another branch                                                                         | Move it to the base branch with a note; that branch's own merge promotes it                                                                                                   |
-| Merged, but no longer applies                                                                      | **Archive** it with a note naming the pull request and why                                                                                                                    |
-| Closed unmerged                                                                                    | **Archive** it with a note that the change never reached the default branch                                                                                                   |
-| Unsure                                                                                             | Change nothing, and say so in the report                                                                                                                                      |
+| Situation                                                                  | Action                                                                                                                                                                        |
+| -------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Merged, still true, and it does not amend a linked default-branch learning | **Promote in place**: update it to the default branch, with the merge commit, the pull request, and a note such as "Promoted after #N merged as <sha>". Keep its id and links |
+| Merged, and it amends a linked default-branch learning                     | Update the default-branch learning with the corrected content and a note, then archive the branch learning, pointing at it                                                    |
+| Merged, but no longer applies                                              | **Archive** it with a note naming the pull request and why                                                                                                                    |
+| Closed unmerged                                                            | **Archive** it with a note that the change never reached the default branch                                                                                                   |
+| Unsure                                                                     | Change nothing, and say so in the report                                                                                                                                      |
 
 Never add a new learning to promote one: that leaves the branch copy behind as a duplicate. On a
 version conflict, re-read and decide again.
