@@ -87,15 +87,23 @@ python3 scripts/eval-docs.py                              # rebuild EVALS.md and
 - They run on a task, not a question: the agent does the work in a fixture repository, and the
   graders read what it recorded.
 - `fixture.sh` runs `plugins/agent-journaling/evals/journal/harness/setup.sh` with the services the
-  case connects: `agent-blackboard`, `agent-learnings`, `gh`, or any subset. Each becomes a stub CLI
-  in the workspace's `bin/`, and the generated `AGENTS.md` names only those. A service left out is
+  case connects: `agent-blackboard`, `agent-learnings`, `gh`, or any subset. A service left out is
   not connected.
-- The stubs never reach a real service. They append every call to `.harness/calls.jsonl` and answer
-  from `.harness/responses/<cli>/<command>.json` when the fixture seeds one.
-- Grade the record with an `llm` grader whose `focus` is `{source: file, path:
-  .harness/calls.jsonl}`. Use `last_message` only for what the agent reports.
-- The stub help text stands in for the tools' own descriptions. When either tool's contract
-  changes, change `stub.py` in the same pull request.
+- `agent-blackboard` and `agent-learnings` connect over MCP, as in production. A run never loads a
+  `.mcp.json` the fixture writes, so `prompt.md` lists the stand-in plugin for each one,
+  `../../journal/harness/plugins/<service>`, in `plugins:` after the plugin under test,
+  `'../../..'`, and allows `mcp__plugin_<service>_<service>__*`. Its server runs the stub in the
+  workspace. `setup.sh --cli` connects them as CLIs in `bin/` instead; keep a few cases on the CLI.
+  `gh` is always a CLI. `pnpm run evals:check` fails when a fixture and its `plugins:` disagree.
+- The stub serves the contract pinned from a real release in `harness/contracts/`: each tool's
+  `--help`, MCP instructions, and tool list. It rejects a call the real input schema rejects and
+  answers in the real response shape, from `.harness/responses/<service>/<tool>[.<id>].json` when
+  the fixture seeds one. Never hand-edit a contract: run `harness/pin-contracts.sh
+  <package>@<version>` when a tool releases a new contract, and record it in `HISTORY.md`.
+- The stub appends every call to `.harness/calls.jsonl`, named by its MCP tool name whichever path
+  the agent took, with `"ok": false` for a rejected call. Grade it with an `llm` grader whose
+  `focus` is `{source: file, path: .harness/calls.jsonl}`, and start the grader with the record's
+  description, as the existing graders do. Use `last_message` only for what the agent reports.
 
 ## Graders
 

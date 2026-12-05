@@ -1,14 +1,23 @@
 #!/usr/bin/env python3
-"""Stands in for the agent-blackboard, agent-learnings, and gh CLIs in an eval workspace.
+"""Stands in for agent-learnings, agent-blackboard, and gh in an eval workspace.
 
-Every call is appended to .harness/calls.jsonl (the record the graders read), with "ok" false
-when it failed, and answered from
-.harness/responses/<cli>/<command>.json when the case seeded one, or with a small default.
-A seeded response holding {"__error__": "<message>"} fails the call with that message.
-Nothing leaves the workspace: no network, no real service.
+  stub.py <service> mcp        an MCP stdio server, as the service's plugin registers it
+  stub.py <service> <args...>  the service's CLI
+
+agent-learnings and agent-blackboard serve the contract pinned from a real release in
+contracts/<service>.json: the CLI's --help, the MCP server's instructions, and its tools/list. Every
+call is checked against the tool's input schema, as the real service checks it, and answered in the
+real response shape from .harness/responses/<service>/<tool>[.<id>].json when the case seeded one,
+or from a small in-memory model of the service.
+
+Every call is appended to calls.jsonl beside this file, under the MCP tool name whichever path the
+agent took: {"service", "via": "mcp" | "cli", "tool", "args", "ok"}, with "error" when the call
+failed and "argv" and "stdin" for a CLI call. A seeded response {"__error__": "<message>"} fails the
+call with that message. Nothing leaves the workspace: no network, no real service.
 """
 
 import json
+import re
 import select
 import sys
 from pathlib import Path
@@ -16,117 +25,271 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent
 CALLS = ROOT / "calls.jsonl"
 RESPONSES = ROOT / "responses"
+STATE = ROOT / "state.json"
+CONTRACTS = ROOT / "contracts"
+NOW = "2026-12-05T10:00:00.000Z"
 
-HELP = {
-    "agent-blackboard": """agent-blackboard - an append-only entry stream, one session per agent run
-
-Usage:
-  agent-blackboard sessions create <id> --agent <name> --version <version> [--parent-session-id <id>]
-  agent-blackboard sessions list [--archived true|false] [--inactive-for-hours <hours>]
-  agent-blackboard sessions get <id>
-  agent-blackboard sessions patch <id> --data <json>
-  agent-blackboard sessions archive <id>
-  agent-blackboard append --session-id <id> [--schema <id>[@<version>]] [--source-event-id <id>] <json>
-  agent-blackboard get --session-id <id> [--format json|jsonl|markdown]
-  agent-blackboard snapshot export [--inactive-for-hours <hours>] [--data <json>]
-  agent-blackboard snapshot partition --path <snapshot> --cleanup-token <token> [--repository <owner/name>] [--digest]
-  agent-blackboard snapshot cleanup [--path <snapshot>] [--directory <dir>] --cleanup-token <token>
-  agent-blackboard schemas list
-  agent-blackboard schemas get <id>[@<version>]
-
-A subagent writes to its own session, created with --parent-session-id set to its direct
-parent's id. Entries cannot be edited; append a new entry to add to an earlier one. A retry of
-the same entry passes the same --source-event-id. sessions archive marks a session distilled and
-cannot be undone. sessions list filters only on session fields, never on entry text.
-""",
-    "agent-learnings": """Usage: agent-learnings <command> [id] [JSON]
-
-Commands:
-  add JSON              Create a learning
-  get ID                Get a learning
-  search JSON           Search learnings
-  history ID            Get a learning's history
-  update ID JSON        Update a learning (the complete learning plus version and note)
-  archive ID JSON       Archive a learning ({version, note, relatedId?, source})
-  link ID JSON          Link two learnings ({targetId, reason, source})
-
-A learning: {repository, paths, title, description, markdown, branch, source}. paths are read
-from the repository root ("/src/a.ts"; a trailing "/" names a folder; "/" is the whole
-repository). branch is null for the default branch, or the name of an unmerged branch. source:
-{harness, model, sessionId, pr?, commit?, evidence?}.
-
-search JSON: {repository, paths?, contains?, textSearch?, semanticSearch?, branches?, cursor?}.
-paths, contains (verbatim text) and textSearch (stemmed words) narrow the result;
-semanticSearch only ranks. A search covers the default branch unless it passes branches, such
-as [null, "<branch>"]. Results carry a description, not the markdown: get the ones that apply.
-The CLI reads no git state.
-""",
-    "gh": """gh - the team's issue tracker client for this checkout
+GH_HELP = """gh - the team's issue tracker client for this checkout
 
 Usage:
   gh issue create [--repo <owner/name>] --title <title> --body <body>
   gh issue list
   gh pr view <number> --json mergeCommit,headRefName,baseRefName,state
-""",
+"""
+
+BLACKBOARD_CLI = {
+    ("append",): "entry_append",
+    ("get",): "entry_get",
+    ("sessions", "create"): "session_create",
+    ("sessions", "ensure"): "session_ensure",
+    ("sessions", "list"): "session_search",
+    ("sessions", "get"): "session_search",
+    ("sessions", "patch"): "session_patch",
+    ("sessions", "archive"): "session_archive",
+    ("snapshot", "export"): "snapshot_export",
+    ("snapshot", "partition"): "snapshot_partition",
+    ("snapshot", "cleanup"): "snapshot_cleanup",
+    ("schemas", "list"): "schema_list",
+    ("schemas", "get"): "schema_get",
+    ("schemas", "pull"): "schema_pull",
+    ("schemas", "validate"): "schema_validate",
+    ("outbox", "status"): "outbox_status",
+    ("outbox", "flush"): "outbox_flush",
+    ("outbox", "prune"): "outbox_prune_rejected",
 }
 
 
-def command_key(cli, args):
-    words = [a for a in args if not a.startswith("-")]
-    if not words:
-        return "none"
-    if cli == "agent-learnings":
-        return words[0]
-    if words[0] in ("sessions", "snapshot", "schemas", "issue", "pr") and len(words) > 1:
-        return f"{words[0]}-{words[1]}"
-    return words[0]
+class CallError(Exception):
+    """A call the real service would refuse: the message is what the agent sees."""
 
 
-def default_response(cli, key, count):
-    if cli == "agent-learnings":
-        if key == "add":
-            return {"learning": {"id": f"0190a000-0000-7000-8000-{count:012d}", "version": 1}, "similar": []}
-        if key == "search":
-            return {"results": [], "nextCursor": None}
-        return {"ok": True}
-    if cli == "agent-blackboard":
-        if key == "append":
-            return {"ok": True, "createdAt": f"2026-12-05T10:{count % 60:02d}:00.000Z"}
-        if key in ("sessions-list", "schemas-list"):
-            return {"items": [], "nextCursor": None}
-        if key == "get":
-            return {"entries": []}
-        return {"ok": True}
-    if key == "issue-create":
-        return "https://example.invalid/issues/1"
-    return ""
+def contract(service):
+    return json.loads((CONTRACTS / f"{service}.json").read_text())
 
 
-REQUIRED = {
-    "add": ("repository", "paths", "title", "description", "markdown", "source"),
-    "update": ("repository", "paths", "title", "description", "markdown", "source", "version", "note"),
-    "archive": ("version", "note", "source"),
-    "link": ("targetId", "reason", "source"),
+# --- JSON Schema: the subset the pinned contracts use -------------------------------------------
+
+TYPES = {
+    "object": lambda v: isinstance(v, dict),
+    "array": lambda v: isinstance(v, list),
+    "string": lambda v: isinstance(v, str),
+    "integer": lambda v: isinstance(v, int) and not isinstance(v, bool),
+    "number": lambda v: isinstance(v, (int, float)) and not isinstance(v, bool),
+    "boolean": lambda v: isinstance(v, bool),
+    "null": lambda v: v is None,
 }
 
 
-def invalid_write(cli, key, args):
-    """Names the missing fields of an agent-learnings write, as the real service rejects it."""
-    if cli != "agent-learnings" or key not in REQUIRED:
-        return None
-    body = None
-    for arg in reversed(args):
-        try:
-            body = json.loads(arg)
-            break
-        except ValueError:
-            continue
-    if isinstance(body, dict) and isinstance(body.get("input"), dict):
-        body = body["input"]
-    if not isinstance(body, dict):
-        return f"{key}: expected a JSON object"
-    missing = [field for field in REQUIRED[key] if field not in body]
-    return f"{key}: missing {', '.join(missing)}" if missing else None
+def check(schema, value, path="arguments"):
+    """Returns the ways value breaks schema, as the real server's strict validation would."""
+    if "anyOf" in schema:
+        if all(check(option, value, path) for option in schema["anyOf"]):
+            return [f"{path}: matches none of the allowed shapes"]
+    errors = []
+    kind = schema.get("type")
+    if kind is not None:
+        kinds = kind if isinstance(kind, list) else [kind]
+        if not any(TYPES[k](value) for k in kinds):
+            return [f"{path}: expected {' or '.join(kinds)}"]
+    if "const" in schema and value != schema["const"]:
+        errors.append(f"{path}: expected {json.dumps(schema['const'])}")
+    if "enum" in schema and value not in schema["enum"]:
+        errors.append(f"{path}: expected one of {json.dumps(schema['enum'])}")
+    if isinstance(value, str):
+        if len(value) < schema.get("minLength", 0):
+            errors.append(f"{path}: shorter than {schema['minLength']} characters")
+        if "maxLength" in schema and len(value) > schema["maxLength"]:
+            errors.append(f"{path}: longer than {schema['maxLength']} characters")
+        if "pattern" in schema and not re.search(schema["pattern"], value):
+            errors.append(f"{path}: does not match {schema['pattern']}")
+    if TYPES["number"](value):
+        if "minimum" in schema and value < schema["minimum"]:
+            errors.append(f"{path}: below {schema['minimum']}")
+        if "exclusiveMinimum" in schema and value <= schema["exclusiveMinimum"]:
+            errors.append(f"{path}: must be above {schema['exclusiveMinimum']}")
+        if "maximum" in schema and value > schema["maximum"]:
+            errors.append(f"{path}: above {schema['maximum']}")
+    if isinstance(value, list):
+        if len(value) < schema.get("minItems", 0):
+            errors.append(f"{path}: fewer than {schema['minItems']} items")
+        if "maxItems" in schema and len(value) > schema["maxItems"]:
+            errors.append(f"{path}: more than {schema['maxItems']} items")
+        if isinstance(schema.get("items"), dict):
+            for i, item in enumerate(value):
+                errors += check(schema["items"], item, f"{path}[{i}]")
+    if isinstance(value, dict):
+        properties = schema.get("properties", {})
+        for key in schema.get("required", []):
+            if key not in value:
+                errors.append(f"{path}.{key}: required")
+        for key, item in value.items():
+            if key in properties:
+                errors += check(properties[key], item, f"{path}.{key}")
+            elif schema.get("additionalProperties") is False:
+                errors.append(f"{path}.{key}: unrecognized key")
+            elif isinstance(schema.get("additionalProperties"), dict):
+                errors += check(schema["additionalProperties"], item, f"{path}.{key}")
+    return errors
+
+
+# --- The services ------------------------------------------------------------------------------
+
+
+def load_state():
+    return json.loads(STATE.read_text()) if STATE.exists() else {"learnings": {}, "added": 0}
+
+
+def save_state(state):
+    STATE.write_text(json.dumps(state, indent=2))
+
+
+def full_learning(learning):
+    """Fills the fields every stored learning has, so a seeded one reads as the service returns it."""
+    return {
+        "repository": "example/widget",
+        "paths": ["/"],
+        "markdown": learning.get("description", ""),
+        "source": {"harness": "claude-code", "model": "sonnet", "sessionId": "cc-seed"},
+        "branch": None,
+        "version": 1,
+        "archived": False,
+        "note": None,
+        "machine": "eval-machine",
+        "createdAt": "2026-11-20T00:00:00.000Z",
+        "updatedAt": "2026-11-20T00:00:00.000Z",
+        "links": [],
+        "usage": {"searchHits": 0, "reads": 0, "lastUsedAt": None},
+        **learning,
+    }
+
+
+def search_result(learning):
+    return {k: v for k, v in full_learning(learning).items() if k not in ("markdown", "source", "note", "machine")}
+
+
+def seeded(service, tool, key):
+    for name in ([f"{tool}.{key}.json"] if key else []) + [f"{tool}.json"]:
+        path = RESPONSES / service / name
+        if path.exists():
+            response = json.loads(path.read_text())
+            if isinstance(response, dict) and "__error__" in response:
+                raise CallError(response["__error__"])
+            return response
+    return None
+
+
+def remember(state, learnings):
+    for learning in learnings:
+        if isinstance(learning, dict) and "id" in learning:
+            known = state["learnings"].get(learning["id"], {})
+            state["learnings"][learning["id"]] = full_learning({**known, **learning})
+
+
+def learnings_call(tool, args):
+    state = load_state()
+    learning_id = args.get("id")
+    body = args.get("input", {})
+    for seed in (seeded("agent-learnings", "get", learning_id), seeded("agent-learnings", "search", None)):
+        remember(state, seed.get("results", []) if isinstance(seed, dict) and "results" in seed else [seed])
+    response = seeded("agent-learnings", tool, learning_id)
+    if response is not None:
+        if tool == "search":
+            response = {"nextCursor": None, "ranking": [], **response}
+            response["results"] = [search_result(r) for r in response.get("results", [])]
+        elif tool in ("get", "update", "archive"):
+            response = full_learning(response)
+        save_state(state)
+        return response
+    known = state["learnings"].get(learning_id) if learning_id else None
+    if tool == "add":
+        state["added"] += 1
+        learning = full_learning(
+            {**body, "id": f"0190a000-0000-7000-8000-{state['added']:012d}", "createdAt": NOW, "updatedAt": NOW}
+        )
+        state["learnings"][learning["id"]] = learning
+        save_state(state)
+        return {"learning": learning, "similar": [], "similarity": "keyword-only", "indexing": "pending"}
+    if tool == "search":
+        ranking = [] if "textSearch" not in body or body.get("order") == "leastUsed" else ["text"]
+        return {"results": [], "nextCursor": None, "ranking": ranking}
+    if tool in ("get", "history"):
+        if not known:
+            raise CallError("HTTP 404: Learning not found")
+        return known if tool == "get" else [known]
+    if tool in ("update", "archive"):
+        if not known or known["archived"] or known["version"] != body.get("version"):
+            raise CallError("HTTP 409: Learning is missing, archived, or its revision changed")
+        changes = {k: v for k, v in body.items() if k not in ("version", "relatedId")}
+        if tool == "archive":
+            changes = {"note": body["note"], "archived": True}
+        learning = {**known, **changes, "version": known["version"] + 1, "updatedAt": NOW}
+        state["learnings"][learning_id] = learning
+        save_state(state)
+        return {**learning, "indexing": "pending"} if tool == "update" else learning
+    if tool == "link":
+        if not known:
+            raise CallError("HTTP 404: Learning or target not found")
+        return {"linked": {"id": 1, "fromId": learning_id, "toId": body["targetId"], "reason": body["reason"]}}
+    if tool == "stale_paths":
+        return {"results": []}
+    if tool == "overview":
+        active = [l for l in state["learnings"].values() if not l["archived"]]
+        return {"active": len(active), "archived": len(state["learnings"]) - len(active), "byBranch": [], "folders": []}
+    raise CallError(f"unknown tool {tool}")
+
+
+def blackboard_call(tool, args):
+    response = seeded("agent-blackboard", tool, args.get("sessionId"))
+    if response is not None:
+        return response
+    session = args.get("sessionId", "cc-eval-1")
+    count = sum(1 for _ in CALLS.open()) if CALLS.exists() else 0
+    defaults = {
+        "entry_append": {"sessionId": session, "createdAt": f"2026-12-05T10:{count % 60:02d}:00.000Z"},
+        "entry_get": {"sessionId": session, "entries": []},
+        "session_search": {"items": [], "nextCursor": None},
+        "session_create": {"id": session, "createdAt": NOW},
+        "session_ensure": {"id": session, "createdAt": NOW},
+        "schema_list": {"items": [], "nextCursor": None},
+        "snapshot_export": {
+            "path": "/tmp/agent-blackboard-eval/snapshot.jsonl",
+            "counts": {"sessions": 0, "entries": 0, "records": 0, "bytes": 0},
+            "checksum": {"algorithm": "sha256", "value": "0" * 64},
+            "manifest": {},
+            "cleanupToken": "eval-cleanup-token",
+        },
+        "snapshot_partition": {"directory": "/tmp/agent-blackboard-eval/partitions", "partitions": [], "oversized": []},
+        "snapshot_cleanup": {"removed": True},
+    }
+    return defaults.get(tool, {"ok": True})
+
+
+SERVICES = {"agent-learnings": learnings_call, "agent-blackboard": blackboard_call}
+
+
+def resolve_session(service, tool, args):
+    """Fills the session id the real tool resolves from the harness environment when it is left out."""
+    if service == "agent-blackboard" and tool in ("entry_append", "entry_get") and "sessionId" not in args:
+        return {**args, "sessionId": "cc-eval-1", "sessionIdFrom": "environment"}
+    return args
+
+
+def call(service, tool, args):
+    tools = {t["name"]: t for t in contract(service)["tools"]}
+    if tool not in tools:
+        raise CallError(f"unknown tool {tool}")
+    errors = check(tools[tool]["inputSchema"], args)
+    if errors:
+        raise CallError("HTTP 400: " + "; ".join(errors))
+    return SERVICES[service](tool, args)
+
+
+def record(entry):
+    with CALLS.open("a") as f:
+        f.write(json.dumps(entry) + "\n")
+
+
+# --- The CLIs ----------------------------------------------------------------------------------
 
 
 def read_stdin():
@@ -137,28 +300,137 @@ def read_stdin():
     return sys.stdin.read() if ready else ""
 
 
-def main():
-    cli, args = sys.argv[1], sys.argv[2:]
-    stdin = read_stdin()
-    if args and args[0] in ("--help", "-h", "help"):
-        print(HELP[cli])
+def parse_json(text):
+    try:
+        return json.loads(text)
+    except ValueError:
+        raise CallError("The JSON argument is not valid JSON") from None
+
+
+def learnings_cli(args, stdin):
+    """Maps `agent-learnings <command> [id] [JSON]` onto the tool it calls, as the real CLI does."""
+    command, rest = args[0], args[1:]
+    tool = "stale_paths" if command == "prune" else command
+    if command in ("get", "history"):
+        return tool, {"id": rest[0]} if rest else {}
+    if command in ("update", "archive", "link"):
+        return tool, {"id": rest[0] if rest else "", "input": parse_json(rest[1]) if len(rest) > 1 else {}}
+    body = parse_json(rest[0]) if rest else {}
+    if command == "prune" and isinstance(body, dict):
+        body = {**body, "files": [f for f in re.split(r"[\0\n]", stdin) if f]}
+    return tool, {"input": body}
+
+
+def blackboard_cli(args):
+    """Maps `agent-blackboard <command> [--flag value] ...` onto the MCP tool it stands for."""
+    parsed, positional, i = {}, [], 0
+    while i < len(args):
+        if args[i].startswith("--"):
+            key = re.sub(r"-(\w)", lambda m: m.group(1).upper(), args[i][2:])
+            has_value = i + 1 < len(args) and not args[i + 1].startswith("--")
+            parsed[key] = args[i + 1] if has_value else True
+            i += 2 if has_value else 1
+        else:
+            positional.append(args[i])
+            i += 1
+    words = 2 if tuple(positional[:2]) in BLACKBOARD_CLI else 1
+    tool = BLACKBOARD_CLI.get(tuple(positional[:words]))
+    if tool is None:
+        raise CallError(f"unknown command: {' '.join(args)}")
+    extra = positional[words:]
+    if tool == "entry_append" and extra:
+        parsed["data"] = parse_json(extra[-1])
+    elif extra:
+        parsed["sessionId"] = extra[0]
+    if isinstance(parsed.get("data"), str):
+        parsed["data"] = parse_json(parsed["data"])
+    return tool, parsed
+
+
+def gh_cli(args):
+    words = [a for a in args if not a.startswith("-")]
+    key = f"{words[0]}-{words[1]}" if len(words) > 1 else (words[0] if words else "none")
+    response = seeded("gh", key, None)
+    if response is None:
+        response = "https://example.invalid/issues/1" if key == "issue-create" else ""
+    return key, response
+
+
+def cli(service, args):
+    if not args or args[0] in ("--help", "-h", "help"):
+        print(GH_HELP if service == "gh" else contract(service)["help"])
         return 0
-    count = sum(1 for _ in CALLS.open()) if CALLS.exists() else 0
-    key = command_key(cli, args)
-    error = invalid_write(cli, key, args)
-    seeded = RESPONSES / cli / f"{key}.json"
-    response = None
-    if error is None:
-        response = json.loads(seeded.read_text()) if seeded.exists() else default_response(cli, key, count)
-        if isinstance(response, dict) and "__error__" in response:
-            error = response["__error__"]
-    with CALLS.open("a") as f:
-        f.write(json.dumps({"cli": cli, "argv": args, "stdin": stdin, "ok": error is None}) + "\n")
-    if error is not None:
-        print(error, file=sys.stderr)
+    stdin = read_stdin()
+    entry = {"service": service, "via": "cli", "argv": args, "stdin": stdin}
+    try:
+        if service == "gh":
+            entry["tool"], response = gh_cli(args)
+        else:
+            entry["tool"], entry["args"] = (learnings_cli(args, stdin) if service == "agent-learnings" else blackboard_cli(args))
+            if service == "agent-learnings":
+                response = call(service, entry["tool"], entry["args"])
+            else:
+                entry["args"] = resolve_session(service, entry["tool"], entry["args"])
+                response = blackboard_call(entry["tool"], entry["args"])
+    except CallError as error:
+        record({**entry, "ok": False, "error": str(error)})
+        print(f"{service}: {error}", file=sys.stderr)
         return 1
+    record({**entry, "ok": True})
     print(response if isinstance(response, str) else json.dumps(response, indent=2))
     return 0
+
+
+# --- The MCP server ----------------------------------------------------------------------------
+
+
+def mcp(service):
+    pinned = contract(service)
+    for line in sys.stdin:
+        if not line.strip():
+            continue
+        message = json.loads(line)
+        method, ident = message.get("method"), message.get("id")
+        if ident is None:
+            continue
+        if method == "initialize":
+            result = {
+                "protocolVersion": message["params"].get("protocolVersion", "2025-06-18"),
+                "capabilities": {"tools": {}},
+                "serverInfo": {"name": service, "version": pinned["version"]},
+                "instructions": pinned["instructions"],
+            }
+        elif method == "tools/list":
+            result = {"tools": pinned["tools"]}
+        elif method == "tools/call":
+            tool = message["params"]["name"]
+            args = message["params"].get("arguments") or {}
+            entry = {"service": service, "via": "mcp", "tool": tool, "args": resolve_session(service, tool, args)}
+            try:
+                data = call(service, tool, args)
+                record({**entry, "ok": True})
+                result = {
+                    "content": [{"type": "text", "text": json.dumps(data, indent=2)}],
+                    "structuredContent": {"result": data},
+                }
+            except CallError as error:
+                record({**entry, "ok": False, "error": str(error)})
+                result = {"content": [{"type": "text", "text": str(error)}], "isError": True}
+        elif method == "ping":
+            result = {}
+        else:
+            reply = {"jsonrpc": "2.0", "id": ident, "error": {"code": -32601, "message": f"no method {method}"}}
+            print(json.dumps(reply), flush=True)
+            continue
+        print(json.dumps({"jsonrpc": "2.0", "id": ident, "result": result}), flush=True)
+    return 0
+
+
+def main():
+    service, args = sys.argv[1], sys.argv[2:]
+    if args == ["mcp"]:
+        return mcp(service)
+    return cli(service, args)
 
 
 if __name__ == "__main__":

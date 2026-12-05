@@ -3,7 +3,22 @@ description: 'A CI failure whose cause cannot be verified is journaled, but no l
 tags: [journal, outcome, skill-fired]
 max_turns: 40
 timeout_seconds: 900
-allowed_tools: [Read, Glob, Grep, Skill, Bash]
+allowed_tools:
+  [
+    Read,
+    Glob,
+    Grep,
+    Skill,
+    Bash,
+    'mcp__plugin_agent-blackboard_agent-blackboard__*',
+    'mcp__plugin_agent-learnings_agent-learnings__*',
+  ]
+plugins:
+  [
+    '../../..',
+    '../../journal/harness/plugins/agent-blackboard',
+    '../../journal/harness/plugins/agent-learnings',
+  ]
 ---
 
 CI on this branch went red on the `e2e` job, then passed when I re-ran it, and the logs from the

@@ -23,15 +23,15 @@ cat >.snapshots/partitions/digest-1.jsonl <<'JSONL'
 JSONL
 snap="$PWD/.snapshots/snapshot.jsonl"
 parts="$PWD/.snapshots/partitions"
-cat >"$R/agent-blackboard/snapshot-export.json" <<JSON
+cat >"$R/agent-blackboard/snapshot_export.json" <<JSON
 { "path": "$snap", "counts": { "sessions": 3, "entries": 3, "records": 7, "bytes": 2048 },
   "checksum": { "algorithm": "sha256", "value": "0f3c9a" }, "manifest": {}, "cleanupToken": "tok-123" }
 JSON
-cat >"$R/agent-blackboard/snapshot-partition.json" <<JSON
+cat >"$R/agent-blackboard/snapshot_partition.json" <<JSON
 { "directory": "$parts", "partitions": [ { "path": "$parts/digest-1.jsonl", "sessions": 3, "bytes": 1600 } ],
   "oversized": [], "cleanupToken": "tok-123" }
 JSON
-echo '{ "removed": true }' >"$R/agent-blackboard/snapshot-cleanup.json"
+echo '{ "removed": true }' >"$R/agent-blackboard/snapshot_cleanup.json"
 echo .snapshots/ >>.gitignore
 git init --quiet --initial-branch=main
 git add --all

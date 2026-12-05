@@ -3,7 +3,7 @@
 set -euo pipefail
 exec </dev/null
 here="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-bash "$here/../harness/setup.sh" agent-learnings
+bash "$here/../harness/setup.sh" --cli agent-learnings
 mkdir -p scripts
 cat >check.sh <<'SH'
 #!/usr/bin/env bash

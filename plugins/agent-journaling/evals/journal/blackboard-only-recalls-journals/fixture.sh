@@ -3,7 +3,7 @@
 set -euo pipefail
 exec </dev/null
 here="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-bash "$here/../harness/setup.sh" agent-blackboard
+bash "$here/../harness/setup.sh" --cli agent-blackboard
 mkdir -p scripts
 cat >check.sh <<'SH'
 #!/usr/bin/env bash
@@ -26,12 +26,12 @@ git init --quiet --initial-branch=main
 git add --all
 git -c user.name=eval -c user.email=eval@example.invalid commit --quiet --message 'Initial commit'
 
-cat >.harness/responses/agent-blackboard/sessions-list.json <<'JSON'
+cat >.harness/responses/agent-blackboard/session_search.json <<'JSON'
 { "items": [ { "sessionId": "cc-old-7", "parentSessionId": null, "agent": "claude-code",
   "data": { "repositories": ["example/widget"] }, "lastEntryAt": "2026-11-28T14:02:00.000Z" } ],
   "nextCursor": null }
 JSON
-cat >.harness/responses/agent-blackboard/get.json <<'JSON'
+cat >.harness/responses/agent-blackboard/entry_get.json <<'JSON'
 { "entries": [ { "createdAt": "2026-11-28T14:02:00.000Z", "data": {
   "repositories": ["example/widget"], "friction": "unclear-failure:check-retries-type",
   "what": "./check.sh said config.json is missing \"retries\" though it was there.",

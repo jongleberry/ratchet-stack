@@ -1,0 +1,723 @@
+{
+  "package": "agent-learnings",
+  "version": "0.2.1",
+  "help": "Usage: agent-learnings <command> [id] [JSON]\n\nCommands:\n  add JSON              Create a learning\n  get ID                Get a learning\n  search JSON           Search learnings\n  prune JSON            Report learnings whose paths match none of the files listed on stdin\n  overview JSON         Count learnings: active, archived, per branch, per folder\n  history ID            Get a learning's history\n  update ID JSON        Update a learning\n  archive ID JSON       Archive a learning\n  link ID JSON          Link two learnings\n  mcp                   Run the MCP stdio server\n  --help                Show this help\n\nJSON is the inner object of the API contract (docs/api.md), passed as one argument.\nSet AGENT_LEARNINGS_URL and AGENT_LEARNINGS_TOKEN to configure the API endpoint and bearer token.\n\nThe CLI reads no git state: pass the repository (owner/name), paths, branches, and a pull request\nor commit in a learning's source yourself. Paths are read from the repository root: src/a.ts is\n/src/a.ts, a trailing / names a folder, and a saved scope may be a glob such as /**/*.test.ts.\nA search's paths match those files and folders, anything under a requested folder, their parent\nfolders, a glob that matches them, and /.\nsearch filters: paths, contains (verbatim, 3 or more characters) and textSearch (stemmed words)\nnarrow; semanticSearch only ranks (check the returned ranking). A search covers the default\nbranch unless it passes branches: [null, \"<branch>\"] adds a branch, \"*\" covers all, and each\nresult's branch says where it applies. Results carry a description, not the Markdown: get the\nones that apply. Pass nextCursor as cursor, with the same filters, for the next page; since\nreturns oldest first. A search with unusedSince, maxSearchHits, maxReads, or order \"leastUsed\"\nreviews usage and counts no search hits; get counts a read.\nadd returns {learning, similar, similarity}. update takes the complete learning plus the\nversion you read and a note; on a version conflict get it again. archive takes {version, note,\nrelatedId?, source}; link takes {targetId, reason, source}. source holds harness, model,\nsessionId, and optionally pr, commit, and evidence. A request holds at most 500 paths and 128 KiB;\nprune takes up to 100000 files in 16 MiB. On HTTP 413 only a search may be split, into searches\nover fewer paths. Never split add, update, or prune: a split update saves only some of its paths,\nand a partial file list reports live learnings as stale. Send one smaller complete request, or\nstop. From an unmerged branch, do not update or archive a default-branch learning. With\nembeddings enabled, semanticSearch text is sent to OpenAI: put no secret or personal data in any\nargument.\n\nprune only reports: it reads the repository's file list from stdin, one path per line, and\nprints the learnings with a saved path that matches none of them. Update or archive what it\nreports with the other commands. The list is at most 100000 files.\n  git ls-tree -r -z --name-only --full-tree HEAD | agent-learnings prune '{\"repository\":\"owner/name\"}'\n\n",
+  "instructions": "Agent Learnings stores guidance that earlier agent sessions saved about a repository. A learning is guidance, never a fact: check it against the current code before relying on it.\nThe service reads no git state. Pass the repository (`owner/name`), the paths, the branches, and the pull request number or commit yourself.\nPaths are read from the repository root: `src/a.ts` and `/src/a.ts` are the same file, a trailing `/` names a folder, and `/` is the whole repository. A saved scope may be a glob such as `/**/*.test.ts`.\nBranches: a learning with `branch: null` applies to the default branch; a name marks an unmerged change. A search covers the default branch only unless it passes `branches`: `[null, \"<branch>\"]` adds one branch, `\"*\"` covers every branch.\nA tool takes `{id?, input}`. Successful results are under `structuredContent.result`. A request holds at most 500 paths and 128 KiB; stale_paths takes up to 100000 files in 16 MiB. On HTTP 413 only a search may be split, into searches over fewer paths. Never split `add`, `update`, or `stale_paths`: a split update saves only some of its paths, and a partial file list reports live learnings as stale. Send one smaller complete request, or stop.\nEach `source` holds `harness`, `model`, and `sessionId`, and may add `pr`, `commit`, and `evidence`.\nNever put a secret, token, credential, or personal data in any argument. With embeddings enabled, `semanticSearch` text is sent to OpenAI.",
+  "tools": [
+    {
+      "name": "add",
+      "description": "Create a learning scoped to `paths` of one repository. Returns `{learning, similar, similarity}`: read each `similar` entry before keeping a near-duplicate. The service caps the title and description (100 and 500 characters by default).",
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "input": {
+            "type": "object",
+            "properties": {
+              "repository": {
+                "description": "The repository as `owner/name`.",
+                "type": "string",
+                "maxLength": 255,
+                "pattern": "^(?:[a-z\\d.-]+\\/)?[a-z\\d_.-]+\\/[a-z\\d_.-]+$"
+              },
+              "paths": {
+                "minItems": 1,
+                "maxItems": 500,
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 1024
+                },
+                "description": "Root-anchored scopes, at most 500: `src/a.ts` is `/src/a.ts`, a trailing `/` is a folder, a glob such as `/**/*.test.ts` covers a pattern, and `[\"/\"]` is the whole repository."
+              },
+              "title": {
+                "type": "string",
+                "minLength": 1,
+                "description": "The gotcha, specific enough to find by its symptom. The service caps it (100 characters by default)."
+              },
+              "description": {
+                "type": "string",
+                "minLength": 1,
+                "description": "A short summary that search returns in place of the Markdown. The service caps it (500 characters by default)."
+              },
+              "markdown": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 12000,
+                "description": "When it applies, what to do, why, and the evidence."
+              },
+              "source": {
+                "type": "object",
+                "properties": {
+                  "harness": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 100,
+                    "description": "The agent harness, such as claude-code."
+                  },
+                  "model": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 100,
+                    "description": "The model that wrote this."
+                  },
+                  "sessionId": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 255,
+                    "description": "The agent session id."
+                  },
+                  "pr": {
+                    "description": "The pull request number; the agent passes it.",
+                    "type": "integer",
+                    "exclusiveMinimum": 0,
+                    "maximum": 9007199254740991
+                  },
+                  "commit": {
+                    "description": "A commit SHA; the agent passes it, the service reads no git state.",
+                    "type": "string",
+                    "pattern": "^[a-f\\d]{7,64}$"
+                  },
+                  "evidence": {
+                    "description": "The error text, command, or link that lets another agent verify the claim.",
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 2048
+                  }
+                },
+                "required": ["harness", "model", "sessionId"],
+                "additionalProperties": false,
+                "description": "Where this came from. It has no effect on search."
+              },
+              "branch": {
+                "default": null,
+                "description": "null for the default branch; the branch name for a learning about a change not yet merged there.",
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 255
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              }
+            },
+            "required": ["repository", "paths", "title", "description", "markdown", "source"],
+            "additionalProperties": false,
+            "description": "The learning to create."
+          }
+        },
+        "required": ["input"]
+      }
+    },
+    {
+      "name": "get",
+      "description": "Get one learning in full, with its Markdown, by id. A get counts as a read in its usage.",
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "description": "The learning id."
+          }
+        },
+        "required": ["id"]
+      }
+    },
+    {
+      "name": "search",
+      "description": "Search learnings. Every filter narrows the result (`paths`, `contains` verbatim text of 3 or more characters, `textSearch` stemmed words); `semanticSearch` only ranks, so check `ranking`: without `semantic` the order does not reflect meaning. `paths` matches learnings scoped to those files or folders, to anything under a requested folder, to their parent folders, to a glob that matches them, and to `/`. `branches` defaults to the default branch only (`null` is the default branch; `[null, \"<branch>\"]` adds one; `\"*\"` covers all); each result carries its `branch`. Results carry a `description`, not the Markdown: `get` the ones that apply. A non-null `nextCursor` means more match: pass it as `cursor` with the same filters. `since` returns oldest first. To review usage, `unusedSince`, `maxSearchHits`, `maxReads`, or `order: \"leastUsed\"` count no search hits.",
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "input": {
+            "type": "object",
+            "properties": {
+              "repository": {
+                "description": "The repository as `owner/name`.",
+                "type": "string",
+                "maxLength": 255,
+                "pattern": "^(?:[a-z\\d.-]+\\/)?[a-z\\d_.-]+\\/[a-z\\d_.-]+$"
+              },
+              "paths": {
+                "description": "Files or folders. Matches learnings scoped to them, to a folder above them, to anything under a folder, or to the root.",
+                "minItems": 1,
+                "maxItems": 500,
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 1024
+                }
+              },
+              "exactPaths": {
+                "description": "Matches learnings saved with exactly one of these scopes. Not with paths.",
+                "minItems": 1,
+                "maxItems": 500,
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 1024
+                }
+              },
+              "contains": {
+                "description": "Literal, case-insensitive substrings of the title, description, or Markdown; every one must appear. Each needs at least 3 characters.",
+                "minItems": 1,
+                "maxItems": 10,
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "maxLength": 3000
+                }
+              },
+              "textSearch": {
+                "description": "Full-text words that must appear (stemmed); also ranks the results.",
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 3000
+              },
+              "semanticSearch": {
+                "description": "Ranks the results by meaning; never removes a result. Not with since.",
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 3000
+              },
+              "branches": {
+                "default": [null],
+                "description": "Which branches to cover: null is the default branch, a name is an unmerged branch. Default [null]. On a PR branch pass [null, \"<branch>\"]; to list one branch's learnings for promotion pass [\"<branch>\"]; \"*\" covers every branch.",
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "const": "*"
+                  },
+                  {
+                    "minItems": 1,
+                    "maxItems": 20,
+                    "type": "array",
+                    "items": {
+                      "anyOf": [
+                        {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 255
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    }
+                  }
+                ]
+              },
+              "archived": {
+                "default": false,
+                "description": "false (default) searches active learnings, true archived ones.",
+                "type": "boolean"
+              },
+              "excludeIds": {
+                "description": "Up to 100 learning ids to leave out.",
+                "maxItems": 100,
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "format": "uuid",
+                  "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                }
+              },
+              "since": {
+                "description": "Only learnings saved at or after this time, oldest first.",
+                "type": "string",
+                "format": "date-time",
+                "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+              },
+              "unusedSince": {
+                "description": "A UTC date, YYYY-MM-DD. Only learnings with no search hit and no read on or after that day, including learnings never used. A search with any usage filter or order \"leastUsed\" is maintenance: it does not count search hits.",
+                "type": "string",
+                "format": "date",
+                "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$"
+              },
+              "maxSearchHits": {
+                "description": "Only learnings returned by search at most this many times in all; 0 finds those never returned by search. Counts no search hits.",
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 2147483647
+              },
+              "maxReads": {
+                "description": "Only learnings fetched by id at most this many times in all. Counts no search hits.",
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 2147483647
+              },
+              "order": {
+                "default": "relevance",
+                "description": "relevance (default) ranks by textSearch and semanticSearch. leastUsed lists the fewest searchHits + reads first, then the oldest lastUsedAt (never used first), then the oldest updatedAt, then id; textSearch only filters. Not with since or semanticSearch. Counts no search hits.",
+                "type": "string",
+                "enum": ["relevance", "leastUsed"]
+              },
+              "cursor": {
+                "description": "The nextCursor of the previous page; send the same filters with it.",
+                "type": "string",
+                "maxLength": 2000
+              },
+              "limit": {
+                "default": 10,
+                "description": "Page size, 1 to 50 (default 10).",
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 50
+              }
+            },
+            "required": ["repository"],
+            "additionalProperties": false,
+            "description": "The search: a repository and filters."
+          }
+        },
+        "required": ["input"]
+      }
+    },
+    {
+      "name": "history",
+      "description": "Get a learning's revisions, oldest first.",
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "description": "The learning id."
+          }
+        },
+        "required": ["id"]
+      }
+    },
+    {
+      "name": "update",
+      "description": "Update a learning. Takes the complete learning (`repository`, `paths`, `title`, `description`, `markdown`, `source`, `branch`) plus the `version` you read and a `note` saying what changed; keep the fields you want to keep. On a version conflict, `get` it again and reassess. From an unmerged branch, do not update or archive a default-branch learning (`branch: null`): `add` a branch learning and `link` it.",
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "description": "The learning id."
+          },
+          "input": {
+            "type": "object",
+            "properties": {
+              "repository": {
+                "description": "The repository as `owner/name`.",
+                "type": "string",
+                "maxLength": 255,
+                "pattern": "^(?:[a-z\\d.-]+\\/)?[a-z\\d_.-]+\\/[a-z\\d_.-]+$"
+              },
+              "paths": {
+                "minItems": 1,
+                "maxItems": 500,
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 1024
+                },
+                "description": "Root-anchored scopes, at most 500: `src/a.ts` is `/src/a.ts`, a trailing `/` is a folder, a glob such as `/**/*.test.ts` covers a pattern, and `[\"/\"]` is the whole repository."
+              },
+              "title": {
+                "type": "string",
+                "minLength": 1,
+                "description": "The gotcha, specific enough to find by its symptom. The service caps it (100 characters by default)."
+              },
+              "description": {
+                "type": "string",
+                "minLength": 1,
+                "description": "A short summary that search returns in place of the Markdown. The service caps it (500 characters by default)."
+              },
+              "markdown": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 12000,
+                "description": "When it applies, what to do, why, and the evidence."
+              },
+              "source": {
+                "type": "object",
+                "properties": {
+                  "harness": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 100,
+                    "description": "The agent harness, such as claude-code."
+                  },
+                  "model": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 100,
+                    "description": "The model that wrote this."
+                  },
+                  "sessionId": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 255,
+                    "description": "The agent session id."
+                  },
+                  "pr": {
+                    "description": "The pull request number; the agent passes it.",
+                    "type": "integer",
+                    "exclusiveMinimum": 0,
+                    "maximum": 9007199254740991
+                  },
+                  "commit": {
+                    "description": "A commit SHA; the agent passes it, the service reads no git state.",
+                    "type": "string",
+                    "pattern": "^[a-f\\d]{7,64}$"
+                  },
+                  "evidence": {
+                    "description": "The error text, command, or link that lets another agent verify the claim.",
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 2048
+                  }
+                },
+                "required": ["harness", "model", "sessionId"],
+                "additionalProperties": false,
+                "description": "Where this came from. It has no effect on search."
+              },
+              "branch": {
+                "default": null,
+                "description": "null for the default branch; the branch name for a learning about a change not yet merged there.",
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 255
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "version": {
+                "type": "integer",
+                "exclusiveMinimum": 0,
+                "maximum": 2147483647,
+                "description": "The version you read; a stale one is a conflict."
+              },
+              "note": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 2048,
+                "description": "What changed and what you verified."
+              }
+            },
+            "required": [
+              "repository",
+              "paths",
+              "title",
+              "description",
+              "markdown",
+              "source",
+              "version",
+              "note"
+            ],
+            "additionalProperties": false,
+            "description": "The complete learning, its `version`, and a `note`."
+          }
+        },
+        "required": ["id", "input"]
+      }
+    },
+    {
+      "name": "archive",
+      "description": "Archive a learning that no longer applies. Takes `{version, note, relatedId?, source}`: `relatedId` is the learning that replaces or duplicates it. From an unmerged branch, do not archive a default-branch learning (`branch: null`).",
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "description": "The learning id."
+          },
+          "input": {
+            "type": "object",
+            "properties": {
+              "version": {
+                "type": "integer",
+                "exclusiveMinimum": 0,
+                "maximum": 2147483647,
+                "description": "The version you read; a stale one is a conflict."
+              },
+              "note": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 2048,
+                "description": "What changed and what you verified."
+              },
+              "source": {
+                "type": "object",
+                "properties": {
+                  "harness": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 100,
+                    "description": "The agent harness, such as claude-code."
+                  },
+                  "model": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 100,
+                    "description": "The model that wrote this."
+                  },
+                  "sessionId": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 255,
+                    "description": "The agent session id."
+                  },
+                  "pr": {
+                    "description": "The pull request number; the agent passes it.",
+                    "type": "integer",
+                    "exclusiveMinimum": 0,
+                    "maximum": 9007199254740991
+                  },
+                  "commit": {
+                    "description": "A commit SHA; the agent passes it, the service reads no git state.",
+                    "type": "string",
+                    "pattern": "^[a-f\\d]{7,64}$"
+                  },
+                  "evidence": {
+                    "description": "The error text, command, or link that lets another agent verify the claim.",
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 2048
+                  }
+                },
+                "required": ["harness", "model", "sessionId"],
+                "additionalProperties": false,
+                "description": "Where this came from. It has no effect on search."
+              },
+              "relatedId": {
+                "description": "The learning that replaces this one, or the duplicate you keep.",
+                "type": "string",
+                "format": "uuid",
+                "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+              }
+            },
+            "required": ["version", "note", "source"],
+            "additionalProperties": false,
+            "description": "The `version` you read, a `note`, and the `source`."
+          }
+        },
+        "required": ["id", "input"]
+      }
+    },
+    {
+      "name": "link",
+      "description": "Link two related learnings. Takes `{targetId, reason, source}` for the learning `id` and the one it relates to.",
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "description": "The learning id."
+          },
+          "input": {
+            "type": "object",
+            "properties": {
+              "targetId": {
+                "type": "string",
+                "format": "uuid",
+                "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$",
+                "description": "The learning to link to."
+              },
+              "reason": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 2048,
+                "description": "Why the two learnings are related."
+              },
+              "source": {
+                "type": "object",
+                "properties": {
+                  "harness": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 100,
+                    "description": "The agent harness, such as claude-code."
+                  },
+                  "model": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 100,
+                    "description": "The model that wrote this."
+                  },
+                  "sessionId": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 255,
+                    "description": "The agent session id."
+                  },
+                  "pr": {
+                    "description": "The pull request number; the agent passes it.",
+                    "type": "integer",
+                    "exclusiveMinimum": 0,
+                    "maximum": 9007199254740991
+                  },
+                  "commit": {
+                    "description": "A commit SHA; the agent passes it, the service reads no git state.",
+                    "type": "string",
+                    "pattern": "^[a-f\\d]{7,64}$"
+                  },
+                  "evidence": {
+                    "description": "The error text, command, or link that lets another agent verify the claim.",
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 2048
+                  }
+                },
+                "required": ["harness", "model", "sessionId"],
+                "additionalProperties": false,
+                "description": "Where this came from. It has no effect on search."
+              }
+            },
+            "required": ["targetId", "reason", "source"],
+            "additionalProperties": false,
+            "description": "The learning to link to, and why."
+          }
+        },
+        "required": ["id", "input"]
+      }
+    },
+    {
+      "name": "stale_paths",
+      "description": "Report active learnings whose saved paths match none of the given files (a checkout's file list, such as `git ls-tree -r -z --name-only --full-tree HEAD` split on NUL). Reports only, never archives; update or archive what it returns.",
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "input": {
+            "type": "object",
+            "properties": {
+              "repository": {
+                "description": "The repository as `owner/name`.",
+                "type": "string",
+                "maxLength": 255,
+                "pattern": "^(?:[a-z\\d.-]+\\/)?[a-z\\d_.-]+\\/[a-z\\d_.-]+$"
+              },
+              "files": {
+                "minItems": 1,
+                "maxItems": 100000,
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 4096
+                },
+                "description": "Every file of one checkout of the repository, such as the committed tree from `git ls-tree -r -z --name-only --full-tree HEAD` split on NUL (root-relative from any folder; without -z git quotes names with a tab, quote, backslash, or non-ASCII character). A scope that matches none of them is stale."
+              },
+              "branches": {
+                "default": [null],
+                "description": "Which branches to cover: null is the default branch, a name is an unmerged branch. Default [null]. On a PR branch pass [null, \"<branch>\"]; to list one branch's learnings for promotion pass [\"<branch>\"]; \"*\" covers every branch.",
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "const": "*"
+                  },
+                  {
+                    "minItems": 1,
+                    "maxItems": 20,
+                    "type": "array",
+                    "items": {
+                      "anyOf": [
+                        {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 255
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            },
+            "required": ["repository", "files"],
+            "additionalProperties": false,
+            "description": "The repository and its complete file list."
+          }
+        },
+        "required": ["input"]
+      }
+    },
+    {
+      "name": "overview",
+      "description": "Count a repository's learnings: `{active, archived, byBranch, folders}`, with folders grouped to a depth.",
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "input": {
+            "type": "object",
+            "properties": {
+              "repository": {
+                "description": "The repository as `owner/name`.",
+                "type": "string",
+                "maxLength": 255,
+                "pattern": "^(?:[a-z\\d.-]+\\/)?[a-z\\d_.-]+\\/[a-z\\d_.-]+$"
+              },
+              "branches": {
+                "default": [null],
+                "description": "Which branches to cover: null is the default branch, a name is an unmerged branch. Default [null]. On a PR branch pass [null, \"<branch>\"]; to list one branch's learnings for promotion pass [\"<branch>\"]; \"*\" covers every branch.",
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "const": "*"
+                  },
+                  {
+                    "minItems": 1,
+                    "maxItems": 20,
+                    "type": "array",
+                    "items": {
+                      "anyOf": [
+                        {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 255
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    }
+                  }
+                ]
+              },
+              "depth": {
+                "default": 2,
+                "description": "How many folder segments a count groups by; 2 turns /server/sql/ into /server/sql/.",
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 10
+              }
+            },
+            "required": ["repository"],
+            "additionalProperties": false,
+            "description": "The repository to count."
+          }
+        },
+        "required": ["input"]
+      }
+    }
+  ]
+}

@@ -1,0 +1,5 @@
+{
+  "name": "agent-blackboard",
+  "version": "0.0.0-eval",
+  "description": "Eval stand-in for the agent-blackboard plugin: registers its MCP server, served by the harness stub from the pinned contract."
+}
