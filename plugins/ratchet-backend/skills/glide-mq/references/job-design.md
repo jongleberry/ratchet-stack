@@ -2,6 +2,32 @@
 
 Detail for the rules in [SKILL.md](../SKILL.md#payloads-and-replay).
 
+## Payloads
+
+The producer passes ids, and the processor reads the rows when the job starts:
+
+```ts
+// Rejected: the email and plan were read at enqueue. A user who changed their email or
+// cancelled before the job ran gets the old address and a receipt for a plan they left.
+await billing.add('send-receipt', { userId, email: user.email, plan: user.plan, amount })
+
+// Accepted: the job re-reads current state and exits when there is nothing to do.
+await billing.add('send-receipt', { invoiceId }, { jobId: `receipt-${invoiceId}` /* ... */ })
+
+async function sendReceipt(job: Job<{ invoiceId: string }>) {
+  const invoice = await invoices.findWithCustomer(job.data.invoiceId)
+  if (!invoice || invoice.receiptSentAt) return // deleted, or already done
+  await mailer.sendReceipt(invoice)
+  await invoices.markReceiptSent(invoice.id)
+}
+```
+
+- Copying fields "to save a query" saves one read by primary key and acts on whatever was true
+  at enqueue. A retry hours later acts on it again.
+- A job enqueued for one change carries that change's version or sequence number. The processor
+  compares it with the row and exits when the row has moved past it, so an older job never
+  overwrites newer state.
+
 ## Job ids and deduplication
 
 - A custom `jobId` is a hard uniqueness key. Keep colons, curly braces, and control characters

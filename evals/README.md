@@ -11,11 +11,11 @@ needed.
 
 <!-- evals:headline -->
 
-- **211 cases** across 56 skills.
+- **212 cases** across 56 skills.
 - **With the plugin:** mean score 0.91.
-- **Without it:** mean score 0.36, over the 209 cases measured both ways.
-- **162 cases** are ones the model fails unaided. The other 47 it already gets right: 7 check that a skill stays out of the way, and 40 show at most that the skill loads.
-- **199 of 211 cases** meet their target: critical 3 of 3, high 26 of 26, medium 148 of 158, low 22 of 24. The rows come from different runs, and a row with fewer attempts than planned stopped early: read it as a verdict, not a rate.
+- **Without it:** mean score 0.36, over the 210 cases measured both ways.
+- **163 cases** are ones the model fails unaided. The other 47 it already gets right: 7 check that a skill stays out of the way, and 40 show at most that the skill loads.
+- **200 of 212 cases** meet their target: critical 3 of 3, high 26 of 26, medium 149 of 159, low 22 of 24. The rows come from different runs, and a row with fewer attempts than planned stopped early: read it as a verdict, not a rate.
 - **Loading** is counted for every case of 55 of 56 skills, and 41 of those load in at least 80% of attempts. For 1 more it is counted for some cases only, which does not show the skill meets the target. Under it on what was counted: `agent-coordination`, `debugging`, `deciding-or-asking`, `github-actions-authoring`, `implementing-changes`, `llm-calls`, `planning`, `postgres-node-performance-tuning`, `pull-requests`, `resuming-work`, `review-ci-logs`, `service-boundaries`, `skill-authoring`, `status-reports`, `typescript-authoring`.
 
 <!-- /evals:headline -->
@@ -53,7 +53,7 @@ averaged over attempts.
 | `github-ci-operations`             | `ratchet-github`    | 7     | 0.92        | 0.26           | 1                     | 24 of 27                             | 7 of 7     |
 | `github-issue`                     | `ratchet-github`    | 5     | 0.93        | 0.20           | 0                     | 18 of 18                             | 5 of 5     |
 | `github-repository-settings`       | `ratchet-github`    | 3     | 1.00        | 0.33           | 0                     | 9 of 9                               | 3 of 3     |
-| `glide-mq`                         | `ratchet-backend`   | 7     | 0.98        | 0.38           | 2                     | 21 of 21                             | 7 of 7     |
+| `glide-mq`                         | `ratchet-backend`   | 8     | 0.98        | 0.42           | 2                     | 24 of 24                             | 8 of 8     |
 | `http-api-design`                  | `ratchet-backend`   | 4     | 1.00        | 0.17           | 0                     | 12 of 12                             | 4 of 4     |
 | `implementing-changes`             | `ratchet-workflows` | 1     | 0.50        | 1.00           | 1                     | 0 of 3, under 80%                    | 1 of 1     |
 | `infrastructure-as-code`           | `ratchet-backend`   | 2     | 1.00        | 0.00           | 0                     | 6 of 6                               | 2 of 2     |

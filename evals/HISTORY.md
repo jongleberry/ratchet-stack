@@ -48,6 +48,27 @@ consumers. The `engines` grader now also fails a range that rejects Node 24, npm
 Rerun on `f2aeb19` plus these changes: 3 of 3 with the plugin, 0 of 3 without, loaded 3 of 3, $1.38
 ($0.42 agent, $0.96 judges). The other rows of `package-json-checklist` were not re-measured.
 
+## 2026-12-05: `glide-mq`: pass ids, re-read state when the job starts
+
+A job that copies fields into its payload, such as an email address or an opt-in flag, acts on
+what was true when it was enqueued. A delayed job or a retry hours later sends to an old
+address, or to someone who has since opted out or deleted their account.
+
+- `glide-mq`: the payload bullet now leads with the rule: pass ids, load each row when the job
+  starts, and exit cleanly when the row is gone or no longer needs the work. Only a value that
+  identifies the event, such as the version the job is for, rides along and is compared with the
+  row. `references/job-design.md` has a new "Payloads" section with a rejected and an accepted
+  example, why "saving a query" is not a reason to copy fields, and the version comparison.
+
+New case `glide-mq/delayed-email-rereads-user`: asked for a check-in email three days after
+signup whose worker needs no database access, with the full user object in hand. Run on
+`41cf693` plus this change, `EVAL_ABLATION=with-without`,
+`EVAL_FLAGS='--case delayed-email-rereads-user'`, Claude Code 2.1.337, Sonnet agent and Opus
+judge, `ratchet-backend` installed alone, three attempts per arm: 3 of 3 with the plugin, 2 of 3
+without, loaded 3 of 3, $0.91 ($0.43 agent, $0.48 judges). The failing attempt without the
+plugin followed the request and put the address, first name, and locale in the payload. The
+other glide-mq rows were not re-measured.
+
 ## 2026-12-02: labeling runs on `pull_request`, with a fork skip
 
 Not run. No `github-actions-authoring` case covers the trigger rule, so no row in `cases.csv`
