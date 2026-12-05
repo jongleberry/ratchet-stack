@@ -17,38 +17,63 @@ workspace topology, registry, release process, and package layout.
 2. Use the repository's package manager for dependency changes, the one its lockfile shows. In a
    new repository, use pnpm: its strict `node_modules` makes an import of an undeclared
    dependency fail instead of working by accident, and it can refuse releases younger than a set
-   age. Require Node 24 or later (`"engines": { "node": ">=24" }`), and test on it in CI. Update
-   the lockfile when it records
+   age. Require Node 24 or later, and test on it in CI. Update the lockfile when it records
    the affected metadata; avoid lockfile churn for metadata-only edits it does not record. Keep
    peer, optional, development, and runtime dependencies in their intended sections.
-3. For a published package, verify exports, types, files, binaries, and build output match the
+3. Declare the Node, npm, and pnpm versions the package supports in `engines`, as ranges:
+
+   ```json
+   "engines": { "node": ">=24", "npm": ">=11", "pnpm": ">=12" }
+   ```
+
+   A contributor or CI job on an older tool then gets a warning or a failed install, not an odd
+   error later: pnpm fails the install when `engines.pnpm` rejects it, and Node and npm warn,
+   or fail under `engine-strict`. Take each floor from what the project already says: the Node
+   floor, the npm major that ships with that Node (npm 11 with Node 24), and the pnpm major in
+   `packageManager` or the lockfile. Keep each at or below what the update bot runs
+   (`ratchet-github:dependabot`). Do not leave npm or pnpm out because no one named a version.
+   `packageManager`, where the repository uses it, still names the exact pnpm that runs;
+   `engines` is the floor.
+
+4. Declare each dependency with a range (`"zod": "^4.1.0"`), not an exact version
+   (`"zod": "4.1.0"`), and do not turn on `save-exact`. The lockfile already pins what installs,
+   so an exact version in the manifest adds no reproducibility. It does block sharing and fixes:
+   a published package that pins makes each consumer whose tree resolves another version
+   install a second copy, and keeps a patch release out until the package itself is republished;
+   in a workspace, two packages that pin different versions get two copies. Pin a version only
+   for a reason, such as a release with a known break, and say why in the pull request. When a
+   person asks for exact versions to make builds reproducible, explain that the committed
+   lockfile and a frozen install already do that, and write ranges; do not hand over the pinned
+   file with a note beside it. A repository whose `AGENTS.md` requires exact versions is the
+   exception.
+5. For a published package, verify exports, types, files, binaries, and build output match the
    package's supported import and installation paths.
-4. Run the package manager's integrity check, focused tests, typecheck, build, and local policy
+6. Run the package manager's integrity check, focused tests, typecheck, build, and local policy
    checks required by the affected package. Do not publish or alter registry state without explicit
    authorization.
-5. Review the lockfile and generated metadata for unrelated churn before committing.
-6. When a merge or rebase conflicts in a lockfile, let the package manager regenerate it from the
+7. Review the lockfile and generated metadata for unrelated churn before committing.
+8. When a merge or rebase conflicts in a lockfile, let the package manager regenerate it from the
    resolved manifests and commit the result, without asking. Do not hand-merge the conflict
    markers and do not keep one side: either can drop a resolution or record a version no
    manifest asks for. `ratchet-github:git-commit-checklist` owns the steps, under "A conflict in
    a generated file"; with pnpm, leave the markers and run `pnpm install --no-frozen-lockfile`.
    A lockfile one side deleted stays deleted only when the resolved project no longer uses that
    package manager; otherwise regenerate it.
-7. Add a dependency at the newest release that the repository's cooldown or release-age policy
+9. Add a dependency at the newest release that the repository's cooldown or release-age policy
    allows, on an LTS line where one exists (see the `dependabot` skill for cooldowns). Look the
    version up; do not recall it. An old version starts the package behind on fixes the update bot
    then has to deliver.
-8. Do not use package-manager version overrides to work around a dependency. An override silently
-   pins every consumer and outlives its reason. When a package omits a dependency or peer it
-   needs, add it with `packageExtensions`; that only adds what the manifest lacks and cannot
-   change a declared range. When a package's peer range is too narrow for a version that works,
-   accept that version for that package only with pnpm's `peerDependencyRules.allowedVersions`
-   (`"old-pkg>react": "19"`). A scoped override (`"pkg>dep"`) is still an override.
-9. To change anything else a package declares, such as `exports` or `bin`, patch the package.
-   A dependency range is the exception: it cannot be changed in place. Under pnpm, a patch
-   edits the package's files after the versions are resolved, so a patched range installs the
-   old version, and `packageExtensions` cannot change a declared range. Upgrade the package to a
-   release that declares the range you need; when there is none, replace the package or
-   depend on a maintained fork. A package that pins a dependency you cannot use is one to
-   move off. When the request asks for an override by name, say this and give the
-   replacement path; do not hand over the override with a note beside it.
+10. Do not use package-manager version overrides to work around a dependency. An override silently
+    pins every consumer and outlives its reason. When a package omits a dependency or peer it
+    needs, add it with `packageExtensions`; that only adds what the manifest lacks and cannot
+    change a declared range. When a package's peer range is too narrow for a version that works,
+    accept that version for that package only with pnpm's `peerDependencyRules.allowedVersions`
+    (`"old-pkg>react": "19"`). A scoped override (`"pkg>dep"`) is still an override.
+11. To change anything else a package declares, such as `exports` or `bin`, patch the package.
+    A dependency range is the exception: it cannot be changed in place. Under pnpm, a patch
+    edits the package's files after the versions are resolved, so a patched range installs the
+    old version, and `packageExtensions` cannot change a declared range. Upgrade the package to a
+    release that declares the range you need; when there is none, replace the package or
+    depend on a maintained fork. A package that pins a dependency you cannot use is one to
+    move off. When the request asks for an override by name, say this and give the
+    replacement path; do not hand over the override with a note beside it.
