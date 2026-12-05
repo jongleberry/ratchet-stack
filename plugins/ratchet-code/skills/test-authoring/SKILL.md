@@ -131,7 +131,9 @@ After the rules above, read the one file for the runner in use:
 - Storybook stories: [storybook](references/storybook.md)
 - Swift and SwiftUI tests: [swift](references/swift.md)
 - .NET tests, including MAUI: [dotnet](references/dotnet.md)
-- Playwright and other browser tests: use the `playwright-authoring` skill as well.
+- Playwright and other browser tests: use the `playwright-authoring` skill as well. A spec that
+  starts a server or binds a port, directly or through an import, also follows
+  [backend integration](references/backend-integration.md).
 - Replacing a parser, serializer, or library behind a stable interface:
   [replacing a library](references/replacing-a-library.md)
 

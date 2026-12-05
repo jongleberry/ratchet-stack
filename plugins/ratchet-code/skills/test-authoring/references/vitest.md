@@ -91,7 +91,7 @@ These rules add to the general ones in the skill.
   `ffffffff-ffff-7fff-…`, a timestamp after the year 2200 or at the epoch, and an all-zero hash.
   A paged or ordered read reaches the extreme first, so the row belongs to every test that reads
   the table, and a leftover from a failed run breaks them all. A reserved window must not overlap
-  any fixture that writes the table. A default in a shared helper counts: a helper that fills a
+  any fixture that writes the table, and other tests' ordered reads of that table exclude it. A default in a shared helper counts: a helper that fills a
   hash with zeros puts every test's row at the extreme.
 - Inject a write failure through the query layer the code already accepts, scoped to the one call,
   not with a trigger or other schema object: it locks tables other tests use and outlives a failed
@@ -99,8 +99,10 @@ These rules add to the general ones in the skill.
 - A plan assertion (join order, index use) flakes in a shared database, because concurrent writers
   shift planner statistics. Run it in a suite with its own database and no concurrent writers.
 - A table a plan gate reads stays within `ANALYZE`'s sample, 300 × `default_statistics_target`
-  rows (30,000 at the default of 100), or the columns the gate depends on get a raised statistics
-  target (`ALTER TABLE … ALTER COLUMN … SET STATISTICS`). Past the sample, `ANALYZE` reads a
+  rows (30,000 at the default of 100), or the columns the gate depends on get a statistics target
+  of at least the row count divided by 300 (`ALTER TABLE … ALTER COLUMN … SET STATISTICS`). The
+  target stops at 10,000, so a table past 3,000,000 rows is too large for a stable gate: shrink
+  the seed. Past the sample, `ANALYZE` reads a
   random subset, the estimates change from run to run, and the plan flips with them. A change to a
   seed's row count changes the statistics of every gate that reads the table: run them all, not
   only the one the change was for.

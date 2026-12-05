@@ -116,6 +116,13 @@ arm. All runs for this change together cost $7.32 ($3.13 agent, $4.19 judges).
   versions passed 3 of 3 in both arms and loaded the skill 0 of 3: shown the import and its
   top-level server start, the model finds the cause unaided. The rule stays; two flakes came from
   a browser spec that imported an API test server. A harder case is in `ROADMAP.md`.
+- After review: the statistics-target remedy now asks for a target of at least the row count
+  divided by 300 (at most 10,000); other tests' ordered reads exclude a reserved extreme range;
+  a dead click with the hydration signal already set is an app defect; and a browser spec that
+  binds a port is sent to the port rule. The seed case's prompt now says
+  `EXPLAIN (ANALYZE, BUFFERS, FORMAT JSON)`, since buffers need both, and was rerun on `31a5c98`
+  plus these changes: 3 of 3 with the plugin, 0 of 3 without, loaded 3 of 3, $0.99. The other
+  three cases were not rerun for these sentences.
 - The other rows of `test-authoring` and `playwright-authoring` were not re-measured.
 
 ## 2026-12-02: labeling runs on `pull_request`, with a fork skip

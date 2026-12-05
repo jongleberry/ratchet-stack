@@ -89,7 +89,8 @@ Select elements the way a user or an assistive tool finds them, in this order:
   wait: the button was clicked before the framework attached its handler. Wait on the app's
   hydration signal once, in the navigation helper every test uses, such as an attribute the app
   sets on `<html>` when it has hydrated. Do not gate each control with its own wait or retry the
-  click.
+  click. If the trace shows the signal was already set when the click failed, the defect is in
+  the app, not the test.
 - To load more of an infinite list, scroll the page or the container. `scrollIntoViewIfNeeded()`
   does nothing when the sentinel is already in view, so the next page may never load.
 - Do not raise the test deadline inside a spec. A test that needs longer is too long: shorten

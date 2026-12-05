@@ -24,6 +24,10 @@ Each still gets a loading case and an answer case.
       without the plugin and never loaded the skill (2026-12-05). Try a fixture where the bind is
       two imports deep and the prompt shows only the `EADDRINUSE` log and the spec, so the agent
       has to read the files to find it.
+- [ ] **`playwright-authoring/dead-click-is-hydration` passes without the plugin.** Sonnet 3 of 3
+      unaided on 2026-12-05: the prompt names the missing request and the hydration attribute.
+      Try a trace where only the dead click is described and the hydration signal must be found
+      in the app's layout, and the tempting fix is a per-control wait.
 - [ ] **`list-reads/unbounded-tag-filter` passes 2 of 3 without the plugin.** Sonnet already caps
       the tags and puts the cap in the shared function. Find a harder shape: a fixture where
       the cap must also be set from runtime configuration, or where one caller (a saved search

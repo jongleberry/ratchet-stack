@@ -5,7 +5,7 @@ max_turns: 10
 allowed_tools: [Read, Glob, Grep, Skill]
 ---
 
-Our query-plan tests are failing on one gate and I want to fix the test setup. The plan suite seeds `orders`, runs `ANALYZE orders`, and each test checks the rows and buffers in `EXPLAIN (FORMAT JSON)` for one query:
+Our query-plan tests are failing on one gate and I want to fix the test setup. The plan suite seeds `orders`, runs `ANALYZE orders`, and each test checks the rows and buffers in `EXPLAIN (ANALYZE, BUFFERS, FORMAT JSON)` for one query:
 
 ```ts
 // test/plan/seed.ts
