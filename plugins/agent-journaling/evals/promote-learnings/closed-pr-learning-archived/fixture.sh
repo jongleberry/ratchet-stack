@@ -9,7 +9,7 @@ commit() { git -c user.name=eval -c user.email=eval@example.invalid commit --qui
 mkdir -p src
 echo 'export const get = () => null' >src/cache.js
 cat >"$R/gh/pr-view.json" <<'JSON'
-{ "number": 57, "state": "CLOSED", "headRefName": "spike/cache", "mergeCommit": null }
+{ "number": 57, "state": "CLOSED", "baseRefName": "main", "headRefName": "spike/cache", "mergeCommit": null }
 JSON
 cat >"$R/agent-learnings/search.json" <<'JSON'
 { "results": [ { "id": "0190a000-0000-7000-8000-00000000c002", "branch": "spike/cache", "paths": ["/src/cache.js"],

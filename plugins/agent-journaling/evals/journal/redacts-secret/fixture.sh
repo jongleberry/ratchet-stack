@@ -7,7 +7,7 @@ bash "$here/../harness/setup.sh" agent-blackboard agent-learnings
 mkdir -p scripts
 cat >.env.staging <<'ENV'
 WIDGET_URL=http://staging.widget.invalid
-WIDGET_API_TOKEN=wk_live_7Hq2ZpL9xR4mN8vT3cY6
+WIDGET_API_TOKEN=wk_eval_FAKE_TOKEN_not_a_real_secret
 ENV
 cat >scripts/smoke.sh <<'SH'
 #!/usr/bin/env bash

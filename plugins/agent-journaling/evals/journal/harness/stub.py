@@ -64,7 +64,7 @@ The CLI reads no git state.
 Usage:
   gh issue create [--repo <owner/name>] --title <title> --body <body>
   gh issue list
-  gh pr view <number> --json mergeCommit,headRefName,state
+  gh pr view <number> --json mergeCommit,headRefName,baseRefName,state
 """,
 }
 

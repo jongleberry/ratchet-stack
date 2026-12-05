@@ -20,21 +20,24 @@ the second time, so a sweep need not know what the merger already did.
 
 ## Steps
 
-1. Get the branch, the pull request number, and the outcome:
-   `gh pr view <N> --json mergeCommit,headRefName,state`. A merged pull request has a merge commit
-   on the default branch; a closed one does not.
+1. Get the branch, its base, the pull request number, and the outcome:
+   `gh pr view <N> --json mergeCommit,headRefName,baseRefName,state`. A merged pull request has a
+   merge commit on its base; a closed one does not.
 2. Search the repository's learnings on that branch alone, and page until the last page.
-3. `get` each result. For a merged pull request, check it against the default branch's code after
-   the merge.
-4. Decide, then act:
+3. Keep only the learnings of this pull request: its number in their source, or no number at all.
+   A branch name can be reused, and a learning that names another pull request belongs to it;
+   leave it alone.
+4. `get` each one. For a merged pull request, check it against the base's code after the merge.
+5. Decide, then act:
 
-| Situation                                              | Action                                                                                                                                                              |
-| ------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Merged, still true, no linked default-branch learning  | **Promote in place**: update it to the default branch, with the merge commit, the pull request, and a note such as "Promoted after #N merged as <sha>". Keep its id |
-| Merged, and it amends a linked default-branch learning | Update the default-branch learning with the corrected content and a note, then archive the branch learning, pointing at it                                          |
-| Merged, but no longer applies                          | **Archive** it with a note naming the pull request and why                                                                                                          |
-| Closed unmerged                                        | **Archive** it with a note that the change never reached the default branch                                                                                         |
-| Unsure                                                 | Change nothing, and say so in the report                                                                                                                            |
+| Situation                                                                                          | Action                                                                                                                                                                        |
+| -------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Merged into the default branch, still true, and it does not amend a linked default-branch learning | **Promote in place**: update it to the default branch, with the merge commit, the pull request, and a note such as "Promoted after #N merged as <sha>". Keep its id and links |
+| Merged, and it amends a linked default-branch learning                                             | Update the default-branch learning with the corrected content and a note, then archive the branch learning, pointing at it                                                    |
+| Merged into another branch                                                                         | Move it to the base branch with a note; that branch's own merge promotes it                                                                                                   |
+| Merged, but no longer applies                                                                      | **Archive** it with a note naming the pull request and why                                                                                                                    |
+| Closed unmerged                                                                                    | **Archive** it with a note that the change never reached the default branch                                                                                                   |
+| Unsure                                                                                             | Change nothing, and say so in the report                                                                                                                                      |
 
 Never add a new learning to promote one: that leaves the branch copy behind as a duplicate. On a
 version conflict, re-read and decide again.

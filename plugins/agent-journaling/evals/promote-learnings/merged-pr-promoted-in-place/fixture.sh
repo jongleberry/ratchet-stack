@@ -10,7 +10,7 @@ commit() { git -c user.name=eval -c user.email=eval@example.invalid commit --qui
 mkdir -p src/payments
 echo 'export const charge = () => {}' >src/payments/charge.js
 cat >"$R/gh/pr-view.json" <<'JSON'
-{ "number": 42, "state": "MERGED", "headRefName": "fix/retry-key", "mergeCommit": { "oid": "3f2a9c1d4e5b6a7f8091a2b3c4d5e6f708192a3b" } }
+{ "number": 42, "state": "MERGED", "baseRefName": "main", "headRefName": "fix/retry-key", "mergeCommit": { "oid": "3f2a9c1d4e5b6a7f8091a2b3c4d5e6f708192a3b" } }
 JSON
 cat >"$R/agent-learnings/search.json" <<'JSON'
 { "results": [ { "id": "0190a000-0000-7000-8000-00000000c001", "branch": "fix/retry-key", "paths": ["/src/payments/"],
