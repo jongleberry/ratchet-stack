@@ -102,7 +102,7 @@ moved to delayed and for lease mechanics.
   their fields. A job runs after a backlog, a delay, or a retry, when a copied email, price, or
   status may be stale or its row deleted. The processor loads each row first and exits cleanly
   when the row is gone or no longer needs the work. Carry only a value that identifies the
-  event, such as the version the job is for, and compare it with the row; see
+  event; for work newer state replaces, a version to compare with the row. See
   [job design](references/job-design.md#payloads). The payload sits in
   Valkey, readable by anyone with queue access. Never put a secret or personal data in one. When a
   job must carry a value the recipient redeems, such as a login token or a presigned URL, set
