@@ -137,6 +137,20 @@
       "category": "Productivity"
     },
     {
+      "name": "agent-learnings",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/jongleberry/agent-learnings.git",
+        "path": "plugins/codex",
+        "ref": "main"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_USE"
+      },
+      "category": "Productivity"
+    },
+    {
       "name": "agent-journaling",
       "source": {
         "source": "git-subdir",
