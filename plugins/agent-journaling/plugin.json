@@ -1,0 +1,10 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "agent-journaling",
+  "description": "Skills for recording and reusing what an agent learns from friction: recall saved learnings before planning, reviewing, or debugging; journal friction to agent-blackboard and save verified gotchas to agent-learnings; promote branch learnings after a merge; distill journals into fixes; and turn friction into instruction changes.",
+  "author": {
+    "name": "Jonathan Ong"
+  },
+  "repository": "https://github.com/jongleberry/ratchet-stack",
+  "license": "MIT"
+}

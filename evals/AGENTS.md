@@ -82,6 +82,21 @@ python3 scripts/eval-docs.py                              # rebuild EVALS.md and
 - Keep prompts and fixtures free of the names of real organizations and of private repositories
   and products. Naming a public library or tool the case is about is fine.
 
+## agent-journaling cases
+
+- They run on a task, not a question: the agent does the work in a fixture repository, and the
+  graders read what it recorded.
+- `fixture.sh` runs `plugins/agent-journaling/evals/journal/harness/setup.sh` with the services the
+  case connects: `agent-blackboard`, `agent-learnings`, `gh`, or any subset. Each becomes a stub CLI
+  in the workspace's `bin/`, and the generated `AGENTS.md` names only those. A service left out is
+  not connected.
+- The stubs never reach a real service. They append every call to `.harness/calls.jsonl` and answer
+  from `.harness/responses/<cli>/<command>.json` when the fixture seeds one.
+- Grade the record with an `llm` grader whose `focus` is `{source: file, path:
+  .harness/calls.jsonl}`. Use `last_message` only for what the agent reports.
+- The stub help text stands in for the tools' own descriptions. When either tool's contract
+  changes, change `stub.py` in the same pull request.
+
 ## Graders
 
 - Use an `llm` grader for a judgment. State what passes and what fails.

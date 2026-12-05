@@ -1,6 +1,6 @@
 # Skills repository
 
-This repository is the `ratchet-stack` marketplace. It holds four plugins of generic skills for
+This repository is the `ratchet-stack` marketplace. It holds five plugins of skills for
 Claude Code and Codex, under `plugins/`, and lists plugins that live in other repositories. It is
 public.
 
@@ -15,14 +15,18 @@ every installed skill in context.
 | `ratchet-github`    | Git and GitHub: commits, pull requests, issues, Actions, repositories.  |
 | `ratchet-backend`   | Backend design: databases, queues, APIs, services, and their operation. |
 | `ratchet-code`      | Writing code and its checks: languages, apps, tests, packages, linting. |
+| `agent-journaling`  | Recording and reusing what agents learn: journals, learnings, recall.   |
 
 - Put a new skill in the plugin whose reader needs it. Add a plugin only when a group of skills
-  has readers who need none of the four.
+  has readers who need none of the five.
 - A skill name is used once across the plugins. `pnpm run evals:check` enforces that.
 - A plugin is installed on its own, so a relative link from one plugin's skill to another's does
   not resolve. Name the other skill as `<plugin>:<skill>` and do not link it. Link freely inside
   a plugin.
 - A plugin lives in `plugins/<plugin>/`: its manifests, `skills/`, and `evals/`.
+- `agent-journaling` says when to record and recall, and what. It drives the `agent-blackboard`
+  and `agent-learnings` tools, whose argument shapes live in those tools' own descriptions, in
+  their repositories. Do not copy argument shapes into its skills.
 
 ## What belongs here
 

@@ -4,6 +4,29 @@ This log only grows, newest entry first. Scores in different entries are not com
 case, grader, fixture, or model changed between them; each entry says what changed. The current
 scores are in [EVALS.md](EVALS.md).
 
+## 2026-12-05: agent-journaling moves here, 16 cases added, not measured
+
+- Commit: this pull request. No run yet: the user held the runs until the agent-learnings skills
+  were combined here and jongleberry/ratchet-stack#198's cases were in. This pull request does
+  both; a one-attempt pilot comes next.
+- `agent-journaling` moves from `jongleberry/agent-blackboard` into `plugins/agent-journaling/`,
+  and takes over the dispatch skills of `jongleberry/agent-learnings` (jongleberry/ratchet-stack#197).
+  Its skills are `journal` (the twelve `journal-*` trigger skills folded into one, with
+  `using-learnings`'s and `writing-learnings`' capture rules), `recall` (replaces `journal-recall`
+  and `using-learnings`), `promote-learnings` (from `promoting-learnings`), `distill` (from the
+  `agent-blackboard` plugin), and `skill-feedback`.
+- 16 new cases, built as tasks on fixture repositories (jongleberry/ratchet-stack#198). Stub
+  `agent-blackboard`, `agent-learnings`, and `gh` CLIs record every call to
+  `.harness/calls.jsonl`, and the graders read that record. The cases cover the overlap the move
+  creates: one misleading error gives one journal entry and at most one learning that reference
+  each other; a failure gets one recall search, against learnings; each service alone works and
+  reports nothing as failed.
+- None of the source repositories' scores carry over: their cases were plan-only or used MCP
+  mocks, and the `agent-learnings` suite had never run. Every row here needs a first baseline,
+  with and without the plugin.
+- Whether one `journal` description loads for all twelve kinds of friction is not measured yet.
+  Run the loading command on its cases first; a kind that loads under 80% is split back out.
+
 ## 2026-12-05: `package-json-checklist`: ranges, not pins; Node, npm, and pnpm in `engines`
 
 Two defaults for a `package.json`, both still overridden by a repository's `AGENTS.md`:
