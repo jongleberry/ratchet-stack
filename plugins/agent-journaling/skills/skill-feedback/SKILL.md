@@ -27,7 +27,7 @@ Read the journal without changing it.
   readers this skill's question: which entries blame an instruction. Archive nothing unless the
   caller asks, as distill says.
 - For a few sessions, read them with `session_search` and `entry_get`.
-- Search archived sessions too (`session_search` with `archived: 1`, then `entry_get`): a distilled
+- Search archived sessions as well, then read them with `entry_get`: a distilled
   session keeps its entries, and a snapshot export leaves it out. A recurrence check that skips
   them can call a window quiet when it is not.
 

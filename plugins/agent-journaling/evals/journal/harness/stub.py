@@ -6,7 +6,9 @@
 
 agent-learnings and agent-blackboard serve the contract pinned from a real release in
 contracts/<service>.json: the CLI's --help, the MCP server's instructions, and its tools/list. Every
-call is checked against the tool's input schema, as the real service checks it, and answered in the
+MCP call and agent-learnings CLI call is checked against the tool's input schema, and an
+agent-blackboard CLI call against the flags of its usage line, as the real tools check them. Each is
+answered in the
 real response shape from .harness/responses/<service>/<tool>[.<id>].json when the case seeded one,
 or from a small in-memory model of the service.
 
@@ -136,7 +138,7 @@ def check(schema, value, path="arguments"):
 
 
 def load_state():
-    return json.loads(STATE.read_text()) if STATE.exists() else {"learnings": {}, "added": 0}
+    return json.loads(STATE.read_text()) if STATE.exists() else {"learnings": {}, "added": 0, "written": []}
 
 
 def save_state(state):
@@ -179,10 +181,10 @@ def seeded(service, tool, key):
 
 
 def remember(state, learnings):
+    """Adds seeded learnings the run has not seen yet; a seed never undoes the run's own writes."""
     for learning in learnings:
-        if isinstance(learning, dict) and "id" in learning:
-            known = state["learnings"].get(learning["id"], {})
-            state["learnings"][learning["id"]] = full_learning({**known, **learning})
+        if isinstance(learning, dict) and "id" in learning and learning["id"] not in state["learnings"]:
+            state["learnings"][learning["id"]] = full_learning(learning)
 
 
 def learnings_call(tool, args):
@@ -191,11 +193,16 @@ def learnings_call(tool, args):
     body = args.get("input", {})
     for seed in (seeded("agent-learnings", "get", learning_id), seeded("agent-learnings", "search", None)):
         remember(state, seed.get("results", []) if isinstance(seed, dict) and "results" in seed else [seed])
+    written = state.setdefault("written", [])
     response = seeded("agent-learnings", tool, learning_id)
+    if tool == "get" and learning_id in written:
+        response = None
     if response is not None:
         if tool == "search":
             response = {"nextCursor": None, "ranking": [], **response}
-            response["results"] = [search_result(r) for r in response.get("results", [])]
+            current = [state["learnings"].get(r.get("id"), r) for r in response.get("results", [])]
+            shown = [r for r in current if body.get("archived") or not r.get("archived")]
+            response["results"] = [search_result(r) for r in shown]
         elif tool in ("get", "update", "archive"):
             response = full_learning(response)
         save_state(state)
@@ -207,6 +214,7 @@ def learnings_call(tool, args):
             {**body, "id": f"0190a000-0000-7000-8000-{state['added']:012d}", "createdAt": NOW, "updatedAt": NOW}
         )
         state["learnings"][learning["id"]] = learning
+        written.append(learning["id"])
         save_state(state)
         return {"learning": learning, "similar": [], "similarity": "keyword-only", "indexing": "pending"}
     if tool == "search":
@@ -224,6 +232,7 @@ def learnings_call(tool, args):
             changes = {"note": body["note"], "archived": True}
         learning = {**known, **changes, "version": known["version"] + 1, "updatedAt": NOW}
         state["learnings"][learning_id] = learning
+        written.append(learning_id)
         save_state(state)
         return {**learning, "indexing": "pending"} if tool == "update" else learning
     if tool == "link":
@@ -324,11 +333,54 @@ def learnings_cli(args, stdin):
     return tool, {"input": body}
 
 
+TOKENS = re.compile(r"\[|\]|[^\s\[\]|]+")
+
+
+def cli_usage(help_text):
+    """Reads each command's flags from the CLI's own usage lines: required outside brackets."""
+    usage, current = {}, None
+    for line in help_text.splitlines():
+        if line.startswith("  agent-blackboard "):
+            tokens = TOKENS.findall(line.split("agent-blackboard", 1)[1])
+            words = []
+            for token in tokens:
+                if not re.fullmatch(r"[a-z]+", token):
+                    break
+                words.append(token)
+            current = {"required": set(), "optional": set()}
+            usage.setdefault(tuple(words), []).append(current)
+        elif current is not None and line.startswith("    ") and line.strip().startswith("["):
+            tokens = TOKENS.findall(line)
+        else:
+            current = None
+            continue
+        depth = 0
+        for token in tokens:
+            depth += {"[": 1, "]": -1}.get(token, 0)
+            if token.startswith("--"):
+                current["required" if depth == 0 else "optional"].add(token[2:])
+    return usage
+
+
+def check_cli_usage(words, flags):
+    """Rejects an unknown flag or a missing required one, as the real CLI does."""
+    variants = cli_usage(contract("agent-blackboard")["help"]).get(tuple(words), [])
+    for variant in variants:
+        if set(flags) <= variant["required"] | variant["optional"] and variant["required"] <= set(flags):
+            return
+    unknown = [f"--{f}" for f in flags if not any(f in v["required"] | v["optional"] for v in variants)]
+    if unknown:
+        raise CallError(f"unknown flag for `{' '.join(words)}`: {' '.join(unknown)} (see --help)")
+    needs = " or ".join(" ".join(f"--{f}" for f in sorted(v["required"])) for v in variants)
+    raise CallError(f"`{' '.join(words)}` requires {needs} (see --help)")
+
+
 def blackboard_cli(args):
     """Maps `agent-blackboard <command> [--flag value] ...` onto the MCP tool it stands for."""
-    parsed, positional, i = {}, [], 0
+    parsed, positional, flags, i = {}, [], [], 0
     while i < len(args):
         if args[i].startswith("--"):
+            flags.append(args[i][2:])
             key = re.sub(r"-(\w)", lambda m: m.group(1).upper(), args[i][2:])
             has_value = i + 1 < len(args) and not args[i + 1].startswith("--")
             parsed[key] = args[i + 1] if has_value else True
@@ -340,6 +392,7 @@ def blackboard_cli(args):
     tool = BLACKBOARD_CLI.get(tuple(positional[:words]))
     if tool is None:
         raise CallError(f"unknown command: {' '.join(args)}")
+    check_cli_usage(positional[:words], flags)
     extra = positional[words:]
     if tool == "entry_append" and extra:
         parsed["data"] = parse_json(extra[-1])
