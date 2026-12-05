@@ -33,7 +33,9 @@ New case `package-json-checklist/new-library-ranges-and-engines`: writing a new 
 - Second run: 3 of 3 with the plugin, 0 of 3 without, loaded 3 of 3, $1.44 ($0.42 agent, $1.02
   judges).
 
-The other rows of `package-json-checklist` were not re-measured.
+After the second run, the sentence on how each tool enforces `engines` was corrected to npm's
+documented behavior (advisory unless `engine-strict` is set); the case was not rerun for that
+wording. The other rows of `package-json-checklist` were not re-measured.
 
 ## 2026-12-02: labeling runs on `pull_request`, with a fork skip
 

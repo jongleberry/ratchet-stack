@@ -26,9 +26,9 @@ workspace topology, registry, release process, and package layout.
    "engines": { "node": ">=24", "npm": ">=11", "pnpm": ">=12" }
    ```
 
-   A contributor or CI job on an older tool then gets a warning or a failed install, not an odd
-   error later: pnpm fails the install when `engines.pnpm` rejects it, and Node and npm warn,
-   or fail under `engine-strict`. Take each floor from what the project already says: the Node
+   The floors tell a contributor, a CI job, and a consumer what the package needs. pnpm fails
+   the install when `engines.pnpm` rejects the running pnpm and warns on `engines.node`; npm
+   treats `engines` as advisory unless `engine-strict` is set. Take each floor from what the project already says: the Node
    floor, the npm major that ships with that Node (npm 11 with Node 24), and the pnpm major in
    `packageManager` or the lockfile. Keep each at or below what the update bot runs
    (`ratchet-github:dependabot`). Do not leave npm or pnpm out because no one named a version.
