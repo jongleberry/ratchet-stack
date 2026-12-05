@@ -118,7 +118,8 @@ arm. All runs for this change together cost $7.32 ($3.13 agent, $4.19 judges).
   a browser spec that imported an API test server. A harder case is in `ROADMAP.md`.
 - After review: the statistics-target remedy now asks for a target of at least the row count
   divided by 300 (at most 10,000); other tests' ordered reads exclude a reserved extreme range;
-  a dead click with the hydration signal already set is an app defect; and a browser spec that
+  a dead click with the hydration signal already set means checking the locator, then the app
+  (`dead-click-is-hydration` was not rerun for this); and a browser spec that
   binds a port is sent to the port rule. The seed case's prompt now says
   `EXPLAIN (ANALYZE, BUFFERS, FORMAT JSON)`, since buffers need both, and was rerun on `31a5c98`
   plus these changes: 3 of 3 with the plugin, 0 of 3 without, loaded 3 of 3, $0.99. The other
