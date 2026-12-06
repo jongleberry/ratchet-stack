@@ -26,6 +26,12 @@ a blocker or a follow-up found on the way does not widen the task.
 - Removing a timeout or an abort bound needs a replacement on the same path, or a test showing
   every caller supplies its own.
 - When changing one row of a policy table, read the sibling rows for a convention it now breaks.
+- After a broad mechanical rename, search the repository for the old names (`rg`) before the
+  first build. A compiler reports stragglers a few at a time and never sees strings, docs, or
+  fixtures.
+- After editing arguments or fixture paths next to other cases, read the exact diff hunk before
+  running the tests. An edit that matches a repeated line can change the neighboring case, and a
+  passing run does not show it.
 
 ## Before handoff
 

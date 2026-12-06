@@ -4,6 +4,22 @@ This log only grows, newest entry first. Scores in different entries are not com
 case, grader, fixture, or model changed between them; each entry says what changed. The current
 scores are in [EVALS.md](EVALS.md).
 
+## 2026-12-06: rules upstreamed from a consuming repository's `AGENTS.md`
+
+No run. Three generic rules move here so the repository that held them can drop them from its
+`AGENTS.md`, which is near its size limit:
+
+- `implementing-changes`: after a broad mechanical rename, search for the old names before the
+  first build; after editing arguments or fixture paths next to other cases, read the exact diff
+  hunk before running tests.
+- `documentation`: a comment a reader still needs, such as on an odd fixture, is one line that
+  points to the doc holding the reason.
+
+Two of that repository's five rules were already here and are unchanged: a regression test for
+every defect found (`debugging`, "Done") and heavy cargo jobs on a shared machine
+(`rust-authoring`). No case measures the new rules, and no existing case's prompt or grader
+changed, so earlier scores stay comparable.
+
 ## 2026-12-06: `typescript-authoring` CLI rule (issue #202)
 
 New "Command-line tools" section and `references/cli-tools.md`: a CLI answers `--help`/`-h` and
