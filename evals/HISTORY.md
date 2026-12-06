@@ -22,6 +22,7 @@ Two changes, each of which can move a score:
 - `glide-mq/receipt-email-worker-safe-to-retry` is renamed `glide-mq/reset-email-worker-safe-to-retry`,
   because its prompt is about a password-reset worker. The prompt and graders are unchanged, so it
   was not rerun; its results in `cases.csv` carry over under the new name.
+
 ## 2026-12-06: quote frontmatter descriptions that YAML misreads
 
 No run. Three case descriptions and two skill descriptions held an unquoted `: ` or ` #`:
