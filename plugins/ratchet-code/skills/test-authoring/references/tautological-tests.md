@@ -42,6 +42,10 @@ Delete a tautological test when removing it does not reduce coverage. When remov
 that test owns those lines: strengthen it in place. A steady coverage number does not show that the
 remaining tests check anything.
 
+Coverage that does not drop when a test is removed shows the test adds no lines, not that it checks
+nothing another test lacks. Compare coverage with and without it before deleting, then read what
+it asserts.
+
 Consumer repositories may enforce the mechanical shapes above with ast-grep and an `expect-expect`
 rule. This document judges the shapes those tools cannot express: a definedness check that needs
 dataflow analysis, a mock echo, or a re-implementation. Do not contradict the mechanical rules.

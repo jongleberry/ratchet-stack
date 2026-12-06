@@ -111,6 +111,27 @@ instead of one round trip per key, as in batch first above.
 await redis.unlink(keys) // one round trip for every key
 ```
 
+## Scoped resources
+
+Use `using` or `await using` (TypeScript 5.2) when one lexical scope acquires a resource, owns it
+alone, and cleanup means the same on success and on failure. The resource is disposed when the
+scope exits, including on a `return` or a throw, in reverse declaration order.
+
+```ts
+await using lock = await acquireLock(key) // released when the scope ends
+```
+
+Keep explicit cleanup, in a `finally`, for a resource that is shared, handed to another owner,
+pooled, or released in a particular order. A pool client is released back to its pool, not
+disposed, unless the library's disposer does exactly that. Disposal also runs when the scope
+throws, so never read "disposed" as "succeeded": the disposer must not commit or publish.
+
+## Types for a dependency
+
+Use the types a dependency bundles, then `@types/*`. Write a `declare module` only as a last
+resort: keep it narrow, with no `any`, check it with a type-level test, and delete it when the
+package ships real types.
+
 ## Embedded scripts
 
 Keep a multi-line script in another language (Lua, SQL, shell) in its own file and load it. A

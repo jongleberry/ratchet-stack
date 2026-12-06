@@ -47,6 +47,10 @@ the code.
 
 - Comment only a local invariant the code cannot show: why this order matters, what a caller must
   hold, which unusual input this branch exists for.
+- Before writing a comment about an invariant, try to encode it: a name, a type or signature that
+  makes the bad state unrepresentable, or a regression test. Code and tests are checked and a
+  comment is not. Keep the comment for a constraint the code cannot express, such as an external
+  system's behavior or the reason for an order.
 - Do not write a comment that explains the reason for a design or the history of a change. Put
   the design reason in the docs and the history in the commit message.
 - Do not narrate what the next line does.

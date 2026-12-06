@@ -11,11 +11,11 @@ needed.
 
 <!-- evals:headline -->
 
-- **220 cases** across 57 skills.
+- **222 cases** across 57 skills.
 - **With the plugin:** mean score 0.91.
-- **Without it:** mean score 0.37, over the 218 cases measured both ways.
-- **167 cases** are ones the model fails unaided. The other 51 it already gets right: 7 check that a skill stays out of the way, and 44 show at most that the skill loads.
-- **208 of 220 cases** meet their target: critical 3 of 3, high 26 of 26, medium 157 of 167, low 22 of 24. The rows come from different runs, and a row with fewer attempts than planned stopped early: read it as a verdict, not a rate.
+- **Without it:** mean score 0.37, over the 220 cases measured both ways.
+- **167 cases** are ones the model fails unaided. The other 53 it already gets right: 7 check that a skill stays out of the way, and 46 show at most that the skill loads.
+- **210 of 222 cases** meet their target: critical 3 of 3, high 26 of 26, medium 159 of 169, low 22 of 24. The rows come from different runs, and a row with fewer attempts than planned stopped early: read it as a verdict, not a rate.
 - **Loading** is counted for every case of 56 of 57 skills, and 42 of those load in at least 80% of attempts. For 1 more it is counted for some cases only, which does not show the skill meets the target. Under it on what was counted: `agent-coordination`, `debugging`, `deciding-or-asking`, `github-actions-authoring`, `implementing-changes`, `llm-calls`, `planning`, `postgres-node-performance-tuning`, `pull-requests`, `resuming-work`, `review-ci-logs`, `service-boundaries`, `skill-authoring`, `status-reports`, `typescript-authoring`.
 
 <!-- /evals:headline -->
@@ -57,7 +57,7 @@ averaged over attempts.
 | `http-api-design`                  | `ratchet-backend`   | 4     | 1.00        | 0.17           | 0                     | 12 of 12                             | 4 of 4     |
 | `implementing-changes`             | `ratchet-workflows` | 1     | 0.50        | 1.00           | 1                     | 0 of 3, under 80%                    | 1 of 1     |
 | `infrastructure-as-code`           | `ratchet-backend`   | 2     | 1.00        | 0.00           | 0                     | 6 of 6                               | 2 of 2     |
-| `interface-feedback`               | `ratchet-code`      | 2     | 1.00        | 0.17           | 0                     | 6 of 6                               | 2 of 2     |
+| `interface-feedback`               | `ratchet-code`      | 3     | 1.00        | 0.44           | 1                     | 9 of 9                               | 3 of 3     |
 | `lint-rule-authoring`              | `ratchet-code`      | 1     | 1.00        | 0.00           | 0                     | 3 of 3                               | 1 of 1     |
 | `list-reads`                       | `ratchet-backend`   | 5     | 0.90        | 0.67           | 2                     | 10 of 12                             | 5 of 5     |
 | `llm-calls`                        | `ratchet-backend`   | 3     | 0.89        | 0.44           | 1                     | 7 of 9, under 80%                    | 3 of 3     |
@@ -74,7 +74,7 @@ averaged over attempts.
 | `pr-description`                   | `ratchet-github`    | 6     | 0.97        | 0.22           | 1                     | 20 of 21                             | 6 of 6     |
 | `pull-requests`                    | `ratchet-github`    | 4     | 0.88        | 0.42           | 1                     | 9 of 12, under 80%                   | 4 of 4     |
 | `rate-limiting`                    | `ratchet-backend`   | 1     | 1.00        | 1.00           | 1                     | 3 of 3                               | 1 of 1     |
-| `react-app-structure`              | `ratchet-code`      | 4     | 1.00        | 0.46           | 1                     | 12 of 12                             | 4 of 4     |
+| `react-app-structure`              | `ratchet-code`      | 5     | 1.00        | 0.57           | 2                     | 15 of 15                             | 5 of 5     |
 | `resuming-work`                    | `ratchet-workflows` | 1     | 0.50        | 1.00           | 1                     | 2 of 3, under 80%                    | 0 of 1     |
 | `review-ci-logs`                   | `ratchet-github`    | 5     | 0.70        | 0.47           | 2                     | 9 of 15, under 80%                   | 4 of 5     |
 | `revisit-followups`                | `ratchet-workflows` | 1     | 1.00        | 0.00           | 0                     | 3 of 3                               | 1 of 1     |

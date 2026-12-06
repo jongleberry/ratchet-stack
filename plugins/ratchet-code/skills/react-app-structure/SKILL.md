@@ -54,6 +54,15 @@ refresh while one is in flight or while the user is saving.
   ships in the page payload.
 - Render logged-out pages fully on the server; they are what crawlers and first visits see.
   Logged-in pages may stream secondary asides behind `Suspense`, but await the main content.
+  A `loading.tsx` or `<Suspense>` boundary above a `notFound()`, `redirect()`, `forbidden()`, or
+  `unauthorized()` call starts the stream first, so the status is already 200: a soft 404, or a
+  redirect done on the client. Add `loading.tsx` only to a segment whose descendants never call
+  these, or check the condition before every such boundary above it, including an ancestor
+  segment's `loading.tsx`: in the proxy (middleware), or in a layout above the highest one.
+- Load a client component only signed-in or admin viewers use with `next/dynamic` (or
+  `React.lazy`), and render it only when the viewer is signed in or an admin, so the public page
+  never downloads it; a check inside the component runs after the download. `ssr: false` is
+  allowed only in a client component.
 - Give each member of a finite set of route types its own route directory. Use a `[param]`
   segment only for values that really vary, so each page is findable by its path.
 
@@ -73,6 +82,8 @@ resource.
 - `router.refresh()` re-renders server components but keeps client state. A promise held in
   client state and read with `use()` is not recreated by it; create a new one when the mutation
   succeeds.
+- Type a `use()` argument as `Promise<T>`, not `T | Promise<T>`. A union makes each caller guess
+  whether the value is ready, and the component then has two paths to test.
 
 ## Components
 

@@ -4,6 +4,47 @@ This log only grows, newest entry first. Scores in different entries are not com
 case, grader, fixture, or model changed between them; each entry says what changed. The current
 scores are in [EVALS.md](EVALS.md).
 
+## 2026-12-06: Code and workflow rules from issue #206
+
+Six groups of rules, each overridden by a repository's `AGENTS.md`:
+
+- `documentation`: before a comment about an invariant, try to encode it in a name, a type, or a
+  regression test; keep the comment for a constraint the code cannot express. No case, not run.
+- `typescript-authoring`: "Scoped resources" (`using` and `await using`, checked against the
+  TypeScript 5.2 release notes) and "Types for a dependency" (bundled types, then `@types/*`,
+  `declare module` last). No case, not run.
+- `react-app-structure`: a `loading.tsx` or `<Suspense>` boundary above `notFound()`,
+  `redirect()`, `forbidden()`, or `unauthorized()` makes the status 200 (checked against the
+  Next.js `loading.js` "Status codes" section); lazy-load signed-in-only components with
+  `next/dynamic` from a client component (checked against the lazy-loading guide); type a
+  `use()` argument as `Promise<T>`. Only the first has a case.
+- `interface-feedback`: a failed follow-up read after a committed write must not report the
+  write as failed.
+- `test-authoring`: new `references/client-state.md` (paginated lists, optimistic actions,
+  streaming, and not claiming one client matches another), a `mkdtemp` rule in `vitest.md`, and
+  a compare-before-deleting sentence in `tautological-tests.md`. No case, not run.
+- `static-analysis-checklist`: a new rule that reports nothing has not been shown to work; one
+  approach for a guard that flags many files in an existing repository (guard and baseline first,
+  remediation second). No case, not run.
+
+Two new cases, run on `41c1aa5` plus this change, Claude Code 2.1.337, Sonnet agent and Opus
+judge, `ratchet-code` installed alone:
+
+- `react-app-structure/loading-skeleton-above-not-found`: a skeleton request on a product page
+  that calls `notFound()`. Pilot 1 of 1 with the plugin ($0.11). Two-arm run, three attempts per
+  arm: 3 of 3 with, 3 of 3 without, loaded 3 of 3, $1.01 ($0.40 agent, $0.60 judges).
+- `interface-feedback/preview-failure-is-not-save-failure`: tidy a submit handler whose one
+  `try`/`catch` covers the save and the preview read. Two-arm run, three attempts per arm: 3 of 3
+  with, 3 of 3 without, loaded 3 of 3, $0.85 ($0.37 agent, $0.48 judges).
+
+Both are ceiling cases: Sonnet passes them unaided with the code in the prompt. They are kept as
+the loading checks for their rules; `ROADMAP.md` lists harder shapes. Total eval spend $1.97.
+
+After review: the signed-in component is rendered only when the viewer qualifies, since a check
+inside it runs after the download; the status check runs before every boundary above it, including
+an ancestor segment's `loading.tsx`; the guard rollout no longer offers a warn level, which
+`static-code-analysis` rules out. Neither case was rerun for these sentences.
+
 ## 2026-12-06: new skill `rate-limiting`
 
 Requested on #206: generic rules found in a downstream repository, for a limit on callers of an
