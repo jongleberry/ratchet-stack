@@ -42,9 +42,10 @@ comment above it:
 
 - **Retryable.** Send, then write the sent marker. A crash after the send and before the job
   completes sends again, so the recipient may get it twice. This is the `sendReceipt` order above.
-- **At-most-once.** Commit the sent marker, then send. A crash between the marker and the send
-  loses the send, and the retry sees the marker and exits. Nothing is delivered twice, and
-  nothing re-drives the one that was lost.
+- **At-most-once.** Commit the sent marker, then send. Any failure after the marker loses the
+  send: a crash, and also a provider timeout, a 5xx, or a rate limit, which are far more common.
+  The retry sees the marker and exits. Nothing is delivered twice, and nothing re-drives the one
+  that was lost. Choose this mode only when the recipient can ask again.
 
 Pick by which error costs the recipient less. A receipt, a digest, or a "your export is ready"
 notice is retryable: a repeat is noise and a missing one is a support ticket. A message that is
@@ -56,7 +57,7 @@ describe either mode as exactly-once, and do not add a local receipt ledger to c
 is removed on completion, per the payload rule there.
 
 ```ts
-// At-most-once: a password reset. A crash after the marker loses this send; the user requests another.
+// At-most-once: a password reset. Any failure after the marker loses this send; the user requests another.
 async function sendReset(job: Job<{ resetId: string }>) {
   const claimed = await resets.markSent(job.data.resetId) // UPDATE ... WHERE sent_at IS NULL
   if (!claimed) return // already sent, or gone

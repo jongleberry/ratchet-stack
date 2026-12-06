@@ -4,7 +4,7 @@ This log only grows, newest entry first. Scores in different entries are not com
 case, grader, fixture, or model changed between them; each entry says what changed. The current
 scores are in [EVALS.md](EVALS.md).
 
-## 2026-12-05: backend rules from #206: non-transactional sends, attaching beside a populated default, extension versions, environment versus runtime configuration
+## 2026-12-06: backend rules from #206: non-transactional sends, attaching beside a populated default, extension versions, environment versus runtime configuration
 
 - `glide-mq`: `references/job-design.md` has a new "Sends" section. A send that is not
   transactional (an email, a webhook, a third-party call) is never exactly-once. Each processor is
@@ -72,6 +72,9 @@ against a $4 cap and then a further $3 cap. The first round was
 (two pilots $0.37, glide-mq $1.52, partitioning $1.01 and $1.16), just over
 the $4 cap, because a plugin's cap applies per run. The other rows of `glide-mq` and
 `postgres-partitioning-uuid-v7` were not re-measured.
+
+After review: the at-most-once mode now says any failure after the marker loses the send, a
+provider error as well as a crash, and to choose it only when the recipient can ask again.
 
 After review: the standalone table now copies the parent's `CHECK` constraints
 (`INCLUDING CONSTRAINTS`), without which the attach fails after every row has moved. The section
