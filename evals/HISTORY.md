@@ -82,6 +82,7 @@ now says to check two things first: readers miss every committed batch until the
 when nothing reads the range, or copy first and accept the locked attach scan), and the batch
 deletes fire incoming foreign keys (a cascade deletes referencing rows for good). The partitioning
 case was not rerun for these sentences.
+
 ## 2026-12-06: `lint-rule-authoring` declares four reviewer checks
 
 `plugins/ratchet-code/skills/lint-rule-authoring/review-checks/` holds four checks a code
