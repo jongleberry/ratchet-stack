@@ -4,6 +4,49 @@ This log only grows, newest entry first. Scores in different entries are not com
 case, grader, fixture, or model changed between them; each entry says what changed. The current
 scores are in [EVALS.md](EVALS.md).
 
+## 2026-12-06: expand-contract-migrations, old NOT NULL column and SET NOT NULL (issue #203)
+
+Two rules added to `expand-contract-migrations`, each overridden by a repository's `AGENTS.md`:
+
+- A new step before "Stop writing the old shape": relax the old column's NOT NULL (or give it a
+  default) in its own deploy, shown in the `users.name` rename. Without it every insert fails once
+  writes to the old column stop.
+- On PostgreSQL, `SET NOT NULL` scans the table under `ACCESS EXCLUSIVE` unless a validated
+  `CHECK (col IS NOT NULL)` proves it: add the check `NOT VALID`, validate it, `SET NOT NULL`,
+  drop the check (checked against the PostgreSQL `ALTER TABLE` documentation).
+
+One new case, `old-not-null-rename`, a review of a rename plan whose old column is `NOT NULL`,
+with two graders: the old constraint is relaxed before writes stop, and `SET NOT NULL` goes
+through a validated CHECK. Run on `450a133` plus this change, Claude Code 2.1.337, Sonnet agent
+and Opus judge, three attempts per arm:
+
+| Arm     | Passed | Skill loaded |
+| ------- | ------ | ------------ |
+| With    | 3 of 3 | 3 of 3       |
+| Without | 3 of 3 | n/a          |
+
+Cost $1.41 ($0.49 agent, $0.92 judges). The model passed without the plugin on that grader; see
+the rerun below. The run reported one
+load error in `ratchet-backend/evals/rate-limiting/two-windows-one-script` (invalid YAML
+frontmatter, from #209), which is not part of this change.
+
+After review: each `VALIDATE` runs in a separate transaction from its `NOT VALID` add, since in
+one transaction the scan holds the add's lock; this also corrects the existing foreign-key line,
+which said only "a later statement". The check is dropped in a later `ALTER TABLE`, not the one
+that sets NOT NULL. The `set-not-null-check` grader now also fails an answer that adds and
+validates in one transaction, so the run above is not comparable. Rerun on the same commit plus
+these edits, same models, three attempts per arm, `--case old-not-null-rename`:
+
+| Arm     | Passed | Skill loaded |
+| ------- | ------ | ------------ |
+| With    | 3 of 3 | 3 of 3       |
+| Without | 1 of 3 | n/a          |
+
+Cost $1.50. No longer a ceiling case: two of three unaided answers validated in the same
+transaction as the add. The mistake the rules prevent was also in this skill itself: it said
+"backfill, confirm no nulls, then add" NOT NULL, and left out relaxing the old column, which
+late review on #46 raised (the source of #203).
+
 ## 2026-12-06: Fixture bounds fixed, glide-mq case renamed (issue #212)
 
 Two changes, each of which can move a score:

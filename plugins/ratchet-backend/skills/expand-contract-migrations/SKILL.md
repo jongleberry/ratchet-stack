@@ -17,8 +17,8 @@ with the version before it and the version after it.
 
 ## The sequence
 
-In this order. Steps 1, 2, 5, 6, and 7 are each a deploy of their own; the backfill and the
-check run between deploys:
+In this order. Steps 1, 2, 5, 6, 7, and 8 are each a deploy of their own (step 6 only when the
+old column is NOT NULL); the backfill and the check run between deploys:
 
 1. Expand: add the new shape, nullable or with a default, and unused. Nothing reads it yet.
 2. Write both: code writes the old and the new shape on every write.
@@ -27,8 +27,11 @@ check run between deploys:
 4. Verify with a count or diff query that old and new agree, for example rows where the new
    column is null or differs from the old one. Expect zero.
 5. Read the new shape. Keep writing both, so a rollback to the old read still finds current data.
-6. Stop writing the old shape.
-7. Contract: drop the old shape, in a later, separate change.
+6. Relax the old shape. If the old column is NOT NULL with no default, drop that constraint (or
+   add a default) while code still writes it. Otherwise every insert fails once step 7 stops
+   writing it, and a rollback to a version that omits it fails too.
+7. Stop writing the old shape.
+8. Contract: drop the old shape, in a later, separate change.
 
 Never put an expand and the contract of the same thing in one change. The deploy between them is
 the only time anything can be undone.
@@ -41,8 +44,8 @@ The same holds for a type change (add a column of the new type) and for a table 
 (build the new tables, write both, backfill, switch reads).
 
 Example, `users.name` to `users.full_name`: deploy 1 adds a nullable `full_name`; deploy 2 writes
-both; run the backfill; deploy 3 reads `full_name`; deploy 4 stops writing `name`; deploy 5 drops
-it.
+both; run the backfill; deploy 3 reads `full_name`; deploy 4 runs `ALTER COLUMN name DROP NOT NULL` (`name` was
+`NOT NULL` with no default); deploy 5 stops writing `name`; deploy 6 drops it.
 
 ## Rollback and evidence
 
@@ -59,9 +62,16 @@ it.
 Add a constraint in two steps where the database supports it, so it does not lock the table while
 it scans:
 
-- Foreign key or check: add it `NOT VALID` (new writes are checked at once), then `VALIDATE` it
-  in a later statement.
+- Foreign key or check: add it `NOT VALID` (new writes are checked at once), commit, then
+  `VALIDATE` it in a separate transaction. In the same transaction the scan would hold the add's
+  lock and block reads and writes; many migration tools wrap each file in one transaction.
 - NOT NULL: backfill first, confirm no nulls remain, then add it. Never add it in the expand step.
+  On PostgreSQL, `SET NOT NULL` scans the table under an `ACCESS EXCLUSIVE` lock unless a
+  validated `CHECK (col IS NOT NULL)` already proves it. So: add that check `NOT VALID`,
+  `VALIDATE CONSTRAINT` in a separate transaction, run `SET NOT NULL` (version 12 and later skip
+  the scan), then drop the check in a later `ALTER TABLE`. Dropped in the same command, the check
+  may go first, and `SET NOT NULL` scans after all. See the
+  [ALTER TABLE notes](https://www.postgresql.org/docs/current/sql-altertable.html).
 
 For table design and locking, see [postgres-schema-design](../postgres-schema-design/SKILL.md).
 
