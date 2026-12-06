@@ -33,6 +33,37 @@ async function sendReceipt(job: Job<{ invoiceId: string }>) {
   record and a job id keyed to it, as the receipt job does. A version check against the shared
   row would drop the first of two quick changes.
 
+## Sends
+
+An email, a webhook, or a third-party API call cannot commit together with your database write, so
+no processor that makes one is exactly-once. A crash lands between the send and the write that
+records it, and the two orders fail differently. Declare which one each processor is in, in a
+comment above it:
+
+- **Retryable.** Send, then write the sent marker. A crash after the send and before the job
+  completes sends again, so the recipient may get it twice. This is the `sendReceipt` order above.
+- **At-most-once.** Commit the sent marker, then send. A crash between the marker and the send
+  loses the send, and the retry sees the marker and exits. Nothing is delivered twice, and
+  nothing re-drives the one that was lost.
+
+Pick by which error costs the recipient less. A receipt, a digest, or a "your export is ready"
+notice is retryable: a repeat is noise and a missing one is a support ticket. A message that is
+harmful when repeated or that carries a one-use value, such as a password reset or a login code,
+is at-most-once: the person can ask again. The rare repeat that SKILL.md accepts for a paid call is the retryable mode. Where the provider accepts an idempotency key derived
+from the job id, pass it in either mode; it narrows the repeat and does not remove it. Do not
+describe either mode as exactly-once, and do not add a local receipt ledger to chase it; see
+[SKILL.md](../SKILL.md#payloads-and-replay). A payload that carries a value the recipient redeems
+is removed on completion, per the payload rule there.
+
+```ts
+// At-most-once: a password reset. A crash after the marker loses this send; the user requests another.
+async function sendReset(job: Job<{ resetId: string }>) {
+  const claimed = await resets.markSent(job.data.resetId) // UPDATE ... WHERE sent_at IS NULL
+  if (!claimed) return // already sent, or gone
+  await mailer.sendReset(await resets.findWithUser(job.data.resetId))
+}
+```
+
 ## Job ids and deduplication
 
 - A custom `jobId` is a hard uniqueness key. Keep colons, curly braces, and control characters
@@ -80,8 +111,9 @@ async function sendReceipt(job: Job<{ invoiceId: string }>) {
   [bounded iteration](../../bounded-iteration/SKILL.md) rule 16.
 - Stream an exhaustive durable source by cursor and enqueue bounded batches from one throttled
   dispatcher, per [bounded iteration](../../bounded-iteration/SKILL.md).
-- Exclude an irreversible external send, such as an email or a charge, unless a durable marker
-  makes the replay safe. Record each exclusion and its reason where the registry lives.
+- Exclude an irreversible external send, such as an email or a charge, unless a sent marker
+  committed before the send makes the replay safe (the at-most-once mode in
+  [sends](#sends); a marker written after the send does not). Record each exclusion and its reason where the registry lives.
 - Test at the service boundary against real PostgreSQL, Valkey, and glide-mq. Find an enqueued job
   by id or `searchJobs`, not by listing the waiting state, which other tests share.
 
