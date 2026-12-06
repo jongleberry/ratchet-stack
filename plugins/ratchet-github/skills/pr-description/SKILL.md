@@ -22,9 +22,9 @@ code is this way. Build it from the final diff, not from the plan.
    [related issues](references/related-issues.md).
 2. **Change.** What the pull request does, at the level of behavior. Name a design decision and
    the alternative it rejected when a reviewer would otherwise ask.
-3. **Impact.** What is different after merge, for users, operators, and callers. State the blast
-   radius: which services, packages, routes, jobs, or tables can behave differently, and which
-   cannot.
+3. **Impact.** What is different after merge, for each group it touches: users, developers (what
+   they must now do differently), operators, callers, and CI, release, or review. State the blast
+   radius: which services, packages, routes, jobs, or tables change, and which do not.
 4. **Before and after.** Show the difference as evidence: a real run for a change in behavior,
    and a table when there are two or more rows to compare.
 5. **Rollout and risk**, when they apply: a migration, a flag, an order of deploys, how to revert.

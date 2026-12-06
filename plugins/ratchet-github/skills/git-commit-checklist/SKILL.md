@@ -18,6 +18,11 @@ owns the commit format, required trailers, file-size limits, and which checks to
    somewhere else, say where in the body.
 5. Re-read the staged diff and the message, then commit.
 
+Run each `git` command on its own, and address another repository with `git -C <path> ...`, not
+`cd <path> && git ...`. A permission rule or command allowlist that matches a lone `git` command
+does not match a chain. A command that must target one checkout among several is also covered in
+[a checkout that worktrees share](references/shared-checkout.md).
+
 Do not amend or rewrite a commit someone else made unless they asked for it.
 
 ## Before a rebase or a force push

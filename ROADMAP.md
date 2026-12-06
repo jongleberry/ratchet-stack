@@ -19,6 +19,10 @@ Each still gets a loading case and an answer case.
       shape: a scheduled-run or direct-request pull request with no issue, where the template
       has a required issue line and the tempting fix is to invent a number or to link a pull
       request as the issue.
+- [ ] **`github-actions-authoring/reusable-workflow-concurrency` passes without the plugin and
+      never loads it** (3 of 3 both arms, loaded 0 of 3, 2026-12-05). Try a fixture where the
+      called workflow already has `concurrency: group: ${{ github.workflow }}-${{ github.ref }}`
+      copied from the callers and the prompt reports only that deploys now cancel themselves.
 - [ ] **`test-authoring` needs a case for a port bound by an imported module.** A case that
       showed a browser spec importing a module with a top-level test-server start passed 3 of 3
       without the plugin and never loaded the skill (2026-12-05). Try a fixture where the bind is
