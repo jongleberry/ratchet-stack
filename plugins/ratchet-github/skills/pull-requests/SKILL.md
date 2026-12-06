@@ -71,16 +71,17 @@ second to merge pays for it.
 
 This holds for a pull request, an issue, and a comment.
 
-- Write the body to an absolute path unique to the session, such as one `mktemp` makes in the
-  session's scratch directory. Put that literal path in the write, any append, and
-  `--body-file`, or do all of them in one command. A shell variable set in one tool call is empty
-  in the next, and `$TMPDIR` can differ between a sandboxed call and one outside the sandbox. A
-  fixed name such as `body.md` or `/tmp/body.md` can hold another session's body, and `gh` posts
-  whatever the file holds.
+- Write the body to an absolute path unique to you, not just to the session (subagents share their
+  parent's scratch directory), such as one `mktemp` makes. Put that literal path in the write, any
+  append, and `--body-file`, or do all of them in one command. A shell variable set in one tool call is empty in the next, and `$TMPDIR` can
+  differ between a sandboxed call and one outside it. A fixed name such as `body.md` can hold
+  another session's body, and `gh` posts whatever the file holds.
+- If the write fails, stop. Join the write and the `gh` call with `&&`, so a failed write never
+  reaches `gh`, and never run `--body-file` against a file you did not write.
 - After `gh pr` or `gh issue` `create` or `edit`, fetch the body back
   (`gh pr view N --json title,body`) and check the title, the body, and any closing reference.
-  After `gh pr comment` or `gh issue comment`, read the comment back the same way and check its
-  body. Fix a wrong one with an edit, not a second pull request, issue, or comment.
+  After `gh pr comment` or `gh issue comment`, read the comment back the same way. Fix a wrong
+  one with an edit, not a second pull request, issue, or comment.
 
 ## Answer review
 

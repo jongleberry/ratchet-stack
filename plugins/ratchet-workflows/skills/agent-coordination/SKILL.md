@@ -47,6 +47,8 @@ The worker has none of your context. Write a brief that stands alone:
 - What is already ruled out, so it does not retry it.
 - The files and documents to read first.
 - The exact scope and what not to touch.
+- The skills it must load before it acts. A worker does not find them on its own: one that will
+  open a pull request loads `ratchet-github:pull-requests`, which owns how to post a body.
 - How and where to report.
 - Whether it may commit, push, or merge. If you do not say, it may not.
 
@@ -54,6 +56,20 @@ The worker has none of your context. Write a brief that stands alone:
 
 A worker's report is a claim, not a fact. Read the diff or the output before repeating it, and
 use [status-reports](../status-reports/SKILL.md) before reporting it onward.
+
+When a worker opens a pull request, read the description against the diff before you shepherd it.
+Parallel workers can publish each other's text, and a diff read alone does not show that:
+
+- The title, the issue references, and the diff describe the same work. A body that names an issue
+  the diff does not touch is wrong, however good the diff is.
+- `Fixes` (or another closing keyword) appears only when the pull request finishes that issue. No
+  two workers' pull requests close the same issue: a duplicate closes it twice and leaves the
+  issue the diff really fixes open. Sharing a `Refs` to one issue is fine.
+- Read the posted body, not the worker's report of it, and fix a wrong one as
+  `ratchet-github:pull-requests` says under "Post a body".
+
+When a reviewer or an approval gate flags intent (for example `wrong-intent`), read the description
+against the diff first. Do not guess a coverage or quality concern from the diff alone.
 
 ## Messages from other agents
 

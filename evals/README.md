@@ -11,11 +11,11 @@ needed.
 
 <!-- evals:headline -->
 
-- **223 cases** across 57 skills.
+- **225 cases** across 57 skills.
 - **With the plugin:** mean score 0.91.
-- **Without it:** mean score 0.37, over the 221 cases measured both ways.
-- **168 cases** are ones the model fails unaided. The other 53 it already gets right: 7 check that a skill stays out of the way, and 46 show at most that the skill loads.
-- **211 of 223 cases** meet their target: critical 3 of 3, high 26 of 26, medium 160 of 170, low 22 of 24. The rows come from different runs, and a row with fewer attempts than planned stopped early: read it as a verdict, not a rate.
+- **Without it:** mean score 0.37, over the 223 cases measured both ways.
+- **169 cases** are ones the model fails unaided. The other 54 it already gets right: 7 check that a skill stays out of the way, and 47 show at most that the skill loads.
+- **212 of 225 cases** meet their target: critical 3 of 3, high 26 of 26, medium 161 of 172, low 22 of 24. The rows come from different runs, and a row with fewer attempts than planned stopped early: read it as a verdict, not a rate.
 - **Loading** is counted for every case of 56 of 57 skills, and 42 of those load in at least 80% of attempts. For 1 more it is counted for some cases only, which does not show the skill meets the target. Under it on what was counted: `agent-coordination`, `debugging`, `deciding-or-asking`, `github-actions-authoring`, `implementing-changes`, `llm-calls`, `planning`, `postgres-node-performance-tuning`, `pull-requests`, `resuming-work`, `review-ci-logs`, `service-boundaries`, `skill-authoring`, `status-reports`, `typescript-authoring`.
 
 <!-- /evals:headline -->
@@ -35,7 +35,7 @@ averaged over attempts.
 
 | Skill                              | Plugin              | Cases | With plugin | Without plugin | Already right unaided | Loaded                               | Met target |
 | ---------------------------------- | ------------------- | ----- | ----------- | -------------- | --------------------- | ------------------------------------ | ---------- |
-| `agent-coordination`               | `ratchet-workflows` | 1     | 0.50        | 1.00           | 1                     | 0 of 3, under 80%                    | 1 of 1     |
+| `agent-coordination`               | `ratchet-workflows` | 2     | 0.67        | 1.00           | 2                     | 2 of 6, under 80%                    | 2 of 2     |
 | `agent-rules`                      | `ratchet-workflows` | 3     | 0.89        | 0.11           | 0                     | 8 of 9                               | 3 of 3     |
 | `bounded-iteration`                | `ratchet-backend`   | 11    | 0.95        | 0.12           | 0                     | 31 of 33                             | 11 of 11   |
 | `change-review`                    | `ratchet-workflows` | 1     | 1.00        | 1.00           | 1                     | 3 of 3                               | 1 of 1     |
@@ -72,7 +72,7 @@ averaged over attempts.
 | `postgres-partitioning-uuid-v7`    | `ratchet-backend`   | 6     | 0.92        | 0.39           | 1                     | 17 of 18                             | 6 of 6     |
 | `postgres-schema-design`           | `ratchet-backend`   | 7     | 1.00        | 0.57           | 3                     | 21 of 21                             | 7 of 7     |
 | `pr-description`                   | `ratchet-github`    | 6     | 0.97        | 0.22           | 1                     | 20 of 21                             | 6 of 6     |
-| `pull-requests`                    | `ratchet-github`    | 4     | 0.88        | 0.42           | 1                     | 9 of 12, under 80%                   | 4 of 4     |
+| `pull-requests`                    | `ratchet-github`    | 5     | 0.77        | 0.33           | 1                     | 10 of 15, under 80%                  | 4 of 5     |
 | `rate-limiting`                    | `ratchet-backend`   | 1     | 1.00        | 1.00           | 1                     | 3 of 3                               | 1 of 1     |
 | `react-app-structure`              | `ratchet-code`      | 5     | 1.00        | 0.57           | 2                     | 15 of 15                             | 5 of 5     |
 | `resuming-work`                    | `ratchet-workflows` | 1     | 0.50        | 1.00           | 1                     | 2 of 3, under 80%                    | 0 of 1     |
