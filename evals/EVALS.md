@@ -500,7 +500,9 @@ The rows are not from one run. [HISTORY.md](HISTORY.md) has the run for each.
   a repair request, 3 of 3, and not that the rule helps.
 - **The `expand-contract-migrations` and `resuming-work` rows** are from the two-arm run on
   2026-11-22 that added the skills, three attempts per arm. Both are ceiling cases, and each
-  loaded its skill in 3 of 3.
+  loaded its skill in 3 of 3. The exception is `expand-contract-migrations/old-not-null-rename`,
+  from its own two-arm run on 2026-12-06 (three attempts per arm): 3 of 3 with the plugin, 1 of 3
+  without, loaded 3 of 3. It is not a ceiling case.
 - **`error-handling`**: the first two rows are from one two-arm run of six attempts on
   2026-11-23, and `refund-guard-carries-its-numbers` is from a later two-arm run of six that day.
   `expected-coupon-failure-skips-the-tracker` is a ceiling case, kept as a check that the skill
