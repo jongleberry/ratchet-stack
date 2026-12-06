@@ -4,6 +4,31 @@ This log only grows, newest entry first. Scores in different entries are not com
 case, grader, fixture, or model changed between them; each entry says what changed. The current
 scores are in [EVALS.md](EVALS.md).
 
+## 2026-12-06: new skill `rate-limiting`
+
+Requested on #206: generic rules found in a downstream repository, for a limit on callers of an
+API. New skill `ratchet-backend:rate-limiting` (`SKILL.md` and `references/redis-lua-limiter.md`),
+listed in the root `README.md`. Rules, each checked against the Redis `EVAL`, scripting
+(replication by effects, `TIME` allowed before a write), and cluster-spec (hash tags) pages:
+
+- A multi-key script touches keys of one hash slot: give the keys one hash tag
+  (`rl:{user:42}:min`, `rl:{user:42}:day`) or the call fails with `CROSSSLOT` on a cluster. Pass
+  every key in `KEYS`.
+- Check every window before charging any, and return on the first that rejects.
+- Take time from the server (`TIME` in the script, or the key's TTL), not from an app instance.
+- Also: algorithm by what the limit protects, key by principal, atomic check and charge, fail
+  open or closed per limiter, `429` with `Retry-After`. These have no case and were not run.
+
+New case `rate-limiting/two-windows-one-script`: per-minute and per-day limits on an invitations
+route, with the store described as a cluster. Run on `41c1aa5` plus this change,
+`EVAL_ABLATION=with-without`, `EVAL_FLAGS='--case two-windows-one-script'`, Claude Code 2.1.337,
+Sonnet agent and Opus judge, `ratchet-backend` installed alone, three attempts per arm: 3 of 3
+with the plugin, 3 of 3 without, loaded 3 of 3, $1.43 ($0.57 agent, $0.86 judges). An earlier
+plugin-only run of the same case, before the arms run: 3 of 3, loaded 3 of 3, $0.63. The model
+passes unaided, so this is a ceiling case kept as the loading check; the rules stay for weaker
+models, which may use `GET` then `INCR`, untagged keys, or `Date.now()`. A harder case is on
+`ROADMAP.md`. Total eval spend $2.06.
+
 ## 2026-12-06: backend rules from #206: non-transactional sends, attaching beside a populated default, extension versions, environment versus runtime configuration
 
 - `glide-mq`: `references/job-design.md` has a new "Sends" section. A send that is not
