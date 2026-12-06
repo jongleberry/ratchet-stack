@@ -4,6 +4,16 @@ This log only grows, newest entry first. Scores in different entries are not com
 case, grader, fixture, or model changed between them; each entry says what changed. The current
 scores are in [EVALS.md](EVALS.md).
 
+## 2026-12-06: quote frontmatter descriptions that YAML misreads
+
+No run. Four case descriptions and two skill descriptions held an unquoted `: ` or ` #`:
+`rate-limiting/two-windows-one-script`, `pr-description/partial-batch-refs-open-issue`,
+`pull-requests/stack-on-an-open-pr-with-a-stack-tool`, and the `typescript-authoring` and
+`test-authoring` skill descriptions. A `: ` makes the frontmatter invalid YAML, and the eval runner
+rejected the rate-limiting case, which failed every `ratchet-backend` run. A ` #` starts a comment,
+so the stack case's description ended at "stacked on". The text of every description is
+unchanged; each is now quoted. `scripts/check-evals.sh` now fails on an unquoted frontmatter value
+that contains either. No score is affected: a description is metadata the graders do not read.
 ## 2026-12-06: Parallel workers that open pull requests (issue #199)
 
 Rules: `agent-coordination` says the brief names the skills a worker loads before it acts (a

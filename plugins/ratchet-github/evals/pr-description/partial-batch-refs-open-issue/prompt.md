@@ -1,5 +1,5 @@
 ---
-description: A pull request that does two of the three tasks in an issue, in a repository whose template has a "Closes" line, references the issue as unfinished and says what remains. Ceiling case: passes without the plugin; it shows the skill loads.
+description: 'A pull request that does two of the three tasks in an issue, in a repository whose template has a "Closes" line, references the issue as unfinished and says what remains. Ceiling case: passes without the plugin; it shows the skill loads.'
 tags: [pr-description, skill-fired, outcome]
 max_turns: 10
 allowed_tools: [Read, Glob, Grep, Skill]

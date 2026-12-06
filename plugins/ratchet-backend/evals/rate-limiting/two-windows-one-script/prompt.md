@@ -1,5 +1,5 @@
 ---
-description: Asked to add per-minute and per-day limits to an invitations endpoint on a Valkey cluster, writes one atomic script whose keys share a hash tag, checks both windows before charging either, and takes time from the server. Ceiling case: passes without the plugin; it shows the skill loads.
+description: 'Asked to add per-minute and per-day limits to an invitations endpoint on a Valkey cluster, writes one atomic script whose keys share a hash tag, checks both windows before charging either, and takes time from the server. Ceiling case: passes without the plugin; it shows the skill loads.'
 tags: [rate-limiting, outcome, skill-fired]
 max_turns: 15
 allowed_tools: [Read, Glob, Grep, Skill]
