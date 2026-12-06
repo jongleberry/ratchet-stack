@@ -39,6 +39,11 @@ Each still gets a loading case and an answer case.
       unaided on 2026-12-05: the prompt names the missing request and the hydration attribute.
       Try a trace where only the dead click is described and the hydration signal must be found
       in the app's layout, and the tempting fix is a per-control wait.
+- [ ] **`react-app-structure/loading-skeleton-above-not-found` and
+      `interface-feedback/preview-failure-is-not-save-failure` pass without the plugin.** Sonnet
+      3 of 3 unaided on 2026-12-06, with the code in the prompt. Try a fixture app where
+      `notFound()` sits in a helper or a nested layout, and the handler where the write and the
+      read are in two files.
 - [ ] **`list-reads/unbounded-tag-filter` passes 2 of 3 without the plugin.** Sonnet already caps
       the tags and puts the cap in the shared function. Find a harder shape: a fixture where
       the cap must also be set from runtime configuration, or where one caller (a saved search

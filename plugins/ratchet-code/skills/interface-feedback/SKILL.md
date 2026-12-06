@@ -56,6 +56,10 @@ function errorText(err: ApiError): string {
   complete, and nobody learns that the upload failed.
 - When the server does complete only part of a request, the response says which part, and the
   interface shows it.
+- After a write commits, a failed follow-up read (a preview, a refetch) must not report the write
+  as failed. Show the saved result or a fallback, and offer to retry the read. Reporting "Save
+  failed" for a write that landed invites a second submit and a duplicate. Catch the write and
+  the read separately.
 
 ## Review
 

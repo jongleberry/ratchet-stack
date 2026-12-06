@@ -70,6 +70,8 @@ These rules add to the general ones in the skill.
 - When a module mock is necessary, keep its export shape: type the factory against the real
   module and spread the actual exports. Update a static factory when the mocked module gains an export.
 - Use a typed factory for test data when the project supplies one.
+- Create a temporary directory with `mkdtemp` under `os.tmpdir()` and remove it after the test,
+  not a fixed path under the repository or the working directory.
 - Run the selected file or project before the broader suite.
 
 ## Backend: persistence, providers, services, queues
