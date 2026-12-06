@@ -4,6 +4,14 @@ This log only grows, newest entry first. Scores in different entries are not com
 case, grader, fixture, or model changed between them; each entry says what changed. The current
 scores are in [EVALS.md](EVALS.md).
 
+## 2026-12-06: `lint-rule-authoring` declares four reviewer checks
+
+`plugins/ratchet-code/skills/lint-rule-authoring/review-checks/` holds four checks a code
+reviewer reads when it reviews a lint rule: `untraced-name-passes`, `undecided-input-passes`,
+`clean-code-newly-reports` and `matcher-input-can-occur`. They are copied unchanged from the
+reviewer, whose benchmark cases cover their wording. An agent using the skill does not load them,
+so no case here is affected and nothing was run.
+
 ## 2026-12-05: `ratchet-github` rules from issue 206
 
 Five rules, one case.
