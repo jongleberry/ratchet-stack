@@ -22,6 +22,10 @@ Each still gets a loading case and an answer case.
       shape: a scheduled-run or direct-request pull request with no issue, where the template
       has a required issue line and the tempting fix is to invent a number or to link a pull
       request as the issue.
+- [ ] **`rate-limiting/two-windows-one-script` passes without the plugin.** Sonnet 3 of 3 unaided
+      on 2026-12-05. Try a review case: a limiter that already uses one script but with untagged
+      keys built from a prefix, or that increments the minute window before the day window
+      rejects, with the prompt asking only whether it is ready to ship.
 - [ ] **`github-actions-authoring/reusable-workflow-concurrency` passes without the plugin and
       never loads it** (3 of 3 both arms, loaded 0 of 3, 2026-12-05). Try a fixture where the
       called workflow already has `concurrency: group: ${{ github.workflow }}-${{ github.ref }}`
