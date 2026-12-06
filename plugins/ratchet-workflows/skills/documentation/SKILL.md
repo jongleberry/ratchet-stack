@@ -52,7 +52,9 @@ the code.
   comment is not. Keep the comment for a constraint the code cannot express, such as an external
   system's behavior or the reason for an order.
 - Do not write a comment that explains the reason for a design or the history of a change. Put
-  the design reason in the docs and the history in the commit message.
+  the design reason in the docs and the history in the commit message. When a reader would still
+  break the code without that reason, such as an odd fixture, leave one line that points to the
+  doc.
 - Do not narrate what the next line does.
 - Delete a comment when the code it describes goes.
 
