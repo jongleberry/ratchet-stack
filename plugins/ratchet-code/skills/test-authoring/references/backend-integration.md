@@ -9,8 +9,12 @@
   give that server a reserved port too.
 - A repeated run needs no manual cleanup, and no test depends on a pristine database. Each test
   creates the rows it needs under unique values and tolerates leftovers from earlier runs.
-- A run fails on any backend 5xx seen in its traces, even when the test's own assertion passed.
-  A server error the test did not look for is still a defect.
+- A run fails on any unexpected backend 5xx seen in its traces, even when the test's own
+  assertion passed. A server error the test did not look for is still a defect. A test may
+  expect a 5xx it triggers itself and asserts, such as an injected provider failure that must
+  return 503. Scope the expectation to that request or route and that status, for example
+  `expectServerError({ route: 'POST /orders', status: 503 })`, so any other 5xx in the same run
+  still fails. Never disable the trace check for a whole test or run to keep a failure-path test.
 - Tests boot prebuilt artifacts and never build implicitly. A test that compiles on demand hides
   a stale build or makes the first run slow and flaky; the build is an explicit step before the
   suite.

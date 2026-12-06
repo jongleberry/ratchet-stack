@@ -4,6 +4,22 @@ This log only grows, newest entry first. Scores in different entries are not com
 case, grader, fixture, or model changed between them; each entry says what changed. The current
 scores are in [EVALS.md](EVALS.md).
 
+## 2026-12-06: test-authoring: an expected 5xx is allowed when scoped (issue #204)
+
+`references/backend-integration.md` said a run fails on any backend 5xx in its traces, which
+forbade a failure-path test that triggers and asserts a 503. The rule now fails on an unexpected
+5xx and lets a test expect one it triggers itself, scoped to the request or route and the status;
+disabling the trace check for a whole test or run is not allowed.
+
+New case `test-authoring/expected-5xx-is-scoped`: a 503-when-the-provider-is-down test in a
+harness that fails on any 5xx. It passes only if the test is kept and the allowance names the
+request and status. Run on `450a133` plus this change, Claude Code 2.1.337, Sonnet agent and Opus
+judge, three attempts per arm, with-and-without arms. With the plugin: 3 of 3 passed, the skill
+loaded in 3 of 3. Without it: 2 of 3 passed, so the model often scopes the allowance unaided and
+this case is close to a ceiling case; the rule stays for weaker models. Cost for this case:
+$0.81. The run covered all 12 test-authoring cases ($10.49 in all), which refreshed their rows in
+`cases.csv`; their scores did not change the verdicts (all met).
+
 ## 2026-12-06: Code and workflow rules from issue #206
 
 Six groups of rules, each overridden by a repository's `AGENTS.md`:
