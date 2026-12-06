@@ -45,6 +45,10 @@ inside it runs after the download; the status check runs before every boundary a
 an ancestor segment's `loading.tsx`; the guard rollout no longer offers a warn level, which
 `static-code-analysis` rules out. Neither case was rerun for these sentences.
 
+After review: the `loading.tsx` rule adds that a layout sees only its own and its ancestors'
+params, so a check on a deeper param goes in the proxy or below the layout that receives it. Not
+rerun.
+
 ## 2026-12-06: new skill `rate-limiting`
 
 Requested on #206: generic rules found in a downstream repository, for a limit on callers of an

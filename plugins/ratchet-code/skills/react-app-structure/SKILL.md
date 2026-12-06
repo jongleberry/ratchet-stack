@@ -58,7 +58,9 @@ refresh while one is in flight or while the user is saving.
   `unauthorized()` call starts the stream first, so the status is already 200: a soft 404, or a
   redirect done on the client. Add `loading.tsx` only to a segment whose descendants never call
   these, or check the condition before every such boundary above it, including an ancestor
-  segment's `loading.tsx`: in the proxy (middleware), or in a layout above the highest one.
+  segment's `loading.tsx`: in the proxy (middleware), or in a layout above the highest one. A
+  layout sees only its own and its ancestors' params, so a check on a deeper `[slug]` goes in the
+  proxy, or the boundary moves below the layout that receives `slug`.
 - Load a client component only signed-in or admin viewers use with `next/dynamic` (or
   `React.lazy`), and render it only when the viewer is signed in or an admin, so the public page
   never downloads it; a check inside the component runs after the download. `ssr: false` is
