@@ -1,6 +1,6 @@
 ---
 name: typescript-authoring
-description: 'Use whenever a task writes, reviews, or refactors TypeScript or JavaScript in Node.js, including a review of a diff - especially renames, async errors, loops that query or enqueue, bulk paths, and HTTP calls. Keeps code direct: no forwarding aliases, shims, or dynamic dispatch; errors handled where thrown; one batch call for per-item I/O; packages that respect layer and runtime boundaries.'
+description: 'Use whenever a task writes, reviews, or refactors TypeScript or JavaScript in Node.js, including a review of a diff - especially renames, async errors, loops that query or enqueue, bulk paths, HTTP calls, and a CLI with a `bin`. Keeps code direct: no forwarding aliases, shims, or dynamic dispatch; errors handled where thrown; batched per-item I/O; packages within layer and runtime boundaries.'
 ---
 
 # TypeScript authoring
@@ -136,6 +136,12 @@ package ships real types.
 
 Keep a multi-line script in another language (Lua, SQL, shell) in its own file and load it. A
 script inside a string literal gets no syntax highlighting, no linting, and no test of its own.
+
+## Command-line tools
+
+A CLI, in any language, answers `--help` and `--version` and exits 0, and rejects an unknown
+flag with a pointer to `--help`. Read [references/cli-tools.md](references/cli-tools.md) when
+writing or reviewing one.
 
 ## Comments
 

@@ -8,6 +8,12 @@ description: Use when writing or reviewing Rust code or tests, including a Node.
 Read every applicable `AGENTS.md` first. Repository-local policy overrides these defaults. For
 lints and their settings, use `static-code-analysis`.
 
+## Command-line tools
+
+A binary people run answers `--help` and `--version` under the rules in
+[`typescript-authoring`](../typescript-authoring/references/cli-tools.md). Take the version from
+`CARGO_PKG_VERSION`.
+
 ## Tests
 
 Keep tests in separate files, not in a `#[cfg(test)] mod tests` block at the bottom of the source

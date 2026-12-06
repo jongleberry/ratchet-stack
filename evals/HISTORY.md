@@ -4,6 +4,28 @@ This log only grows, newest entry first. Scores in different entries are not com
 case, grader, fixture, or model changed between them; each entry says what changed. The current
 scores are in [EVALS.md](EVALS.md).
 
+## 2026-12-06: `typescript-authoring` CLI rule (issue #202)
+
+New "Command-line tools" section and `references/cli-tools.md`: a CLI answers `--help`/`-h` and
+`--version` (read from the package metadata) and exits 0, both without network, credentials, or
+config, and an unknown flag exits non-zero with a pointer to `--help`. `rust-authoring` names it.
+The `typescript-authoring` description now also names a CLI with a `bin`.
+
+New case `typescript-authoring/cli-help-and-version`, run on `450a133` plus this change, Claude
+Code 2.1.337, Sonnet agent and Opus judge, `ratchet-code` installed alone. Pilot 1 of 1 with the
+plugin ($0.40 for the four `typescript-authoring` cases). Two-arm run, three attempts per arm:
+3 of 3 with, 0 of 3 without, loaded 3 of 3, $0.76. All three attempts without the skill failed the
+outcome grader (traces not read). The other three cases of the skill
+were piloted once, not re-measured.
+
+Description A/B on the same commit, same session, `--case cli-help-and-version`, three attempts
+with the plugin: the old description loaded the skill in 2 of 3, the new one in 3 of 3 ($0.38 for
+the old-description run). Three attempts cannot separate these; the new text is kept because it
+names the work (a CLI with a `bin`) the case triggers on. After rebasing onto #216 the description
+is quoted, which the new frontmatter check requires, and its tail is trimmed to stay under 400
+characters ("batched per-item I/O", "packages within layer and runtime boundaries"). The trigger
+text measured above is unchanged; the trimmed tail was not re-measured.
+
 ## 2026-12-06: expand-contract-migrations, old NOT NULL column and SET NOT NULL (issue #203)
 
 Two rules added to `expand-contract-migrations`, each overridden by a repository's `AGENTS.md`:
