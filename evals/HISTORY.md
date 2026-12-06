@@ -4,6 +4,25 @@ This log only grows, newest entry first. Scores in different entries are not com
 case, grader, fixture, or model changed between them; each entry says what changed. The current
 scores are in [EVALS.md](EVALS.md).
 
+## 2026-12-06: Fixture bounds fixed, glide-mq case renamed (issue #212)
+
+Two changes, each of which can move a score:
+
+- `postgres-partitioning-uuid-v7/add-month-partition-with-default-rows`: the UUIDv7 partition
+  bounds in `001_events.sql`, `002_add_2026_11.sql`, and `NOTES.md` decoded to 2024 and 2025, not
+  the months the files name. They are now the 48-bit millisecond timestamps of 2026-10-01,
+  2026-11-01, 2026-12-01, and 2027-01-01 UTC (`01a0f4c2-c400-...`, `01a19467-e800-...`,
+  `01a22ee6-b000-...`, `01a2ce8b-d400-...`). Scores before this entry are not comparable. Rerun on
+  `450a133` plus the fix, `EVAL_ABLATION=with-without`, Claude Code 2.1.337, Sonnet agent and Opus
+  judge, `ratchet-backend` installed alone, three attempts per arm: 2 of 3 with the plugin, 0 of 3
+  without, loaded 2 of 3, $1.03 for this case. The failing with-plugin attempt did not load the
+  skill. The runner has no per-case filter, so the run covered all six cases of the skill ($6.59 in
+  total, over the cap, and some attempts were cut off). Only this case's row is recorded; the other
+  five rows of the skill are not re-measured.
+- `glide-mq/receipt-email-worker-safe-to-retry` is renamed `glide-mq/reset-email-worker-safe-to-retry`,
+  because its prompt is about a password-reset worker. The prompt and graders are unchanged, so it
+  was not rerun; its results in `cases.csv` carry over under the new name.
+
 ## 2026-12-06: quote frontmatter descriptions that YAML misreads
 
 No run. Three case descriptions and two skill descriptions held an unquoted `: ` or ` #`:
