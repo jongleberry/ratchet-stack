@@ -15,7 +15,7 @@ New case `test-authoring/expected-5xx-is-scoped`: a 503-when-the-provider-is-dow
 harness that fails on any 5xx. It passes only if the test is kept and the allowance names the
 request and status. Run on `450a133` plus this change, Claude Code 2.1.337, Sonnet agent and Opus
 judge, three attempts per arm, with-and-without arms. With the plugin: 3 of 3 passed, the skill
-loaded in 2 of 3. Without it: 2 of 3 passed, so the model often scopes the allowance unaided and
+loaded in 3 of 3. Without it: 2 of 3 passed, so the model often scopes the allowance unaided and
 this case is close to a ceiling case; the rule stays for weaker models. Cost for this case:
 $0.81. The run covered all 12 test-authoring cases ($10.49 in all), which refreshed their rows in
 `cases.csv`; their scores did not change the verdicts (all met).
