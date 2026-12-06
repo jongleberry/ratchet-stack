@@ -18,6 +18,7 @@ version, so every CLI answers both before it does anything else.
 
 ```js
 import { readFileSync } from 'node:fs'
+// From bin/cli.js; match the path to the built entrypoint's depth below package.json.
 const { version } = JSON.parse(readFileSync(new URL('../package.json', import.meta.url), 'utf8'))
 ```
 
