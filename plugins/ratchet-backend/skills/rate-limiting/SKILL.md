@@ -20,14 +20,15 @@ Limits on calls your own workers make to a provider belong to the queue
 
 ## Pick the algorithm by what it protects
 
-| Algorithm              | Use it for                                                   | Cost                                                         |
-| ---------------------- | ------------------------------------------------------------ | ------------------------------------------------------------ |
-| Fixed window           | Quotas (per day, per month) and coarse abuse limits.         | A caller can send twice the limit across a window boundary.  |
-| Sliding window counter | An API limit that must not allow a double burst at the edge. | Two counters per window; the count is an estimate.           |
-| Token bucket           | Allowing a burst, then a steady rate; work with varied cost. | State is a token count and a refill time, not a plain count. |
+| Algorithm              | Use it for                                                   | Cost                                                                           |
+| ---------------------- | ------------------------------------------------------------ | ------------------------------------------------------------------------------ |
+| Fixed window           | Quotas (per day, per month) and coarse abuse limits.         | A caller can send twice the limit across a window boundary.                    |
+| Sliding window counter | An API limit where a smaller edge burst is acceptable.       | Two counters per window; an estimate that can still admit a burst at the edge. |
+| Token bucket           | Allowing a burst, then a steady rate; work with varied cost. | State is a token count and a refill time, not a plain count.                   |
 
 A fixed window is the default: one counter, one TTL. Move to another only when the boundary burst
-hurts what the limit protects. A hard cap on in-flight work (concurrency) is not a rate; count
+hurts what the limit protects. When no rolling window may ever exceed the limit, keep an exact
+log of request times (a sorted set per caller) instead of the counter estimate. A hard cap on in-flight work (concurrency) is not a rate; count
 what is running and release it when it ends.
 
 Stack windows when one is not enough: a per-minute limit stops a burst, a per-day limit stops a
@@ -43,14 +44,15 @@ slow drain. Each is its own counter with its own TTL.
 - Login attempts take two limits: per account (stops guessing against one user from many
   addresses) and per IP address (stops one address trying many accounts). The account limit also
   locks out the real user when an attacker aims at it, so make it a delay, not a permanent lock.
-- Put the limit's name and the principal in the key, `rl:{user:42}:min`, so keys are readable and
-  one route's limit does not charge another's.
+- Put the limit's name and the principal in the key, `rl:invites:{user:42}:min`, so keys are
+  readable and one route's limit does not charge another's.
 
 ## Check and charge in one step
 
 Do the check and the charge atomically. `GET` then `INCR` lets concurrent requests all read the
-same count and all pass. Use one script, function, or `INCR` whose result you test. Charge only
-what is admitted: a rejected request does not use up a window.
+same count and all pass. Use one script or function that checks before it charges, so a rejected
+request does not use up the window; an `INCR` whose result you test charges the rejected request
+too, which suits a fixed window only when that is acceptable.
 
 With several windows, check every window first and charge none until all admit. Return on the first
 window that rejects, so a request rejected by the minute limit does not use up the day limit.
@@ -61,8 +63,11 @@ writing one. These rules apply to every such script:
 
 - **Give every key one hash tag.** A cluster stores a key by the hash slot of the part inside the
   first `{...}`, and a script may touch only keys of one slot, or the call fails with `CROSSSLOT`.
-  Write `rl:{user:42}:min` and `rl:{user:42}:day`. Tag by the principal, so one caller's windows
-  live together and callers still spread across slots. Do this even if the store is a single node
+  Write `rl:invites:{user:42}:min` and `rl:invites:{user:42}:day`. Tag by the principal, so one
+  caller's windows live together and callers still spread across slots. Two limits on different
+  principals, such as login's per-account and per-IP limits, land in different slots and cannot
+  share one script: run one script per principal, checking the stricter first, and accept that a
+  request the second rejects has already been charged by the first. Do this even if the store is a single node
   today; the script then moves to a cluster unchanged.
 - **Pass every key in `KEYS`; do not build one inside the script.** A key made from `ARGV` or from
   stored data may live on another node and breaks on a cluster.
@@ -86,8 +91,8 @@ Decide per limiter and write the choice in the code, with the reason.
 
 ## Respond with 429
 
-- Send `429 Too Many Requests` with `Retry-After` in seconds, taken from the time the window has
-  left (the key's remaining TTL), not a fixed guess.
+- Send `429 Too Many Requests` with `Retry-After` in seconds, computed, not a fixed guess: the
+  remaining TTL for a fixed window, and the time to refill the missing tokens for a token bucket.
 - Use the error shape the API already has, with a code a client can match. Do not reveal in the
   body whether a login account exists.
 - Report which limit rejected only where the caller can act on it (a quota with a reset time). Do

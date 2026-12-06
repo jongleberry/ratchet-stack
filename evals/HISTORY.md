@@ -29,6 +29,13 @@ passes unaided, so this is a ceiling case kept as the loading check; the rules s
 models, which may use `GET` then `INCR`, untagged keys, or `Date.now()`. A harder case is on
 `ROADMAP.md`. Total eval spend $2.06.
 
+After review: the sliding window counter is described as an estimate that can still admit an edge
+burst, with an exact log for a strict cap; example keys name the limit (`rl:invites:{user:42}:min`);
+limits on different principals (login's account and IP limits) run as one script each, stricter
+first, accepting that the first charges a request the second rejects; a tested `INCR` is noted as
+charging rejected requests; `Retry-After` is computed per algorithm. The case was not rerun for
+these sentences.
+
 ## 2026-12-06: backend rules from #206: non-transactional sends, attaching beside a populated default, extension versions, environment versus runtime configuration
 
 - `glide-mq`: `references/job-design.md` has a new "Sends" section. A send that is not

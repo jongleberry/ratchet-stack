@@ -50,8 +50,8 @@ With ioredis or iovalkey, register the script once. The client sends `EVALSHA` a
 redis.defineCommand('rateLimit', { numberOfKeys: 2, lua: SCRIPT })
 
 const [ok, window, ttlMs] = await redis.rateLimit(
-  `rl:{user:${userId}}:min`,
-  `rl:{user:${userId}}:day`,
+  `rl:invites:{user:${userId}}:min`,
+  `rl:invites:{user:${userId}}:day`,
   20,
   60_000,
   200,
@@ -66,7 +66,7 @@ number of windows. The script reads `#KEYS`, so the same Lua serves both.
 
 ## Sliding window counter
 
-Keep one hash per window, `rl:{user:42}:min`, with the fields `win` (the window number), `cur`, and
+Keep one hash per window, `rl:invites:{user:42}:min`, with the fields `win` (the window number), `cur`, and
 `prev`. In the script, read `TIME`, compute `win = floor(now_ms / window_ms)`, and roll the hash
 when `win` has moved: `prev = cur` if it moved by one, `0` if by more, then `cur = 0`. The
 estimate is `prev * (1 - (now_ms % window_ms) / window_ms) + cur`. Admit when the estimate plus
