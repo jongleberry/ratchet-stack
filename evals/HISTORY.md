@@ -6,7 +6,7 @@ scores are in [EVALS.md](EVALS.md).
 
 ## 2026-12-06: quote frontmatter descriptions that YAML misreads
 
-No run. Four case descriptions and two skill descriptions held an unquoted `: ` or ` #`:
+No run. Three case descriptions and two skill descriptions held an unquoted `: ` or ` #`:
 `rate-limiting/two-windows-one-script`, `pr-description/partial-batch-refs-open-issue`,
 `pull-requests/stack-on-an-open-pr-with-a-stack-tool`, and the `typescript-authoring` and
 `test-authoring` skill descriptions. A `: ` makes the frontmatter invalid YAML, and the eval runner
