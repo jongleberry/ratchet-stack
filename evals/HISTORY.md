@@ -34,9 +34,10 @@ After review: each `VALIDATE` runs in a separate transaction from its `NOT VALID
 one transaction the scan holds the add's lock; this also corrects the existing foreign-key line,
 which said only "a later statement". The check is dropped in a later `ALTER TABLE`, not the one
 that sets NOT NULL. The `set-not-null-check` grader now also fails an answer that adds and
-validates in one transaction, so the run above is not comparable. Rerun on `6aaa124` (`450a133`
-plus this change and these edits; the rows in `cases.csv` and `EVALS.md` come from it), same
-models, three attempts per arm, `--case old-not-null-rename`:
+validates in one transaction, so the run above is not comparable. Rerun on `434bdf8`, the commit
+`cases.csv` records, plus the uncommitted grader and later-`ALTER TABLE` edits, which were
+committed with the results as `6aaa124`. Same models, three attempts per arm,
+`--case old-not-null-rename`:
 
 | Arm     | Passed | Skill loaded |
 | ------- | ------ | ------------ |
