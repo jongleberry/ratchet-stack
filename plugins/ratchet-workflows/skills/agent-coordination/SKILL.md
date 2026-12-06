@@ -65,8 +65,8 @@ Parallel workers can publish each other's text, and a diff read alone does not s
 - `Fixes` (or another closing keyword) appears only when the pull request finishes that issue. No
   two workers' pull requests close the same issue: a duplicate closes it twice and leaves the
   issue the diff really fixes open. Sharing a `Refs` to one issue is fine.
-- Fetch the posted body (`gh pr view <n> --json title,body`) instead of trusting the worker's
-  report of it. Fix a wrong one with an edit, not a new pull request.
+- Read the posted body, not the worker's report of it, and fix a wrong one as
+  `ratchet-github:pull-requests` says under "Post a body".
 
 When a reviewer or an approval gate flags intent (for example `wrong-intent`), read the description
 against the diff first. Do not guess a coverage or quality concern from the diff alone.
