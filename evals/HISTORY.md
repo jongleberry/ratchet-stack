@@ -14,6 +14,7 @@ rejected the rate-limiting case, which failed every `ratchet-backend` run. A ` #
 so the stack case's description ended at "stacked on". The text of every description is
 unchanged; each is now quoted. `scripts/check-evals.sh` now fails on an unquoted frontmatter value
 that contains either. No score is affected: a description is metadata the graders do not read.
+
 ## 2026-12-06: Parallel workers that open pull requests (issue #199)
 
 Rules: `agent-coordination` says the brief names the skills a worker loads before it acts (a
