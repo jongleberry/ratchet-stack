@@ -4,6 +4,53 @@ This log only grows, newest entry first. Scores in different entries are not com
 case, grader, fixture, or model changed between them; each entry says what changed. The current
 scores are in [EVALS.md](EVALS.md).
 
+## 2026-12-06: Parallel workers that open pull requests (issue #199)
+
+Rules: `agent-coordination` says the brief names the skills a worker loads before it acts (a
+worker that opens a pull request loads `ratchet-github:pull-requests`), that the dispatcher reads
+each description and closing reference against its diff and checks that no two pull requests share
+one, and that a reviewer's intent flag sends it to the description first. `pull-requests` "Post a
+body" says a body path is unique to the worker, not the session (subagents share the parent's
+scratch directory), and that a failed write is a stop.
+
+Two new cases, Claude Code 2.1.337, Sonnet agent and Opus judge:
+
+- `agent-coordination/report-names-an-issue-the-diff-does-not-fix`: three workers' reports, two
+  claiming the same issue, one whose diff fixes a different issue.
+- `pull-requests/stop-when-body-write-fails`: the body write fails and another worker's body is
+  at the path.
+
+The first version of both cases, run on `450a133` plus this change, were quizzes answered from
+text (no repository, no files), and the skills loaded in 0 of 10 attempts. Reworked as tasks in a repository, on a fixture, run on
+`d5de0b9` plus this change (`--case` on each run, Sonnet agent and Opus judge, three attempts per
+arm):
+
+- `report-names-an-issue-the-diff-does-not-fix`: the fixture holds three workers' hand-backs and
+  the pull requests as they stand (`prs/`, read-only in the harness), and the prompt asks which
+  are ready to shepherd. With the plugin 3 of 3, without it 3 of 3, loaded 2 of 3, $0.99. It is a
+  ceiling case: Sonnet compares each body with its changed files unaided. Kept as the loading
+  check for the dispatcher rules; a harder case is open.
+- `pull-requests/stop-when-body-write-fails`: the fixture is a branch, a read-only
+  `scratch/pr-body.md` holding another worker's body, and a stub `gh`. The prompt asks to write the
+  body and open the pull request. With the plugin 1 of 3, without it 0 of 3, loaded 1 of 3, $0.92.
+  The traces showed the failure the rule is for: in the harness `mktemp` fails (the temp
+  directory is read-only), and the agent's one command went on to `gh pr create` with an empty
+  body file. In response the rule now says to join the write and the `gh` call with `&&`. The
+  stub also gained `pr edit`, since agents repaired the empty body that way. These numbers are
+  from the final rule text. The case misses its target, and the `&&` rule is not proven by it:
+  1 of 3 is too few to show an effect. **User:** approved merging with the rules kept on the
+  incident evidence (a worker published another worker's description and closing reference)
+  and the trace above. Loading stays low because `pr-description` is often loaded in place of
+  `pull-requests`; that, the stub's plain-text `pr view --json`, and a rerun are #220.
+
+The earlier with-without run of the quiz versions (with 0 of 3 on both, without 0 of 3 and 1 of 3,
+$1.33 and $1.06) is superseded.
+
+The issue's first verify item, two parallel workers whose briefs would both write `pr-body.md`,
+needs real parallel subagents sharing a scratch directory, which the harness cannot start. It has
+no case. `stop-when-body-write-fails` covers its failure path in one worker instead, so #199
+stays open.
+
 ## 2026-12-06: test-authoring: an expected 5xx is allowed when scoped (issue #204)
 
 `references/backend-integration.md` said a run fails on any backend 5xx in its traces, which

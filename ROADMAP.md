@@ -169,6 +169,10 @@ Each still gets a loading case and an answer case.
       not change that: their cases ask a direct question and the agent answers it. Each needs a
       case inside real work on a fixture repository, as do `expand-contract-migrations` and
       `resuming-work`, whose cases pass unaided.
+- [ ] **`agent-coordination/report-names-an-issue-the-diff-does-not-fix` passes unaided** (3 of 3
+      both arms, loaded 2 of 3, 2026-12-06). Try two real parallel workers that share a scratch
+      directory and both write `pr-body.md`, so the mismatch is in the posted body rather than in
+      the reports the dispatcher reads; #220 tracks it.
 - [ ] **`debugging` needs a case the model fails unaided.** Its fixture case loads the skill
       in 14 of 15 and passes without it (`evals/HISTORY.md`, 2026-11-22). Candidates: a failure
       that cannot be reproduced locally, and one that needs a bisect to find.
