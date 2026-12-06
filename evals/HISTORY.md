@@ -38,6 +38,13 @@ check loading; a harder case is in `ROADMAP.md`. The rule stays for weaker model
   `pr-description/partial-batch-refs-open-issue` (invalid YAML frontmatter); not touched here.
 - Other rows were not re-measured.
 
+After review: the concurrency rule now picks the level by what the group protects. A caller's own
+runs get a group with the caller's prefix; state several workflows change, such as a deploy to one
+environment, gets one group named for the target whichever caller or ref started it, owned by every
+caller or only by the reusable workflow. The pin command asks for full `refs/tags/` names and
+compares them exactly, since a pattern also matches a nested tag. The case was not rerun for these
+sentences; its grader passes either owner.
+
 ## 2026-12-05: `package-json-checklist`: ranges, not pins; Node, npm, and pnpm in `engines`
 
 Two defaults for a `package.json`, both still overridden by a repository's `AGENTS.md`:

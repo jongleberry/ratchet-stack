@@ -41,13 +41,19 @@ Check these before editing any workflow or composite action. A stricter reposito
     cancel-in-progress: ${{ github.event_name == 'pull_request' }}
   ```
 
-- A reusable workflow (`on: workflow_call`) declares no top-level `concurrency`; its callers own
-  the group, each with a literal prefix of its own, such as `group: deploy-${{ github.ref }}`. The
-  `github` context in a called workflow is the caller's, so `github.workflow` there is the
-  caller's name, and a group built from it is the same string in both. GitHub documents that a
-  called workflow whose concurrency group equals its caller's, with `cancel-in-progress: true`,
-  cancels the caller. If the called workflow must serialize something itself, key the group on a
-  literal that names it, plus an input, and never on `github.workflow`.
+- A reusable workflow (`on: workflow_call`) declares no top-level `concurrency` keyed on the
+  `github` context; one level owns the group, not both. The `github` context in a called workflow
+  is the caller's, so `github.workflow` there is the caller's name, and a group built from it is
+  the same string in both. GitHub documents that a called workflow whose concurrency group equals
+  its caller's, with `cancel-in-progress: true`, cancels the caller. Pick the level by what the
+  group protects:
+  - Runs of one caller, such as CI for a pull request: the caller owns the group, with a literal
+    prefix of its own.
+  - State several workflows change, such as a deploy to one environment: every run that changes
+    it shares one group named for the target, such as `deploy-production`, whichever caller or
+    ref started it (see [destructive workflows](destructive-workflows.md)). Either every caller
+    uses that group, or only the reusable workflow does, keyed on a literal plus its environment
+    input.
 - On the default branch a run that has started always finishes, and one newer run waits
   behind it. A run that arrives while one is already waiting replaces it, so in a burst of
   merges the newest commit is tested and some in between are not.
@@ -102,10 +108,12 @@ Check these before editing any workflow or composite action. A stricter reposito
   comment, such as `# v4.2.0`, so a dependency bot can update both.
 - Take the SHA of the commit, not of an annotated tag's own object. `git ls-remote` lists an
   annotated tag twice, as `refs/tags/v4.2.0` (the tag object) and `refs/tags/v4.2.0^{}` (the
-  commit it points to). Use the commit:
-  `git ls-remote https://github.com/OWNER/REPO 'v4.2.0' 'v4.2.0^{}' | tail -1`, which prints the
-  peeled line for an annotated tag and the one line for a lightweight tag. In a clone,
-  `git rev-parse 'v4.2.0^{commit}'` does the same.
+  commit it points to). Ask for the full ref names and compare them exactly, since a pattern
+  also matches a nested tag with the same last part:
+  `git ls-remote --tags https://github.com/OWNER/REPO 'refs/tags/v4.2.0' 'refs/tags/v4.2.0^{}'`.
+  Use the `refs/tags/v4.2.0^{}` line when it is there, else `refs/tags/v4.2.0` (a lightweight
+  tag), and stop if neither is. In a clone, `git rev-parse 'refs/tags/v4.2.0^{commit}'` does the
+  same.
 - Pin a `docker://` action to an `@sha256:` digest.
 - A test or fixture must not assert an action's exact SHA or version. Assert the action's identity
   and the SHA shape, or read the ref from the workflow under test. Asserting an exact revision in
