@@ -4,6 +4,40 @@ This log only grows, newest entry first. Scores in different entries are not com
 case, grader, fixture, or model changed between them; each entry says what changed. The current
 scores are in [EVALS.md](EVALS.md).
 
+## 2026-12-05: `ratchet-github` rules from issue 206
+
+Five rules, one case.
+
+- `github-actions-authoring`, `references/workflow-baseline.md` ("Concurrency and timeouts"): a
+  reusable workflow declares no top-level `concurrency`; its callers own the group. The reason is
+  from docs.github.com: the `github` context in a called workflow is the caller's, so a group
+  built from `github.workflow` is the same string in both, and a called workflow whose group
+  equals its caller's cancels the caller under `cancel-in-progress: true`.
+- `github-actions-authoring`, same file, new "Shell in `run:`" section: a comment line after a
+  trailing `\` ends the command and the next line runs alone; a one-line `run: cmd #x` loses
+  ` #x` to YAML. Both reproduced locally (bash, PyYAML). No case; not run.
+- `github-actions-authoring`, "Pinning": use the commit SHA, not an annotated tag's object SHA,
+  with a `ls-remote` command that lists the tag and its `^{}` line and takes the last (checked
+  against a public repository's annotated tags: the plain line is the tag object, the `^{}` line
+  the commit). The docs say nothing about what `uses:` does with a tag-object SHA. No case; not
+  run.
+- `git-commit-checklist`: run each `git` command alone and use `git -C <path>`, because a
+  permission rule matching a lone `git` command does not match a chain. No case; not run.
+- `pr-description`, Impact item reworded in place (149 lines): each group it touches, including
+  developers and CI, release, or review. No case; not run.
+
+New case `github-actions-authoring/reusable-workflow-concurrency`: stopping overlapping deploys
+with a reusable workflow and two callers. Run on `41c1aa5` plus this change,
+`EVAL_ABLATION=with-without`, Claude Code 2.1.337, Sonnet agent and Opus judge, three attempts per
+arm: 3 of 3 with the plugin, 3 of 3 without, loaded 0 of 3, $0.69 ($0.33 agent, $0.36 judges).
+It is a ceiling case: unaided, the model keys the group on the `environment` input in the called
+workflow and says `github.workflow` would not work. It did not load the skill, so it does not
+check loading; a harder case is in `ROADMAP.md`. The rule stays for weaker models.
+
+- The run reported one case file it could not load,
+  `pr-description/partial-batch-refs-open-issue` (invalid YAML frontmatter); not touched here.
+- Other rows were not re-measured.
+
 ## 2026-12-05: `package-json-checklist`: ranges, not pins; Node, npm, and pnpm in `engines`
 
 Two defaults for a `package.json`, both still overridden by a repository's `AGENTS.md`:

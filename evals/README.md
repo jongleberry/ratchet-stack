@@ -11,11 +11,11 @@ needed.
 
 <!-- evals:headline -->
 
-- **216 cases** across 56 skills.
+- **217 cases** across 56 skills.
 - **With the plugin:** mean score 0.91.
-- **Without it:** mean score 0.36, over the 214 cases measured both ways.
-- **166 cases** are ones the model fails unaided. The other 48 it already gets right: 7 check that a skill stays out of the way, and 41 show at most that the skill loads.
-- **204 of 216 cases** meet their target: critical 3 of 3, high 26 of 26, medium 153 of 163, low 22 of 24. The rows come from different runs, and a row with fewer attempts than planned stopped early: read it as a verdict, not a rate.
+- **Without it:** mean score 0.36, over the 215 cases measured both ways.
+- **166 cases** are ones the model fails unaided. The other 49 it already gets right: 7 check that a skill stays out of the way, and 42 show at most that the skill loads.
+- **205 of 217 cases** meet their target: critical 3 of 3, high 26 of 26, medium 154 of 164, low 22 of 24. The rows come from different runs, and a row with fewer attempts than planned stopped early: read it as a verdict, not a rate.
 - **Loading** is counted for every case of 55 of 56 skills, and 41 of those load in at least 80% of attempts. For 1 more it is counted for some cases only, which does not show the skill meets the target. Under it on what was counted: `agent-coordination`, `debugging`, `deciding-or-asking`, `github-actions-authoring`, `implementing-changes`, `llm-calls`, `planning`, `postgres-node-performance-tuning`, `pull-requests`, `resuming-work`, `review-ci-logs`, `service-boundaries`, `skill-authoring`, `status-reports`, `typescript-authoring`.
 
 <!-- /evals:headline -->
@@ -49,7 +49,7 @@ averaged over attempts.
 | `expand-contract-migrations`       | `ratchet-backend`   | 2     | 1.00        | 1.00           | 2                     | 6 of 6                               | 2 of 2     |
 | `feature-rollout`                  | `ratchet-backend`   | 3     | 1.00        | 0.33           | 1                     | 9 of 9                               | 3 of 3     |
 | `git-commit-checklist`             | `ratchet-github`    | 6     | 0.97        | 0.22           | 1                     | 17 of 18                             | 6 of 6     |
-| `github-actions-authoring`         | `ratchet-github`    | 12    | 0.79        | 0.17           | 1                     | 28 of 36, under 80%                  | 9 of 12    |
+| `github-actions-authoring`         | `ratchet-github`    | 13    | 0.77        | 0.23           | 2                     | 28 of 39, under 80%                  | 10 of 13   |
 | `github-ci-operations`             | `ratchet-github`    | 7     | 0.92        | 0.26           | 1                     | 24 of 27                             | 7 of 7     |
 | `github-issue`                     | `ratchet-github`    | 5     | 0.93        | 0.20           | 0                     | 18 of 18                             | 5 of 5     |
 | `github-repository-settings`       | `ratchet-github`    | 3     | 1.00        | 0.33           | 0                     | 9 of 9                               | 3 of 3     |
