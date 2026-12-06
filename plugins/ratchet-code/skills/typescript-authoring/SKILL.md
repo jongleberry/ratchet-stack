@@ -1,6 +1,6 @@
 ---
 name: typescript-authoring
-description: Use whenever a task writes, reviews, or refactors TypeScript or JavaScript in Node.js, including a review of a diff - especially renames, async errors, loops that query or enqueue, bulk paths, and HTTP calls. Keeps code direct: no forwarding aliases, shims, or dynamic dispatch; errors handled where thrown; one batch call for per-item I/O; packages that respect layer and runtime boundaries.
+description: 'Use whenever a task writes, reviews, or refactors TypeScript or JavaScript in Node.js, including a review of a diff - especially renames, async errors, loops that query or enqueue, bulk paths, and HTTP calls. Keeps code direct: no forwarding aliases, shims, or dynamic dispatch; errors handled where thrown; one batch call for per-item I/O; packages that respect layer and runtime boundaries.'
 ---
 
 # TypeScript authoring

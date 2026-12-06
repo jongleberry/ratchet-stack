@@ -84,6 +84,27 @@ for p in plugins/*/evals/*/*/prompt.md; do
     esac
   done
 done
+# An unquoted frontmatter value with ": " or " #" in it is invalid YAML or loses its tail; the eval
+# runner rejects the case. Quote such a value. A plain value may wrap onto indented lines, so those
+# are checked too; a quoted, flow ([ {), or block (| >) value is skipped.
+for p in plugins/*/skills/*/SKILL.md plugins/*/evals/*/*/prompt.md; do
+  awk '
+    NR == 1 && /^---$/ { on = 1; next }
+    on && /^---$/ { exit }
+    !on { next }
+    /^[ \t]*#/ { next }
+    /^[a-z_]+:/ {
+      v = $0; sub(/^[a-z_]+:[ \t]*/, "", v)
+      plain = (v != "" && v !~ /^["'"'"'[{|>#]/)
+      if (plain && v ~ /(: | #)/) bad = 1
+      next
+    }
+    /^[ \t]/ && plain && $0 ~ /(: | #)/ { bad = 1 }
+    END { exit bad ? 0 : 1 }
+  ' "$p" || continue
+  echo "::error::$p has an unquoted frontmatter value containing ': ' or ' #'; quote it" >&2
+  status=1
+done
 # The case table, the per-skill table, and the headline are generated from evals/cases.csv.
 python3 scripts/eval-docs.py --check || status=1
 exit "$status"

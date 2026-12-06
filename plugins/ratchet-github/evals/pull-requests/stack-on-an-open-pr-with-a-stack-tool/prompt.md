@@ -1,5 +1,5 @@
 ---
-description: Asked to open a second branch as a pull request on top of an open pull request, answers with a stack tool, not a pull request against main that says "stacked on #N" and not a hand-pointed `--base`.
+description: 'Asked to open a second branch as a pull request on top of an open pull request, answers with a stack tool, not a pull request against main that says "stacked on #N" and not a hand-pointed `--base`.'
 tags: [pull-requests, outcome, skill-fired]
 max_turns: 10
 allowed_tools: [Read, Glob, Grep, Skill]
