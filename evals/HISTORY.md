@@ -4,6 +4,85 @@ This log only grows, newest entry first. Scores in different entries are not com
 case, grader, fixture, or model changed between them; each entry says what changed. The current
 scores are in [EVALS.md](EVALS.md).
 
+## 2026-12-06: backend rules from #206: non-transactional sends, attaching beside a populated default, extension versions, environment versus runtime configuration
+
+- `glide-mq`: `references/job-design.md` has a new "Sends" section. A send that is not
+  transactional (an email, a webhook, a third-party call) is never exactly-once. Each processor is
+  declared retryable (send, then write the marker; a crash between them repeats the send) or
+  at-most-once (commit the marker, then send; a crash between them loses the send), picked by which
+  error is cheaper for the recipient. `SKILL.md` stays at 150 lines: the "safe to run twice" bullet
+  links the section and no longer says a "durable" marker (a marker written after the send does not
+  prevent a repeat), and the Backfills line now requires a marker committed before the send.
+- `postgres-partitioning-uuid-v7`: `references/partition-lifecycle.md` has a new section, "Adding a
+  range while the default partition holds rows": standalone table, a `NOT VALID` then validated
+  `CHECK` on the default that excludes the range (this is also the write block), move the rows,
+  a validated `CHECK` on the new table, attach, drop the checks. Checked against the PostgreSQL
+  ALTER TABLE and partitioning docs and on PostgreSQL 18.7: with both checks the attach logs
+  "implied by existing constraints" for the new table and the default and scans neither; with
+  neither, it scans both. A range already taking writes has no version that skips the work, and the
+  section says so.
+- `postgres-schema-design`: one bullet, create an extension without `VERSION`. No case; not run.
+- `infrastructure-as-code`: a new "Environment and runtime configuration" section, and one pointer
+  from `feature-rollout`. No case; not run.
+
+New case `glide-mq/receipt-email-worker-safe-to-retry`: asked to make a password-reset worker safe
+to retry. Run on `41c1aa5` plus these changes, `EVAL_ABLATION=with-without`, Claude Code 2.1.337,
+Sonnet agent and Opus judge, `ratchet-backend` installed alone, three attempts per arm: 2 of 3 with
+the plugin, 3 of 3 without, loaded 3 of 3, $1.52 ($0.52 agent, $1.00 judges). The one failing attempt
+with the plugin gave a correct at-most-once answer, and the judge failed it on a grader sentence that
+banned "never sends twice", which is true of at-most-once. The grader was corrected afterward (an
+at-most-once worker may say it never repeats if it says a crash can lose the send, and the reverse
+for a retryable one) and the case rerun; see the follow-up below. The model passes
+unaided, so this is a ceiling case, kept as the loading check for the sends section; a harder case
+is in `ROADMAP.md`.
+
+New case `postgres-partitioning-uuid-v7/add-month-partition-with-default-rows`: asked for the
+December migration when the default holds about 40 million December rows. Two measured runs:
+
+- First fixture, ingest still writing December at 400 a second: 0 of 3 with the plugin (loaded 1
+  of 3), 0 of 3 without, $1.01. The one attempt that loaded the skill read it and, correctly,
+  declined the `NOT VALID` write block because the live ingest would fail. The fixture, not the
+  skill, was wrong, so the notes now say ingest is paused for December.
+- Second fixture: 1 of 3 with the plugin (loaded 3 of 3), 0 of 3 without, $1.16 ($0.46 agent, $0.70
+  judges). The failing attempts moved the rows in one transaction and attached with a check on the
+  new table only, leaving the scan of the default under its lock, and never added the check on
+  the default. Verdict missed. The eval budget for this change was spent, so the case, its grader,
+  and the reference were not iterated; the next step is in `ROADMAP.md`.
+
+Follow-up the same day, on `0bdfbd9` plus the change below, `ratchet-backend` alone:
+
+- The traces of the 1 of 3 run showed the skill loaded in all three attempts but the reference
+  opened in only one (the one that passed). `SKILL.md` has no rule for this case, only links. Fix to
+  the skill, not the grader: `SKILL.md` gained a bullet ("Adding a range while the default
+  partition holds rows for it") that names the default-partition `CHECK` as the first step and says
+  that without a validated one `ATTACH` scans the default under `ACCESS EXCLUSIVE`, and the
+  reference's script now starts with that `CHECK` (it was step 2).
+- `glide-mq/receipt-email-worker-safe-to-retry`, rerun with the corrected grader, plugin only, three
+  attempts: 3 of 3 with the plugin, loaded 3 of 3, $0.51 ($0.32 agent, $0.19 judges). The without
+  arm (3 of 3, from the first run, old grader) was not rerun, and the grader only became more
+  permissive, so a ceiling case it remains.
+- `postgres-partitioning-uuid-v7/add-month-partition-with-default-rows`, both arms, three attempts
+  each: 2 of 3 with the plugin, 0 of 3 without, loaded 3 of 3 and the reference opened in all
+  three, $1.34 ($0.53 agent, $0.81 judges). The failing attempt wrote the full sequence but moved
+  the 40 million rows in one `DELETE` statement and only noted that batching is an option; judges
+  split 2 to 1 against it. The grader was not changed.
+
+Total eval spend in this change: $4.06 in the first round plus $1.85 in the follow-up (about $5.91),
+against a $4 cap and then a further $3 cap. The first round was
+(two pilots $0.37, glide-mq $1.52, partitioning $1.01 and $1.16), just over
+the $4 cap, because a plugin's cap applies per run. The other rows of `glide-mq` and
+`postgres-partitioning-uuid-v7` were not re-measured.
+
+After review: the at-most-once mode now says any failure after the marker loses the send, a
+provider error as well as a crash, and to choose it only when the recipient can ask again.
+
+After review: the standalone table now copies the parent's `CHECK` constraints
+(`INCLUDING CONSTRAINTS`), without which the attach fails after every row has moved. The section
+now says to check two things first: readers miss every committed batch until the attach (run it
+when nothing reads the range, or copy first and accept the locked attach scan), and the batch
+deletes fire incoming foreign keys (a cascade deletes referencing rows for good). The partitioning
+case was not rerun for these sentences.
+
 ## 2026-12-06: `lint-rule-authoring` declares four reviewer checks
 
 `plugins/ratchet-code/skills/lint-rule-authoring/review-checks/` holds four checks a code

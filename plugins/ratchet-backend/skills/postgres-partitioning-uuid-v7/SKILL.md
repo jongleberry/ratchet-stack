@@ -34,6 +34,12 @@ Partition only after lifecycle, retention, and query predicates show that it hel
   [retiring a partition](references/partition-lifecycle.md#retiring-a-partition). A bounded `DELETE` sweep is for a table too small or too short-lived
   to be worth partitioning, and the table `COMMENT` states that reason.
 
+- **Adding a range while the default partition holds rows for it:** do not run a bare
+  `CREATE TABLE ... PARTITION OF` or `ATTACH`. The first step is a `CHECK` on the default that
+  excludes the range, added `NOT VALID`; without a validated one, `ATTACH` scans the whole default
+  under `ACCESS EXCLUSIVE`. Then move the rows, validate, attach. Moved rows are hidden from
+  readers until the attach, and the deletes fire incoming foreign keys; check both first. See
+  [adding a range](references/partition-lifecycle.md#adding-a-range-while-the-default-partition-holds-rows).
 - Treat a UUIDv7 as time ordered. Where the meaning matters, keep an explicit business timestamp.
 - Partition time-ordered data by `RANGE` on the UUIDv7 id, with a default partition. `HASH`
   spreads every time window across all partitions, so nothing prunes and nothing can be dropped.

@@ -54,6 +54,17 @@ resource "terraform_data" "seed" { provisioner "local-exec" { command = "aws ssm
   apply fails verification. Build the artifact from inputs that exist before the plan, or split
   the apply.
 
+## Environment and runtime configuration
+
+- Secrets, origins, ports, and build-time identifiers (a commit SHA, an image tag) come from the
+  environment and are fixed for the life of a deploy. Changing one is a deploy, so it is reviewed,
+  recorded, and rolled back with the code.
+- A value that should change without a deploy lives in runtime configuration, not the
+  environment: tunables, caps, and windows, per
+  [bounded iteration](../bounded-iteration/SKILL.md) rule 8, and flag state. Reading it from the
+  environment makes each change a redeploy and a restart. A browser bundle reads its settings at
+  runtime too; see `ratchet-code:react-app-structure`.
+
 ## Deploy and recovery code
 
 - Deploy and recovery code does not discover an identifier the IaC owns, such as a task

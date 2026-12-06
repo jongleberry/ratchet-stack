@@ -28,6 +28,9 @@ watched, and undone alone.
   flag system allows it.
 - Say "deployed" and "enabled" as separate states in pull requests, release notes, and status
   updates. "Shipped" for code that is merged but off misleads whoever reads it.
+- Read a flag from runtime configuration, not the environment: an environment value is fixed for
+  a deploy, so turning the flag off would be a redeploy. See
+  [infrastructure-as-code](../infrastructure-as-code/SKILL.md).
 - The rollback for a behavior problem is turning the flag off. Check before enabling that off
   still works: the old path is still present and still tested.
 

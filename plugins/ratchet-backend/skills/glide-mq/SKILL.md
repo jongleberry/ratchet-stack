@@ -108,10 +108,10 @@ moved to delayed and for lease mechanics.
   job must carry a value the recipient redeems, such as a login token or a presigned URL, set
   `removeOnComplete: true` and `removeOnFail: true` on that job name; numeric retention keeps the
   payload. A waiting or active job still holds it.
-- **Every processor is safe to run twice.** A stall or retry reruns it. Re-read current state at
-  the start and exit if the work is done, and make the write an upsert, a uniqueness constraint, a
-  version guard, or a durable sent marker. Deduplication never replaces this. Write the result
-  and the state that marks it done in one transaction.
+- **Every processor is safe to run twice.** A stall or retry reruns it. Re-read state at the start
+  and exit if the work is done; make the write an upsert, a uniqueness constraint, a version
+  guard, or a sent marker. Deduplication never replaces this. Write the result and its done state
+  in one transaction. A non-transactional send is never exactly-once: [pick a mode](references/job-design.md#sends).
 - **A paid or external call follows the work's own state.** Decide whether to make it from the
   entity's state re-read at the start, a stable job id, and the provider's idempotency key, and
   accept a rare repeat after a crash between the call and the write. That allowance is for a call

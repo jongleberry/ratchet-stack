@@ -56,6 +56,9 @@ you rejected and why:
   force depend on which ran last; a migration that changes it says what it replaces.
 - **A table partitioned with only a `DEFAULT` partition is not partitioned.** Record the evidence
   for partitioning and who owns retention, or keep an ordinary table.
+- **Create an extension without `VERSION`.** Each server then installs the default version of its
+  own build; a pinned version fails on a host whose package ships another. Upgrade on purpose with
+  `ALTER EXTENSION ... UPDATE` in its own migration.
 - **A table, column, or enum value that no code reads is deleted.** A column that a `CHECK` or a
   foreign key uses is read on every write and stays.
 

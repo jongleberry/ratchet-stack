@@ -11,6 +11,78 @@ DEFAULT partition that belong to the range before dropping it. Maintain a defaul
 only with an explicit attachment plan. Before attaching a populated range, prove the default partition excludes that range
 or move conflicting rows; otherwise attachment can scan and lock the default partition.
 
+## Adding a range while the default partition holds rows
+
+A populated `DEFAULT` partition overlaps every range you add. `ATTACH PARTITION` fails if the
+default holds a row in the new range, and otherwise scans the whole default to prove it holds
+none, under an `ACCESS EXCLUSIVE` lock on the default (and on the new table). Writes to the table
+that route to the default wait for that scan. A bare `CREATE TABLE ... PARTITION OF` does the
+same check. Skip both scans with `CHECK` constraints that prove the answer first (checked on
+PostgreSQL 18, which logs `... is implied by existing constraints` at `DEBUG1` when it skips):
+
+```sql
+-- 1. FIRST: block the range in the default. Without a validated CHECK on the default that
+--    excludes the range, step 5 scans the whole default under ACCESS EXCLUSIVE. NOT VALID is
+--    instant, and from now on a row routed to the default for this range fails instead of landing
+--    where it must move.
+ALTER TABLE events_default ADD CONSTRAINT events_default_not_2026_12
+  CHECK (NOT (id >= $lo AND id < $hi)) NOT VALID;
+
+-- 2. The new range, standalone, with the parent's defaults, CHECK constraints and indexes. The
+--    attach requires the parent's CHECKs, so copy them now, before any row moves.
+CREATE TABLE events_2026_12 (LIKE events INCLUDING DEFAULTS INCLUDING CONSTRAINTS INCLUDING INDEXES);
+
+-- 3. Move the range's rows, in batches if there are many. Each batch is its own transaction.
+WITH moved AS (
+  DELETE FROM events_default WHERE ctid IN (
+    SELECT ctid FROM events_default WHERE id >= $lo AND id < $hi LIMIT 10000)
+  RETURNING *)
+INSERT INTO events_2026_12 SELECT * FROM moved;   -- repeat until it moves 0 rows
+
+-- 4. Validate both checks. SHARE UPDATE EXCLUSIVE: reads and writes of other rows continue.
+ALTER TABLE events_default VALIDATE CONSTRAINT events_default_not_2026_12;
+ALTER TABLE events_2026_12 ADD CONSTRAINT events_2026_12_bound
+  CHECK (id >= $lo AND id < $hi) NOT VALID;
+ALTER TABLE events_2026_12 VALIDATE CONSTRAINT events_2026_12_bound;
+
+-- 5. Attach. Both scans are skipped, so the exclusive locks last only as long as the catalog change.
+ALTER TABLE events ATTACH PARTITION events_2026_12 FOR VALUES FROM ($lo) TO ($hi);
+
+-- 6. Drop the now-redundant checks.
+ALTER TABLE events_2026_12 DROP CONSTRAINT events_2026_12_bound;
+ALTER TABLE events_default DROP CONSTRAINT events_default_not_2026_12;
+```
+
+- Before step 1, check two things the move depends on, because step 3 deletes rows from the
+  table and adds them back only at step 5:
+  - **Readers.** A moved row is in no partition of `events` until the attach, so a query through
+    the parent misses every batch already committed. Run the move when nothing reads the range,
+    or when readers can miss it for that long. If reads of the range must stay complete, copy
+    instead of moving, then in one transaction delete the range from the default and attach: the
+    attach then scans the default under `ACCESS EXCLUSIVE`, which is the cost of never hiding a
+    row.
+  - **Incoming foreign keys.** List those that reference the parent or the default partition:
+    `SELECT conrelid::regclass, conname FROM pg_constraint WHERE contype = 'f' AND confrelid IN ('events'::regclass, 'events_default'::regclass)`.
+    The batch deletes fire them: `ON DELETE CASCADE` deletes the referencing rows for good, and a
+    restricting key fails the batch. When the table is referenced, this recipe does not apply as
+    written; plan how each reference survives the cutover, and compare the referencing rows'
+    counts before and after.
+- Only a `VALID` constraint lets the attach skip a scan. A `NOT VALID` one is enforced on new
+  rows but does not count, so step 4 is not optional. The default's check needs to exclude only
+  the new range; the default's other ranges were already excluded when they were attached.
+- Step 1 is the write block. From then until the attach, an insert for the range through the
+  parent fails with a check violation, and the add itself takes `ACCESS EXCLUSIVE` on the default
+  for an instant, so set a short `lock_timeout` and retry. Run it when nothing writes the range
+  yet, such as a range created ahead of its time. A range that is taking writes now has no
+  version of this that skips the work: the default holds its live rows, so either writers wait
+  for the scan, or they fail. Avoid it by creating each range before its first write, so the
+  default never collects them.
+- `INCLUDING INDEXES` gives the new table the parent's primary key and unique indexes, so the
+  attach reuses them instead of building them under the lock. `INCLUDING CONSTRAINTS` copies the
+  parent's `CHECK` constraints, without which the attach fails after every row has moved.
+- Make the bound in the check match the partition bound exactly, with the same literals.
+  A check that is looser than the bound proves nothing.
+
 Every primary or unique constraint on a partitioned table must include its partition key. Verify
 pruning with predicates on that key, including joins whose other side needs an equivalent range
 condition. UUIDv7 values are time ordered, not a promise that independently generated identifiers
