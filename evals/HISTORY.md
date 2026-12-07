@@ -4,6 +4,18 @@ This log only grows, newest entry first. Scores in different entries are not com
 case, grader, fixture, or model changed between them; each entry says what changed. The current
 scores are in [EVALS.md](EVALS.md).
 
+## 2026-12-06: `infrastructure-as-code` loading case for environment versus runtime configuration (issue #213)
+
+No run. New case `infrastructure-as-code/tunable-batch-size-env-or-runtime-config`: in a small
+fixture repository that reads secrets from the environment and tunables from a settings table, a
+developer asks whether a new batch size and send-rate cap should be environment variables. It has
+a `skill-fired` grader for `infrastructure-as-code` and an outcome grader for the "Environment and
+runtime configuration" section. It measures whether that section reaches a developer who is not
+writing OpenTofu or IAM. No existing case's prompt or grader changed, so earlier scores stay
+comparable. The case has not run, so there is no loading rate yet. A candidate description that
+names environment variables versus runtime configuration is in the pull request, for an A/B once
+the current description's loading is measured; the live description is unchanged.
+
 ## 2026-12-06: `stop-when-body-write-fails` loading and fixture (issues #220, #199)
 
 No run. Follow-up to the 2026-12-06 entry "Parallel workers that open pull requests", where
