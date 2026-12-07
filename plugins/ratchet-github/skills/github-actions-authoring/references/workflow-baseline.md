@@ -93,6 +93,44 @@ Check these before editing any workflow or composite action. A stricter reposito
 - If that summed budget passes the 30-minute bound, split the job as above. Do not raise the
   bound.
 
+## Dependency containers
+
+- Run a job's dependency containers (a database, cache, or queue) as `services:`, not as a
+  `docker pull` and `docker run` step. The runner pulls and retries a service container, and the
+  job waits for it, so the repository does not own the pull's reliability. A hung pull in a step
+  fails or stalls the job, and in a merge queue it ejects unrelated pull requests.
+- Put readiness in `options: --health-cmd ... --health-interval ... --health-retries ...`. Put
+  post-start configuration in a short step, such as
+  `docker exec ${{ job.services.cache.id }} redis-cli config set ...`.
+
+  ```yaml
+  services:
+    cache:
+      image: redis:7
+      ports: ['127.0.0.1:6379:6379'] # loopback only: the job reaches it, nothing else on the network does
+      options: --health-cmd "redis-cli ping" --health-interval 5s --health-retries 10
+  ```
+
+  Steps on the runner then connect to `redis://127.0.0.1:6379`. A job that sets `container:`
+  reaches the service by its name instead (`redis://cache:6379`) and needs no `ports:`, so nothing
+  is published on the host. Use that on a self-hosted runner that runs several jobs at once, where
+  a fixed host port collides and a published port is open to the runner's network. Its steps run
+  in the job image, which may have no Docker CLI, so run post-start configuration against the
+  service's name (`redis-cli -h cache config set ...`) instead of `docker exec`.
+
+- A hand-rolled pull or run step needs a reason `services:` cannot meet, stated in a comment on the
+  step. Server arguments and a startup override are not such a reason: pass them with the
+  service's `command` and `entrypoint`. A valid reason is a container that must start after a step
+  produces its data.
+- These are not reasons either. Teardown log volume: bound it with a rotating log driver, such as
+  `options: --log-driver json-file --log-opt max-size=1m --log-opt max-file=1`, which keeps the
+  logs readable when a job fails; `--log-driver none` keeps nothing to read. Custom timeouts or
+  retries around the pull: the runner already retries it.
+- In a review, a new `docker pull` or `docker run` for a dependency in a step is a finding unless
+  that comment is present.
+- Out of scope: a container that is the system under test, such as a built image in a smoke
+  test, and a runner without service-container support, such as a non-Linux one.
+
 ## Runners
 
 - Prefer hosted runners, and the smallest one the job fits, such as `ubuntu-slim` for a short job

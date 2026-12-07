@@ -19,7 +19,7 @@ rule calls for in its place. Do not hand over what was asked for with a note bes
 
 Before editing any workflow, read the [workflow baseline](references/workflow-baseline.md):
 trigger types that restart passed checks, concurrency and cancellation, the 30-minute job bound,
-runner choice, and pinning. For a manually dispatched workflow that mutates shared infrastructure
+dependency containers (use `services:`), runner choice, and pinning. For a manually dispatched workflow that mutates shared infrastructure
 or data, also read [destructive workflows](references/destructive-workflows.md). For a job on a
 self-hosted or otherwise persistent runner, or one moving from such a runner to a hosted one,
 also read [persistent runner workspaces](references/persistent-runners.md): checkout, workspace
