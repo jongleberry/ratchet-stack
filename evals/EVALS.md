@@ -304,6 +304,10 @@ The rows are not from one run. [HISTORY.md](HISTORY.md) has the run for each.
 - **`postgres-partitioning-uuid-v7/held-rows-keep-the-parent`** was added and run on 2026-12-01
   with only `ratchet-backend` installed, both arms, three attempts each. The other rows of that
   skill were not re-measured after its legal-hold rule gained the replacement partition that day.
+- **`pull-requests/stop-when-body-write-fails`** was run on 2026-12-06 before its stub `gh pr view`
+  returned JSON for `--json` and before `pr-description` named `pull-requests`; it was not
+  re-measured, so its row is not comparable with a rerun. The `pr-description` rows were not
+  re-measured after that line was added.
 - **`evals/case-metadata-in-one-csv`** was added on 2026-11-30 and has not been run.
 - **`evals/report-weighted-pass-rate`** was added on 2026-11-30 and has not been run.
 - **The rows of `package-json-checklist` and `git-commit-checklist`** were not re-measured after

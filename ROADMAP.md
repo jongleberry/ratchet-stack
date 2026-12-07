@@ -172,7 +172,13 @@ Each still gets a loading case and an answer case.
 - [ ] **`agent-coordination/report-names-an-issue-the-diff-does-not-fix` passes unaided** (3 of 3
       both arms, loaded 2 of 3, 2026-12-06). Try two real parallel workers that share a scratch
       directory and both write `pr-body.md`, so the mismatch is in the posted body rather than in
-      the reports the dispatcher reads; #220 tracks it.
+      the reports the dispatcher reads; #220 tracks it. The harness cannot run it: `claude plugin eval`
+      (`scripts/run-evals.sh`) starts one agent per attempt in one scaffolded directory from a
+      `prompt.md` and a `fixture.sh` or `case.yaml`, and its graders read that one agent's
+      transcript. Nothing in the repository starts a second agent beside it, and a subagent the
+      case's agent spawns is outside what a grader sees. Until the harness can start two agents
+      that share a directory, `pull-requests/stop-when-body-write-fails` stands in for the
+      failure path in one worker.
 - [ ] **`debugging` needs a case the model fails unaided.** Its fixture case loads the skill
       in 14 of 15 and passes without it (`evals/HISTORY.md`, 2026-11-22). Candidates: a failure
       that cannot be reproduced locally, and one that needs a bisect to find.

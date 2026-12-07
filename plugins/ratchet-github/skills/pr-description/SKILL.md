@@ -6,7 +6,8 @@ description: Use when opening or updating a pull request, writing its title or b
 # Pull request descriptions
 
 Read every applicable `AGENTS.md` first. Repository-local policy overrides these defaults. Use the
-repository's pull request template when it has one, and fit these points into it.
+repository's pull request template when it has one, and fit these points into it. Before you post the body with `gh pr create` or `gh pr edit`, read
+[pull requests](../pull-requests/SKILL.md), "Post a body": where to write the file, and how to check it.
 
 A description is read by a reviewer deciding what to check, and later by someone asking why the
 code is this way. Build it from the final diff, not from the plan.
@@ -140,8 +141,7 @@ Worktree: `orders-cursor-api`
 ## Scope
 
 When work is split across pull requests, say in each description what the other parts are and in
-what order they land; whether to split or stack is in the `pull-requests` skill. How to post the
-body and check it afterward is in [pull requests](../pull-requests/SKILL.md), "Post a body".
+what order they land; whether to split or stack is in the `pull-requests` skill.
 
 ## Title
 
