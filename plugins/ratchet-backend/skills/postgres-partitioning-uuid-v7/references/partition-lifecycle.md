@@ -147,7 +147,10 @@ have a strict ordering relationship.
 A range of a split table is dropped only when no row in it is held or pointed at. When a hold
 has the foreign key that row-delete retention requires, `DETACH` fails while a held row is in the
 range, so that range stays; the batched row delete retires its unheld rows, and the range drops
-on a later run once the hold is released. Copying held rows out, as below, is for a table whose
+on a later run once the hold is released. This guard needs the hold's key to reference the
+partitioned parent. A key that references a child directly does not stop the detach: the detach
+commits, the drop then fails, and the held row has already vanished from queries through the
+parent. Re-point such a key at the parent before any retention detaches that child. Copying held rows out, as below, is for a table whose
 hold has no foreign key to it, such as one that may never run a `DELETE` against its data; the
 lock protocol below then closes the race that the key would close. The steps below assume that
 case.
