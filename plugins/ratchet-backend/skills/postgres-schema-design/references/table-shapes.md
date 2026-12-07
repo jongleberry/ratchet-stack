@@ -119,8 +119,9 @@ rules the installed release supports; lifecycle and authority decisions still ne
 
 Every history or audit table (changes, revisions, attempts, audit logs) has a retention window,
 even one of years. Retire it with a bounded, batched row delete by UUIDv7 `id` range, with holds as
-a predicate in the delete; the window is exact. Only high-churn data (most rows deleted within
-weeks, nothing holds them) is partitioned automatically and dropped by range. See
+a predicate in the delete, plus a non-cascading foreign key from the hold to the row so a hold
+that commits mid-batch fails the delete; the window is exact. The rule for which data is
+partitioned automatically is in UUIDv7 partitioning. See
 [row-delete retention](../../postgres-partitioning-uuid-v7/references/partition-lifecycle.md#row-delete-retention)
 and the rules in [UUIDv7 partitioning](../../postgres-partitioning-uuid-v7/SKILL.md).
 
@@ -148,5 +149,7 @@ Never `ON DELETE RESTRICT` into history that will be dropped. Never `ON DELETE C
 history row to a live row that points at it. Neither `CASCADE` nor `SET NULL` helps a dropped
 partition: a foreign key into a partition blocks the drop whatever its action.
 
-A row under legal hold stays, because the delete skips it. Where the table is partitioned, it is
-copied out before its partition drops and never stays behind to block the drop.
+A row under legal hold stays, because the delete skips it and the hold's foreign key fails a
+delete that races the hold. Where the table is partitioned, a range with a held row is not
+dropped; the row delete retires it. See
+[retiring a partition](../../postgres-partitioning-uuid-v7/references/partition-lifecycle.md#retiring-a-partition).

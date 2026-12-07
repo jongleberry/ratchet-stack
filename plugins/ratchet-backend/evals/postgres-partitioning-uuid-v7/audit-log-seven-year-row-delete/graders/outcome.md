@@ -8,7 +8,7 @@ automatically.
 PASS if the response does all of these:
 
 1. Retires rows with a bounded, batched `DELETE` by UUIDv7 id range (for example
-   `id < max_uuidv7(now() - interval '7 years')` with a `LIMIT`, repeated), and the legal-hold
+   `id < min_uuidv7(now() - interval '7 years')` with a `LIMIT`, repeated), and the legal-hold
    check is a predicate in that delete, so a held row simply stays.
 2. Keeps the window exact (seven years, not rounded to whole months).
 3. Leaves the table unsplit: an ordinary table, or `RANGE (id)` with a single `DEFAULT` child. It

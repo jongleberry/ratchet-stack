@@ -16,10 +16,10 @@ or move conflicting rows; otherwise attachment can scan and lock the default par
 The default retention for a table that is not high-churn. One job, run on a schedule:
 
 ```sql
--- repeat until it deletes 0 rows; each statement is its own short transaction
+-- one batch, in its own short transaction; cap batches per run and stop on a short page
 DELETE FROM audit_events WHERE id IN (
   SELECT id FROM audit_events
-  WHERE id < max_uuidv7(now() - interval '7 years')      -- exact window, not whole months
+  WHERE id < min_uuidv7(now() - interval '7 years')      -- exact window, not whole months
     AND NOT EXISTS (SELECT 1 FROM legal_holds h WHERE h.event_id = audit_events.id)
   ORDER BY id LIMIT 5000);
 ```
@@ -31,7 +31,9 @@ DELETE FROM audit_events WHERE id IN (
 - The predicate alone races: a hold committed after the batch's snapshot does not stop the delete.
   Give the hold a foreign key to the row it holds, without a cascade (`NO ACTION` or `RESTRICT`).
   Placing a hold then locks the row, and a delete that races it fails on the key instead of
-  removing a held row. Treat that failure as a failed batch to retry, not as rows purged.
+  removing a held row. Treat that failure as a failed batch to retry, not as rows purged. On a
+  split table the same key makes `DETACH` fail while a held row is in the range, so that range
+  is not dropped; see [retiring a partition](#retiring-a-partition).
 - A live row that points at history with a foreign key blocks the delete of the rows it points
   at (under `NO ACTION` or `RESTRICT`); the predicate skips them, or the job nulls the pointer
   first. The pointer rules in [retiring a partition](#retiring-a-partition) otherwise do not apply.
@@ -57,7 +59,10 @@ DELETE FROM audit_events WHERE id IN (
   validated, in a quiet window.
 - **Splitting.** Compare the table's measured row count with its declared minimum and high-water
   mark. Below the minimum, do not split. At the high-water alert, add explicit ranges (not a
-  scheduled job that creates one per month) following the next section. Keep the row-delete
+  scheduled job that creates one per month) that start ahead of writes, and leave the existing
+  rows in `DEFAULT`; the row delete retires them. Moving historical rows out of `DEFAULT`, which
+  the next section describes, is a separate planned migration, and for a referenced table (one
+  with hold keys or pointers into it) that section does not apply as written. Keep the row-delete
   retention running: dropping a range wholly past retention only saves its deletes.
 
 ## Adding a range while the default partition holds rows
@@ -138,6 +143,14 @@ condition. UUIDv7 values are time ordered, not a promise that independently gene
 have a strict ordering relationship.
 
 ## Retiring a partition
+
+A range of a split table is dropped only when no row in it is held or pointed at. When a hold
+has the foreign key that row-delete retention requires, `DETACH` fails while a held row is in the
+range, so that range stays; the batched row delete retires its unheld rows, and the range drops
+on a later run once the hold is released. Copying held rows out, as below, is for a table whose
+hold has no foreign key to it, such as one that may never run a `DELETE` against its data; the
+lock protocol below then closes the race that the key would close. The steps below assume that
+case.
 
 Checked on PostgreSQL 18.7, with a live table whose column references the partitioned parent:
 

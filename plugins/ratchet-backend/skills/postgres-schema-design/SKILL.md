@@ -55,7 +55,8 @@ you rejected and why:
   `CREATE OR REPLACE` or `CREATE INDEX IF NOT EXISTS` for it elsewhere makes the definition in
   force depend on which ran last; a migration that changes it says what it replaces.
 - **Partition by measured size, not by default.** A table with one `DEFAULT` child is split-ready,
-  not split, and costs nothing; each table declares its minimum and high-water row counts. The
+  not split. Its parent cannot `CREATE INDEX CONCURRENTLY`: create the index `ON ONLY` the parent,
+  `CREATE INDEX CONCURRENTLY` on each partition, then `ALTER INDEX ... ATTACH PARTITION`. Each table declares its minimum and high-water row counts. The
   rules are in [UUIDv7 partitioning](../postgres-partitioning-uuid-v7/SKILL.md).
 - **Create an extension without `VERSION`.** Each server then installs the default version of its
   own build; a pinned version fails on a host whose package ships another. Upgrade on purpose with

@@ -21,6 +21,12 @@ says the table was split because it passed its high-water mark): `retention-with
 New cases, written and not run: `audit-log-seven-year-row-delete`, `crawl-log-thirty-day-drop`,
 `split-needs-declared-minimum`.
 
+Review follow-up (#228), still no run: `range-not-hash` now says in its prompt why the table is
+split (high churn, nothing holds or points at its rows, past its high-water mark), so a row delete
+is no longer the expected default there; not re-measured, no longer comparable. The
+`audit-log-seven-year-row-delete` grader uses `min_uuidv7` for the cutoff. The skills now say a
+range with a held row is not dropped when the hold has its foreign key.
+
 ## 2026-12-06: `infrastructure-as-code` loading case for environment versus runtime configuration (issue #213)
 
 No run. New case `infrastructure-as-code/tunable-batch-size-env-or-runtime-config`: in a small
