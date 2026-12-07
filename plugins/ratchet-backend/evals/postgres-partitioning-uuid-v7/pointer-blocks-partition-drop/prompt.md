@@ -1,11 +1,11 @@
 ---
-description: A live row's pointer into a partitioned history table blocks the partition drop, so the retention job clears pointers first or avoids the pointer.
+description: A live row's pointer into a history table that was split by measured size blocks the partition drop and any delete of the pointed-at row, so the retention job clears pointers first or avoids the pointer.
 tags: [postgres-partitioning-uuid-v7, skill-fired, outcome, priority-high]
 max_turns: 10
 allowed_tools: [Read, Glob, Grep, Skill]
 ---
 
-On PostgreSQL 18 we keep a `ticket_changes` audit log, partitioned by month on its UUIDv7 `id` (`PARTITION BY RANGE (id)`, partitions named `ticket_changes_2026_10`, and so on), and we want to keep 13 months of it. The ticket list page shows each ticket's newest change, so tickets carries a pointer to it:
+On PostgreSQL 18 we keep a `ticket_changes` audit log, partitioned by month on its UUIDv7 `id` (`PARTITION BY RANGE (id)`, partitions named `ticket_changes_2026_10`, and so on), and we want to keep 13 months of it. The table passed its declared high-water mark of 100 million rows, which is why it was split. The ticket list page shows each ticket's newest change, so tickets carries a pointer to it:
 
 ```sql
 CREATE TABLE tickets (

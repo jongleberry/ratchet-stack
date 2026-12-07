@@ -4,12 +4,66 @@ UUIDv7 ordering supports range bounds and index-friendly time windows. Generate 
 instead of extracting timestamps in predicates; use a generated timestamp only when application
 semantics require one. Partition on the range key that queries and retention actually constrain.
 
-Choose a lifecycle. Pre-create future ranges before writes need them, or use on-demand ranges:
+For a table that is partitioned, choose a lifecycle. Pre-create future ranges before writes need them, or use on-demand ranges:
 `RANGE (id)` with a DEFAULT partition, split into explicit ranges on demand, and a guarded drop
 that refuses drops inside the retention window or under legal hold. Move or check rows in the
 DEFAULT partition that belong to the range before dropping it. Maintain a default partition
 only with an explicit attachment plan. Before attaching a populated range, prove the default partition excludes that range
 or move conflicting rows; otherwise attachment can scan and lock the default partition.
+
+## Row-delete retention
+
+The default retention for a table that is not high-churn. One job, run on a schedule:
+
+```sql
+-- one batch, in its own short transaction; cap batches per run and stop on a short page
+DELETE FROM audit_events WHERE id IN (
+  SELECT id FROM audit_events
+  WHERE id < min_uuidv7(now() - interval '7 years')      -- exact window, not whole months
+    AND NOT EXISTS (SELECT 1 FROM legal_holds h WHERE h.event_id = audit_events.id)
+  ORDER BY id LIMIT 5000);
+```
+
+- The id range bound uses the primary key index, so each batch touches only old rows. Cap the
+  batches per run and resume next run; see `ratchet-backend:bounded-iteration`.
+- A hold is a predicate, so a held row simply stays; no copy-out, no hold-table rebuild, no parent
+  lock. Releasing the hold makes the next run delete it.
+- The predicate alone races: a hold committed after the batch's snapshot does not stop the delete.
+  Give the hold a foreign key to the row it holds, without a cascade (`NO ACTION` or `RESTRICT`).
+  Placing a hold then locks the row, and a delete that races it fails on the key instead of
+  removing a held row. Treat that failure as a failed batch to retry, not as rows purged. On a
+  split table the same key makes `DETACH` fail while a held row is in the range, so that range
+  is not dropped; see [retiring a partition](#retiring-a-partition).
+- A live row that points at history with a foreign key blocks the delete of the rows it points
+  at (under `NO ACTION` or `RESTRICT`); the predicate skips them, or the job nulls the pointer
+  first. The pointer rules in [retiring a partition](#retiring-a-partition) otherwise do not apply.
+- Autovacuum reclaims the space; no partition create or drop job exists to fail.
+
+## Starting unsplit and splitting later
+
+- **Only the UUIDv7 key is unique:** create the parent `PARTITION BY RANGE (id)` and one child
+  `FOR VALUES DEFAULT`. Queries, indexes, and the primary key already include the partition key.
+  Reads behave as on an ordinary table.
+- **Another unique key is needed** (a natural key, an idempotency key): keep an ordinary table,
+  so the constraint stays enforceable. To split later, preserve the same uniqueness in a separate
+  table and enforce it transactionally on every write before attaching the old table as the
+  `DEFAULT` of a new `RANGE (id)` parent. Adding `id` to the unique key does not preserve
+  uniqueness of the original key. Then split ranges out of the default as in the next section.
+- **Foreign keys follow the conversion.** A key that references the old table, such as a hold's,
+  still targets only that table once it is the `DEFAULT` partition, so rows in a new partition
+  reject it. In the same change, re-point each one at the new parent (PostgreSQL 12 and later):
+  add the new key `NOT VALID`, `VALIDATE CONSTRAINT` in a separate transaction, then drop the old.
+  Two limits: a key that references a natural key without `id` cannot move to a parent
+  partitioned by `id`, so first change it to reference `id`, or keep the table ordinary; and before
+  PostgreSQL 18, a partitioned referencing table cannot take a `NOT VALID` key, so add that one
+  validated, in a quiet window.
+- **Splitting.** Compare the table's measured row count with its declared minimum and high-water
+  mark. Below the minimum, do not split. At the high-water alert, add explicit ranges (not a
+  scheduled job that creates one per month) that start ahead of writes, and leave the existing
+  rows in `DEFAULT`; the row delete retires them. Moving historical rows out of `DEFAULT`, which
+  the next section describes, is a separate planned migration, and for a referenced table (one
+  with hold keys or pointers into it) that section does not apply as written. Keep the row-delete
+  retention running: dropping a range wholly past retention only saves its deletes.
 
 ## Adding a range while the default partition holds rows
 
@@ -89,6 +143,17 @@ condition. UUIDv7 values are time ordered, not a promise that independently gene
 have a strict ordering relationship.
 
 ## Retiring a partition
+
+A range of a split table is dropped only when no row in it is held or pointed at. When a hold
+has the foreign key that row-delete retention requires, `DETACH` fails while a held row is in the
+range, so that range stays; the batched row delete retires its unheld rows, and the range drops
+on a later run once the hold is released. This guard needs the hold's key to reference the
+partitioned parent. A key that references a child directly does not stop the detach: the detach
+commits, the drop then fails, and the held row has already vanished from queries through the
+parent. Re-point such a key at the parent before any retention detaches that child. Copying held rows out, as below, is for a table whose
+hold has no foreign key to it, such as one that may never run a `DELETE` against its data; the
+lock protocol below then closes the race that the key would close. The steps below assume that
+case.
 
 Checked on PostgreSQL 18.7, with a live table whose column references the partitioned parent:
 

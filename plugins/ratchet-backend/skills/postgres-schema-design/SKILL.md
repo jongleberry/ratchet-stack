@@ -42,7 +42,7 @@ you rejected and why:
   row holds its current state, and it has no `latest_*_id` pointer to its history. Current state
   is read from the newest history row only when the parent cannot outlive the history window;
   otherwise it stays on the live row. A history table has a retention window, even one of years,
-  and a pointer into it never blocks dropping an old partition; see
+  and it is retired by a batched row delete; see
   [history retention](references/table-shapes.md#history-retention).
 - **Before adding a cursor, lease, attempt, or identity table,** name the existing table of that
   shape and say why it cannot hold the row. Near-identical copies of these multiply unnoticed.
@@ -54,8 +54,10 @@ you rejected and why:
 - **One creator per object.** A function or an index is created by one migration. A second
   `CREATE OR REPLACE` or `CREATE INDEX IF NOT EXISTS` for it elsewhere makes the definition in
   force depend on which ran last; a migration that changes it says what it replaces.
-- **A table partitioned with only a `DEFAULT` partition is not partitioned.** Record the evidence
-  for partitioning and who owns retention, or keep an ordinary table.
+- **Partition by measured size, not by default.** A table with one `DEFAULT` child is split-ready,
+  not split. Its parent cannot `CREATE INDEX CONCURRENTLY`: create the index `ON ONLY` the parent,
+  `CREATE INDEX CONCURRENTLY` on each partition, then `ALTER INDEX ... ATTACH PARTITION`. Each table declares its minimum and high-water row counts. The
+  rules are in [UUIDv7 partitioning](../postgres-partitioning-uuid-v7/SKILL.md).
 - **Create an extension without `VERSION`.** Each server then installs the default version of its
   own build; a pinned version fails on a host whose package ships another. Upgrade on purpose with
   `ALTER EXTENSION ... UPDATE` in its own migration.

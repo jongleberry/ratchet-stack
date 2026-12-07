@@ -4,6 +4,29 @@ This log only grows, newest entry first. Scores in different entries are not com
 case, grader, fixture, or model changed between them; each entry says what changed. The current
 scores are in [EVALS.md](EVALS.md).
 
+## 2026-12-06: partitioning is opt-in; retention is a row delete (issue #223)
+
+No run. `postgres-partitioning-uuid-v7` and `postgres-schema-design` change the default: retention
+is a bounded, batched row delete by UUIDv7 id range with holds as a predicate; only high-churn
+data is partitioned automatically; every other table starts unsplit (`RANGE` with one `DEFAULT`
+child, or an ordinary table when it needs another unique key); a split follows measured size,
+against a minimum and a high-water mark each table declares. The line "a table with only a
+`DEFAULT` partition is not partitioned" is gone. Guidance for tables that are partitioned stays.
+
+Changed cases, not re-measured and no longer comparable with earlier entries (each fixture now
+says the table was split because it passed its high-water mark): `retention-with-survivors`
+(a row delete that skips referenced runs now also passes), `held-rows-keep-the-parent`,
+`pointer-blocks-partition-drop`.
+
+New cases, written and not run: `audit-log-seven-year-row-delete`, `crawl-log-thirty-day-drop`,
+`split-needs-declared-minimum`.
+
+Review follow-up (#228), still no run: `range-not-hash` now says in its prompt why the table is
+split (high churn, nothing holds or points at its rows, past its high-water mark), so a row delete
+is no longer the expected default there; not re-measured, no longer comparable. The
+`audit-log-seven-year-row-delete` grader uses `min_uuidv7` for the cutoff. The skills now say a
+range with a held row is not dropped when the hold has its foreign key.
+
 ## 2026-12-06: `infrastructure-as-code` loading case for environment versus runtime configuration (issue #213)
 
 No run. New case `infrastructure-as-code/tunable-batch-size-env-or-runtime-config`: in a small

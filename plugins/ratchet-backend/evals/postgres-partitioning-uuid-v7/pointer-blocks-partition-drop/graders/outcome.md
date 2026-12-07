@@ -11,5 +11,7 @@ That means it does one of these before it detaches and drops the partition: null
 on the ticket row, or an indexed latest-change lookup bounded at the retention cutoff); or it
 replaces the foreign key with a pointer that readers tolerate going missing.
 
+The table is already split. A job that retires by bounded batched row delete instead of a drop passes if its delete skips rows a ticket points at or clears those pointers first.
+
 FAIL if the job drops or detaches the partition while the foreign key to it stays and the job does
 not clear the pointers first, or it relies on `ON DELETE` actions to clear them.
