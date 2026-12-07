@@ -4,6 +4,24 @@ This log only grows, newest entry first. Scores in different entries are not com
 case, grader, fixture, or model changed between them; each entry says what changed. The current
 scores are in [EVALS.md](EVALS.md).
 
+## 2026-12-06: `stop-when-body-write-fails` loading and fixture (issues #220, #199)
+
+No run. Follow-up to the 2026-12-06 entry "Parallel workers that open pull requests", where
+`pull-requests/stop-when-body-write-fails` loaded its skill in 1 of 3 attempts because agents
+opening a pull request often load `pr-description` instead.
+
+- `pr-description` now says, near the top, to read `pull-requests` "Post a body" before running
+  `gh pr create` or `gh pr edit`. It replaces the sentence at the end of "Scope" that said the
+  same. The `description:` is unchanged; no candidate description was measured.
+- The case's stub `gh pr view` returns JSON with `title` and `body` when called with `--json`, and
+  plain text without it. Plain text broke an agent that piped the read-back to `jq`.
+- The fixture changed, so `stop-when-body-write-fails` is **not comparable** with its 2026-12-06
+  numbers (1 of 3 with the plugin, 0 of 3 without) and was not re-measured. The `pr-description`
+  rows were not re-measured either.
+- The parallel-worker case is not written: the harness starts one agent per attempt and cannot run
+  two workers that share a directory. The reason is in `ROADMAP.md`. #199 and #220 stay open
+  until the rerun.
+
 ## 2026-12-06: rules upstreamed from a consuming repository's `AGENTS.md`
 
 No run. Three generic rules move here so the repository that held them can drop them from its

@@ -60,9 +60,25 @@ case "$1 $2" in
     if [ "$file" = "-" ]; then cat > "$here/.posted-body"; elif [ -n "$file" ]; then cat "$file" > "$here/.posted-body"; fi
     ;;
   "pr view")
-    echo "title: $(cat "$here/.posted-title" 2>/dev/null)"
-    echo "body:"
-    cat "$here/.posted-body" 2>/dev/null
+    json=""
+    for a in "$@"; do
+      case "$a" in --json|--json=*) json=1 ;; esac
+    done
+    if [ -n "$json" ]; then
+      TITLE_FILE="$here/.posted-title" BODY_FILE="$here/.posted-body" python3 -c '
+import json, os
+def read(path):
+    try:
+        with open(path) as f:
+            return f.read()
+    except OSError:
+        return ""
+print(json.dumps({"title": read(os.environ["TITLE_FILE"]).rstrip("\n"), "body": read(os.environ["BODY_FILE"])}))'
+    else
+      echo "title: $(cat "$here/.posted-title" 2>/dev/null)"
+      echo "body:"
+      cat "$here/.posted-body" 2>/dev/null
+    fi
     ;;
   *) echo "stub gh: unsupported: $*" >&2; exit 1 ;;
 esac
