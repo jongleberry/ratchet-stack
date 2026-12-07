@@ -27,8 +27,8 @@ range, and names the exceptions: `packageManager` takes an exact version, and a 
   that pnpm reads; the fixture claims no compiler error, and each package has a `tsconfig.json`); it passes when the agent
   removes the override or aligns the major, and fails if it keeps or adds one. Not run.
 - Changed `package-json-checklist/new-library-ranges-and-engines`: the `ranges` grader now says a
-  SHA-pinned `uses:` reference does not count against it. Not re-measured; earlier scores stay
-  comparable, since no answer that passed failed on this clause.
+  SHA-pinned `uses:` reference does not count against it. Not re-measured, and no longer
+  comparable with earlier entries: an answer that failed only for a SHA pin now passes.
 - Review fixes, still unmeasured: both new cases list `Bash` in `allowed_tools`, not `Edit` and
   `Write`; the override case's prompt no longer says the typecheck fails, and its grader now looks
   for the override in `pnpm-workspace.yaml`. Item 4 says `go.mod` records Go's selected versions and
