@@ -69,8 +69,10 @@ give it a reason, and delete it when the reason is gone.
 - Run the static checks as their own CI job, required for merge. Order by cost: format and lint
   first, type checks next, whole-repository analyzers last.
 - Warnings are errors. A check that only warns is not read.
-- Pin tool versions in the manifest or the tool-version file, and let the dependency bot update
-  them. Group a toolchain that releases together, such as `oxlint` and `oxfmt`.
+- Declare a tool's version as a range in its manifest, as
+  [package-json-checklist](../package-json-checklist/SKILL.md) item 4 says; the lockfile pins what
+  installs and the dependency bot moves it. Group a toolchain that releases together, such as
+  `oxlint` and `oxfmt`.
 - Do not start with a baseline or ignore file in a new repository. Fix the finding or change the
   rule.
 - A pre-push hook may run the fast checks. CI stays the gate.
