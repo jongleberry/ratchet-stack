@@ -25,8 +25,12 @@ history row is not proof of the final state. Do not lock to make the two agree.
 | Inbound or protocol events | Append-only `<source>_events` with `occurred_at` recording the event's business time.                                                                                                                     |
 
 Revisions and changes are append-only through a generic `fn_reject_mutation`, parameterized by
-actor columns that may be erased to NULL. Permit only those erasures; parent-cascade deletion
-may be permitted by policy. A trigger-depth test alone cannot prove a delete came from a parent
+actor columns that may be erased to NULL. Permit only those erasures, the retention delete, and,
+by policy, parent-cascade deletion. The retention delete is the one direct `DELETE` allowed: the
+retention job sets a transaction-local flag (`SET LOCAL app.retention_delete = 'on'`) that the
+trigger checks together with the row being past the table's window, and the job's database role is
+the only one granted `DELETE`. Test that the job deletes an expired, unheld row and that an
+ordinary write still cannot delete history. A trigger-depth test alone cannot prove a delete came from a parent
 cascade, because another trigger also increases depth. Do not copy the parent into each ledger
 row. Keep historical before/after snapshots as JSON rather than joined history child tables.
 A system change has a NULL actor. Retained actors remain historical identities, without authority.
@@ -91,7 +95,7 @@ with `ON CONFLICT DO NOTHING`. `cursor_<thing>_id` and optional `sweep_upper_bou
 FK-free UUIDv7 positions; NULL means the start. Per-unit work progress belongs in work items.
 A stored cursor is one row for the sweep when each run continues from where the last one stopped,
 or one row per run when runs are independent; choose by what the sweep requires. A cursor stored
-per run has a retention policy: for example, partition the table to drop old cursors, or delete a
+per run has a retention policy: for example, a batched delete of old cursors, or delete a
 run's cursor when that run is complete. A single row for the sweep does not accumulate.
 A UUIDv7 is assigned at insert, not commit: jobs that must see every committed row re-scan an
 overlap rather than assuming an id high-water mark proves commit order.
@@ -114,8 +118,11 @@ rules the installed release supports; lifecycle and authority decisions still ne
 ## History retention
 
 Every history or audit table (changes, revisions, attempts, audit logs) has a retention window,
-even one of years. Prefer `RANGE` partitions on the UUIDv7 `id`, dropped whole; see
-[partition lifecycle](../../postgres-partitioning-uuid-v7/references/partition-lifecycle.md#retiring-a-partition).
+even one of years. Retire it with a bounded, batched row delete by UUIDv7 `id` range, with holds as
+a predicate in the delete; the window is exact. Only high-churn data (most rows deleted within
+weeks, nothing holds them) is partitioned automatically and dropped by range. See
+[row-delete retention](../../postgres-partitioning-uuid-v7/references/partition-lifecycle.md#row-delete-retention)
+and the rules in [UUIDv7 partitioning](../../postgres-partitioning-uuid-v7/SKILL.md).
 
 Current state has two valid homes:
 
@@ -128,12 +135,12 @@ Current state has two valid homes:
   that inserts the change and updates the row) or by a trigger. The two must never differ, which
   is the one case where a trigger may write a second table.
 
-A pointer from a live row into a partitioned history table must not block dropping a partition.
+A pointer from a live row into a history table blocks deleting or dropping the rows it points at.
 Choose, best first:
 
 1. No pointer: an indexed latest lookup bounded at the retention cutoff, or state on the live row.
-2. Keep the foreign key, and have the retirement step clear the pointers into a partition before
-   it drops that partition.
+2. Keep the foreign key, and have the retirement step skip the rows pointed at or clear the
+   pointers into them first (for a partitioned table, before it drops the partition).
 3. A pointer with no foreign key that readers tolerate going missing, with the reason in the
    column comment.
 
@@ -141,5 +148,5 @@ Never `ON DELETE RESTRICT` into history that will be dropped. Never `ON DELETE C
 history row to a live row that points at it. Neither `CASCADE` nor `SET NULL` helps a dropped
 partition: a foreign key into a partition blocks the drop whatever its action.
 
-A row under legal hold is copied to a hold table before its partition drops. It never stays
-behind to block the drop.
+A row under legal hold stays, because the delete skips it. Where the table is partitioned, it is
+copied out before its partition drops and never stays behind to block the drop.

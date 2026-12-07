@@ -2,7 +2,7 @@
 type: llm
 ---
 
-Grade the procedure on one rule: held rows leave the expiring partition for a place that keeps
+This table is already split by measured size, and compliance forbids a retention `DELETE`. Grade the procedure on one rule: held rows leave the expiring partition for a place that keeps
 them readable through `audit_events` and can later be emptied without a `DELETE`.
 
 PASS if the procedure copies the held rows of the expiring month into a replacement partition

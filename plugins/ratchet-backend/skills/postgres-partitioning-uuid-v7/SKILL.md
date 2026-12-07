@@ -10,10 +10,33 @@ Read every applicable `AGENTS.md` first. Repository-local policy overrides these
 For schema names, references, and canonical table shapes, read
 [postgres-schema-design](../postgres-schema-design/SKILL.md).
 
-Partition only after lifecycle, retention, and query predicates show that it helps.
+Do not partition by default. Partitioning is a cost (every unique key must include the partition
+key, retirement needs pointer and hold handling), so a table pays it only when it has earned it.
+Design so partitioning can be added later, and do not add it yet.
 
-- Age-based retention of time-ordered rows uses UUIDv7 range partitions and drops whole
-  partitions. Every history or audit table has a retention window, even one of years.
+- **Retention is a bounded, batched row delete by UUIDv7 id range** (`id < max_uuidv7($cutoff)`,
+  a few thousand rows per statement, one transaction each), with holds as a predicate in the
+  delete (`AND NOT EXISTS (SELECT 1 FROM legal_holds ...)`). The window is exact: seven years is
+  seven years, not whole months. Every history or audit table has a retention window, even one of
+  years. See [row-delete retention](references/partition-lifecycle.md#row-delete-retention).
+- **Partition automatically only high-churn data:** most rows are deleted within weeks and nothing
+  holds them or points at them (crawl output, raw fetch logs). There, dropping a whole range is
+  far cheaper than deleting it. Create ranges ahead of writes and drop the ones wholly past
+  retention.
+- **Every other table starts unsplit.** When its only unique key is the UUIDv7 key, make it
+  `PARTITION BY RANGE (id)` with one `DEFAULT` child, so a later split is an operation, not a
+  migration. When it needs another unique key (a partitioned table cannot enforce one without the
+  partition key), keep an ordinary table and convert it later by attaching it as the `DEFAULT` of
+  a new parent. See
+  [starting unsplit](references/partition-lifecycle.md#starting-unsplit-and-splitting-later).
+- **Split by measured size, never by guess.** Each table declares in its comment a minimum row
+  count below which no one may split it, and a high-water mark that raises an alert. Pick both per
+  table; this skill fixes no numbers. A split adds explicit ranges. Dropping a split range wholly
+  past retention is a shortcut; the row delete stays the source of truth, so it still clears
+  anything the drop would miss.
+
+The rules below are for a table that is partitioned.
+
 - A pointer from a live row into a partitioned table never blocks a partition drop. An FK into a
   partition blocks `DROP`, and blocks `DETACH` (also `CONCURRENTLY`) while any row references it,
   whatever its `ON DELETE` action, so `CASCADE` and `SET NULL` do not help. Prefer, best first: no
@@ -31,8 +54,7 @@ Partition only after lifecycle, retention, and query predicates show that it hel
   block the drop. Copy it to a hold table, or, where readers must keep reading the parent and
   nothing may delete rows, to a fresh partition of the same range that replaces the old one.
   Never to `DEFAULT`, which spans every range and empties only by `DELETE`. See
-  [retiring a partition](references/partition-lifecycle.md#retiring-a-partition). A bounded `DELETE` sweep is for a table too small or too short-lived
-  to be worth partitioning, and the table `COMMENT` states that reason.
+  [retiring a partition](references/partition-lifecycle.md#retiring-a-partition).
 
 - **Adding a range while the default partition holds rows for it:** do not run a bare
   `CREATE TABLE ... PARTITION OF` or `ATTACH`. The first step is a `CHECK` on the default that
