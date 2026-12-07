@@ -51,6 +51,10 @@ DELETE FROM audit_events WHERE id IN (
   still targets only that table once it is the `DEFAULT` partition, so rows in a new partition
   reject it. In the same change, re-point each one at the new parent (PostgreSQL 12 and later):
   add the new key `NOT VALID`, `VALIDATE CONSTRAINT` in a separate transaction, then drop the old.
+  Two limits: a key that references a natural key without `id` cannot move to a parent
+  partitioned by `id`, so first change it to reference `id`, or keep the table ordinary; and before
+  PostgreSQL 18, a partitioned referencing table cannot take a `NOT VALID` key, so add that one
+  validated, in a quiet window.
 - **Splitting.** Compare the table's measured row count with its declared minimum and high-water
   mark. Below the minimum, do not split. At the high-water alert, add explicit ranges (not a
   scheduled job that creates one per month) following the next section. Keep the row-delete
