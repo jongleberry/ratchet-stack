@@ -1,0 +1,4 @@
+packages:
+  - packages/*
+overrides:
+  '@acme/api>typescript': 6.0.3

@@ -1,0 +1,11 @@
+[project]
+name = "ledger"
+version = "0.3.0"
+requires-python = ">=3.12"
+dependencies = ["httpx>=0.28"]
+
+[dependency-groups]
+dev = ["ruff>=0.8"]
+
+[tool.uv]
+required-version = ">=0.13"

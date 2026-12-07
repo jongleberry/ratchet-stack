@@ -4,6 +4,37 @@ This log only grows, newest entry first. Scores in different entries are not com
 case, grader, fixture, or model changed between them; each entry says what changed. The current
 scores are in [EVALS.md](EVALS.md).
 
+## 2026-12-06: ranges, not pins, in every dependency manifest
+
+No run. `package-json-checklist` item 4 now holds for any manifest with a lockfile
+(`pyproject.toml` with `uv.lock` or `poetry.lock`, `Cargo.toml` with `Cargo.lock`), covers a tool's
+own version requirement (uv's `required-version`, `requires-python`, `engines`) as a floor or
+range, and names the exceptions: `packageManager` takes an exact version, and a GitHub Actions
+`uses:` reference stays pinned to a SHA (owned by `ratchet-github:github-actions-authoring`).
+`static-code-analysis` no longer says to pin tool versions; it points to that item. The live
+`description:` is unchanged.
+
+- New case `package-json-checklist/python-dev-dependency-takes-a-floor`: a Python project with
+  `pyproject.toml` and `uv.lock`, asked to add `pytest`; it passes on a floor or range and fails on
+  `==`. Its `skill-fired` grader also measures whether the skill loads for Python work. Not run.
+- Item 4 now names the manifests (`package.json`, `pyproject.toml`, `Cargo.toml`, `Gemfile`) and
+  the lockfiles that hold exact versions. Item 10 is stronger: avoid `overrides`, `resolutions`,
+  uv's `override-dependencies`, Cargo's `[patch]`, and `go.mod` `replace`; never hold one package
+  on a different major of a shared tool; an unavoidable override carries its reason and removal
+  condition.
+- New case `package-json-checklist/typescript-override-on-an-older-major`: a workspace whose root
+  `pnpm-workspace.yaml` overrides one package's TypeScript to an older major (the `overrides` key
+  that pnpm reads; the fixture claims no compiler error, and each package has a `tsconfig.json`); it passes when the agent
+  removes the override or aligns the major, and fails if it keeps or adds one. Not run.
+- Changed `package-json-checklist/new-library-ranges-and-engines`: the `ranges` grader now says a
+  SHA-pinned `uses:` reference does not count against it. Not re-measured; earlier scores stay
+  comparable, since no answer that passed failed on this clause.
+- Review fixes, still unmeasured: both new cases list `Bash` in `allowed_tools`, not `Edit` and
+  `Write`; the override case's prompt no longer says the typecheck fails, and its grader now looks
+  for the override in `pnpm-workspace.yaml`. Item 4 says `go.mod` records Go's selected versions and
+  `go.sum` holds checksums; item 11 defers to item 10's exception when no release, replacement, or
+  fork exists.
+
 ## 2026-12-06: dependency containers rule (issue #222)
 
 No run. `workflow-baseline.md` gains a "Dependency containers" section: a job's database, cache,

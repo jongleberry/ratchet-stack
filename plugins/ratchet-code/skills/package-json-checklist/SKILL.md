@@ -38,17 +38,30 @@ workspace topology, registry, release process, and package layout.
    `packageManager`, where the repository uses it, still names the exact pnpm that runs;
    `engines` is the floor.
 
-4. Declare each dependency with a range (`"zod": "^4.1.0"`), not an exact version
-   (`"zod": "4.1.0"`), and do not turn on `save-exact`. The lockfile already pins what installs,
-   so an exact version in the manifest adds no reproducibility. It does block sharing and fixes:
-   a published package that pins makes each consumer whose tree resolves another version
-   install a second copy, and keeps a patch release out until the package itself is republished;
-   in a workspace, two packages that pin different versions get two copies. Pin a version only
-   for a reason, such as a release with a known break, and say why in the pull request. When a
-   person asks for exact versions to make builds reproducible, explain that the committed
-   lockfile and a frozen install already do that, and write ranges; do not hand over the pinned
-   file with a note beside it. A repository whose `AGENTS.md` requires exact versions is the
+4. Do not pin an exact version in a manifest: not in `package.json`, `pyproject.toml`,
+   `Cargo.toml`, or `Gemfile`. Declare a range: `"zod": "^4.1.0"`, not `"4.1.0"`; `pytest>=8`, not
+   `pytest==8.3.4`; Cargo's bare `serde = "1.0"` is already a caret range, and `"=1.0.219"` is the
+   pin. A `go.mod` require line is already a minimum, and `go.mod` records the selected versions
+   (`go.sum` holds only checksums). The lockfile (`pnpm-lock.yaml`, `uv.lock`, `poetry.lock`,
+   `Cargo.lock`, `Gemfile.lock`) holds the exact versions. Do not turn on
+   `save-exact`. An exact version in the manifest adds no reproducibility. It does block sharing
+   and fixes: a published package that pins makes each consumer whose tree resolves another
+   version install a second copy, and keeps a patch release out until the package itself is
+   republished; in a workspace, two packages that pin different versions get two copies. Pin a
+   version only for a reason, such as a release with a known break, and say why in the pull
+   request. When a person asks for exact versions to make builds reproducible, explain that the
+   committed lockfile and a frozen install already do that, and write ranges; do not hand over the
+   pinned file with a note beside it. A repository whose `AGENTS.md` requires exact versions is the
    exception.
+
+   - A tool's own version requirement follows the same rule: a floor or a range, not `==`, for
+     uv's `required-version` (`">=0.13"`), a `requires-python`, or `engines` (item 3). A `==` pin
+     there breaks the update bot's bump, because the bot raises the lockfile past the pin.
+     `packageManager` is the exception: Corepack accepts only an exact version there (item 3).
+   - A reference with no lockfile stays pinned. A GitHub Actions `uses:` reference has none, so
+     it takes a full commit SHA with the version in a trailing comment: a tag can be moved to
+     other code and a SHA cannot. `ratchet-github:github-actions-authoring` owns that rule.
+
 5. For a published package, verify exports, types, files, binaries, and build output match the
    package's supported import and installation paths.
 6. Run the package manager's integrity check, focused tests, typecheck, build, and local policy
@@ -66,8 +79,16 @@ workspace topology, registry, release process, and package layout.
    allows, on an LTS line where one exists (see the `dependabot` skill for cooldowns). Look the
    version up; do not recall it. An old version starts the package behind on fixes the update bot
    then has to deliver.
-10. Do not use package-manager version overrides to work around a dependency. An override silently
-    pins every consumer and outlives its reason. When a package omits a dependency or peer it
+10. Avoid overrides: `overrides` and `pnpm.overrides` in `package.json` or
+    `pnpm-workspace.yaml`, `resolutions`, uv's `override-dependencies`, Cargo's `[patch]`, and
+    `replace` in `go.mod`. An override silently pins every consumer and outlives its reason. Fix
+    the cause: upgrade the package that needs it, or move the whole repository to one major. Never
+    use one to hold a package on a different major of a shared tool (TypeScript, a linter, a test
+    runner) than the rest of the repository: for example, one package in a workspace overrode
+    TypeScript to an older major than the rest, so its type errors differed from every other
+    package's. When one is unavoidable, such as a security fix in a transitive dependency with no
+    upstream release, put a comment or a pull request note beside it that gives the reason and the
+    condition for removing it. When a package omits a dependency or peer it
     needs, add it with `packageExtensions`; that only adds what the manifest lacks and cannot
     change a declared range. When a package's peer range is too narrow for a version that works,
     accept that version for that package only with pnpm's `peerDependencyRules.allowedVersions`
@@ -79,4 +100,6 @@ workspace topology, registry, release process, and package layout.
     release that declares the range you need; when there is none, replace the package or
     depend on a maintained fork. A package that pins a dependency you cannot use is one to
     move off. When the request asks for an override by name, say this and give the
-    replacement path; do not hand over the override with a note beside it.
+    replacement path; do not hand over the override with a note beside it. Item 10's exception
+    applies only when no release, replacement, or fork exists: then write the override with its
+    reason and removal condition.
