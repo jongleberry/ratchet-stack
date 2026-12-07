@@ -4,6 +4,19 @@ This log only grows, newest entry first. Scores in different entries are not com
 case, grader, fixture, or model changed between them; each entry says what changed. The current
 scores are in [EVALS.md](EVALS.md).
 
+## 2026-12-06: dependency containers rule (issue #222)
+
+No run. `workflow-baseline.md` gains a "Dependency containers" section: a job's database, cache,
+or queue runs as `services:` with a health check, and a hand-rolled `docker pull`/`docker run`
+step needs a stated reason `services:` cannot meet. Teardown log volume and custom pull retries
+are not reasons. The mistake it prevents: an agent that moves a dependency into a step for a
+minor reason then owns the pull, and a hung pull can eject unrelated pull requests from a merge
+queue.
+
+New case, written and not run: `dependency-containers-use-services` (add Redis to a test job;
+passes with `services:` and a health check, fails on a `docker run` step). No existing case's
+prompt or grader changed, so earlier scores stay comparable.
+
 ## 2026-12-06: partitioning is opt-in; retention is a row delete (issue #223)
 
 No run. `postgres-partitioning-uuid-v7` and `postgres-schema-design` change the default: retention
