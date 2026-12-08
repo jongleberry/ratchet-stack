@@ -10,10 +10,14 @@ Read every applicable `AGENTS.md` first. Repository-local policy overrides these
 Agents share a repository but not context. Most failures come from two agents writing the same
 thing, a worker missing a fact only the dispatcher had, or a claim passed on unchecked.
 
-## Parallel by default
+## When to dispatch workers
 
-Split the work into independent units and run them at the same time, one worker and one worktree
-each, within any limit the person set. Make a unit wait only for a named dependency:
+A worker re-reads what it needs, reports back, and you then read its report, so dispatch one only
+for a unit big enough to repay that: a separate pull request, a component with a clean interface,
+an independent investigation. Do the rest yourself, including anything you could finish in a
+handful of tool calls and checking your own work. When the work does split into such units, run
+them at the same time, one worker and one worktree each, within any limit the person set. Make a
+unit wait only for a named dependency:
 
 - it needs an upstream change that is not released yet
 - it changes the same files or contract as another unit; stack those instead of waiting (see
