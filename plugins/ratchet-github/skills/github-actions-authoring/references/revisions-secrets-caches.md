@@ -49,10 +49,12 @@ out the others. A cache is worth keeping only when it is small and saves time.
   build with a warm one (restore time plus build time) and record both in the pull request. Drop
   the cache when the warm path is not clearly faster.
 - A restore failure is a cache miss, never a job failure. Give the restore step a
-  `timeout-minutes` and `continue-on-error: true`. When its `outcome` is not `success`, delete the
-  cached path before building, because a restore stopped mid-extract leaves a partial directory,
-  then build without the cache. A slow or failed restore must not fail a required check or eject
-  a pull request from a merge queue.
+  `timeout-minutes` and `continue-on-error: true`. When its `cache-matched-key` output is empty,
+  delete the cached path before building, then build without the cache: a restore stopped
+  mid-extract leaves a partial directory. Check the output, not the step's `outcome`. The restore
+  action catches an extraction error, logs it, and ends the step as a successful miss, so only a
+  timeout shows in `outcome`, and both leave the output empty. A slow or failed restore must not
+  fail a required check or eject a pull request from a merge queue.
 - Cache inputs, not outputs that churn. Key on what changes rarely: the hash of the lockfile, the
   toolchain, and `runner.os` and `runner.arch`. Cache dependencies: package stores, registry
   sources, and compiled third-party dependencies. Do not key a large cache on a hash of the
@@ -69,9 +71,9 @@ out the others. A cache is worth keeping only when it is small and saves time.
   larger.
 - Before saving, prune what the build no longer uses, such as stale artifacts a fallback key
   carried in, and print the size being saved, so growth shows in the log.
-- Check the cap and the budget on a schedule: list the repository's caches
-  (`gh api repos/{owner}/{repo}/actions/caches`), and fail or open an issue when an entry passes
-  1 GB or the total passes the budget.
+- Check the cap and the budget on a schedule: list every page of the repository's caches
+  (`gh api --paginate repos/{owner}/{repo}/actions/caches`; one page holds 30), and fail or open
+  an issue when an entry passes 1 GB or the total passes the budget.
 - A step that downloads a large tool, such as a browser install, follows a cache step for its
   directory.
 - Decide in one place whether the package manager's store is cached. Where the setup action is
