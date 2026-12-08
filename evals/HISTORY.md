@@ -18,7 +18,7 @@ then reworded:
   to npm's docs, with the numbers dated (as of 2026-12), and `npm trust --allow-publish` is
   checked with `--help`.
 - `package-json-checklist`: "Node 24 or later" becomes a Node line that still gets LTS support
-  (24 or later as of 2026-12); the npm floor comes from `npm --version` on that Node; the pnpm
+  (24 or later as of 2026-12); the npm floor comes from the npm bundled with that Node release; the pnpm
   `engines.pnpm` note is dated to pnpm 12.
 - `static-code-analysis`: the oxlint plugin list says to check the names against `oxlint --help`.
 
