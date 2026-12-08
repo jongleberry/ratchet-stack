@@ -21,8 +21,7 @@ code is this way. Build it from the final diff, not from the plan.
    interactive session only; never invent an issue), or a scheduled or automated run produced it
    (name the run). A later sweep can then tell why it exists. See
    [related issues](references/related-issues.md).
-2. **Change.** What the pull request does, at the level of behavior. Its trade-offs go under
-   Trade-offs.
+2. **Change.** What the pull request does, at the level of behavior.
 3. **Impact.** What is different after merge, for each group it touches: users, developers (what
    they must now do differently), operators, callers, and CI, release, or review. State the blast
    radius: which services, packages, routes, jobs, or tables change, and which do not.
@@ -34,8 +33,7 @@ code is this way. Build it from the final diff, not from the plan.
    on a cost they cannot see. For each, the options considered, what each costs, and why one
    won, marked **User:** or **Agent:**. Leave out what only one option could satisfy. See
    [examples](references/examples.md), "Trade-offs".
-7. **Decisions**, marked **User:** or **Agent:**, per `status-reports`' "Record who decided";
-   a trade-off listed above is not repeated.
+7. **Decisions**, marked **User:** or **Agent:**, per `status-reports`' "Record who decided".
 8. **Provenance**, last, when an agent wrote the change; see "Provenance" below.
 
 ## Show one real run
