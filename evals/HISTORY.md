@@ -4,6 +4,29 @@ This log only grows, newest entry first. Scores in different entries are not com
 case, grader, fixture, or model changed between them; each entry says what changed. The current
 scores are in [EVALS.md](EVALS.md).
 
+## 2026-12-08: skills teach how to find a thing, not where it sits (issue #242)
+
+No run. `skill-authoring` gains a rule and a review question: teach how to find a thing and its
+gotchas, not exactly where it sits today. A line number, a list of files to edit, a pinned
+version, a menu path, or a fast-moving tool's flag goes stale, and a reader who follows it misses
+the place that was not listed. Mistake: a skill that copies one repository's edit list and line
+numbers, so a later reader edits those places and misses the rest. A sweep of the existing skills
+then reworded:
+
+- `npm-publishing`: the GitHub settings menu paths for the release token and the ruleset bypass
+  become a search and a `gh api` lookup. The npm and Node minimums for trusted publishing point
+  to npm's docs, with the numbers dated (as of 2026-12), and `npm trust --allow-publish` is
+  checked with `--help`.
+- `package-json-checklist`: "Node 24 or later" becomes a Node line that still gets LTS support
+  (24 or later as of 2026-12); the npm floor comes from `npm --version` on that Node; the pnpm
+  `engines.pnpm` note is dated to pnpm 12.
+- `static-code-analysis`: the oxlint plugin list says to check the names against `oxlint --help`.
+
+Deep links into GitHub's docs in `github-ci-operations` stay: the link check in CI fails when one
+moves. New case, written and not run: `skill-authoring/teach-how-not-where`. The other rows of
+`skill-authoring`, `npm-publishing`, `package-json-checklist`, and `static-code-analysis` were not
+re-measured.
+
 ## 2026-12-08: `agent-coordination` says when a worker pays for itself
 
 No run. "Parallel by default" becomes "When to dispatch workers": dispatch a worker only for a
