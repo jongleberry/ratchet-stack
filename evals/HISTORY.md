@@ -4,6 +4,17 @@ This log only grows, newest entry first. Scores in different entries are not com
 case, grader, fixture, or model changed between them; each entry says what changed. The current
 scores are in [EVALS.md](EVALS.md).
 
+## 2026-12-08: `agent-coordination` says when a worker pays for itself
+
+No run. "Parallel by default" becomes "When to dispatch workers": dispatch a worker only for a
+unit big enough to repay its start-up reading (a separate pull request, a component with a clean
+interface, an independent investigation), and do small jobs and checks of your own work directly.
+Parallel dispatch of such units and the wait rules are unchanged. Mistake: a dispatcher that
+splits a handful of tool calls across workers, paying each worker's reading and report for no
+gain. No case changed, and no case grades the old or new wording; the `agent-coordination` rows
+were not re-measured. A case for it needs parallel subagents, which the harness cannot start
+(see 2026-12-06).
+
 ## 2026-12-08: scheduled cache check fires at half the budget (issue #239)
 
 No run. In `github-actions-authoring`, the scheduled cache check in the "Caches" reference now
