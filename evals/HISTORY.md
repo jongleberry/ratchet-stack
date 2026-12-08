@@ -4,6 +4,18 @@ This log only grows, newest entry first. Scores in different entries are not com
 case, grader, fixture, or model changed between them; each entry says what changed. The current
 scores are in [EVALS.md](EVALS.md).
 
+## 2026-12-08: PR descriptions list every trade-off (issue #241)
+
+No run. `pr-description` gains a "Trade-offs" step: every choice in the change that gave
+something up, each with its options, their costs, and why one won, marked **User:** or
+**Agent:**. Before, the "Change" step named a design decision only "when a reviewer would
+otherwise ask", and the "Decisions" step, through `status-reports`, only choices the person
+could have been expected to make. Mistake: a description that leaves out a trade-off the agent
+settled alone and judged too small to question, so a reviewer cannot see what it gave up. The
+example provenance block moved to `references/examples.md`, beside a new trade-offs example, to
+keep `SKILL.md` under 150 lines. New case, written and not run:
+`description-lists-every-trade-off`. The other `pr-description` rows were not re-measured.
+
 ## 2026-12-08: skills teach how to find a thing, not where it sits (issue #242)
 
 No run. `skill-authoring` gains a rule and a review question: teach how to find a thing and its

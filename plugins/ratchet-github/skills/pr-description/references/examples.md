@@ -123,3 +123,29 @@ the export through the public entry point.
 
 When the same suite passed locally and failed in CI, say what differed, such as the build target
 or a fixture, and what now makes the local run match.
+
+## Provenance block
+
+```markdown
+<details>
+<summary>Provenance</summary>
+
+Verified in: a local checkout of `main`, PostgreSQL 18, a prepared fixture. Not production data.
+Agent: Claude (model as it reports itself: Sonnet 5.5), session `orders-cursor-api`
+Harness: Claude Code CLI
+Worktree: `orders-cursor-api`
+
+</details>
+```
+
+## Trade-offs
+
+```markdown
+## Trade-offs
+
+- **Agent:** client timeout of 3 seconds. Options: 3 s fails a quote slower than three times the
+  carrier's published p99 of 900 ms; 10 s holds a checkout worker that long on every stall; no
+  timeout hangs it. Chose 3 s, since a failed quote retries and a held worker does not.
+- **User:** keep `/v1/quotes` until the mobile 4.2 release ships. Deleting it now breaks older
+  app versions; keeping it costs a second code path until the follow-up removes it.
+```
