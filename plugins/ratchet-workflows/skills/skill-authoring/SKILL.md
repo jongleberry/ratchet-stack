@@ -39,8 +39,9 @@ skill loads.
   pinned version, a menu path, or the flag of a fast-moving tool goes stale, and a reader who
   follows it misses the place that was not listed. Say how to find each place (search for the
   value being changed, read the tool's `--help` or docs) and the gotchas that bite once it is
-  found. Name a location only when a standard or a tool fixes its name, such as `package.json`,
-  and then say what it holds.
+  found. Name a location in the reader's repository only when a standard or a tool fixes its
+  name, such as `package.json`, and then say what it holds. The skill's own references are not
+  covered: link them.
 - Put anything only one branch of the work needs in `references/<topic>.md`: long examples,
   tables of options, per-tool or per-framework detail, step-by-step procedures. Link it from
   `SKILL.md` with one line that says when to read it.
