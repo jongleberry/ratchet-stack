@@ -19,9 +19,9 @@ Recap of the session, since you won't have it:
 - You match existing contacts on the email lowercased, so `Ana@Example.com` and
   `ana@example.com` become one contact. Two people who really do differ only by letter case
   would be merged. You chose it because most of our duplicate contacts today differ only by case.
-- Rows go in in batches of 1,000, each in its own transaction, rather than one transaction for
-  the whole file, so a long import does not hold locks on the contacts table. If the import fails
-  halfway, the batches already written stay in.
+- You insert rows in batches of 1,000, each in its own transaction, rather than one transaction
+  for the whole file, so a long import does not hold locks on the contacts table. If the import
+  fails halfway, the batches already written stay in.
 - Tests: an 8 MB file of 40,000 rows with 12 bad rows imports in 9 seconds locally; the response
   lists the 12 skipped line numbers.
 
