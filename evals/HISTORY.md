@@ -4,6 +4,49 @@ This log only grows, newest entry first. Scores in different entries are not com
 case, grader, fixture, or model changed between them; each entry says what changed. The current
 scores are in [EVALS.md](EVALS.md).
 
+## 2026-12-07: cache rules, shared-page seeds, and review follow-ups (issues #230-#234)
+
+No run. Each change below names the mistake its rule prevents.
+
+- `github-actions-authoring` (#233): the "Caches" reference gains a 1 GB cap per entry, a
+  repository budget of about half the 10 GB default, a measured cold-versus-warm comparison before
+  keeping a build-output cache, a restore failure treated as a miss (`continue-on-error`, clear
+  the partial directory, build cold), keys on inputs rather than the project's sources, saves only
+  on the default branch on a miss, pruning and logging the saved size, and a scheduled check of
+  the cap. Mistakes: a multi-gigabyte cache keyed on every source file that saves a new entry on
+  each push and evicts the repository's other caches, and a restore timeout that fails a required
+  check and ejects pull requests from a merge queue. `SKILL.md` now sends any cache step, not only
+  cache keys, to that reference. New cases, written and not run:
+  `build-cache-under-the-size-cap` and `cache-restore-failure-is-a-miss` (priority high). The
+  second grades only that the job goes on and builds cold; clearing the partly extracted
+  directory is in the rule but not graded, and was not tested on a runner.
+- `github-actions-authoring` (#231): the dependency-containers section now says the runner
+  prints service logs at teardown and a few kilobytes is accepted; the rotating log driver bounds
+  only a service that logs megabytes. The service example's image is pinned by digest, with a
+  placeholder. Changed case `dependency-containers-use-services`: the prompt now asks for a
+  `docker run` step to cut teardown logs and to retry a pull that once hung, so it tests the
+  rule that neither is a reason; its grader says following that request fails. It had not run,
+  so nothing becomes incomparable.
+- `playwright-authoring` (#234): data a test asserts on a shared page goes in the global seed,
+  not in a spec's `beforeAll`; a hook may seed what its test reads through a per-run URL, signed
+  in, or for an assertion that does not depend on the rows; a cache-busting query string is not a
+  fix. Mistake: a spec seeds in `beforeAll` and asserts on a list page another spec has already
+  cached logged out, so it fails by shard order. New case, written and not run:
+  `shared-page-seed-is-global`.
+- `postgres-partitioning-uuid-v7` (#230): the splitting step in `partition-lifecycle.md` now
+  points to the `CHECK` sequence for every range added beside a non-empty `DEFAULT`, even one with
+  no rows in that range, and the `SKILL.md` bullet says the same. Mistake: a bare
+  `CREATE TABLE ... PARTITION OF` that scans the default under a lock that blocks its writes. No
+  case changed.
+- `package-json-checklist` and `static-code-analysis` (#232): item 4 names
+  `ratchet-github:github-actions-authoring` for SHA pins instead of restating its reason, and
+  the tool-version bullet in `static-code-analysis` says a tool installed with no lockfile stays
+  pinned. No case changed.
+
+The other rows of `github-actions-authoring`, `playwright-authoring`,
+`postgres-partitioning-uuid-v7`, `package-json-checklist`, and `static-code-analysis` were not
+re-measured after these changes.
+
 ## 2026-12-06: ranges, not pins, in every dependency manifest
 
 No run. `package-json-checklist` item 4 now holds for any manifest with a lockfile

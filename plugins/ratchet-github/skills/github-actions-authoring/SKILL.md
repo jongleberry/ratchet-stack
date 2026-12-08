@@ -71,8 +71,8 @@ shard, or a `needs` edge, or choosing which suites run on a pull request, read
   only on the Linux runner. Avoid `mapfile`, `declare -A`, `${var,,}`, and GNU-only flags, or
   state the interpreter and require a newer one explicitly. With `set -u`, expand a possibly
   empty array as `"${arr[@]+"${arr[@]}"}"`. Never assign zsh's read-only `status` or `pipestatus`.
-- For diff ranges, reusable-workflow secrets, cache keys, artifact uploads, and `gh api` calls
-  in a step, read [revisions, secrets, caches, and artifacts](references/revisions-secrets-caches.md).
+- For diff ranges, reusable-workflow secrets, any cache step, artifact uploads, and `gh api`
+  calls in a step, read [revisions, secrets, caches, and artifacts](references/revisions-secrets-caches.md).
 - A public repository whose CI already fails on both a project-wide coverage floor and a
   changed-line (patch) coverage gate uses no Codecov: no upload, no `codecov.yml`, no Codecov
   statuses. A status that can go red without blocking anything is noise that hides real failures.

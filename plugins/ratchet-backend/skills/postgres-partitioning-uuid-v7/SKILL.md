@@ -58,7 +58,7 @@ The rules below are for a table that is partitioned.
   Never to `DEFAULT`, which spans every range and empties only by `DELETE`. See
   [retiring a partition](references/partition-lifecycle.md#retiring-a-partition).
 
-- **Adding a range while the default partition holds rows for it:** do not run a bare
+- **Adding a range while the default partition holds rows, in that range or not:** do not run a bare
   `CREATE TABLE ... PARTITION OF` or `ATTACH`. The first step is a `CHECK` on the default that
   excludes the range, added `NOT VALID`; without a validated one, `ATTACH` scans the whole default
   under `ACCESS EXCLUSIVE`. Then move the rows, validate, attach. Moved rows are hidden from

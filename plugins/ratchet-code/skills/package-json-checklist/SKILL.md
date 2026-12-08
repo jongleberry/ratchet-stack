@@ -59,8 +59,7 @@ workspace topology, registry, release process, and package layout.
      there breaks the update bot's bump, because the bot raises the lockfile past the pin.
      `packageManager` is the exception: Corepack accepts only an exact version there (item 3).
    - A reference with no lockfile stays pinned. A GitHub Actions `uses:` reference has none, so
-     it takes a full commit SHA with the version in a trailing comment: a tag can be moved to
-     other code and a SHA cannot. `ratchet-github:github-actions-authoring` owns that rule.
+     it stays pinned to a commit SHA; `ratchet-github:github-actions-authoring` owns that rule.
 
 5. For a published package, verify exports, types, files, binaries, and build output match the
    package's supported import and installation paths.

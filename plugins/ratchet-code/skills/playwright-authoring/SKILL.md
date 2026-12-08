@@ -98,6 +98,19 @@ Select elements the way a user or an assistive tool finds them, in this order:
   place.
 - Seed data and establish authentication through a supported fixture or API, not through the
   interface. Keep each scenario independent of test order and of earlier state.
+- Seed data a test asserts on a shared page (a URL other spec files also open, such as a bare
+  list page) in the global seed, which runs once before any test and then clears the app's
+  caches. Not in a spec's `beforeAll` or `beforeEach`: when the page reads through a cache shared
+  across requests, another spec that opened it first has cached a result without the rows, and
+  the test fails until that entry expires. The failure follows how files split into shards, so
+  it looks random. A spec's hook may seed what its test reads in one of these ways:
+  - through a URL unique to the run, such as a per-run id or slug, or a search for a unique title
+    when search is the behavior under test;
+  - signed in, when signed-in reads skip the shared cache;
+  - for an assertion that does not depend on the seeded rows, such as a heading or a redirect.
+- A query string added only to dodge a shared cache is not a fix: it hides the race and stops
+  testing the page users see. In a review, flag a hook that inserts rows and then opens a fixed
+  path other specs open too, and a fixed shared slug seeded from more than one spec file.
 - Mock the network only for third-party behavior, fault injection, streaming, or a condition that
   cannot be seeded.
 - Capture diagnostics (trace, screenshot) on failure.
