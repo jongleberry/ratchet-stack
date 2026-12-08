@@ -73,7 +73,8 @@ out the others. A cache is worth keeping only when it is small and saves time.
   carried in, and print the size being saved, so growth shows in the log.
 - Check the cap and the budget on a schedule: list every page of the repository's caches
   (`gh api --paginate repos/{owner}/{repo}/actions/caches`; one page holds 30), and fail or open
-  an issue when an entry passes 1 GB or the total passes the budget.
+  an issue when an entry passes 1 GB or the total passes half the budget. At the full budget
+  GitHub has already evicted entries, so a check set there fires too late.
 - A step that downloads a large tool, such as a browser install, follows a cache step for its
   directory.
 - Decide in one place whether the package manager's store is cached. Where the setup action is

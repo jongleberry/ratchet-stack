@@ -4,6 +4,13 @@ This log only grows, newest entry first. Scores in different entries are not com
 case, grader, fixture, or model changed between them; each entry says what changed. The current
 scores are in [EVALS.md](EVALS.md).
 
+## 2026-12-08: scheduled cache check fires at half the budget (issue #239)
+
+No run. In `github-actions-authoring`, the scheduled cache check in the "Caches" reference now
+fails at half the repository's cache budget, the line the budget rule sets, not at the full
+budget. Mistake: a check that fires only after GitHub has already evicted caches. No case
+changed; the `github-actions-authoring` rows were not re-measured.
+
 ## 2026-12-07: cache rules, shared-page seeds, and review follow-ups (issues #230-#234)
 
 No run. Each change below names the mistake its rule prevents.
