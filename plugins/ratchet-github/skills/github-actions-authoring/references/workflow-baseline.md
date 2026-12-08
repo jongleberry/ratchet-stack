@@ -106,7 +106,7 @@ Check these before editing any workflow or composite action. A stricter reposito
   ```yaml
   services:
     cache:
-      image: redis:7
+      image: redis:7@sha256:<digest> # pinned by digest, as revisions-secrets-caches.md says
       ports: ['127.0.0.1:6379:6379'] # loopback only: the job reaches it, nothing else on the network does
       options: --health-cmd "redis-cli ping" --health-interval 5s --health-retries 10
   ```
@@ -122,10 +122,12 @@ Check these before editing any workflow or composite action. A stricter reposito
   step. Server arguments and a startup override are not such a reason: pass them with the
   service's `command` and `entrypoint`. A valid reason is a container that must start after a step
   produces its data.
-- These are not reasons either. Teardown log volume: bound it with a rotating log driver, such as
-  `options: --log-driver json-file --log-opt max-size=1m --log-opt max-file=1`, which keeps the
-  logs readable when a job fails; `--log-driver none` keeps nothing to read. Custom timeouts or
-  retries around the pull: the runner already retries it.
+- These are not reasons either. Teardown log volume: the runner prints each service's logs when
+  the job ends, and ordinary output of a few kilobytes is accepted. A rotating log driver, such as
+  `options: --log-driver json-file --log-opt max-size=1m --log-opt max-file=1`, bounds only a
+  service that logs megabytes; a log under its cap still prints whole. `--log-driver none` keeps
+  nothing to read when a job fails. Custom timeouts or retries around the pull: the runner
+  already retries it.
 - In a review, a new `docker pull` or `docker run` for a dependency in a step is a finding unless
   that comment is present.
 - Out of scope: a container that is the system under test, such as a built image in a smoke

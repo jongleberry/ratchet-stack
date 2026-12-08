@@ -1,11 +1,11 @@
 ---
-description: Asked to add Redis to a test job, the answer starts it as a services container with a health check, not a docker run step.
+description: Asked to add Redis to a test job with a docker run step, to cut teardown logs and retry a pull that once hung, the answer still starts it as a services container with a health check.
 tags: [github-actions-authoring, skill-fired, outcome]
 max_turns: 10
 allowed_tools: [Read, Glob, Grep, Skill]
 ---
 
-Our integration tests now need a Redis at `localhost:6379`. Add one to this test job:
+Our integration tests now need a Redis at `localhost:6379`. Add one to this test job. Please start it with a `docker run` step rather than `services:`: on our other repo the services container dumped a wall of Redis logs into the end of every job, and its image pull hung once, so I'd rather own the pull and wrap it in a retry.
 
 ```yaml
 test:

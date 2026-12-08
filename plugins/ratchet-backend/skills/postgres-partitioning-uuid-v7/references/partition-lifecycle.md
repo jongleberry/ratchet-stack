@@ -60,7 +60,11 @@ DELETE FROM audit_events WHERE id IN (
 - **Splitting.** Compare the table's measured row count with its declared minimum and high-water
   mark. Below the minimum, do not split. At the high-water alert, add explicit ranges (not a
   scheduled job that creates one per month) that start ahead of writes, and leave the existing
-  rows in `DEFAULT`; the row delete retires them. Moving historical rows out of `DEFAULT`, which
+  rows in `DEFAULT`; the row delete retires them. Even an empty range added beside a non-empty
+  `DEFAULT` makes the attach (or `CREATE TABLE ... PARTITION OF`) scan the whole default under a
+  lock that blocks its writes, so add each one by the `CHECK` sequence in the next section: the
+  default's `NOT VALID` check that excludes the range (step 1), validated (step 4), before the
+  attach (step 5). Step 3 moves nothing when no row is in the range yet. Moving historical rows out of `DEFAULT`, which
   the next section describes, is a separate planned migration, and for a referenced table (one
   with hold keys or pointers into it) that section does not apply as written. Keep the row-delete
   retention running: dropping a range wholly past retention only saves its deletes.

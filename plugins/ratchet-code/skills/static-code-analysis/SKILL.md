@@ -71,8 +71,9 @@ give it a reason, and delete it when the reason is gone.
 - Warnings are errors. A check that only warns is not read.
 - Declare a tool's version as a range in its manifest, as
   [package-json-checklist](../package-json-checklist/SKILL.md) item 4 says; the lockfile pins what
-  installs and the dependency bot moves it. Group a toolchain that releases together, such as
-  `oxlint` and `oxfmt`.
+  installs and the dependency bot moves it. A tool installed with no lockfile, such as a binary
+  download or an entry in a tool-version file, falls under that item's exception and stays pinned.
+  Group a toolchain that releases together, such as `oxlint` and `oxfmt`.
 - Do not start with a baseline or ignore file in a new repository. Fix the finding or change the
   rule.
 - A pre-push hook may run the fast checks. CI stays the gate.
