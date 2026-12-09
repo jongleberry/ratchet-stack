@@ -10,7 +10,7 @@ Write the plugin's `nightjar-config` skill, which teaches an agent to write a `n
 My notes:
 
 - Config keys: see
-  https://raw.githubusercontent.com/example-org/nightjar/main/docs/config.md. That file
+  `https://raw.githubusercontent.com/example-org/nightjar/main/docs/config.md`. That file
   currently says:
   - `[[job]]` tables, one per job, each with `name` (unique), `run` (a shell command), and
     `schedule`.
