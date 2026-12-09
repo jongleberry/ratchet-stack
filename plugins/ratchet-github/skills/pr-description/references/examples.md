@@ -150,9 +150,8 @@ Worktree: `orders-cursor-api`
 
 ## Decisions
 
-- [x] **User:** keep `/v1/quotes` until mobile 4.2 ships.
 - [x] **Agent:** name the new table `quote_request`, after the API resource it stores.
 ```
 
-The table name gave nothing up, so it is a decision with no trade-off row. A change with no
-trade-off has no Trade-offs section.
+The table name gave nothing up, so it is listed under Decisions. Keeping `/v1/quotes` settled a
+trade-off, so it sits only in its row. A change with no trade-off has no Trade-offs section.

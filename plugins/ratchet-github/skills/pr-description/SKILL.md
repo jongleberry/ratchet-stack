@@ -34,8 +34,9 @@ code is this way. Build it from the final diff, not from the plan.
    and what each costs. When the choice was decided, a Decision column says which option won,
    why, and **User:** or **Agent:**. Leave out what only one option could satisfy.
 7. **Decisions**, as a checklist (`- [x]`), each marked **User:** or **Agent:**, per
-   `status-reports`' "Record who decided". A decision that gave nothing up goes here only; one
-   that settled a trade-off may also sit in its row. See [examples](references/examples.md),
+   `status-reports`' "Record who decided". List each decision once: one that settled a trade-off
+   stays in that row's Decision column, so this list holds the decisions that gave nothing up.
+   Leave the section out when it would be empty. See [examples](references/examples.md),
    "Trade-offs and decisions".
 8. **Provenance**, last, when an agent wrote the change; see "Provenance" below.
 

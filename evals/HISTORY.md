@@ -14,7 +14,7 @@ could have been expected to make. Mistake: a description that leaves out a trade
 settled alone and judged too small to question, so a reviewer cannot see what it gave up.
 Trade-offs and Decisions are separate sections. Trade-offs is a table, with a Decision column
 for a choice that was decided, and is left out when the change has none; Decisions is a
-checklist. A decision that gave nothing up goes only in Decisions. The "Before and after" step
+checklist. Each decision is listed once: one that settled a trade-off stays in its row, and Decisions holds the rest. The "Before and after" step
 asks for a table, not a list. The example provenance block moved to `references/examples.md`, beside a new trade-offs and decisions example, to
 keep `SKILL.md` under 150 lines. New case, written and not run:
 `description-lists-every-trade-off`. The other `pr-description` rows were not re-measured.
