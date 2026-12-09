@@ -6,10 +6,10 @@ publish, read [release-bump-and-push.md](release-bump-and-push.md).
 
 ## Requirements
 
-- Trusted publishing needs npm 11.5.1 or later on Node 22.14.0 or later (as of 2026-12). Check
-  `npm --version` in the job rather than inferring it from Node: a Node release can bundle an npm
-  older than that minimum, even early releases of a new major. Install a newer npm in the job
-  before publishing when it does.
+- Trusted publishing needs the minimum npm and Node versions in npm's trusted-publishing docs
+  (npm 11.5.1 on Node 22.14.0 as of 2026-12). Check `npm --version` in the job rather than
+  inferring it from Node: a Node release can bundle an npm older than that minimum, even early
+  releases of a new major. Install a newer npm in the job before publishing when it does.
 - The job needs `permissions: id-token: write`. Without it the runner gives npm no OIDC token,
   and npm publishes with no credentials.
 - Set `registry-url` on `actions/setup-node`. It writes the `.npmrc` that names the registry npm

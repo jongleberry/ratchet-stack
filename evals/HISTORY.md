@@ -4,28 +4,17 @@ This log only grows, newest entry first. Scores in different entries are not com
 case, grader, fixture, or model changed between them; each entry says what changed. The current
 scores are in [EVALS.md](EVALS.md).
 
-## 2026-12-08: skills carry what they need instead of sending the reader to the web
+## 2026-12-08: skills carry their own project's docs instead of linking to them
 
-No run. `skill-authoring` gains a rule and a review question: put everything the reader needs to
-follow a skill inside its plugin, in a reference linked by a relative path, and never send it to
-the web to look something up. A link that only credits a source, or points at something the
-reader acts on, may stay. The stale-location rule from the entry below no longer says "or docs".
-Mistake: a skill that says "see the spec" or "check the docs", so the reader spends a fetch, may
-not reach the page, and follows whatever the page says that day. A sweep then changed:
-
-- `webhooks`: the Standard Webhooks header format is written into the sending reference, with an
-  example, instead of pointing to the specification's site.
-- `npm-publishing`: the trusted-publishing npm and Node minimums are stated in the reference,
-  dated, and the skill points there instead of to npm's docs.
-- `package-json-checklist`: the Node LTS line and the bundled npm major no longer point to Node's
-  release schedule or notes; the npm major comes from `npm --version` in a fresh install.
-- `github-ci-operations` and `expand-contract-migrations`: their docs links become citations of
-  content the skill already states.
-
-Links a reader acts on stay, such as the Dependabot update page in `dependabot`, as do pointers to
-a third party's own documentation that no skill could carry, such as a webhook sender's
-timestamp tolerance. New case, written and not run: `skill-authoring/content-in-plugin-not-web`.
-The other rows of the changed skills were not re-measured.
+No run. `skill-authoring` gains a rule and a review question: do not send the reader to your own
+project's docs for what it needs. The usual mistake is a repository that keeps its docs in
+`docs/` and skills that link to raw GitHub URLs of those files: the reader pays a fetch, may not
+reach a private repository, and reads the default branch rather than the version the skill was
+written against. The content goes in the plugin's `references/`, copied or generated from
+`docs/`, with a CI check for drift. Links to an outside authority, such as a standard or another
+vendor's docs, stay. No skill in this repository links to its own project's docs, so nothing
+else changed. New case, written and not run: `skill-authoring/own-docs-in-plugin`. The other
+`skill-authoring` rows were not re-measured.
 
 ## 2026-12-08: PR descriptions list every trade-off (issue #241)
 

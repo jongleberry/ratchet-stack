@@ -14,13 +14,13 @@ workspace topology, registry, release process, and package layout.
 
 1. Identify the owning package and every consumer of the changed script, dependency, export, or
    binary. Prefer existing workspace utilities before adding a dependency.
-2. Use the repository's package manager for dependency changes, the one its lockfile shows. In a new
-   repository, use pnpm: its strict `node_modules` makes an import of an undeclared dependency fail
-   instead of working by accident, and it can refuse releases younger than a set age. Require a Node
-   line that still gets LTS support (24 or later as of 2026-12), and test on it in CI. Update the
-   lockfile when it records the affected metadata; avoid lockfile churn for metadata-only edits it
-   does not record. Keep peer, optional, development, and runtime dependencies in their intended
-   sections.
+2. Use the repository's package manager for dependency changes, the one its lockfile shows. In a
+   new repository, use pnpm: its strict `node_modules` makes an import of an undeclared
+   dependency fail instead of working by accident, and it can refuse releases younger than a set
+   age. Require a Node line that still gets LTS support (24 or later as of 2026-12; see Node's
+   release schedule), and test on it in CI. Update the lockfile when it records
+   the affected metadata; avoid lockfile churn for metadata-only edits it does not record. Keep
+   peer, optional, development, and runtime dependencies in their intended sections.
 3. Declare the Node, npm, and pnpm versions the package supports in `engines`, as ranges:
 
    ```json
@@ -30,8 +30,8 @@ workspace topology, registry, release process, and package layout.
    The floors tell a contributor, a CI job, and a consumer what the package needs. pnpm fails
    the install when `engines.pnpm` rejects the running pnpm and warns on `engines.node`; npm
    treats `engines` as advisory unless `engine-strict` is set. Take each floor from what the project already says: the Node
-   floor, the npm major bundled with that Node release (`npm --version` in a fresh install of that
-   Node, not a locally upgraded npm), and the pnpm major in
+   floor, the npm major bundled with that Node release (from Node's release notes or a fresh install,
+   not a locally upgraded npm), and the pnpm major in
    `packageManager` or the CI setup; a lockfile's `lockfileVersion` names a format, not a pnpm
    major. npm also checks a dependency's `engines.npm` and warns a consumer whose npm is older,
    so a published package keeps its npm floor at the npm that ships with its Node floor; pnpm

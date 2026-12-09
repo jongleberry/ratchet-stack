@@ -70,7 +70,7 @@ it scans:
   validated `CHECK (col IS NOT NULL)` already proves it. So: add that check `NOT VALID`,
   `VALIDATE CONSTRAINT` in a separate transaction, run `SET NOT NULL` (version 12 and later skip
   the scan), then drop the check in a later `ALTER TABLE`. Dropped in the same command, the check
-  may go first, and `SET NOT NULL` scans after all. Source: PostgreSQL's
+  may go first, and `SET NOT NULL` scans after all. See the
   [ALTER TABLE notes](https://www.postgresql.org/docs/current/sql-altertable.html).
 
 For table design and locking, see [postgres-schema-design](../postgres-schema-design/SKILL.md).
