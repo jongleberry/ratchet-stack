@@ -74,6 +74,11 @@ An agent pays for every line of a skill it loads, so load detail only when the t
   fixtures, or scripts, say so in the rule. When a reviewer would likely apply a runtime rule to
   test code by mistake, say near the top of the skill what tests may do.
 - Prefer one short example to a paragraph of description.
+- Teach how to find a thing and what goes wrong once it is found, not where it sits today. Leave
+  out line numbers, fixed lists of files to edit, pinned versions, menu paths, and the flags of a
+  fast-moving tool: they go stale, and a reader who follows them misses the place not listed.
+  When a version or a flag matters, say where to check it and date the value ("as of 2026-12").
+  The skill-authoring skill in `ratchet-workflows` has the full rule.
 - Add the skill to its plugin's table in `README.md`.
 
 ## Evals
