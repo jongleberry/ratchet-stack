@@ -138,14 +138,21 @@ Worktree: `orders-cursor-api`
 </details>
 ```
 
-## Trade-offs
+## Trade-offs and decisions
 
 ```markdown
 ## Trade-offs
 
-- **Agent:** client timeout of 3 seconds. Options: 3 s fails a quote slower than three times the
-  carrier's published p99 of 900 ms; 10 s holds a checkout worker that long on every stall; no
-  timeout hangs it. Chose 3 s, since a failed quote retries and a held worker does not.
-- **User:** keep `/v1/quotes` until the mobile 4.2 release ships. Deleting it now breaks older
-  app versions; keeping it costs a second code path until the follow-up removes it.
+| Choice         | Options and what each costs                                                                                                                        | Decision                                                        |
+| -------------- | -------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------- |
+| Client timeout | 3 s fails a quote slower than three times the carrier's p99 of 900 ms. 10 s holds a checkout worker that long on every stall. No timeout hangs it. | **Agent:** 3 s; a failed quote retries, a held worker does not. |
+| `/v1/quotes`   | Delete it now: older app versions break. Keep it until mobile 4.2 ships: a second code path until the follow-up removes it.                        | **User:** keep it until mobile 4.2 ships.                       |
+
+## Decisions
+
+- [x] **User:** keep `/v1/quotes` until mobile 4.2 ships.
+- [x] **Agent:** name the new table `quote_request`, after the API resource it stores.
 ```
+
+The table name gave nothing up, so it is a decision with no trade-off row. A change with no
+trade-off has no Trade-offs section.

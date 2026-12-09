@@ -26,14 +26,17 @@ code is this way. Build it from the final diff, not from the plan.
    they must now do differently), operators, callers, and CI, release, or review. State the blast
    radius: which services, packages, routes, jobs, or tables change, and which do not.
 4. **Before and after.** Show the difference as evidence: a real run for a change in behavior,
-   and a table when there are two or more rows to compare.
+   and a table, not a list, for the cases it compares.
 5. **Rollout and risk**, when they apply: a migration, a flag, an order of deploys, how to revert.
-6. **Trade-offs.** Every choice in the change that gave something up, including those you
-   settled alone and thought too small for a reviewer to question: a reviewer cannot push back
-   on a cost they cannot see. For each, the options considered, what each costs, and why one
-   won, marked **User:** or **Agent:**. Leave out what only one option could satisfy. See
-   [examples](references/examples.md), "Trade-offs".
-7. **Decisions**, marked **User:** or **Agent:**, per `status-reports`' "Record who decided".
+6. **Trade-offs**, when the change has any: every choice that gave something up, including those
+   you settled alone and thought too small for a reviewer to question: a reviewer cannot push
+   back on a cost they cannot see. Use a table, not a list: one row per choice, with the options
+   and what each costs. When the choice was decided, a Decision column says which option won,
+   why, and **User:** or **Agent:**. Leave out what only one option could satisfy.
+7. **Decisions**, as a checklist (`- [x]`), each marked **User:** or **Agent:**, per
+   `status-reports`' "Record who decided". A decision that gave nothing up goes here only; one
+   that settled a trade-off may also sit in its row. See [examples](references/examples.md),
+   "Trade-offs and decisions".
 8. **Provenance**, last, when an agent wrote the change; see "Provenance" below.
 
 ## Show one real run

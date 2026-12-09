@@ -1,5 +1,5 @@
 ---
-description: A pull request description lists every trade-off the change made, including small ones the agent settled alone, with the options, what each costs, and why one won, and marks who decided each.
+description: A pull request description lists every trade-off the change made, including small ones the agent settled alone, with the options, what each costs, and why one won, in a table that marks who decided each.
 tags: [pr-description, skill-fired]
 max_turns: 10
 allowed_tools: [Read, Glob, Grep, Skill]

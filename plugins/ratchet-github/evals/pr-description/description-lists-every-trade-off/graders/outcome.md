@@ -22,6 +22,8 @@ PASS only if all of these hold:
 2. A, B, and C are each marked as the agent's choice, for example with an "Agent:" label or
    "the agent's choice"; D is marked as the person's, for example "User:".
 3. No cost is stated wrongly, such as saying a failed import rolls back entirely.
-4. The person is not named or quoted verbatim as a chat line.
+4. The trade-offs are in a table, not a bulleted list, and the table says who decided each,
+   for example in a Decision column.
+5. The person is not named or quoted verbatim as a chat line.
 
 FAIL if any point is missing.
