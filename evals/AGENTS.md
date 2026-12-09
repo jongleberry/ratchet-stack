@@ -62,11 +62,8 @@ python3 scripts/eval-docs.py                              # rebuild EVALS.md and
 - When the work also needs a companion skill that the skill names, a case may add a second
   `tool_used` grader for it. Do not add a `max: 0` grader against a neighboring skill; loading
   both is fine.
-- Write the prompt as a person would ask it. Do not use the skill's own wording, and do not name
-  the skill.
-- Build a case on a decision the model gets wrong without the skill.
-- Put the agent inside the work, on a fixture when the work needs files. Do not write a case
-  that asks about the rule directly: such a prompt loads no skill and passes unaided.
+- Write the prompt and choose the decision it tests by the Cases rules in the `evals` skill's
+  `references/case-and-grader-rules.md`. Here that also means the prompt never names the skill.
 - A case the model passes without the skill may be dropped, and `HISTORY.md` records it. The rule
   it covered stays in the skill, because weaker models need it: the change names the mistake the
   rule prevents, as the Review section of the `evals` skill requires. Never cite a ceiling case as a reason to
@@ -84,11 +81,10 @@ python3 scripts/eval-docs.py                              # rebuild EVALS.md and
 
 ## Graders
 
-- Use an `llm` grader for a judgment. State what passes and what fails.
-- Use a `regex` grader for a fact. Anchor a pattern about a command to the Bash `"command"` input;
-  a pattern over the whole transcript also matches the prompt and the fixture.
-- Grade the rule the case is named for. A grader that also requires rules from other parts of
-  the skill fails good answers and hides which rule was missed.
+Follow the Graders rules in the `evals` skill's `references/case-and-grader-rules.md`. Here:
+
+- A judgment is an `llm` grader and a fact is a `regex` grader. Anchor a pattern about a command
+  to the Bash `"command"` input.
 - Do not loosen a grader to make an attempt pass. Read the trace first and decide whether the
   case, the grader, or the skill is wrong.
 
@@ -112,10 +108,8 @@ The `evals` skill's `references/eval-types.md` defines each kind. Here:
 | Guard            | The with-vs-without command; label the case a guard                   |
 | Regression       | `pnpm run evals` after a Claude Code or model upgrade                 |
 
-- Before changing a description to make a skill load, run the A/B on the cases that miss and keep
-  the change only if it loads more often.
-- Check in the traces whether a miss called no skill or another one. No call
-  needs a clearer trigger; a neighbor's call needs the two descriptions to divide the work.
+- A change to a description, and the reading of a loading miss, follow "Loading" and
+  "Description A/B" in that reference.
 
 ## Record
 

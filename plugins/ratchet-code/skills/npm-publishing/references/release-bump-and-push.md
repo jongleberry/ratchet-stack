@@ -18,8 +18,10 @@ before the bump. The tag is what names the released source.
 
 ## Rules
 
-- **The workflow writes the version.** Nobody edits `version` in a pull request. A hand bump can
-  merge with no release behind it, and the next release then skips or repeats a version.
+These add to the release-workflow rules in `SKILL.md`: the workflow writes the version, later
+jobs publish from the SHA it pushed, the registry is reached with OIDC, and the job that pushes
+is not the job that publishes.
+
 - **Release from the default branch.** `workflow_dispatch` can be started on any branch, so check
   out the default branch by name in the first job instead of the branch the run was started on.
 - **Run the checks before the push.** The push and the publish cannot be taken back. A failing
@@ -31,16 +33,11 @@ before the bump. The tag is what names the released source.
   Either both land or neither does, so there is never a tag for a commit that is not on the
   branch. When the push is rejected because the branch moved, fail the run and start a new one. Do
   not force the push.
-- **Pass the SHA, not the branch or the tag name.** Take `git rev-parse HEAD` after the commit and
-  hand it to later jobs as a job output. A later `checkout` of the branch can pick up a commit
-  merged a minute after the bump, which was never tested and carries the wrong contents under the
-  new version.
+- **Hand the SHA on as a job output.** Take `git rev-parse HEAD` after the commit. A later
+  `checkout` of the branch can pick up a commit merged a minute after the bump, which was never
+  tested and carries the wrong contents under the new version.
 - **Build after the bump, from that commit.** A build made before the bump can carry the old
   version in its output.
-- **Use OIDC to publish.** npm, crates.io, and PyPI each take a short-lived credential from the
-  workflow's identity. Store no registry token when the registry offers this. For a registry that
-  has none, keep the token in a secret of a deployment environment that only the publishing job
-  uses.
 - **Start from no permissions.** Set `permissions: {}` for the workflow and grant each job what it
   uses: `contents: write` for the job that pushes, `id-token: write` and `contents: read` for a
   job that publishes. Check out with `persist-credentials: false` in every job that does not
@@ -200,6 +197,6 @@ Pin each action to a commit SHA in a real workflow. The input reaches the script
 not through `${{ }}` inside `run`, so its text is never parsed as shell.
 
 A small package can do all of this in one job: bump, push, then publish from the same checkout.
-The published files still come from the pushed commit, because nothing checks out again. It
-then needs a `resume_version` input, since re-running the job would bump again. Split
-the jobs once the release builds on several runners or publishes several packages.
+The published files still come from the pushed commit, because nothing checks out again; see
+[when a release fails partway](#when-a-release-fails-partway) for its re-run. Split the jobs once
+the release builds on several runners or publishes several packages.

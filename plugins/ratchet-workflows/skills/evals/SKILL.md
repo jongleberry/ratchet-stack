@@ -93,21 +93,18 @@ kinds of eval a skill suite runs and the attempts each needs, and
 
 **Runs and numbers**
 
-- Set each case's priority from impact and the effort to catch and fix the mistake. Priority orders
-  what to run and improve first, so lower effort raises it: high impact is critical at low effort
-  and medium at high effort, and low impact at medium effort is low. Each suite writes its mapping
-  in `AGENTS.md`. Default targets are critical 80%, high 70%, medium 60%, low 50% (3 of 3 for
-  critical and high, 2 of 3 for medium and low), or a bar on the 95% interval's lower bound. Report
-  the 95% interval and count; lead with the plain and priority-weighted pass rates. When only the
-  verdict matters, stop once remaining attempts cannot change it; record the attempts that ran
-  ("2 of 2"). See `references/measuring-runs.md` for matrix, intervals, weights, stopping, CSV.
+- Give each case a priority, from the impact of the mistake and the effort to catch it, and a
+  pass target from that priority: by default critical 80%, high 70%, medium 60%, low 50%. Lead
+  with the plain and priority-weighted pass rates, each with its count and 95% interval.
+  `references/measuring-runs.md` has the priority matrix, the passes each target needs, weights,
+  intervals, early stopping, and the CSV columns.
 - When one case runs across workflow stages (planning, code review, QA), give each stage its own
   matrix and floor, and combine them by Noisy-OR (sequential gates) or weighted average (independent
   dimensions) with a 95% credible interval; see `references/workflow-evals.md`.
-- For a skill that loads on demand, report two layers per case: how often it loaded, and how
-  often the case passed when it did. 2 of 3 loaded and 1 of 2 passed when loaded is 1 of 3
-  overall; the priority target is for the overall rate. Hold loading to its own target, 80% by
-  default, judged from six attempts or more. Fix low loading in the description, not the body.
+- For a skill that loads on demand, report how often it loaded and how often the case passed when
+  it did; the priority target is for the overall rate, and loading has its own, 80% by default.
+  Fix low loading in the description, not the body. `references/measuring-runs.md`, "Two
+  layers", has the arithmetic.
 - Pilot a new case with one attempt to check its graders. Measure with at least three attempts
   per arm before quoting a number.
 - Compare a change against a control measured in the same session. Scores drift between days, so

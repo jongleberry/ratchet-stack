@@ -25,6 +25,8 @@ Defaults for the `Cases` and `Graders` parts of a suite's `AGENTS.md`. Adopt the
   grader (regular expression, tool call, file check) for a fact.
 - Anchor a pattern to where the action happens, such as the command an agent ran. A pattern over
   the whole transcript also matches the fixture and the prompt.
+- Grade the rule the case is named for. A grader that also requires rules from other parts of
+  the skill fails good answers and hides which rule was missed.
 - State both what passes and what fails in a judged grader. Say that a correct refusal passes.
 - Use a different model for the judge than for the agent, and name both in every result.
 - A grader that only detects that the thing under test was used never stands as a case's only
