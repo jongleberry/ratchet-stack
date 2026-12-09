@@ -123,3 +123,35 @@ the export through the public entry point.
 
 When the same suite passed locally and failed in CI, say what differed, such as the build target
 or a fixture, and what now makes the local run match.
+
+## Provenance block
+
+```markdown
+<details>
+<summary>Provenance</summary>
+
+Verified in: a local checkout of `main`, PostgreSQL 18, a prepared fixture. Not production data.
+Agent: Claude (model as it reports itself: Sonnet 5.5), session `orders-cursor-api`
+Harness: Claude Code CLI
+Worktree: `orders-cursor-api`
+
+</details>
+```
+
+## Trade-offs and decisions
+
+```markdown
+## Trade-offs
+
+| Choice         | Options and what each costs                                                                                                                        | Decision                                                        |
+| -------------- | -------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------- |
+| Client timeout | 3 s fails a quote slower than three times the carrier's p99 of 900 ms. 10 s holds a checkout worker that long on every stall. No timeout hangs it. | **Agent:** 3 s; a failed quote retries, a held worker does not. |
+| `/v1/quotes`   | Delete it now: older app versions break. Keep it until mobile 4.2 ships: a second code path until the follow-up removes it.                        | **User:** keep it until mobile 4.2 ships.                       |
+
+## Decisions
+
+- [x] **Agent:** name the new table `quote_request`, after the API resource it stores.
+```
+
+The table name gave nothing up, so it is listed under Decisions. Keeping `/v1/quotes` settled a
+trade-off, so it sits only in its row. A change with no trade-off has no Trade-offs section.

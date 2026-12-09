@@ -21,16 +21,24 @@ code is this way. Build it from the final diff, not from the plan.
    interactive session only; never invent an issue), or a scheduled or automated run produced it
    (name the run). A later sweep can then tell why it exists. See
    [related issues](references/related-issues.md).
-2. **Change.** What the pull request does, at the level of behavior. Name a design decision and
-   the alternative it rejected when a reviewer would otherwise ask.
+2. **Change.** What the pull request does, at the level of behavior.
 3. **Impact.** What is different after merge, for each group it touches: users, developers (what
    they must now do differently), operators, callers, and CI, release, or review. State the blast
    radius: which services, packages, routes, jobs, or tables change, and which do not.
 4. **Before and after.** Show the difference as evidence: a real run for a change in behavior,
-   and a table when there are two or more rows to compare.
+   and a table, not a list, for the cases it compares.
 5. **Rollout and risk**, when they apply: a migration, a flag, an order of deploys, how to revert.
-6. **Decisions**, marked **User:** or **Agent:**, per `status-reports`' "Record who decided".
-7. **Provenance**, last, when an agent wrote the change; see "Provenance" below.
+6. **Trade-offs**, when the change has any: every choice that gave something up, including those
+   you settled alone and thought too small for a reviewer to question: a reviewer cannot push
+   back on a cost they cannot see. Use a table, not a list: one row per choice, with the options
+   and what each costs. When the choice was decided, a Decision column says which option won,
+   why, and **User:** or **Agent:**. Leave out what only one option could satisfy.
+7. **Decisions**, as a checklist (`- [x]`), each marked **User:** or **Agent:**, per
+   `status-reports`' "Record who decided". List each decision once: one that settled a trade-off
+   stays in that row's Decision column, so this list holds the decisions that gave nothing up.
+   Leave the section out when it would be empty. See [examples](references/examples.md),
+   "Trade-offs and decisions".
+8. **Provenance**, last, when an agent wrote the change; see "Provenance" below.
 
 ## Show one real run
 
@@ -126,17 +134,7 @@ Leave out the machine's hostname, the account's username, and absolute paths: th
 detail, and say nothing a reviewer needs. A repository that wants them says so in its
 `AGENTS.md`.
 
-```markdown
-<details>
-<summary>Provenance</summary>
-
-Verified in: a local checkout of `main`, PostgreSQL 18, a prepared fixture. Not production data.
-Agent: Claude (model as it reports itself: Sonnet 5.5), session `orders-cursor-api`
-Harness: Claude Code CLI
-Worktree: `orders-cursor-api`
-
-</details>
-```
+Read [examples](references/examples.md), "Provenance block", for one.
 
 ## Scope
 
