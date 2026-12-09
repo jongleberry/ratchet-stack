@@ -63,8 +63,8 @@ the push uses a token stored as the repository secret `RELEASE_TOKEN`.
 A person creates the token and stores it. Hand these steps over; do not create the token, and
 never ask for its value or put one in a command.
 
-1. Create a fine-grained personal access token, on github.com under Settings, Developer settings,
-   Personal access tokens, Fine-grained tokens:
+1. Create a fine-grained personal access token, from the account's developer settings on GitHub
+   (search the settings for "fine-grained"; GitHub moves these screens):
    - **Resource owner:** the account or organization that owns the repository. An organization
      may have to approve the token before it works.
    - **Repository access:** only this repository.
@@ -72,9 +72,9 @@ never ask for its value or put one in a command.
      bump commit changes a file under `.github/workflows`. Nothing else.
    - **Expiration:** a date, not "no expiration". Note the date; the release fails on the day
      after it.
-2. Let the token's owner bypass the ruleset on the default branch: in the repository's Settings,
-   Rules, Rulesets, open the ruleset and add that person, or a role or team they hold, to the
-   bypass list. Without this the push is rejected with `GH013: Repository rule violations`.
+2. Let the token's owner bypass the ruleset on the default branch: find the ruleset in the
+   repository's settings, or list it with `gh api repos/owner/repository/rulesets`, and add that
+   person, or a role or team they hold, to its bypass list. Without this the push is rejected with `GH013: Repository rule violations`.
 3. Store the token as an Actions secret, from a terminal so the value is never displayed:
    `gh secret set RELEASE_TOKEN --repo owner/repository`, which prompts for the value. Do not pass
    it with `--body`, which puts it in shell history.

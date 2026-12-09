@@ -34,6 +34,14 @@ skill loads.
 - Write each rule as what to do, with the reason when it is not obvious. A reader who knows the
   reason can handle the case the rule did not foresee.
 - Prefer one short example to a paragraph of description.
+- Teach how to find a thing and what goes wrong, not exactly where it sits today. A skill
+  outlives the layout it was written against: a line number, a list of the files to edit, a
+  pinned version, a menu path, or the flag of a fast-moving tool goes stale, and a reader who
+  follows it misses the place that was not listed. Say how to find each place (search for the
+  value being changed, read the tool's `--help` or docs) and the gotchas that bite once it is
+  found. Name a location in the reader's repository only when a standard or a tool fixes its
+  name, such as `package.json`, and then say what it holds. The skill's own references are not
+  covered: link them.
 - Put anything only one branch of the work needs in `references/<topic>.md`: long examples,
   tables of options, per-tool or per-framework detail, step-by-step procedures. Link it from
   `SKILL.md` with one line that says when to read it.
@@ -69,5 +77,7 @@ Ask of a new or changed skill:
 - Is anything in `SKILL.md` needed by only one branch? Move it to a linked reference.
 - Is a rule repeated from another skill? Link the owner instead.
 - Does it hold a rule that is one repository's policy?
+- Does it give a line number, a fixed list of places, a pinned version, or a menu path where it
+  could say how to find them and what goes wrong?
 - Is a limit stated without a check that enforces it?
 - Are there cases for loading and for the rules, and did a measurement support the change?
