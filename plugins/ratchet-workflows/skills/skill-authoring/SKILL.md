@@ -42,6 +42,13 @@ skill loads.
   found. Name a location in the reader's repository only when a standard or a tool fixes its
   name, such as `package.json`, and then say what it holds. The skill's own references are not
   covered: link them.
+- Do not send the reader to your own project's docs for what it needs to follow the skill. The
+  usual mistake: the repository keeps its docs in `docs/`, and its skills link to raw GitHub URLs
+  of those files. The reader pays a fetch, may not reach a private repository, and reads the
+  default branch, not the version the skill was written against. Put that content in the
+  plugin's `references/`, copied or generated from `docs/`, with a CI check that fails when the
+  copy drifts. Linking to an outside authority, such as a standard, a specification, or another
+  vendor's docs, is fine.
 - Put anything only one branch of the work needs in `references/<topic>.md`: long examples,
   tables of options, per-tool or per-framework detail, step-by-step procedures. Link it from
   `SKILL.md` with one line that says when to read it.
@@ -79,5 +86,7 @@ Ask of a new or changed skill:
 - Does it hold a rule that is one repository's policy?
 - Does it give a line number, a fixed list of places, a pinned version, or a menu path where it
   could say how to find them and what goes wrong?
+- Does it link to the project's own docs, such as a raw GitHub URL into `docs/`, for something
+  the reader needs, instead of carrying it?
 - Is a limit stated without a check that enforces it?
 - Are there cases for loading and for the rules, and did a measurement support the change?

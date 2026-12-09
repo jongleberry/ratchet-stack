@@ -79,6 +79,9 @@ An agent pays for every line of a skill it loads, so load detail only when the t
   fast-moving tool: they go stale, and a reader who follows them misses the place not listed.
   When a version or a flag matters, say where to check it and date the value ("as of 2026-12").
   The skill-authoring skill in `ratchet-workflows` has the full rule.
+- Do not link a skill to our own docs, such as a raw GitHub URL of a file in a repository's
+  `docs/`, for content it needs. Carry that content in the plugin's `references/`, with a CI
+  check when it is copied from a source that changes. Linking to an outside authority is fine.
 - Add the skill to its plugin's table in `README.md`.
 
 ## Evals

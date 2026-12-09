@@ -4,6 +4,18 @@ This log only grows, newest entry first. Scores in different entries are not com
 case, grader, fixture, or model changed between them; each entry says what changed. The current
 scores are in [EVALS.md](EVALS.md).
 
+## 2026-12-08: skills carry their own project's docs instead of linking to them
+
+No run. `skill-authoring` gains a rule and a review question: do not send the reader to your own
+project's docs for what it needs. The usual mistake is a repository that keeps its docs in
+`docs/` and skills that link to raw GitHub URLs of those files: the reader pays a fetch, may not
+reach a private repository, and reads the default branch rather than the version the skill was
+written against. The content goes in the plugin's `references/`, copied or generated from
+`docs/`, with a CI check for drift. Links to an outside authority, such as a standard or another
+vendor's docs, stay. No skill in this repository links to its own project's docs, so nothing
+else changed. New case, written and not run: `skill-authoring/own-docs-in-plugin`. The other
+`skill-authoring` rows were not re-measured.
+
 ## 2026-12-08: PR descriptions list every trade-off (issue #241)
 
 No run. `pr-description` gains a "Trade-offs" step: every choice in the change that gave something
