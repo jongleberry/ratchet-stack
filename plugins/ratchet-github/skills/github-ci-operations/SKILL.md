@@ -59,10 +59,9 @@ not per repository. The limits as documented on 2026-11-23:
 - A macOS minute costs about ten times a Linux minute, and a Windows minute costs more than a
   Linux one. Each job is billed rounded up to a whole minute, so many short jobs cost more than
   the same work in one job.
-- These numbers change. Check them against GitHub's
-  [limits](https://docs.github.com/en/actions/reference/limits) and
-  [runner pricing](https://docs.github.com/en/billing/reference/actions-runner-pricing) before
-  quoting one in a decision.
+- These numbers change. When you quote one in a decision, give the date above with it. Source:
+  GitHub's [limits](https://docs.github.com/en/actions/reference/limits) and
+  [runner pricing](https://docs.github.com/en/billing/reference/actions-runner-pricing) pages.
 
 ## When CI is backlogged
 

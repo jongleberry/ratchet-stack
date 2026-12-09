@@ -16,9 +16,21 @@ The full rules behind the sending checklist in [`SKILL.md`](../SKILL.md).
 - **Sign every attempt** with HMAC-SHA256 over `<id>.<timestamp>.<body>`, using a secret unique to
   the endpoint, and send the id, timestamp, and signature in headers. Re-sign each attempt with a
   fresh timestamp. Store the secret encrypted, not hashed, since you must read it back, as
-  [http-api-design](../../http-api-design/SKILL.md) says for any secret. The
-  [Standard Webhooks](https://www.standardwebhooks.com/)
-  specification defines a header format to follow.
+  [http-api-design](../../http-api-design/SKILL.md) says for any secret. Use the header format of
+  the [Standard Webhooks](https://www.standardwebhooks.com/) specification, so receivers can use
+  its libraries:
+
+  ```http
+  webhook-id: msg_2KWPBgLlAfxdpx2AI54pPJ85f4W
+  webhook-timestamp: 1765180800
+  webhook-signature: v1,K5oZfzN95Z9UVu1EsfQmfVNQhnkZ2pj9o9NDN/H/pI4=
+  ```
+
+  The id is the delivery's, unchanged across attempts. The timestamp is in Unix seconds. The
+  signature is `v1,` and the base64 HMAC-SHA256 of `<id>.<timestamp>.<body>`; during a rotation,
+  send both signatures in the one header, separated by a space. The secret is shown to the
+  endpoint owner as `whsec_` and its base64 bytes.
+
 - **Rotate keys with no downtime.** Rotating creates a new secret and keeps the old one active
   for an overlap window, such as 24 hours. During the overlap, sign every attempt with both and
   send both signatures, so the receiver can switch to the new secret at any moment without

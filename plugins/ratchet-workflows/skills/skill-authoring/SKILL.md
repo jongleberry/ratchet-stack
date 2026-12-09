@@ -38,10 +38,17 @@ skill loads.
   outlives the layout it was written against: a line number, a list of the files to edit, a
   pinned version, a menu path, or the flag of a fast-moving tool goes stale, and a reader who
   follows it misses the place that was not listed. Say how to find each place (search for the
-  value being changed, read the tool's `--help` or docs) and the gotchas that bite once it is
+  value being changed, read the tool's `--help`) and the gotchas that bite once it is
   found. Name a location in the reader's repository only when a standard or a tool fixes its
   name, such as `package.json`, and then say what it holds. The skill's own references are not
   covered: link them.
+- Put everything the reader needs to follow the skill inside its plugin, and never send it to the
+  web to look something up. A docs page, a specification, or a raw file in another repository
+  costs a fetch, may be unreachable, and changes under the skill. Write what the reader needs
+  into `references/<topic>.md` and link it with a relative path. When the source lives in another
+  repository, copy it into the plugin and add a CI check that fails when the copy drifts. A link
+  that only credits a source, or points at something the reader acts on (a pull request, an
+  issue, a settings page), may stay.
 - Put anything only one branch of the work needs in `references/<topic>.md`: long examples,
   tables of options, per-tool or per-framework detail, step-by-step procedures. Link it from
   `SKILL.md` with one line that says when to read it.
@@ -79,5 +86,6 @@ Ask of a new or changed skill:
 - Does it hold a rule that is one repository's policy?
 - Does it give a line number, a fixed list of places, a pinned version, or a menu path where it
   could say how to find them and what goes wrong?
+- Does it send the reader to a URL for something it needs to follow the skill?
 - Is a limit stated without a check that enforces it?
 - Are there cases for loading and for the rules, and did a measurement support the change?

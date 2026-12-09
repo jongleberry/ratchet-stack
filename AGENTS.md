@@ -77,8 +77,11 @@ An agent pays for every line of a skill it loads, so load detail only when the t
 - Teach how to find a thing and what goes wrong once it is found, not where it sits today. Leave
   out line numbers, fixed lists of files to edit, pinned versions, menu paths, and the flags of a
   fast-moving tool: they go stale, and a reader who follows them misses the place not listed.
-  When a version or a flag matters, say where to check it and date the value ("as of 2026-12").
-  The skill-authoring skill in `ratchet-workflows` has the full rule.
+  When a version or a flag matters, date the value ("as of 2026-12") and name the local command
+  that shows the current one. The skill-authoring skill in `ratchet-workflows` has the full rule.
+- Do not send the reader to the web. What a skill needs goes in the plugin, in
+  `references/<topic>.md`, linked with a relative path. A link that only credits a source, or
+  points at a pull request, an issue, or a page the reader acts on, may stay.
 - Add the skill to its plugin's table in `README.md`.
 
 ## Evals
