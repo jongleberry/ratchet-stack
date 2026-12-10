@@ -1,7 +1,7 @@
 {
   "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
   "name": "ratchet-stack",
-  "description": "Jonathan Ong's agent plugins: generic skills in four plugins, a supervisor for coding agents, PR shepherding, code review, GitHub event relay, code-graph checks, agent journaling and learnings, and service status.",
+  "description": "Jonathan Ong's agent plugins: generic skills in five plugins, a supervisor for coding agents, PR shepherding, code review, GitHub event relay, code-graph checks, agent journaling and learnings, and service status.",
   "owner": {
     "name": "Jonathan Ong",
     "url": "https://github.com/jonathanong"
@@ -32,6 +32,13 @@
       "name": "ratchet-code",
       "description": "Skills for writing code and its checks: TypeScript, Rust, React and native apps, interface feedback, tests and browser tests, package.json and npm publishing, lint rules, and static analysis.",
       "source": "./plugins/ratchet-code",
+      "category": "productivity",
+      "homepage": "https://github.com/jongleberry/ratchet-stack"
+    },
+    {
+      "name": "agent-journaling",
+      "description": "Skills for recording and reusing what an agent learns from friction: recall saved learnings before planning, reviewing, or debugging; journal friction to agent-blackboard and save verified gotchas to agent-learnings; promote branch learnings after a merge; distill journals into fixes; and turn friction into instruction changes.",
+      "source": "./plugins/agent-journaling",
       "category": "productivity",
       "homepage": "https://github.com/jongleberry/ratchet-stack"
     },
@@ -110,17 +117,6 @@
       },
       "category": "productivity",
       "homepage": "https://github.com/jongleberry/agent-learnings"
-    },
-    {
-      "name": "agent-journaling",
-      "source": {
-        "source": "git-subdir",
-        "url": "https://github.com/jongleberry/agent-blackboard.git",
-        "path": "plugins/agent-journaling",
-        "ref": "main"
-      },
-      "category": "productivity",
-      "homepage": "https://github.com/jongleberry/agent-blackboard"
     },
     {
       "name": "code-reviewer",

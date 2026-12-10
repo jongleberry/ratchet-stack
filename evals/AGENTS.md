@@ -79,6 +79,34 @@ python3 scripts/eval-docs.py                              # rebuild EVALS.md and
 - Keep prompts and fixtures free of the names of real organizations and of private repositories
   and products. Naming a public library or tool the case is about is fine.
 
+## agent-journaling cases
+
+- They run on a task, not a question: the agent does the work in a fixture repository, and the
+  graders read what it recorded.
+- `fixture.sh` runs `plugins/agent-journaling/evals/journal/harness/setup.sh` with the services the
+  case connects: `agent-blackboard`, `agent-learnings`, `gh`, or any subset. A service left out is
+  not connected.
+- `agent-blackboard` and `agent-learnings` connect over MCP, as in production. A run never loads a
+  `.mcp.json` the fixture writes, so `prompt.md` lists the stand-in plugin for each one,
+  `../../../harness/plugins/<service>`, in `plugins:` after the plugin under test,
+  `'../../..'`, and allows `mcp__plugin_<service>_<service>__*`. The stand-ins sit in the
+  plugin's `harness/`, not under `evals/`: the runner loads a case's plugins only from inside the
+  plugin under test, and refuses one inside the eval suite. Its server runs the stub in the
+  workspace. `setup.sh --cli` connects them as CLIs in `bin/` instead; keep a few cases on the CLI.
+  `gh` is always a CLI. `pnpm run evals:check` fails when a fixture and its `plugins:` disagree.
+- The stub serves the contract pinned from a real release in `harness/contracts/`: each tool's
+  `--help`, MCP instructions, and tool list. It rejects a call the real input schema rejects and
+  answers in the real response shape, from `.harness/responses/<service>/<tool>[.<id>].json` when
+  the fixture seeds one. Never hand-edit a contract: run `harness/pin-contracts.sh
+  <package>@<version>` when a tool releases a new contract, and record it in `HISTORY.md`.
+- The stub appends every call to `.harness/calls.jsonl`, named by its MCP tool name whichever path
+  the agent took, with `"ok": false` for a rejected call. Grade a fact about it, such as a call
+  that must not appear, with a `regex` grader whose `target` is `{source: file, path:
+  .harness/calls.jsonl}`; each line starts `{"service": ..., "via": ...`, then `"tool": "<name>",
+  "args": ...`, and ends with `"ok"`. Grade a judgment about a call's content with an `llm` grader
+  whose `focus` is that file, and start it with the record's description, as the existing graders
+  do. Use `last_message` only for what the agent reports.
+
 ## Graders
 
 Follow the Graders rules in the `evals` skill's `references/case-and-grader-rules.md`. Here:

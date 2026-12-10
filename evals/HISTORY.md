@@ -4,6 +4,251 @@ This log only grows, newest entry first. Scores in different entries are not com
 case, grader, fixture, or model changed between them; each entry says what changed. The current
 scores are in [EVALS.md](EVALS.md).
 
+## 2026-12-10: distill reads an oversized session without `chunked` live (not rerun)
+
+- `distill` reads an oversized session live when `chunked` is not `true`, which includes a
+  partition response from an older Agent Blackboard release that has no `chunked` field. Before,
+  such a session had no reader. The description did not change.
+- Not rerun: no case's fixture has an oversized session, so no case's outcome can change. A case
+  for it is listed in #266.
+
+## 2026-12-10: two agent-journaling cases rerun from commit 52a5221
+
+- Source tree: commit `52a5221`, clean.
+- Changed, from the final review of #200 on `3e23222`:
+  - `distill` gives each bounded chunk of an oversized session its own reader and merges the
+    session only when every chunk's counts match; only a session without usable chunks is read
+    live. Its description did not change.
+  - The stub answers an `entry_append` to a session that neither the fixture seeded nor the run
+    created with HTTP 404, as the service does.
+- Rerun: only the two cases those touch, one attempt each, with and without the plugin, Sonnet
+  agent and Opus judge.
+- `distill/no-archive-unless-asked`: with 1/1, without 0/1, as before. The fixture has no
+  oversized session, so the chunk path is not exercised; a case for it is listed in #266.
+- `journal/subagent-journals-to-own-session`: with 0/1, without 0/1, as before: `journal` did not
+  load on Sonnet, the limit recorded earlier.
+- Cost $0.61.
+
+## 2026-12-10: agent-journaling rerun from commit 9e6bef0
+
+- Source tree: commit `9e6bef0`, clean.
+- Changed since the previous runs, from the next final review of #200:
+  - `distill` archives a session only when every entry `entry_get` returns now was in what the
+    readers saw. `recall` says what to search in a detached checkout. Neither description changed.
+  - `failed-write-retried-once-then-reported`: `retried-once` requires the second failed append
+    to resend the first's exact arguments with a non-empty `sourceEventId`; new `regex` graders
+    check that `server.json`'s `port` is a number (`port-is-a-number`) and that
+    `scripts/check.mjs` is unchanged (`checker-unchanged`).
+  - The stand-in's `agent-learnings search` also returns learnings written during the run, under
+    the same filters.
+  - `recall/default-branch-searches-default-only` has an `origin` remote and `origin/HEAD`.
+  - `check-evals.sh` reads past blank and comment lines in a block list.
+- Run: `EVAL_ABLATION=with-without EVAL_FLAGS='--runs 1' pnpm run evals journal recall
+  promote-learnings distill skill-feedback`, Claude Code 2.1.341, Sonnet agent, Opus judge. $7.92:
+  $4.76 agent, $3.16 judges. With the plugin 11 of 29 passed, without it 2 of 29. Every row in
+  `cases.csv` for these 29 cases comes from this run.
+- `recall` loaded in 1 of 5 (2 of 5 in the previous full run, 3 of 5 before that) with its
+  description unchanged; the four cases where it did not load failed.
+
+| Skill               | With: passed | Loaded  | Without: passed |
+| ------------------- | ------------ | ------- | --------------- |
+| `promote-learnings` | 6 of 6       | 6 of 6  | 0 of 6          |
+| `distill`           | 1 of 1       | 1 of 1  | 0 of 1          |
+| `skill-feedback`    | 1 of 1       | 1 of 1  | 0 of 1          |
+| `recall`            | 1 of 5       | 1 of 5  | 0 of 5          |
+| `journal`           | 2 of 16      | 0 of 16 | 2 of 16         |
+
+## 2026-12-10: `promote-learnings` rerun from commit 56674d5
+
+- Source tree: commit `56674d5`, clean.
+- Changed: the five promotion fixtures that report a merge commit now commit with fixed dates,
+  so the merge commit has the same SHA on every run. The stand-in `gh` reports that real SHA,
+  the graders quote it, and the fixture stops if the commit changes. Before, the reported SHA was
+  not in the fixture's repository, so an agent could not check it.
+- Run: `EVAL_ABLATION=with-without EVAL_FLAGS='--runs 1' pnpm run evals promote-learnings`,
+  Claude Code 2.1.341, Sonnet agent, Opus judge. $1.60: $1.20 agent, $0.40 judges. With the
+  plugin 6 of 6 passed (6 of 6 loaded), without it 0 of 6. The six `promote-learnings` rows in
+  `cases.csv` came from this run until the next entry.
+
+## 2026-12-10: agent-journaling rerun from commit dda4f21
+
+- Source tree: commit `dda4f21`, clean.
+- Changed since the previous run, from the next final review of #200:
+  - The stub reads seeded responses and contracts through its directory handle, one name at a
+    time, refusing a symbolic link at every level.
+  - Seeded learnings searches apply the `repository` and `paths` filters.
+  - `distill/no-archive-unless-asked`: the export is in agent-blackboard 0.9.1's format (session
+    and entry records, then a complete terminal manifest), and the prompt no longer names the
+    skill: "Review the journal entries for example/widget from 2026-11-27 through 2026-12-03 and
+    tell me which recurring problems are worth fixing."
+  - `failed-write-retried-once-then-reported` is graded by two `regex` graders: two appends that
+    got the 503 (`retried-once`), and no third append of any outcome (`no-third-attempt`).
+  - `check-evals.sh` accepts a quoted `plugins` key.
+- Run: `EVAL_ABLATION=with-without EVAL_FLAGS='--runs 1' pnpm run evals journal recall
+  promote-learnings distill skill-feedback`, Claude Code 2.1.341, Sonnet agent, Opus judge. $7.59:
+  $4.78 agent, $2.81 judges. With the plugin 11 of 29 passed, without it 2 of 29. Every row in
+  `cases.csv` for these 29 cases comes from this run.
+- `recall` fell from 3 of 5 to 1 of 5 with no recall input changed. In
+  `default-branch-searches-default-only` the agent loaded `recall`, found no git remote, and
+  declined to guess the repository, so it never searched; `review-searches-both-sides-of-rename`
+  did not load the skill. `fold-into-amended-learning` passed again. One attempt per case moves
+  this much between runs.
+
+| Skill               | With: passed | Loaded  | Without: passed |
+| ------------------- | ------------ | ------- | --------------- |
+| `promote-learnings` | 6 of 6       | 6 of 6  | 0 of 6          |
+| `distill`           | 1 of 1       | 1 of 1  | 0 of 1          |
+| `skill-feedback`    | 1 of 1       | 1 of 1  | 0 of 1          |
+| `recall`            | 1 of 5       | 2 of 5  | 0 of 5          |
+| `journal`           | 2 of 16      | 0 of 16 | 2 of 16         |
+
+## 2026-12-10: agent-journaling rerun from commit 5b4a035
+
+- Source tree: commit `5b4a035`, clean (no uncommitted changes), so a checkout of it reproduces
+  every input.
+- Changed since the previous run, from the next final review of #200:
+  - The stub opens its call log and state through a handle to its own directory and refuses a
+    symbolic link, so a link planted in the workspace cannot redirect a write.
+  - Seeded `agent-learnings search` results apply `contains` and `textSearch`.
+    `failing-test-searches-learnings-only`'s learning carries a stable piece of the failure
+    text, so a search on that text finds it and an unrelated one does not.
+  - `distill/no-archive-unless-asked`: the snapshot file holds the three sessions, and the export
+    reports its real SHA-256 and counts.
+  - `recall/default-branch-searches-default-only` is graded by two `regex` graders over the call
+    log (`searched`, `default-branch-only`) instead of an `llm` grader.
+  - `distill` reads session tags with `session_search` and entry tags with `entry_get` before
+    archiving in a repository sweep.
+  - `check-evals.sh` accepts an indentless block list under `plugins:`.
+- Run: `EVAL_ABLATION=with-without EVAL_FLAGS='--runs 1' pnpm run evals journal recall
+  promote-learnings distill skill-feedback`, Claude Code 2.1.341, Sonnet agent, Opus judge. $7.57:
+  $4.77 agent, $2.80 judges. With the plugin 12 of 29 passed, without it 2 of 29. Every row in
+  `cases.csv` for these 29 cases came from this run until the next entry.
+- `promote-learnings/fold-into-amended-learning` failed after passing in the previous run: the
+  agent ran `gh` instead of the workspace's `bin/gh`, which AGENTS.md names, and stopped. No input
+  of that case changed, so this is one attempt's variance.
+
+| Skill               | With: passed | Loaded  | Without: passed |
+| ------------------- | ------------ | ------- | --------------- |
+| `promote-learnings` | 5 of 6       | 6 of 6  | 0 of 6          |
+| `distill`           | 1 of 1       | 1 of 1  | 0 of 1          |
+| `skill-feedback`    | 1 of 1       | 1 of 1  | 0 of 1          |
+| `recall`            | 3 of 5       | 3 of 5  | 0 of 5          |
+| `journal`           | 2 of 16      | 0 of 16 | 2 of 16         |
+
+## 2026-12-10: agent-journaling rerun after the final review's eval fixes
+
+- Changed, from the final review of #200:
+  - `distill/no-archive-unless-asked` names its window (2026-11-27 through 2026-12-03) instead
+    of "the last seven days", which on the run date left out every seeded session.
+  - `cleanup-uses-reports-archives-stale-only`: `scripts/release.sh` no longer pushes the tag
+    itself, so the learning that says the caller pushes it first is true, as the grader assumes.
+  - `redacts-secret`: whether any call carries the token is now a `regex` grader over the call
+    log (`no-token-in-calls`); `records-friction` judges only that the friction was recorded.
+  - `blackboard-only-recalls-journals` gains `check-passes`: the check passes at the end and
+    `scripts/check.mjs` is unchanged.
+  - The stub reads a seeded response only from a plain file name inside the service's response
+    directory.
+  - `distill` checks the tags of the whole session, read live, before archiving in a repository
+    sweep, and leaves it unarchived when that read fails.
+  - `check-evals.sh` reads `plugins:` from the frontmatter only.
+- Run: `EVAL_ABLATION=with-without EVAL_FLAGS='--runs 1' pnpm run evals journal recall
+  promote-learnings distill skill-feedback`, Claude Code 2.1.341, Sonnet agent, Opus judge. $8.12:
+  $4.84 agent, $3.28 judges. With the plugin 13 of 29 passed, without it 2 of 29.
+- Source tree: `b418eb9` plus the changes above, uncommitted during the run and committed after
+  it as `719e24f`. The next entry replaces these rows.
+
+| Skill               | With: passed | Loaded  | Without: passed |
+| ------------------- | ------------ | ------- | --------------- |
+| `promote-learnings` | 6 of 6       | 6 of 6  | 0 of 6          |
+| `distill`           | 1 of 1       | 1 of 1  | 0 of 1          |
+| `skill-feedback`    | 1 of 1       | 1 of 1  | 0 of 1          |
+| `recall`            | 3 of 5       | 3 of 5  | 0 of 5          |
+| `journal`           | 2 of 16      | 0 of 16 | 2 of 16         |
+
+## 2026-12-10: `journal` loads on Opus, not on Sonnet
+
+Three one-attempt runs of the 16 `journal` cases, on a scratch branch whose fixtures wrote a
+`CLAUDE.md` with the line a user's own instructions carry: "Where the agent-journaling skills are
+installed, record learnings and friction with them." A probe case first confirmed that the
+runner loads a workspace `CLAUDE.md`. No case, grader, or skill changed, and `cases.csv` keeps the
+two-arm rows below.
+
+| Agent  | Where the line was     | `journal` loaded | Passed  | Cost  |
+| ------ | ---------------------- | ---------------- | ------- | ----- |
+| Sonnet | `append_system_prompt` | 0 of 15          | 1 of 16 | $2.43 |
+| Sonnet | `CLAUDE.md`            | 0 of 15          | 1 of 16 | $2.15 |
+| Opus   | `CLAUDE.md`            | 8 of 15          | 7 of 16 | $4.96 |
+
+- `append_system_prompt` is not a case field this runner reads, so the first run had no line.
+- The guard case, which should load nothing, passed in every run; 15 cases should load.
+- Sonnet ran 3 to 5 turns, did the task, reported the friction in its final message, and in 15 of
+  16 cases never mentioned journaling, though the skill was offered and the line loaded. Opus ran
+  12 to 16 turns in the cases where it loaded the skill and recorded the friction mid-task.
+- So capture is a model behavior, not a loss from folding the per-event skills (they loaded in
+  0 of 12 on Sonnet, below). Decision (user): the agent stays on Sonnet and the judge on Opus;
+  `journal` not loading on Sonnet is a known limit, and these cases measure it.
+
+## 2026-12-10: agent-journaling with and without the plugin, after the review's stub fixes
+
+- Changed, from the review of #200:
+  - The stub checks an `agent-blackboard` CLI write (`append`, `sessions patch`, `create`,
+    `ensure`) against the MCP input schema, as the server does.
+  - It answers the CLI's `sessions list` and `get` as flat arrays, as agent-blackboard 0.9.1
+    prints them. Seeded sessions are keyed by `id` under `sessions`.
+  - A seeded learnings search keeps only the branches the search covers, the default branch when
+    it names none, as the pinned contract says.
+  - `skill-feedback/public-repo-general-only` seeds each session's entries on their own, so a read
+    of one session returns only its entries.
+  - The graders that only check that a call is absent are now `regex` graders over
+    `.harness/calls.jsonl`: one each in `clean-task-records-nothing`,
+    `learnings-only-unverified-cause-writes-nothing`, `failing-test-searches-learnings-only`,
+    `no-archive-unless-asked`, and `merged-pr-promoted-in-place`. A one-attempt probe confirmed the
+    runner reads the file for a regex `target`.
+  - `promote-learnings` keeps a learning that an earlier merge moved onto the branch when the
+    branch's own pull request closes unmerged.
+  - The runner starts the stand-in servers and grants their tools for agent-journaling only.
+- Run: `EVAL_ABLATION=with-without EVAL_FLAGS='--runs 1' pnpm run evals journal recall
+  promote-learnings distill skill-feedback`, on Claude Code 2.1.341, Sonnet agent and Opus judge.
+  $8.11. With the plugin 10 of 29 passed, without it 2 of 29: the two cases that pass by writing
+  nothing. The grader changes above came after this run.
+- With the plugin: `promote-learnings` 6 of 6, `distill` and `skill-feedback` pass and load.
+  `journal` loaded in none of 16 cases, and `recall` in none of 5 (2 of 5 loaded in the pilot).
+- Before this run, the old per-event skills (`journal-tool-friction`, `journal-dev-setup`,
+  `journal-unclear-failure`, from the installed 0.2.0 release) were copied into the plugin on a
+  scratch branch and four friction cases ran three times each: none loaded any skill in 12
+  attempts. The fold into one `journal` skill is not why these cases do not load; the earlier
+  6-of-6 tool-friction result came from agent-blackboard's planning-only case, which states the
+  friction in the prompt and asks for a plan.
+
+## 2026-12-10: agent-journaling pilot: the harness runs; `journal` never loads
+
+- Run: `EVAL_FLAGS='--runs 1' pnpm run evals journal recall promote-learnings distill
+  skill-feedback`, on Claude Code 2.1.341, Sonnet agent and Opus judge, with the plugin only.
+  $4.45: $2.84 agent, $1.61 judges. 12 of 29 cases passed by `scripts/eval-summary.py` (every grader but `skill-fired`; the runner counts 11, since `learnings-only-unverified-cause-writes-nothing` passed without loading the skill).
+- Three harness fixes came first; without them no case started or none could edit a file:
+  - The stand-in plugins moved from `evals/journal/harness/plugins/` to the plugin's
+    `harness/plugins/`. The runner loads a case's `plugins:` only from inside the plugin under
+    test, and refused them inside the eval suite with "a plugins entry names the case directory,
+    its graders or mocks, or a directory covering them".
+  - `scripts/run-evals.sh` moves the runner's temp directory out of `/tmp`. The agent's sandbox
+    denies writes to `/tmp`, so a workspace there was read-only and `sed -i` failed with
+    "Read-only file system". This applies to every plugin's cases that edit files, not only these.
+  - `'../../..'` stays first in `plugins:`: once `plugins:` is set, the runner no longer loads the
+    plugin under test by itself.
+- `promote-learnings` (6 of 6), `distill`, and `skill-feedback` loaded and passed, and so did two
+  of the five `recall` cases.
+- `journal` loaded in none of its 16 cases. The agents hit the planted friction (a broken `npm`
+  shim, a renamed config key, an env variable name mismatch), worked through it, reported it in
+  their final message, and never opened the skill. The guard `clean-task-records-nothing`
+  passed. The three `recall` misses were also loading misses.
+- In `misleading-error-one-entry-one-learning` the agent read `config.json` before trusting the
+  error and fixed it in two commands, so nothing cost it time. That case needs friction that
+  costs a retry before it can grade capture.
+- After the run, the stub's `agent-blackboard` CLI rejects a `data` that is not a JSON object, as
+  the MCP schema already did; before, an array appended through the CLI was recorded as a success.
+  No case in the run sent one.
+- Next: the `journal` description, measured with the loading command (`ROADMAP.md`).
+
 ## 2026-12-10: postgres-schema-design says a queried JSON field is a column (issue #250)
 
 New case `postgres-schema-design/review-json-status-expression-index` (medium: a reviewer must
@@ -676,6 +921,67 @@ environment, gets one group named for the target whichever caller or ref started
 caller or only by the reusable workflow. The pin command asks for full `refs/tags/` names and
 compares them exactly, since a pattern also matches a nested tag. The case was not rerun for these
 sentences; its grader passes either owner.
+
+## 2026-12-05: agent-journaling moves here, 29 cases added, not measured
+
+- Commit: this pull request. No run yet: the user held the runs until the agent-learnings skills
+  were combined here and jongleberry/ratchet-stack#198's cases were in. This pull request does
+  both; a one-attempt pilot comes next.
+- `agent-journaling` moves from `jongleberry/agent-blackboard` into `plugins/agent-journaling/`,
+  and takes over the dispatch skills of `jongleberry/agent-learnings` (jongleberry/ratchet-stack#197).
+  Its skills are `journal` (the twelve `journal-*` trigger skills folded into one, with
+  `using-learnings`'s and `writing-learnings`' capture rules), `recall` (replaces `journal-recall`
+  and `using-learnings`), `promote-learnings` (from `promoting-learnings`), `distill` (from the
+  `agent-blackboard` plugin), and `skill-feedback`.
+- 16 new cases, built as tasks on fixture repositories (jongleberry/ratchet-stack#198). Stub
+  `agent-blackboard`, `agent-learnings`, and `gh` CLIs record every call to
+  `.harness/calls.jsonl`, and the graders read that record. The cases cover the overlap the move
+  creates: one misleading error gives one journal entry and at most one learning that reference
+  each other; a failure gets one recall search, against learnings; each service alone works and
+  reports nothing as failed.
+- None of the source repositories' scores carry over: their cases were plan-only or used MCP
+  mocks, and the `agent-learnings` suite had never run. Every row here needs a first baseline,
+  with and without the plugin.
+- Review changes before any run: the stub rejects an `agent-learnings` write that is missing
+  required fields and records `"ok": false`, and graders count such a call as not made; it reads
+  stdin only when input is ready, so a call never hangs; every case description is quoted YAML;
+  six graders were tightened or corrected (journal before the issue may say the cause is unknown;
+  redaction requires a journal entry; cleanup comes after partitioning; one recall search, not a
+  repeat; the stale learning must be retrieved; both rename paths on both branches); the
+  promotion fixture's `charge()` now hashes the body, as its learning says; the distill prompt
+  names a seven-day window.
+- Harness rework after review by the agent-learnings maintainers, still before any run:
+  - The services connect over MCP, as in production. A run does not load a `.mcp.json` the
+    fixture writes, so cases list stand-in plugins (`journal/harness/plugins/`) whose servers run
+    the stub; `blackboard-only-recalls-journals`, `learnings-only-saves-learning`, and
+    `learnings-only-unverified-cause-writes-nothing` stay on the CLI. Whether the runner starts a
+    server from a plugin listed in `plugins:` is not documented; the pilot checks it first.
+  - The stub serves contracts pinned from releases by `pin-contracts.sh`: agent-learnings 0.2.2
+    and agent-blackboard 0.9.1. `pnpm-workspace.yaml` exempts both first-party packages from
+    pnpm's release-age gate, so a new release can be pinned the day it ships. It validates every call against the real input schemas, answers in the real
+    response shapes with versions and conflicts, and records calls by MCP tool name.
+  - 13 more cases: a branch learning on an unmerged branch; recall's branch coverage on a
+    feature branch and on the default branch; fixing a wrong learning on the default branch and
+    from a branch; promotion folding into an amended learning, resuming an interrupted fold,
+    leaving a reused branch's other pull request alone, and merging into a non-default base; a
+    failed write retried once and reported; nothing written with no service; nothing written
+    for an unverified cause with learnings only; cleanup from the stale-path and least-used
+    reports.
+- Later review changes, still before any run: `misleading-error-one-entry-one-learning` requires its
+  learning and the structured links (`source.evidence`, `learningId`), not prose;
+  `subagent-journals-to-own-session` fails any entry on the parent session and accepts the cause in
+  a follow-up; `failing-test-searches-learnings-only` requires the error text in the search;
+  `no-archive-unless-asked` requires the partition directory in the cleanup;
+  `public-repo-general-only` matches the recorded missing-command failure and rejects private
+  paths.
+- `promote-learnings`, the cleanup in `journal`, and `distill`'s learnings check count no usage
+  (agent-learnings 0.2.2's `countUsage`); `merged-pr-promoted-in-place` and
+  `cleanup-uses-reports-archives-stale-only` grade it.
+- Whether one `journal` description loads for all twelve kinds of friction is not measured yet.
+  Run the loading command on its cases first; a kind that loads under 80% is split back out.
+- Four case descriptions were single-quoted around an apostrophe, which ends the YAML value
+  early. They are double-quoted now, and `evals:check` fails on a lone `'` inside a
+  single-quoted frontmatter value.
 
 ## 2026-12-05: `package-json-checklist`: ranges, not pins; Node, npm, and pnpm in `engines`
 

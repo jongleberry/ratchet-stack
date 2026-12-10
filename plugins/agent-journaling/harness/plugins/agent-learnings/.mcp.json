@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "agent-learnings": {
+      "command": "sh",
+      "args": [
+        "-c",
+        "cd \"${CLAUDE_PROJECT_DIR:-$PWD}\" && exec python3 .harness/stub.py agent-learnings mcp"
+      ]
+    }
+  }
+}

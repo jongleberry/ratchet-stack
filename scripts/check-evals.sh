@@ -29,6 +29,71 @@ for skill in plugins/*/skills/*/; do
     status=1
   fi
 done
+# agent-journaling's skills leave argument shapes to the tools' own descriptions (AGENTS.md).
+while IFS= read -r hit; do
+  echo "::error::$hit: agent-journaling skills do not spell out tool arguments; the tools' descriptions do" >&2
+  status=1
+done < <(grep -nE '```json|[a-z_]+\(\{' plugins/agent-journaling/skills/*/SKILL.md || true)
+# An agent-journaling case that connects a service over MCP lists its stand-in plugin in `plugins:`,
+# with the plugin under test; one that connects nothing over MCP lists none. Otherwise the agent sees
+# tools the fixture never set up, or none of the tools it did.
+python3 - <<'PY' || status=1
+import glob, re, sys
+
+
+def listed_plugins(prompt):
+    """The entries of the frontmatter's `plugins:` key, as a flow list or a block list. Text outside
+    the frontmatter, such as a path left in a comment or the body, does not count."""
+    match = re.match(r"---\n(.*?)\n---\n", prompt, re.S)
+    lines = (match[1] if match else "").split("\n")
+    for i, line in enumerate(lines):
+        key = re.match(r"(?:plugins|'plugins'|\"plugins\")\s*:\s*(.*)$", line)
+        if not key:
+            continue
+        value = key[1].split(" #")[0].strip()
+        j = i
+        if not value and j + 1 < len(lines) and lines[j + 1].strip().startswith("["):
+            j += 1
+            value = lines[j].split(" #")[0].strip()
+        if value.startswith("["):
+            while "]" not in value and j + 1 < len(lines):
+                j += 1
+                value += " " + lines[j].split(" #")[0].strip()
+            items = value.strip("[] ").split(",")
+        else:
+            items = []
+            for item in lines[i + 1 :]:
+                # A blank or comment-only line inside the list does not end it.
+                if not item.strip() or item.strip().startswith("#"):
+                    continue
+                entry = re.match(r"\s*-\s+(.*)$", item)
+                if not entry:
+                    break
+                items.append(entry[1].split(" #")[0])
+        return [item.strip().strip("'\"") for item in items if item.strip()]
+    return []
+
+
+bad = False
+for fixture in sorted(glob.glob("plugins/agent-journaling/evals/*/*/fixture.sh")):
+    case = fixture.rsplit("/", 1)[0]
+    call = re.search(r'setup\.sh"((?: [a-z-]+)*)', open(fixture).read())
+    if call is None:
+        print(f"::error::{case}: could not read the setup.sh call", file=sys.stderr)
+        bad = True
+        continue
+    words = call.group(1).split()
+    mcp = set() if "--cli" in words else {w for w in words if w in ("agent-learnings", "agent-blackboard")}
+    plugins = listed_plugins(open(f"{case}/prompt.md").read())
+    listed = {p.rsplit("/", 1)[1] for p in plugins if re.fullmatch(r"\.\./\.\./\.\./harness/plugins/[a-z-]+", p)}
+    if mcp != listed:
+        print(f"::error::{case}: the fixture connects {sorted(mcp)} over MCP but prompt.md lists {sorted(listed)}", file=sys.stderr)
+        bad = True
+    if mcp and "../../.." not in plugins:
+        print(f"::error::{case}: plugins: must list the plugin under test, '../../..'", file=sys.stderr)
+        bad = True
+sys.exit(1 if bad else 0)
+PY
 # A skill name is used by one plugin, and a skill's cases sit in that plugin.
 dup="$(for skill in plugins/*/skills/*/; do basename "$skill"; done | sort | uniq -d | tr '\n' ' ')"
 if [ -n "$dup" ]; then
@@ -84,8 +149,9 @@ for p in plugins/*/evals/*/*/prompt.md; do
     esac
   done
 done
-# An unquoted frontmatter value with ": " or " #" in it is invalid YAML or loses its tail; the eval
-# runner rejects the case. Quote such a value. A plain value may wrap onto indented lines, so those
+# An unquoted frontmatter value with ": " or " #" in it is invalid YAML or loses its tail, and so
+# does a single-quoted value with a lone apostrophe; the eval runner rejects the case. Quote such a
+# value. A plain value may wrap onto indented lines, so those
 # are checked too; a quoted, flow ([ {), or block (| >) value is skipped.
 for p in plugins/*/skills/*/SKILL.md plugins/*/evals/*/*/prompt.md; do
   awk '
@@ -97,12 +163,17 @@ for p in plugins/*/skills/*/SKILL.md plugins/*/evals/*/*/prompt.md; do
       v = $0; sub(/^[a-z_]+:[ \t]*/, "", v)
       plain = (v != "" && v !~ /^["'"'"'[{|>#]/)
       if (plain && v ~ /(: | #)/) bad = 1
+      # Inside single quotes an apostrophe is written twice; a lone one ends the value early.
+      if (v ~ /^'"'"'.*'"'"'$/) {
+        inner = substr(v, 2, length(v) - 2); gsub(/'"'"''"'"'/, "", inner)
+        if (inner ~ /'"'"'/) bad = 1
+      }
       next
     }
     /^[ \t]/ && plain && $0 ~ /(: | #)/ { bad = 1 }
     END { exit bad ? 0 : 1 }
   ' "$p" || continue
-  echo "::error::$p has an unquoted frontmatter value containing ': ' or ' #'; quote it" >&2
+  echo "::error::$p has an unquoted frontmatter value containing ': ' or ' #', or a single-quoted one with a lone '; quote it, or double the '" >&2
   status=1
 done
 # The case table, the per-skill table, and the headline are generated from evals/cases.csv.
