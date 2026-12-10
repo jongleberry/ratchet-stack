@@ -88,8 +88,8 @@ reaches a follow-up or counts twice, and fall back to the prompt below.
 
 ## Oversized-session prompt
 
-A session listed in `oversized` with `chunked: false`, or one whose chunks were not all read, has
-no usable file. Give it its own small-model reader, once
+A session listed in `oversized` whose `chunked` is not `true` (false, or missing in an older
+release), or one whose chunks were not all read, has no usable file. Give it its own small-model reader, once
 per session, with this prompt. Fill in `<repository>` for a repository sweep, or write "none".
 The partition step already kept the session for the window, by its last activity, so the reader
 keeps all of its entries, old ones included:

@@ -4,6 +4,14 @@ This log only grows, newest entry first. Scores in different entries are not com
 case, grader, fixture, or model changed between them; each entry says what changed. The current
 scores are in [EVALS.md](EVALS.md).
 
+## 2026-12-10: distill reads an oversized session without `chunked` live (not rerun)
+
+- `distill` reads an oversized session live when `chunked` is not `true`, which includes a
+  partition response from an older Agent Blackboard release that has no `chunked` field. Before,
+  such a session had no reader. The description did not change.
+- Not rerun: no case's fixture has an oversized session, so no case's outcome can change. A case
+  for it is listed in #266.
+
 ## 2026-12-10: two agent-journaling cases rerun from commit 52a5221
 
 - Source tree: commit `52a5221`, clean.

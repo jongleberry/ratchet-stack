@@ -53,8 +53,8 @@ Clean up at the end no matter what happens: success, an empty result, or an erro
      [output-schema.md](references/output-schema.md). Keep the session's observations until every
      chunk is read and its counts match, then merge them: the session counts as distilled. If any
      chunk fails or its counts do not match, discard all of that session's chunk observations.
-   - When `chunked` is false, or a chunk failed, give the session one small-model reader with the
-     oversized-session prompt, which reads it live. List it in `oversizedSessions`, and never
+   - When `chunked` is not `true` (false, or missing in an older release), or a chunk failed,
+     give the session one small-model reader with the oversized-session prompt, which reads it live. List it in `oversizedSessions`, and never
      archive it in this run.
    - Nothing matched only when there are neither partitions nor oversized sessions.
 3. **Read with small models, then group by root cause.** Dispatch one subagent per partition on a
