@@ -1,0 +1,70 @@
+---
+name: promote-learnings
+description: Use after a pull request merges or closes, when sweeping recently merged or closed pull requests, or when asked to promote or clean up branch learnings. Promotes each learning saved on the branch to the default branch, folds it into the learning it amends, or archives it, and never leaves a duplicate.
+---
+
+# Promote branch learnings
+
+Read every applicable `AGENTS.md` first. Repository-local policy overrides these defaults.
+
+Learnings describe the default branch. A branch learning describes a change that was not merged
+yet, and a default search never returns it. Once the pull request merges or closes, each one is
+promoted, folded into another learning, or archived; left alone it is lost.
+
+**Who runs it.** Whoever merges or closes the pull request, an orchestrator or a supervisor, runs
+it right after. Auto-merge and merge queues merge with no agent watching, so a periodic sweep runs
+it for every pull request merged or closed since the last sweep, oldest merge first, so a merge
+into an intermediate branch is handled before that branch's own merge. Running it twice changes nothing
+the second time, so a sweep need not know what the merger already did.
+
+**A learning is guidance, never a fact.** Check each one against the code before you promote it.
+
+## Steps
+
+1. Get the branch, its base, the pull request number, and the outcome:
+   `gh pr view <N> --json mergeCommit,headRefName,baseRefName,state`. A merged pull request has a
+   merge commit on its base; a closed one does not.
+2. Search the repository's learnings on that branch alone, and page until the last page. Ask every
+   search and `get` in this skill to count no usage: promotion is not use, and counting it would
+   hide which learnings agents actually rely on.
+3. `get` every result: a search result can leave out the source and notes that say who owns it.
+   Keep the learnings this pull request owns. A branch name can be reused, so the branch alone
+   does not prove it:
+   - its source names this pull request; or
+   - an earlier promotion moved it to this branch, as its note or, when a later edit replaced the
+     note, its history says; such a learning belongs to whichever pull request merges this branch.
+     When this pull request closed unmerged, leave it: its change is still on the branch.
+
+   Leave every other result alone and list it in the report: one that names another pull request
+   belongs to that one, and one with no pull request and no such note needs a person to decide.
+
+4. For a merged pull request, check each one you kept against the base's code after the merge.
+5. When it merged into a branch other than the default, change no default-branch learning: the
+   change has not reached the default branch yet. Move each learning that still applies to the
+   base branch, with a note such as "Moved from #N into <base>", and archive the rest with a note
+   naming the pull request. Then stop.
+6. Otherwise decide, then act:
+
+| Situation                                                                  | Action                                                                                                                                                                        |
+| -------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Merged, still true, and it does not amend a linked default-branch learning | **Promote in place**: update it to the default branch, with the merge commit, the pull request, and a note such as "Promoted after #N merged as <sha>". Keep its id and links |
+| Merged, and it amends a linked default-branch learning                     | Update the default-branch learning with the corrected content and a note, then archive the branch learning, pointing at it                                                    |
+| Merged, but no longer applies                                              | **Archive** it with a note naming the pull request and why                                                                                                                    |
+| Closed unmerged                                                            | **Archive** it with a note that the change never reached the default branch                                                                                                   |
+| Unsure                                                                     | Change nothing, and say so in the report                                                                                                                                      |
+
+Never add a new learning to promote one: that leaves the branch copy behind as a duplicate. On a
+version conflict, re-read and decide again.
+
+A fold is two writes, and a run can stop between them. Before you update the default-branch
+learning, read it: when its content already says what the branch learning corrects, the update
+landed, so only archive the branch learning. A note that names the branch learning is not enough;
+compare the content.
+
+## Report
+
+List what was promoted, folded into another learning, or archived, by id and title, and what you
+left alone and why. A sweep lists the pull requests it covered.
+
+Never put a secret, token, credential, or private personal data in any tool argument. If the
+learnings service is unreachable, change nothing and say which pull requests still need it.

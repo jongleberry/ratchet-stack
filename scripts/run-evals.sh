@@ -6,6 +6,9 @@
 # model already passes on its own.
 # Usage: scripts/run-evals.sh [skill ...]   (default: every skill of every plugin)
 # A skill's plugin is found from its directory; only the plugins of the named skills run.
+# For agent-journaling only, --allow-real-servers starts the stand-in MCP servers its cases list in
+# `plugins:` (plugins/agent-journaling/harness/plugins/); they run the harness stub,
+# which reads and writes only the case workspace.
 # Extra `claude plugin eval` flags go in EVAL_FLAGS, e.g. EVAL_FLAGS='--runs 1'.
 # EVAL_STOP_EARLY=1 runs scripts/eval-rounds.py instead: two attempts, then one at a time, stopping each case
 # once its verdict against its priority target cannot change. EVAL_MAX_COST_USD caps the cost of
@@ -22,6 +25,15 @@ for skill in "$@"; do
 done
 mkdir -p evals/results
 rm -f evals/results/latest-*.json
+# The runner makes each case's workspace under the temp directory, and the agent's sandbox denies
+# writes to /tmp. A workspace under /tmp is then read-only, and a case that edits files cannot pass.
+case "${TMPDIR:-/tmp}/" in
+/tmp/* | /var/tmp/* | /dev/shm/*)
+  TMPDIR="${XDG_CACHE_HOME:-$HOME/.cache}/ratchet-stack-evals"
+  mkdir -p "$TMPDIR"
+  export TMPDIR
+  ;;
+esac
 status=0
 for plugin in plugins/*/; do
   plugin="${plugin%/}"
@@ -39,6 +51,16 @@ for plugin in plugins/*/; do
     python3 scripts/eval-rounds.py --plugin "$plugin" ${tags[@]+"${tags[@]}"} || status=$?
     continue
   fi
+  # Only agent-journaling's cases list stand-in servers, so only its run starts them or grants
+  # their tools.
+  services=()
+  if [ "$name" = agent-journaling ]; then
+    services=(--allow-real-servers)
+  fi
+  tools=(Bash)
+  if [ "$name" = agent-journaling ]; then
+    tools+=('mcp__plugin_agent-learnings_agent-learnings__*' 'mcp__plugin_agent-blackboard_agent-blackboard__*')
+  fi
   # shellcheck disable=SC2086 # EVAL_FLAGS is a list of flags.
   claude plugin eval "$plugin" \
     --trust-plugin \
@@ -49,9 +71,10 @@ for plugin in plugins/*/; do
     --ablation "${EVAL_ABLATION:-none}" \
     --no-publish \
     --keep-temp \
+    ${services[@]+"${services[@]}"} \
     --json "$root/evals/results/latest-$name.json" \
     ${EVAL_FLAGS:-} \
-    --allow-tools Bash \
+    --allow-tools "${tools[@]}" \
     ${tags[@]+--tag "${tags[@]}"} || status=$?
 done
 exit "$status"

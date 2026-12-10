@@ -1,0 +1,44 @@
+{
+  "skills": [
+    {
+      "name": "distill",
+      "files": [
+        "SKILL.md",
+        "references/output-schema.md"
+      ],
+      "version": "314330647e485e04"
+    },
+    {
+      "name": "journal",
+      "files": [
+        "SKILL.md",
+        "references/blackboard.md",
+        "references/frictions.md",
+        "references/learnings.md"
+      ],
+      "version": "4113a827bd87d661"
+    },
+    {
+      "name": "promote-learnings",
+      "files": [
+        "SKILL.md"
+      ],
+      "version": "2e685ab33b65a11c"
+    },
+    {
+      "name": "recall",
+      "files": [
+        "SKILL.md",
+        "references/journals.md"
+      ],
+      "version": "511e40f5788cd6da"
+    },
+    {
+      "name": "skill-feedback",
+      "files": [
+        "SKILL.md"
+      ],
+      "version": "2c8331f5fa1b586d"
+    }
+  ]
+}

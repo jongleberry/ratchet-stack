@@ -110,6 +110,20 @@ def split_budget(max_cost, spent, invocations):
     return max(0.0, max_cost - spent) / invocations
 
 
+# The stand-in MCP servers that agent-journaling's cases list in `plugins:`, and their tools. Only
+# that plugin's run starts them or grants their tools.
+SERVICE_PLUGIN = "agent-journaling"
+SERVICE_TOOLS = [
+    "mcp__plugin_agent-learnings_agent-learnings__*",
+    "mcp__plugin_agent-blackboard_agent-blackboard__*",
+]
+
+
+def allowed_tools(plugin):
+    """Bash for every plugin, and the stand-in services' tools for agent-journaling only."""
+    return ["Bash", *(SERVICE_TOOLS if Path(plugin).name == SERVICE_PLUGIN else [])]
+
+
 def base_command(env, runs, plugin):
     """The `claude plugin eval` command scripts/run-evals.sh builds, up to the per-round flags."""
     return [
@@ -121,6 +135,7 @@ def base_command(env, runs, plugin):
         "--ablation", "none",
         "--no-publish",
         "--keep-temp",
+        *(["--allow-real-servers"] if Path(plugin).name == SERVICE_PLUGIN else []),
         "--runs", str(runs),
         *shlex.split(env.get("EVAL_FLAGS") or ""),
     ]  # fmt: skip
@@ -134,7 +149,7 @@ def round_command(env, plugin, json_path, concurrency, budget, tags, case=None):
         command += ["--max-cost-usd", f"{budget:.4f}"]
     if case is not None:
         command += ["--case", case]
-    command += ["--allow-tools", "Bash"]
+    command += ["--allow-tools", *allowed_tools(plugin)]
     return command + (["--tag", *tags] if tags else [])
 
 

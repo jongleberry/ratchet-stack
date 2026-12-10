@@ -14,6 +14,14 @@ Each still gets a loading case and an answer case.
 - [ ] **`glide-mq/reset-email-worker-safe-to-retry` passes without the plugin.** Sonnet 3 of 3
       unaided on 2026-12-05. Find a harder shape: a
       webhook worker where the tempting fix is a "delivered" ledger table.
+- [ ] **Measure the agent-journaling suite.** The one-attempt pilot ran on 2026-12-10, and
+      `journal` loaded in none of its 16 cases. Fix its description against the loading command
+      on the `journal` cases, give `misleading-error-one-entry-one-learning` friction that costs a
+      retry, then run every case with and without the plugin. Add
+      loading cases for the kinds of friction with none yet (`dev-setup`, `tool-friction`,
+      `slow-loop`, `ambiguity`, `asked-human`, `abandoned-approach`, `review-churn`,
+      `lost-context`, `roundtrips`), and split a kind back into its own skill if it loads under
+      80% (jongleberry/ratchet-stack#197).
 - [ ] **Show the weighted pass rate in this suite's headline.** `scripts/eval-docs.py` builds the
       headline from a plain mean score. Add the pass rate weighted by priority (the weights in
       `evals/AGENTS.md`) beside it, from rows that ran every planned attempt.
