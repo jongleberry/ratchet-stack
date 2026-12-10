@@ -24,7 +24,8 @@ as that query:
    [expand and contract](../../expand-contract-migrations/SKILL.md). Backfilling before the
    dual writes leaves rows written in the gap stale.
 4. Once no row is null and every live writer and rollback target sets the column, add `NOT NULL`
-   and the `CHECK` in a later migration.
+   and the `CHECK` in later migrations, each staged so its scan does not lock the table; see
+   [constraints](../../expand-contract-migrations/SKILL.md#constraints).
 5. Switch reads to the column. Keep writing both until no reader needs the JSON copy, then stop
    writing it in a later deploy.
 
