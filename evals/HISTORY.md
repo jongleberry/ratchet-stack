@@ -4,6 +4,23 @@ This log only grows, newest entry first. Scores in different entries are not com
 case, grader, fixture, or model changed between them; each entry says what changed. The current
 scores are in [EVALS.md](EVALS.md).
 
+## 2026-12-10: two agent-journaling cases rerun from commit 52a5221
+
+- Source tree: commit `52a5221`, clean.
+- Changed, from the final review of #200 on `3e23222`:
+  - `distill` gives each bounded chunk of an oversized session its own reader and merges the
+    session only when every chunk's counts match; only a session without usable chunks is read
+    live. Its description did not change.
+  - The stub answers an `entry_append` to a session that neither the fixture seeded nor the run
+    created with HTTP 404, as the service does.
+- Rerun: only the two cases those touch, one attempt each, with and without the plugin, Sonnet
+  agent and Opus judge.
+- `distill/no-archive-unless-asked`: with 1/1, without 0/1, as before. The fixture has no
+  oversized session, so the chunk path is not exercised; a case for it is listed in #266.
+- `journal/subagent-journals-to-own-session`: with 0/1, without 0/1, as before: `journal` did not
+  load on Sonnet, the limit recorded earlier.
+- Cost $0.61.
+
 ## 2026-12-10: agent-journaling rerun from commit 9e6bef0
 
 - Source tree: commit `9e6bef0`, clean.
