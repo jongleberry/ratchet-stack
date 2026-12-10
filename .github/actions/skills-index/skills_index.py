@@ -69,7 +69,7 @@ def version(skill_dir, files):
         input="".join(f"{(skill_dir / path).resolve()}\n" for path in files),
         check=True,
         capture_output=True,
-        text=True,
+        encoding="utf-8",
     ).stdout.split()
     digest = hashlib.sha256()
     if len(out) != len(files):
