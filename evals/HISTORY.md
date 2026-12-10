@@ -4,6 +4,32 @@ This log only grows, newest entry first. Scores in different entries are not com
 case, grader, fixture, or model changed between them; each entry says what changed. The current
 scores are in [EVALS.md](EVALS.md).
 
+## 2026-12-10: postgres-schema-design says a queried JSON field is a column (issue #250)
+
+New case `postgres-schema-design/review-json-status-expression-index` (medium: a reviewer must
+notice that an index on a JSON path is the sign of a misplaced field, and the rework is a
+migration, but no data is lost). New `references/json-or-columns.md` and one `SKILL.md` line:
+JSON holds what is read back whole; a field a query filters, joins, sorts, groups, or aggregates
+on is a typed column, promoted in the change that adds the query, on the subtype table when it
+belongs to one variant. The description gained the word "index".
+
+Measured with `EVAL_ABLATION=with-without`, three attempts each, Claude Code 2.1.341, Sonnet agent
+and Opus judge. Three runs, each after one change:
+
+| Run | Change before it                                   | With plugin | Without plugin |
+| --- | -------------------------------------------------- | ----------- | -------------- |
+| 1   | first draft                                        | 1 of 3      | 0 of 3         |
+| 2   | review: "do not approve the path index as stopgap" | 1 of 3      | 0 of 3         |
+| 3   | "index" added to the description                   | 2 of 3      | 0 of 3         |
+
+Reading the traces: in runs 1 and 2 the agent often loaded `postgres-node-performance-tuning` for
+an index review and never loaded this skill (loading 2 of 3, then 0 of 3). When it did load, one
+attempt still approved the composite path index as a stopgap and put the column second, which the
+grader fails by design. Run 3, the one recorded in `cases.csv`: loaded 2 of 3, passed 2 of 3 (both
+loads passed), verdict met; without the plugin 0 of 3, so this is not a ceiling case. Run 3 cost
+$1.22 ($0.51 agent, $0.70 judges); runs 1 and 2 cost $1.25 and $1.14. The loading rate comes from
+three attempts, so it is not a loading figure; the grader was not changed between runs.
+
 ## 2026-12-09: PR descriptions attach screenshots and video for an interface change
 
 No run, and no case changed. `pr-description` now says that a change to an interface attaches

@@ -1,6 +1,6 @@
 ---
 name: postgres-schema-design
-description: Use when writing or reviewing a migration, a table, column, foreign key, or trigger, or before adding a table, trigger, counter, lease, cursor, or history table. Designs PostgreSQL tables, names, keys, relations, history, retention, and work-item and cursor tables, and picks the simplest design that is correct.
+description: Use when writing or reviewing a migration, a table, column, index, foreign key, or trigger, or before adding a table, trigger, counter, lease, cursor, or history table. Designs PostgreSQL tables, names, keys, relations, history, retention, and work-item and cursor tables, and picks the simplest design that is correct.
 ---
 
 # PostgreSQL schema design
@@ -70,6 +70,8 @@ you rejected and why:
 - Columns say their type and FK target; finite sets use enums or lookup tables.
 - Joined identities use foreign keys; read [relations](references/relations.md) before modeling references.
 - Split differing shapes, share identical values, and keep history documents as JSON.
+- A field a query filters, joins, sorts, groups, or aggregates on is a typed column, not a JSON
+  path with an expression index (also when reviewing a migration that adds one); see [JSON or columns](references/json-or-columns.md).
 - Use canonical [table shapes](references/table-shapes.md) for revisions, changes, work, and cursors.
 - Default to finite retention for everything except user content; each durable table's comment
   names who owns retention and the window, and cites the duty for any indefinite one. See
