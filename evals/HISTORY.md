@@ -235,10 +235,10 @@ two-arm rows below.
 
 Two one-attempt reruns after the pilot below, same model, judge, and Claude Code version.
 
-- **Description A/B** (journal cases only, $2.33): a description that fires "before you report a
+- **Description A/B** (journal cases only, $2.33: $1.25 agent, $1.08 judges): a description that fires "before you report a
   task done, hand it off, or file an issue, whenever something on the way cost a retry or extra
   time". `journal` loaded in 0 of 15, as with the old description. The old description stays.
-- **Rules line** (all 29 cases, $4.25): every fixture's `AGENTS.md` now carries the line a
+- **Rules line** (all 29 cases, $4.25: $2.84 agent, $1.40 judges): every fixture's `AGENTS.md` now carries the line a
   consuming repository or user writes to turn journaling on: "Where the agent-journaling skills
   are installed, record friction and learnings with them." `journal` loaded in 0 of 15 again;
   the guard still passed. In 21 of 29 traces the agent read `AGENTS.md`, with the line, and
