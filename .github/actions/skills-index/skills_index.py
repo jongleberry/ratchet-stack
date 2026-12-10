@@ -1,0 +1,135 @@
+#!/usr/bin/env python3
+"""Writes or checks the index.json that lets OpenCode fetch a plugin's skills from a URL.
+
+OpenCode reads `<url>/index.json`, downloads `<url>/<name>/<file>` for every file an entry lists,
+and downloads a skill again only when its `version` changes. So each entry lists every file in the
+skill's folder, and `version` is a hash of those files' paths and contents.
+
+Only files git tracks (or would track: untracked files that are not ignored) are listed, so a
+local run and a CI checkout agree, and the index never names a file that the raw URL cannot serve.
+
+Usage:
+  skills_index.py DIR...          write DIR/index.json for each skills directory
+  skills_index.py --check DIR...  exit 1 if any DIR/index.json is missing or out of date
+
+Standard library only, and Python 3.9 or later, so any repository can run it.
+"""
+
+import argparse
+import hashlib
+import json
+import re
+import subprocess
+import sys
+from pathlib import Path
+
+INDEX = "index.json"
+NAME_LINE = re.compile(r"^name:\s*['\"]?([^'\"\s]+)['\"]?\s*$")
+
+
+class SkillFolderError(Exception):
+    pass
+
+
+def listed_files(skill_dir):
+    """Paths relative to skill_dir, with forward slashes, in code point order."""
+    out = subprocess.run(
+        ["git", "ls-files", "-z", "--cached", "--others", "--exclude-standard", "--", "."],
+        cwd=skill_dir,
+        check=True,
+        capture_output=True,
+    ).stdout.decode("utf-8")
+    # --cached still lists a tracked file deleted from the working tree; it cannot be served.
+    paths = {p for p in out.split("\0") if p and (skill_dir / p).is_file()}
+    return sorted(paths)
+
+
+def frontmatter_name(skill_md):
+    lines = skill_md.read_text(encoding="utf-8").splitlines()
+    if not lines or lines[0].strip() != "---":
+        return None
+    for line in lines[1:]:
+        if line.strip() == "---":
+            return None
+        match = NAME_LINE.match(line)
+        if match:
+            return match.group(1)
+    return None
+
+
+def version(skill_dir, files):
+    digest = hashlib.sha256()
+    for path in files:
+        data = (skill_dir / path).read_bytes()
+        encoded = path.encode("utf-8")
+        # Length prefixes keep the boundaries between paths and contents unambiguous.
+        digest.update(b"%d:" % len(encoded) + encoded + b"%d:" % len(data))
+        digest.update(data)
+    return digest.hexdigest()[:16]
+
+
+def build(skills_dir):
+    skills = []
+    errors = []
+    for skill_dir in sorted(p for p in skills_dir.iterdir() if p.is_dir()):
+        files = listed_files(skill_dir)
+        if not files:
+            continue
+        name = skill_dir.name
+        if "SKILL.md" not in files:
+            errors.append(f"{skill_dir}: no SKILL.md, so OpenCode would skip it")
+            continue
+        declared = frontmatter_name(skill_dir / "SKILL.md")
+        if declared != name:
+            errors.append(
+                f"{skill_dir}/SKILL.md: frontmatter name is {declared!r}, not the folder name {name!r}"
+            )
+            continue
+        skills.append({"name": name, "files": files, "version": version(skill_dir, files)})
+    if errors:
+        raise SkillFolderError("\n".join(errors))
+    if not skills:
+        raise SkillFolderError(f"{skills_dir}: no skill folders")
+    return json.dumps({"skills": skills}, indent=2) + "\n"
+
+
+def current(index):
+    """The parsed index, so a formatter's layout of the JSON does not count as a change."""
+    try:
+        return json.loads(index.read_text(encoding="utf-8"))
+    except (FileNotFoundError, ValueError):
+        return None
+
+
+def main(argv=None):
+    parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    parser.add_argument("--check", action="store_true", help="fail if an index is out of date")
+    parser.add_argument("dirs", nargs="+", type=Path, metavar="DIR", help="a plugin's skills/ directory")
+    args = parser.parse_args(argv)
+
+    status = 0
+    for skills_dir in args.dirs:
+        if not skills_dir.is_dir():
+            print(f"error: {skills_dir} is not a directory", file=sys.stderr)
+            status = 1
+            continue
+        try:
+            expected = build(skills_dir)
+        except SkillFolderError as err:
+            print(f"error: {err}", file=sys.stderr)
+            status = 1
+            continue
+        index = skills_dir / INDEX
+        if current(index) == json.loads(expected):
+            continue
+        if args.check:
+            print(f"error: {index} is out of date", file=sys.stderr)
+            status = 1
+        else:
+            index.write_text(expected, encoding="utf-8")
+            print(f"wrote {index}")
+    return status
+
+
+if __name__ == "__main__":
+    sys.exit(main())

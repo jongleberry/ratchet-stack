@@ -1,0 +1,110 @@
+{
+  "skills": [
+    {
+      "name": "dependabot",
+      "files": [
+        "SKILL.md",
+        "references/group-example.md",
+        "references/request-update-check.md"
+      ],
+      "version": "d5488717effc672c"
+    },
+    {
+      "name": "git-commit-checklist",
+      "files": [
+        "SKILL.md",
+        "references/rebase-and-lease-push.md",
+        "references/shared-checkout.md",
+        "references/stacked-branch-after-base-merges.md"
+      ],
+      "version": "485061b6cb976245"
+    },
+    {
+      "name": "github-actions-authoring",
+      "files": [
+        "SKILL.md",
+        "references/destructive-workflows.md",
+        "references/job-sizing.md",
+        "references/persistent-runners.md",
+        "references/revisions-secrets-caches.md",
+        "references/workflow-baseline.md"
+      ],
+      "version": "3b72eb7a7609ecea"
+    },
+    {
+      "name": "github-ci-operations",
+      "files": [
+        "SKILL.md",
+        "references/backlog.md",
+        "references/cookbook.md",
+        "scripts/extras.py",
+        "scripts/ghlib.py",
+        "scripts/report.py",
+        "scripts/stale.py",
+        "tests/fakegh.py",
+        "tests/test_ghlib.py",
+        "tests/test_report.py",
+        "tests/test_stale.py"
+      ],
+      "version": "9028d36a761ade9c"
+    },
+    {
+      "name": "github-issue",
+      "files": [
+        "SKILL.md",
+        "references/denied-target.md",
+        "references/organize-issues.md"
+      ],
+      "version": "149bdfdbc3a022cd"
+    },
+    {
+      "name": "github-repository-settings",
+      "files": [
+        "SKILL.md",
+        "references/issue-taxonomy-audit.md"
+      ],
+      "version": "a3204bfa3a016902"
+    },
+    {
+      "name": "pr-description",
+      "files": [
+        "SKILL.md",
+        "references/examples.md",
+        "references/related-issues.md"
+      ],
+      "version": "cffd689accb54c64"
+    },
+    {
+      "name": "pull-requests",
+      "files": [
+        "SKILL.md",
+        "references/review-response.md",
+        "references/stacking.md"
+      ],
+      "version": "1a8db6b6480825e6"
+    },
+    {
+      "name": "review-ci-logs",
+      "files": [
+        "SKILL.md"
+      ],
+      "version": "96609ce8b67ff74c"
+    },
+    {
+      "name": "triage-codex-security",
+      "files": [
+        "SKILL.md",
+        "references/handoff-v1.md",
+        "references/two-repository-fixture.json"
+      ],
+      "version": "db92b487e074febf"
+    },
+    {
+      "name": "upstream-contributions",
+      "files": [
+        "SKILL.md"
+      ],
+      "version": "aa164e88fa8b637e"
+    }
+  ]
+}

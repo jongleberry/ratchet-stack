@@ -1,0 +1,107 @@
+{
+  "skills": [
+    {
+      "name": "interface-feedback",
+      "files": [
+        "SKILL.md"
+      ],
+      "version": "1475afd913d2ca8e"
+    },
+    {
+      "name": "lint-rule-authoring",
+      "files": [
+        "SKILL.md",
+        "review-checks/clean-code-newly-reports.md",
+        "review-checks/matcher-input-can-occur.md",
+        "review-checks/undecided-input-passes.md",
+        "review-checks/untraced-name-passes.md"
+      ],
+      "version": "8df98bb940adc2d7"
+    },
+    {
+      "name": "native-app-architecture",
+      "files": [
+        "SKILL.md"
+      ],
+      "version": "8aefb953a0ac3a08"
+    },
+    {
+      "name": "npm-publishing",
+      "files": [
+        "SKILL.md",
+        "references/release-bump-and-push.md",
+        "references/release-workflow.md"
+      ],
+      "version": "92bab16b886605f6"
+    },
+    {
+      "name": "package-json-checklist",
+      "files": [
+        "SKILL.md"
+      ],
+      "version": "75b19a23e46873d1"
+    },
+    {
+      "name": "playwright-authoring",
+      "files": [
+        "SKILL.md"
+      ],
+      "version": "30414e5562da33e5"
+    },
+    {
+      "name": "react-app-structure",
+      "files": [
+        "SKILL.md"
+      ],
+      "version": "8456290fcd930ed7"
+    },
+    {
+      "name": "rust-authoring",
+      "files": [
+        "SKILL.md"
+      ],
+      "version": "47672b494b3202d6"
+    },
+    {
+      "name": "static-analysis-checklist",
+      "files": [
+        "SKILL.md"
+      ],
+      "version": "c43bbb6febfd4bc2"
+    },
+    {
+      "name": "static-code-analysis",
+      "files": [
+        "SKILL.md",
+        "references/javascript-typescript.md",
+        "references/other-languages.md",
+        "references/rust.md"
+      ],
+      "version": "1dcaaab953ddcc0f"
+    },
+    {
+      "name": "test-authoring",
+      "files": [
+        "SKILL.md",
+        "references/backend-integration.md",
+        "references/client-state.md",
+        "references/dependency-boundaries.md",
+        "references/dotnet.md",
+        "references/replacing-a-library.md",
+        "references/storybook.md",
+        "references/swift.md",
+        "references/tautological-tests.md",
+        "references/vitest.md"
+      ],
+      "version": "3436dc7190799a76"
+    },
+    {
+      "name": "typescript-authoring",
+      "files": [
+        "SKILL.md",
+        "references/cli-tools.md"
+      ],
+      "version": "7f85b4a06b64d490"
+    }
+  ]
+}

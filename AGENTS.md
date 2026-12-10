@@ -100,7 +100,13 @@ pnpm run format:check
 pnpm run evals:check
 pnpm run marketplace:check
 pnpm run test
+pnpm run skills:index:check
 ```
+
+Each plugin's `skills/index.json` lets OpenCode fetch its skills from a raw GitHub URL. Run
+`pnpm run skills:index` after adding, removing, or changing any file in a skill, and commit the
+result; CI fails when an index is out of date. The generator, its tests, and the action other
+repositories use to check their own index are in `.github/actions/skills-index/`.
 
 `pnpm run test` needs [uv](https://docs.astral.sh/uv/); it installs coverage.py from `uv.lock`.
 

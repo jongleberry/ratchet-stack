@@ -1,0 +1,157 @@
+{
+  "skills": [
+    {
+      "name": "bounded-iteration",
+      "files": [
+        "SKILL.md",
+        "references/capped-read-walk.md",
+        "references/sweep-patterns.md"
+      ],
+      "version": "43150c4fdb859dba"
+    },
+    {
+      "name": "error-handling",
+      "files": [
+        "SKILL.md"
+      ],
+      "version": "40312cf8e0becfd3"
+    },
+    {
+      "name": "event-handlers",
+      "files": [
+        "SKILL.md"
+      ],
+      "version": "036ab01d5d66ea19"
+    },
+    {
+      "name": "expand-contract-migrations",
+      "files": [
+        "SKILL.md"
+      ],
+      "version": "c28b61ffc85f97ac"
+    },
+    {
+      "name": "feature-rollout",
+      "files": [
+        "SKILL.md"
+      ],
+      "version": "63d180eb5800882c"
+    },
+    {
+      "name": "glide-mq",
+      "files": [
+        "SKILL.md",
+        "references/job-design.md",
+        "references/lease-patterns.md",
+        "references/transition-matrix.md",
+        "references/worker-tuning.md"
+      ],
+      "version": "b9c6085540a08dc8"
+    },
+    {
+      "name": "http-api-design",
+      "files": [
+        "SKILL.md",
+        "references/streams-and-api-keys.md"
+      ],
+      "version": "846d5ed4cfd25db8"
+    },
+    {
+      "name": "infrastructure-as-code",
+      "files": [
+        "SKILL.md"
+      ],
+      "version": "56271fa18d1c8229"
+    },
+    {
+      "name": "list-reads",
+      "files": [
+        "SKILL.md"
+      ],
+      "version": "248b8f2fd05f17a1"
+    },
+    {
+      "name": "llm-calls",
+      "files": [
+        "SKILL.md"
+      ],
+      "version": "aba633440c0337e0"
+    },
+    {
+      "name": "node-postgres-transactions",
+      "files": [
+        "SKILL.md"
+      ],
+      "version": "c592810aa5491a1a"
+    },
+    {
+      "name": "postgres-locking",
+      "files": [
+        "SKILL.md",
+        "references/deadlocks.md"
+      ],
+      "version": "dd5cef9ad57ff9c0"
+    },
+    {
+      "name": "postgres-node-performance-tuning",
+      "files": [
+        "SKILL.md",
+        "references/performance-patterns.md",
+        "references/reading-plans.md",
+        "references/search-indexes.md"
+      ],
+      "version": "4399de3672809d10"
+    },
+    {
+      "name": "postgres-partitioning-uuid-v7",
+      "files": [
+        "SKILL.md",
+        "references/partition-lifecycle.md"
+      ],
+      "version": "8e836a3c8077463f"
+    },
+    {
+      "name": "postgres-schema-design",
+      "files": [
+        "SKILL.md",
+        "references/naming.md",
+        "references/relations.md",
+        "references/shapes-to-count.md",
+        "references/table-shapes.md"
+      ],
+      "version": "5e87ad23c938dd95"
+    },
+    {
+      "name": "rate-limiting",
+      "files": [
+        "SKILL.md",
+        "references/redis-lua-limiter.md"
+      ],
+      "version": "7a57cc01f33f9017"
+    },
+    {
+      "name": "service-boundaries",
+      "files": [
+        "SKILL.md",
+        "references/event-ingress.md"
+      ],
+      "version": "231ed67d9a78de88"
+    },
+    {
+      "name": "structured-logging",
+      "files": [
+        "SKILL.md"
+      ],
+      "version": "ca06556dd9ea4697"
+    },
+    {
+      "name": "webhooks",
+      "files": [
+        "SKILL.md",
+        "references/receiving.md",
+        "references/sending.md"
+      ],
+      "version": "70413611e9a41080"
+    }
+  ]
+}

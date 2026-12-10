@@ -49,6 +49,25 @@ Code treats each commit on its `main` as an update. A plugin whose manifest sets
 updates only when its repository releases a new version. Codex picks up changes when you run
 `codex plugin marketplace upgrade ratchet-stack`.
 
+OpenCode cannot install these plugins, but it can fetch skills from a URL. Each `ratchet-*`
+plugin's `skills/` folder has an `index.json` that lists every skill's files and a version that
+changes with them. Add a plugin's folder to the URLs in OpenCode's `skills` config, for example
+`https://raw.githubusercontent.com/jongleberry/ratchet-stack/main/plugins/ratchet-code/skills/`.
+OpenCode downloads a skill again when its version changes.
+
+Another repository can publish its skills the same way: commit an index written by
+[`skills_index.py`](.github/actions/skills-index/skills_index.py), and check it in CI with the
+action in that folder, pinned to a commit:
+
+```yaml
+- uses: jongleberry/ratchet-stack/.github/actions/skills-index@<commit SHA> # main
+  with:
+    dirs: skills
+```
+
+The action needs `python3` on the runner. When the index is out of date, its error prints the
+command that rewrites it.
+
 ## Skills
 
 Generic agent skills that explain a design or a procedure. A skill may say which approach to pick

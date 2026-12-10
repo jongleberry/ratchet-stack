@@ -1,0 +1,87 @@
+import contextlib
+import io
+import json
+import subprocess
+import tempfile
+import unittest
+from pathlib import Path
+
+import skills_index
+
+
+def skill_md(name):
+    return f"---\nname: {name}\ndescription: Use when testing.\n---\n\nBody.\n"
+
+
+class SkillsIndexTest(unittest.TestCase):
+    def setUp(self):
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        self.root = Path(tmp.name)
+        subprocess.run(["git", "init", "-q", str(self.root)], check=True)
+        (self.root / ".gitignore").write_text("__pycache__/\n")
+        self.skills = self.root / "skills"
+        self.write("alpha/SKILL.md", skill_md("alpha"))
+        self.write("alpha/references/b.md", "b\n")
+        self.write("beta/SKILL.md", skill_md("beta"))
+
+    def write(self, path, text):
+        target = self.skills / path
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_text(text)
+
+    def run_main(self, *args):
+        err = io.StringIO()
+        with contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(err):
+            status = skills_index.main([*args, str(self.skills)])
+        return status, err.getvalue()
+
+    def index(self):
+        return json.loads((self.skills / "index.json").read_text())
+
+    def test_lists_every_file_and_skips_ignored_ones(self):
+        self.write("alpha/scripts/__pycache__/x.pyc", "cache")
+        self.assertEqual(self.run_main(), (0, ""))
+        self.assertEqual(
+            [(s["name"], s["files"]) for s in self.index()["skills"]],
+            [("alpha", ["SKILL.md", "references/b.md"]), ("beta", ["SKILL.md"])],
+        )
+
+    def test_check_passes_when_current_and_ignores_formatting(self):
+        self.run_main()
+        reformatted = json.dumps(self.index(), separators=(",", ":"))
+        (self.skills / "index.json").write_text(reformatted)
+        self.assertEqual(self.run_main("--check"), (0, ""))
+
+    def test_version_changes_only_with_the_skill(self):
+        self.run_main()
+        before = {s["name"]: s["version"] for s in self.index()["skills"]}
+        self.write("alpha/references/b.md", "changed\n")
+        status, err = self.run_main("--check")
+        self.assertEqual(status, 1)
+        self.assertIn("out of date", err)
+        self.run_main()
+        after = {s["name"]: s["version"] for s in self.index()["skills"]}
+        self.assertNotEqual(before["alpha"], after["alpha"])
+        self.assertEqual(before["beta"], after["beta"])
+
+    def test_check_fails_without_an_index(self):
+        status, err = self.run_main("--check")
+        self.assertEqual(status, 1)
+        self.assertIn("out of date", err)
+
+    def test_rejects_a_folder_without_skill_md(self):
+        self.write("gamma/notes.md", "x\n")
+        status, err = self.run_main()
+        self.assertEqual(status, 1)
+        self.assertIn("no SKILL.md", err)
+
+    def test_rejects_a_name_that_differs_from_the_folder(self):
+        self.write("beta/SKILL.md", skill_md("other"))
+        status, err = self.run_main()
+        self.assertEqual(status, 1)
+        self.assertIn("'other'", err)
+
+
+if __name__ == "__main__":
+    unittest.main()
