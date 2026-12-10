@@ -12,19 +12,19 @@ Usage:
   skills_index.py DIR...          write DIR/index.json for each skills directory
   skills_index.py --check DIR...  exit 1 if any DIR/index.json is missing or out of date
 
-Standard library only, and Python 3.9 or later, so any repository can run it.
+Requires Python 3.9 or later and the YAML parser pinned in requirements.txt.
 """
 
 import argparse
 import hashlib
 import json
-import re
 import subprocess
 import sys
 from pathlib import Path
 
+from ruamel.yaml import YAML, YAMLError
+
 INDEX = "index.json"
-NAME_LINE = re.compile(r"^name:\s*['\"]?([^'\"\s]+)['\"]?\s*$")
 
 
 class SkillFolderError(Exception):
@@ -46,15 +46,18 @@ def listed_files(skill_dir):
 
 def frontmatter_name(skill_md):
     lines = skill_md.read_text(encoding="utf-8").splitlines()
-    if not lines or lines[0].strip() != "---":
-        return None
-    for line in lines[1:]:
-        if line.strip() == "---":
-            return None
-        match = NAME_LINE.match(line)
-        if match:
-            return match.group(1)
-    return None
+    if not lines or lines[0].rstrip() != "---":
+        raise SkillFolderError(f"{skill_md}: missing YAML frontmatter")
+    end = next((i for i in range(1, len(lines)) if lines[i].rstrip() == "---"), None)
+    if end is None:
+        raise SkillFolderError(f"{skill_md}: missing YAML frontmatter closing delimiter")
+    try:
+        frontmatter = YAML(typ="safe", pure=True).load("\n".join(lines[1:end]))
+    except YAMLError as err:
+        raise SkillFolderError(f"{skill_md}: invalid YAML frontmatter: {err}") from err
+    if not isinstance(frontmatter, dict):
+        raise SkillFolderError(f"{skill_md}: YAML frontmatter must be a mapping")
+    return frontmatter.get("name")
 
 
 def version(skill_dir, files):
@@ -90,7 +93,11 @@ def build(skills_dir):
         if "SKILL.md" not in files:
             errors.append(f"{skill_dir}: no SKILL.md, so OpenCode would skip it")
             continue
-        declared = frontmatter_name(skill_dir / "SKILL.md")
+        try:
+            declared = frontmatter_name(skill_dir / "SKILL.md")
+        except SkillFolderError as err:
+            errors.append(str(err))
+            continue
         if declared != name:
             errors.append(
                 f"{skill_dir}/SKILL.md: frontmatter name is {declared!r}, not the folder name {name!r}"

@@ -103,7 +103,10 @@ pnpm run test
 pnpm run skills:index:check
 ```
 
-Each plugin's `skills/index.json` lets OpenCode fetch its skills from a raw GitHub URL. Run
+Each plugin's `skills/index.json` lets OpenCode fetch its skills from a raw GitHub URL. In a
+trusted checkout, use a Python virtual environment with the pinned YAML parser
+(`python3 -m pip install --require-hashes --no-deps --only-binary=:all: -r .github/actions/skills-index/requirements.txt`).
+Run
 `pnpm run skills:index` after adding, removing, or changing any file in a skill, and commit the
 result; CI fails when an index is out of date. The generator, its tests, and the action other
 repositories use to check their own index are in `.github/actions/skills-index/`.

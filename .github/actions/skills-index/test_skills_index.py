@@ -88,6 +88,19 @@ class SkillsIndexTest(unittest.TestCase):
         self.assertEqual(status, 1)
         self.assertIn("'other'", err)
 
+    def test_rejects_unclosed_name_without_rewriting_the_index(self):
+        self.assertEqual(self.run_main(), (0, ""))
+        index = self.skills / "index.json"
+        original = index.read_bytes()
+        fixture = Path(__file__).parent / "fixtures/unclosed-name/beta/SKILL.md"
+        self.write("beta/SKILL.md", fixture.read_text())
+        for args in ((), ("--check",)):
+            with self.subTest(args=args):
+                status, err = self.run_main(*args)
+                self.assertEqual(status, 1)
+                self.assertIn("beta/SKILL.md: invalid YAML frontmatter", err)
+                self.assertEqual(index.read_bytes(), original)
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -58,7 +58,10 @@ jobs:
         with:
           persist-credentials: false
       - name: The skills index generator passes its tests
-        run: python3 -m unittest discover --start-directory .github/actions/skills-index
+        run: |
+          python3 -I -m venv "$RUNNER_TEMP/skills-index-test"
+          "$RUNNER_TEMP/skills-index-test/bin/python3" -I -m pip --isolated install --require-hashes --no-deps --only-binary=:all: -r .github/actions/skills-index/requirements.txt
+          "$RUNNER_TEMP/skills-index-test/bin/python3" -m unittest discover --start-directory .github/actions/skills-index
       - name: Every plugin's skills/index.json is current
         uses: ./.github/actions/skills-index
         with:
