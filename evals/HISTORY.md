@@ -23,9 +23,11 @@ Text stated twice was removed, and no rule went with it:
   - the anti-patterns table, one row per `SKILL.md` rule;
   - the plan-reading steps, which `reading-plans.md` holds.
 
-  It keeps the sweep's expected plan shape.
+  It keeps the sweep's expected plan shape. The rule that the server rejects a page size that is
+  not a positive integer was only in the dropped list-endpoint section, so it moved into
+  `list-reads` rule 1.
 
-The `evals`, `npm-publishing`, and `bounded-iteration` rows were not re-measured.
+The `evals`, `npm-publishing`, `bounded-iteration`, and `list-reads` rows were not re-measured.
 
 ## 2026-12-08: skills carry their own project's docs instead of linking to them
 

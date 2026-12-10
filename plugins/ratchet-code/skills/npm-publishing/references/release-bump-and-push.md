@@ -19,8 +19,9 @@ before the bump. The tag is what names the released source.
 ## Rules
 
 These add to the release-workflow rules in `SKILL.md`: the workflow writes the version, later
-jobs publish from the SHA it pushed, the registry is reached with OIDC, and, when the release has
-more than one job, the job that pushes is not the job that publishes.
+jobs publish from the SHA it pushed, the registry is reached with OIDC wherever it supports
+trusted publishing, and, when the release has more than one job, the job that pushes is not the
+job that publishes.
 
 - **Release from the default branch.** `workflow_dispatch` can be started on any branch, so check
   out the default branch by name in the first job instead of the branch the run was started on.
