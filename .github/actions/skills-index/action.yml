@@ -1,0 +1,31 @@
+name: Skills index is current
+description: >-
+  Fails when a skills directory's index.json, which lets OpenCode fetch the skills from a URL, is
+  missing or out of date. Needs python3 on PATH and a checkout with its .git directory.
+inputs:
+  dirs:
+    description: Skills directories to check, separated by spaces, such as `skills` or `plugins/*/skills`.
+    required: true
+runs:
+  using: composite
+  steps:
+    - name: Check the skills index
+      shell: bash
+      env:
+        DIRS: ${{ inputs.dirs }}
+        ACTION_REPO: ${{ github.action_repository }}
+        ACTION_REF: ${{ github.action_ref }}
+      run: |
+        # Unquoted on purpose: the input is a space-separated list that may hold globs.
+        # shellcheck disable=SC2086
+        if python3 "$GITHUB_ACTION_PATH/skills_index.py" --check $DIRS; then
+          exit 0
+        fi
+        script=.github/actions/skills-index/skills_index.py
+        if [ -n "$ACTION_REPO" ] && [ -n "$ACTION_REF" ]; then
+          url="https://raw.githubusercontent.com/$ACTION_REPO/$ACTION_REF/$script"
+          echo "::error::Regenerate the index: curl -fsSLo skills_index.py $url && python3 skills_index.py $DIRS"
+        else
+          echo "::error::Regenerate the index: python3 $script $DIRS"
+        fi
+        exit 1
