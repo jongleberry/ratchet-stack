@@ -43,7 +43,16 @@ back to back in one session with the same body and grader:
 | with "index" (new) | 8 of 8 | 7 of 8 | $1.58 |
 | without "index"    | 3 of 8 | 3 of 8 | $1.21 |
 
-The new description stays. `cases.csv` takes the new-description run.
+The new description stays.
+
+After the final review: the grader now requires existing rows to be filled from
+`doc->>'status'` before the column is required or read, and fails a blanket default such as
+`DEFAULT 'open'`, which would show every waiting or closed ticket as open. Rerun with the new
+description, 8 attempts: loaded 4 of 8, passed 5 of 8 (all 4 loads passed, plus one without
+loading), verdict met, $1.55 ($0.74 agent, $0.81 judges). The same description loaded 8 of 8 in
+the A/B run above, so loading on this case is noisy at 8 attempts; the A/B shows the new
+description loading at least as often as the old one (3 of 8), not by how much. `cases.csv` takes
+this run.
 
 ## 2026-12-09: PR descriptions attach screenshots and video for an interface change
 
