@@ -8,7 +8,7 @@ scores are in [EVALS.md](EVALS.md).
 
 No run, and no case changed. `pr-description` now says that a change to an interface attaches
 screenshots of each state it changes, before and after, or a video for motion or a flow, and that
-the before and after step applies whenever a reader could compare the two. The new
+the before and after step names them as the evidence for an interface change. The new
 `references/screenshots-and-video.md` says what to capture, how to keep the before and after
 comparable, and how to attach the files with `gh pr create --attach` or in the browser without
 committing them. The `pr-description` rows were not re-measured.
