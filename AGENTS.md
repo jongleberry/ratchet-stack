@@ -103,15 +103,13 @@ pnpm run test
 pnpm run skills:index:check
 ```
 
-Each plugin's `skills/index.json` lets OpenCode fetch its skills from a raw GitHub URL. In a
-trusted checkout, use a Python virtual environment with the pinned YAML parser
-(`python3 -m pip install --require-hashes --no-deps --only-binary=:all: -r .github/actions/skills-index/requirements.txt`).
-Run
+Each plugin's `skills/index.json` lets OpenCode fetch its skills from a raw GitHub URL. Run
 `pnpm run skills:index` after adding, removing, or changing any file in a skill, and commit the
 result; CI fails when an index is out of date. The generator, its tests, and the action other
 repositories use to check their own index are in `.github/actions/skills-index/`.
 
-`pnpm run test` needs [uv](https://docs.astral.sh/uv/); it installs coverage.py from `uv.lock`.
+`pnpm run test` and the `skills:index` scripts need [uv](https://docs.astral.sh/uv/); they install
+coverage.py and the YAML parser the index generator uses from `uv.lock`.
 
 `marketplace:check` checks that the Claude Code and Codex marketplaces list the same plugins, that
 the README lists every plugin, and that every source resolves to a manifest

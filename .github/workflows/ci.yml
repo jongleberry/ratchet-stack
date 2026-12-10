@@ -49,7 +49,7 @@ jobs:
       - name: Scripts bundled in skills pass their tests with full coverage
         run: pnpm run test
 
-  # Runs the action other plugin repositories use, with the runner's own python3, as they will.
+  # Runs the action other plugin repositories use, with uv on the runner, as they will.
   skills-index:
     runs-on: ubuntu-slim
     timeout-minutes: 5
@@ -57,11 +57,9 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
       - name: The skills index generator passes its tests
-        run: |
-          python3 -I -m venv "$RUNNER_TEMP/skills-index-test"
-          "$RUNNER_TEMP/skills-index-test/bin/python3" -I -m pip --isolated install --require-hashes --no-deps --only-binary=:all: -r .github/actions/skills-index/requirements.txt
-          "$RUNNER_TEMP/skills-index-test/bin/python3" -m unittest discover --start-directory .github/actions/skills-index
+        run: uv run --locked python -m unittest discover --start-directory .github/actions/skills-index
       - name: Every plugin's skills/index.json is current
         uses: ./.github/actions/skills-index
         with:

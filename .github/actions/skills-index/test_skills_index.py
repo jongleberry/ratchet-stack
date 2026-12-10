@@ -108,6 +108,16 @@ class SkillsIndexTest(unittest.TestCase):
         self.assertEqual(status, 1)
         self.assertIn("beta/SKILL.md: invalid YAML frontmatter", err)
 
+    def test_rejects_a_character_yaml_forbids_that_python_splits_lines_on(self):
+        # A vertical tab: splitlines() would split on it and the join would make it a newline.
+        # With splitlines() this frontmatter would read as the valid "description: a b".
+        self.write("beta/SKILL.md", "---\nname: beta\ndescription: a\x0b  b\n---\n")
+        for args in ((), ("--check",)):
+            with self.subTest(args=args):
+                status, err = self.run_main(*args)
+                self.assertEqual(status, 1)
+                self.assertIn("beta/SKILL.md: invalid YAML frontmatter", err)
+
 
 if __name__ == "__main__":
     unittest.main()

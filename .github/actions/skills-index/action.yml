@@ -1,8 +1,9 @@
 name: Skills index is current
 description: >-
   Fails when a skills directory's index.json, which lets OpenCode fetch the skills from a URL, is
-  missing or out of date. Needs python3 with venv on PATH and a checkout with its .git directory.
-  Relative dirs resolve from the working directory the step runs in.
+  missing or out of date. Needs uv on PATH (astral-sh/setup-uv), network access to PyPI for the
+  pinned YAML parser, and a checkout with its .git directory. Relative dirs resolve from the
+  working directory the step runs in.
 inputs:
   dirs:
     description: Skills directories to check, separated by spaces, such as `skills` or `plugins/*/skills`.
@@ -23,7 +24,8 @@ runs:
         # shellcheck disable=SC2086
         for dir in $DIRS; do
           case "$dir" in
-            /*)
+            /* | [A-Za-z]:[/\\]*)
+              # Absolute, including a Windows drive path such as D:/checkout/skills.
               dirs+=("$dir")
               printf -v arg '%q' "$dir"
               ;;
@@ -37,20 +39,24 @@ runs:
         scratch=$(mktemp -d)
         trap 'rm -rf -- "$scratch"' EXIT
         cd "$scratch"
-        python3 -I -m venv .venv
-        # venv puts the interpreter in bin/ on Linux and macOS, and in Scripts/ on Windows.
-        py=.venv/bin/python3
-        [ -x "$py" ] || py=.venv/Scripts/python.exe
-        pip_args=(--require-hashes --no-deps --only-binary=:all: --disable-pip-version-check)
-        "$py" -I -m pip --isolated install "${pip_args[@]}" -r "$GITHUB_ACTION_PATH/requirements.txt"
-        if "$py" -I "$GITHUB_ACTION_PATH/skills_index.py" --check "${dirs[@]}"; then
+        # uv makes the environment and installs the parser only if its hash matches requirements.txt;
+        # uv run finds the environment's interpreter on Linux, macOS, and Windows alike.
+        pip_args=(--require-hashes --no-deps --only-binary=:all:)
+        uv venv --quiet .venv
+        uv pip install --quiet --python .venv "${pip_args[@]}" -r "$GITHUB_ACTION_PATH/requirements.txt"
+        if uv run --quiet --no-project --python .venv python -I "$GITHUB_ACTION_PATH/skills_index.py" --check "${dirs[@]}"; then
           exit 0
         fi
         # The repair runs from the directory this step ran in, so relative dirs name the same folders.
         setup='workdir=$PWD && scratch=$(mktemp -d) && (trap '\''rm -rf -- "$scratch"'\'' EXIT; cd "$scratch"'
         if [ -n "$ACTION_REPO" ] && [ -n "$ACTION_REF" ]; then
+          # Downloaded files are checked against the ones this check ran, before either is used.
           url="https://raw.githubusercontent.com/$ACTION_REPO/$ACTION_REF/.github/actions/skills-index"
+          # sha256sum is missing on macOS, so the sums are taken and checked with Python through uv.
+          sums=$(cd "$GITHUB_ACTION_PATH" && uv run --quiet --no-project python -I -c 'import hashlib, sys; print(" ".join(f + " " + hashlib.sha256(open(f, "rb").read()).hexdigest() for f in sys.argv[1:]))' skills_index.py requirements.txt)
+          verify='import hashlib, sys; a = sys.argv[1:]; bad = [f for f, h in zip(a[::2], a[1::2]) if hashlib.sha256(open(f, "rb").read()).hexdigest() != h]; sys.exit("checksum mismatch: " + " ".join(bad) if bad else 0)'
           setup="$setup && curl -fsSLO $url/skills_index.py && curl -fsSLO $url/requirements.txt"
+          setup="$setup && uv run --quiet --no-project python -I -c '$verify' $sums"
           generator=skills_index.py
           requirements=requirements.txt
           guidance='Regenerate the index from an external temporary directory'
@@ -59,6 +65,11 @@ runs:
           requirements='"$workdir"/.github/actions/skills-index/requirements.txt'
           guidance='Regenerate the index from an external temporary directory using a trusted checkout'
         fi
-        venv_py='py=.venv/bin/python3 && { [ -x "$py" ] || py=.venv/Scripts/python.exe; }'
-        echo "::error::$guidance, run from the directory the check ran in: $setup && python3 -I -m venv .venv && $venv_py && \"\$py\" -I -m pip --isolated install ${pip_args[*]} -r $requirements && \"\$py\" -I $generator ${regenerate_dirs[*]})"
+        message="If the errors above name invalid frontmatter, fix that SKILL.md first. $guidance, run from the directory the check ran in (needs uv): $setup && uv venv --quiet .venv && uv pip install --quiet --python .venv ${pip_args[*]} -r $requirements && uv run --quiet --no-project --python .venv python -I $generator ${regenerate_dirs[*]})"
+        # Workflow commands decode %25, %0D and %0A in the message, so encode them, percent first,
+        # or a folder name holding them would change the command a maintainer copies.
+        message=${message//'%'/'%25'}
+        message=${message//$'\r'/'%0D'}
+        message=${message//$'\n'/'%0A'}
+        echo "::error::$message"
         exit 1

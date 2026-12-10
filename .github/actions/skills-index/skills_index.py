@@ -45,7 +45,9 @@ def listed_files(skill_dir):
 
 
 def frontmatter_name(skill_md):
-    lines = skill_md.read_text(encoding="utf-8").splitlines()
+    # Split on newlines only: splitlines() would also split on characters YAML rejects, such as a
+    # vertical tab, and the join below would turn them into newlines the parser accepts.
+    lines = skill_md.read_text(encoding="utf-8").split("\n")
     if not lines or lines[0].rstrip() != "---":
         raise SkillFolderError(f"{skill_md}: missing YAML frontmatter")
     end = next((i for i in range(1, len(lines)) if lines[i].rstrip() == "---"), None)
