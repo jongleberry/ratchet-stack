@@ -231,6 +231,26 @@ two-arm rows below.
   6-of-6 tool-friction result came from agent-blackboard's planning-only case, which states the
   friction in the prompt and asks for a plan.
 
+## 2026-12-10: `journal` still does not load, with a new description or a rules line
+
+Two one-attempt reruns after the pilot below, same model, judge, and Claude Code version.
+
+- **Description A/B** (journal cases only, $2.33): a description that fires "before you report a
+  task done, hand it off, or file an issue, whenever something on the way cost a retry or extra
+  time". `journal` loaded in 0 of 15, as with the old description. The old description stays.
+- **Rules line** (all 29 cases, $4.25): every fixture's `AGENTS.md` now carries the line a
+  consuming repository or user writes to turn journaling on: "Where the agent-journaling skills
+  are installed, record friction and learnings with them." `journal` loaded in 0 of 15 again;
+  the guard still passed. In 21 of 29 traces the agent read `AGENTS.md`, with the line, and
+  still did not load the skill; it reported the friction in its final message instead. The other
+  skills scored as in the pilot: `promote-learnings` 6 of 6, `distill` and `skill-feedback`
+  passed, and `recall` loaded in 3 of 5. `cases.csv` keeps the later two-arm run's rows, which
+  used the fixed stub.
+- The line stays in the fixtures, since a real installation has it. Capture that depends on the
+  agent deciding to load a skill mid-task does not happen with this model; the open question is a
+  reminder at the end of a turn (a hook, which belongs in the agent-blackboard plugin) or
+  accepting that capture happens only when asked (`ROADMAP.md`).
+
 ## 2026-12-10: agent-journaling pilot: the harness runs; `journal` never loads
 
 - Run: `EVAL_FLAGS='--runs 1' pnpm run evals journal recall promote-learnings distill

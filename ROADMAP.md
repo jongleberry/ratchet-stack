@@ -15,8 +15,9 @@ Each still gets a loading case and an answer case.
       unaided on 2026-12-05. Find a harder shape: a
       webhook worker where the tempting fix is a "delivered" ledger table.
 - [ ] **Measure the agent-journaling suite.** The one-attempt pilot ran on 2026-12-10, and
-      `journal` loaded in none of its 16 cases. Fix its description against the loading command
-      on the `journal` cases, give `misleading-error-one-entry-one-learning` friction that costs a
+      `journal` loaded in none of its cases, and neither a new description nor a rules line in
+      `AGENTS.md` changed that. Decide how capture is triggered (a reminder hook in the
+      agent-blackboard plugin, or capture only when asked), then give `misleading-error-one-entry-one-learning` friction that costs a
       retry, then run every case with and without the plugin. Add
       loading cases for the kinds of friction with none yet (`dev-setup`, `tool-friction`,
       `slow-loop`, `ambiguity`, `asked-human`, `abandoned-approach`, `review-churn`,
