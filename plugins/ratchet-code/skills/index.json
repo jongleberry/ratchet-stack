@@ -5,7 +5,7 @@
       "files": [
         "SKILL.md"
       ],
-      "version": "1475afd913d2ca8e"
+      "version": "083e9a58d5d2ed68"
     },
     {
       "name": "lint-rule-authoring",
@@ -16,14 +16,14 @@
         "review-checks/undecided-input-passes.md",
         "review-checks/untraced-name-passes.md"
       ],
-      "version": "8df98bb940adc2d7"
+      "version": "fb23f4203f59cb4d"
     },
     {
       "name": "native-app-architecture",
       "files": [
         "SKILL.md"
       ],
-      "version": "8aefb953a0ac3a08"
+      "version": "5da9b592de9b167c"
     },
     {
       "name": "npm-publishing",
@@ -32,42 +32,42 @@
         "references/release-bump-and-push.md",
         "references/release-workflow.md"
       ],
-      "version": "92bab16b886605f6"
+      "version": "7477f1c9e87aa169"
     },
     {
       "name": "package-json-checklist",
       "files": [
         "SKILL.md"
       ],
-      "version": "75b19a23e46873d1"
+      "version": "91fc42a384ea8578"
     },
     {
       "name": "playwright-authoring",
       "files": [
         "SKILL.md"
       ],
-      "version": "30414e5562da33e5"
+      "version": "514fec2088264490"
     },
     {
       "name": "react-app-structure",
       "files": [
         "SKILL.md"
       ],
-      "version": "8456290fcd930ed7"
+      "version": "48af319ceab9cb97"
     },
     {
       "name": "rust-authoring",
       "files": [
         "SKILL.md"
       ],
-      "version": "47672b494b3202d6"
+      "version": "1855883959f75642"
     },
     {
       "name": "static-analysis-checklist",
       "files": [
         "SKILL.md"
       ],
-      "version": "c43bbb6febfd4bc2"
+      "version": "8169d50e267cbdf1"
     },
     {
       "name": "static-code-analysis",
@@ -77,7 +77,7 @@
         "references/other-languages.md",
         "references/rust.md"
       ],
-      "version": "1dcaaab953ddcc0f"
+      "version": "f5539027409adc6a"
     },
     {
       "name": "test-authoring",
@@ -93,7 +93,7 @@
         "references/tautological-tests.md",
         "references/vitest.md"
       ],
-      "version": "3436dc7190799a76"
+      "version": "d4b10406e6c12072"
     },
     {
       "name": "typescript-authoring",
@@ -101,7 +101,7 @@
         "SKILL.md",
         "references/cli-tools.md"
       ],
-      "version": "7f85b4a06b64d490"
+      "version": "6875eb63ab64176a"
     }
   ]
 }

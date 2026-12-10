@@ -65,6 +65,12 @@ class SkillsIndexTest(unittest.TestCase):
         self.assertNotEqual(before["alpha"], after["alpha"])
         self.assertEqual(before["beta"], after["beta"])
 
+    def test_crlf_checkout_of_text_gets_the_same_version(self):
+        (self.root / ".gitattributes").write_text("*.md text\n")
+        self.run_main()
+        self.write("alpha/references/b.md", "b\r\n")
+        self.assertEqual(self.run_main("--check"), (0, ""))
+
     def test_check_fails_without_an_index(self):
         status, err = self.run_main("--check")
         self.assertEqual(status, 1)

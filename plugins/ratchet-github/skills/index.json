@@ -7,7 +7,7 @@
         "references/group-example.md",
         "references/request-update-check.md"
       ],
-      "version": "d5488717effc672c"
+      "version": "27c60b884355ab77"
     },
     {
       "name": "git-commit-checklist",
@@ -17,7 +17,7 @@
         "references/shared-checkout.md",
         "references/stacked-branch-after-base-merges.md"
       ],
-      "version": "485061b6cb976245"
+      "version": "fff73f78efebbc53"
     },
     {
       "name": "github-actions-authoring",
@@ -29,7 +29,7 @@
         "references/revisions-secrets-caches.md",
         "references/workflow-baseline.md"
       ],
-      "version": "3b72eb7a7609ecea"
+      "version": "e56bac9f8622714c"
     },
     {
       "name": "github-ci-operations",
@@ -46,7 +46,7 @@
         "tests/test_report.py",
         "tests/test_stale.py"
       ],
-      "version": "9028d36a761ade9c"
+      "version": "b6283c17d1625258"
     },
     {
       "name": "github-issue",
@@ -55,7 +55,7 @@
         "references/denied-target.md",
         "references/organize-issues.md"
       ],
-      "version": "149bdfdbc3a022cd"
+      "version": "21d4356893658124"
     },
     {
       "name": "github-repository-settings",
@@ -63,7 +63,7 @@
         "SKILL.md",
         "references/issue-taxonomy-audit.md"
       ],
-      "version": "a3204bfa3a016902"
+      "version": "38ad6ca0cf037fe0"
     },
     {
       "name": "pr-description",
@@ -72,7 +72,7 @@
         "references/examples.md",
         "references/related-issues.md"
       ],
-      "version": "cffd689accb54c64"
+      "version": "36ecdb204e22f3bd"
     },
     {
       "name": "pull-requests",
@@ -81,14 +81,14 @@
         "references/review-response.md",
         "references/stacking.md"
       ],
-      "version": "1a8db6b6480825e6"
+      "version": "b86d56929dac774c"
     },
     {
       "name": "review-ci-logs",
       "files": [
         "SKILL.md"
       ],
-      "version": "96609ce8b67ff74c"
+      "version": "bea79538970999dc"
     },
     {
       "name": "triage-codex-security",
@@ -97,14 +97,14 @@
         "references/handoff-v1.md",
         "references/two-repository-fixture.json"
       ],
-      "version": "db92b487e074febf"
+      "version": "c4b3104ba4aed645"
     },
     {
       "name": "upstream-contributions",
       "files": [
         "SKILL.md"
       ],
-      "version": "aa164e88fa8b637e"
+      "version": "ca3d90b0b93dba70"
     }
   ]
 }

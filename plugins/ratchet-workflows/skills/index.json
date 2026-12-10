@@ -5,42 +5,42 @@
       "files": [
         "SKILL.md"
       ],
-      "version": "293298c2bca26811"
+      "version": "11bf6f79eab6370a"
     },
     {
       "name": "agent-rules",
       "files": [
         "SKILL.md"
       ],
-      "version": "cbe90af25ba6b899"
+      "version": "6f8433045ecf58bc"
     },
     {
       "name": "change-review",
       "files": [
         "SKILL.md"
       ],
-      "version": "1a75bb7e663f2881"
+      "version": "bcd1f529159d8afb"
     },
     {
       "name": "debugging",
       "files": [
         "SKILL.md"
       ],
-      "version": "e3e12875726c90b7"
+      "version": "532996d101a67d28"
     },
     {
       "name": "deciding-or-asking",
       "files": [
         "SKILL.md"
       ],
-      "version": "d1c5ea38327fd21f"
+      "version": "79e0dc95b4364bd0"
     },
     {
       "name": "documentation",
       "files": [
         "SKILL.md"
       ],
-      "version": "7d848203d3067ef7"
+      "version": "905f38566d4c70bf"
     },
     {
       "name": "evals",
@@ -53,14 +53,14 @@
         "scripts/eval_stats.py",
         "tests/test_eval_stats.py"
       ],
-      "version": "d34fcfcab4bd9694"
+      "version": "eb84b00a120064d3"
     },
     {
       "name": "implementing-changes",
       "files": [
         "SKILL.md"
       ],
-      "version": "a862efeaef6c5139"
+      "version": "7e0f9f92f127c4ba"
     },
     {
       "name": "planning",
@@ -69,42 +69,42 @@
         "references/impact-tracing.md",
         "references/plan-document.md"
       ],
-      "version": "88f8e4377a3bce51"
+      "version": "50ba389138634b1c"
     },
     {
       "name": "resuming-work",
       "files": [
         "SKILL.md"
       ],
-      "version": "e8a1af81a83ca002"
+      "version": "6a68f7eb4331b4db"
     },
     {
       "name": "revisit-followups",
       "files": [
         "SKILL.md"
       ],
-      "version": "b0aa18d240f76b47"
+      "version": "572a1b9907cccff2"
     },
     {
       "name": "skill-authoring",
       "files": [
         "SKILL.md"
       ],
-      "version": "ca8db7dd8e290c53"
+      "version": "f257a13ea58604f3"
     },
     {
       "name": "status-reports",
       "files": [
         "SKILL.md"
       ],
-      "version": "f0205ff10e5a165a"
+      "version": "5e6b331835634d94"
     },
     {
       "name": "technical-writing",
       "files": [
         "SKILL.md"
       ],
-      "version": "e214c5caff186278"
+      "version": "0395a30fbbb4d0fd"
     },
     {
       "name": "usage-aware-dispatch",
@@ -112,7 +112,7 @@
         "SKILL.md",
         "references/reading-usage.md"
       ],
-      "version": "3c4ca04a4aa9240a"
+      "version": "bc2b465fbb3c7150"
     }
   ]
 }

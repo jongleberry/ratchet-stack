@@ -58,13 +58,24 @@ def frontmatter_name(skill_md):
 
 
 def version(skill_dir, files):
+    """A hash of each file's path and git blob id.
+
+    git hash-object applies the checkout's line-ending and clean filters, so a CRLF checkout on
+    Windows gets the same blob ids as the LF checkout in CI.
+    """
+    out = subprocess.run(
+        ["git", "hash-object", "--stdin-paths"],
+        cwd=skill_dir,
+        input="".join(f"{(skill_dir / path).resolve()}\n" for path in files),
+        check=True,
+        capture_output=True,
+        text=True,
+    ).stdout.split()
     digest = hashlib.sha256()
-    for path in files:
-        data = (skill_dir / path).read_bytes()
-        encoded = path.encode("utf-8")
-        # Length prefixes keep the boundaries between paths and contents unambiguous.
-        digest.update(b"%d:" % len(encoded) + encoded + b"%d:" % len(data))
-        digest.update(data)
+    if len(out) != len(files):
+        raise SkillFolderError(f"{skill_dir}: git hash-object returned {len(out)} ids for {len(files)} files")
+    for path, blob in zip(files, out):
+        digest.update(f"{path}\0{blob}\n".encode("utf-8"))
     return digest.hexdigest()[:16]
 
 
