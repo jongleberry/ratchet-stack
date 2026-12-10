@@ -35,21 +35,27 @@ screens.
 Upload the files to the pull request. Do not commit an image to the branch only to show it in the
 description: it stays in the repository's history for good.
 
-- In the browser, drag the files into the description or a comment; GitHub hosts them. GitHub
-  caps the size of each file; see
+- In the browser, drag the files into the description's editor. GitHub uploads each one and
+  inserts its link where you drop it; put those links in place of the local paths in the table.
+  A file dropped into a comment stays in the comment, so copy its link into the description.
+  GitHub caps the size of each file; see
   [Attaching files](https://docs.github.com/en/get-started/writing-on-github/working-with-advanced-formatting/attaching-files).
 - From the command line, as of gh 2.106 (2026-12), `gh pr create` and `gh pr edit` take
-  `--attach '<file>#<alt text>'`, once per file. Each file is uploaded and appended to the body.
-  A reference to it already in the body, such as `![Before](./before.png)` inside a table, is
-  rewritten to point at the upload instead, so write the table with local paths and attach the
-  files. Run `gh pr create --help` first: an older gh has no such flag, so upgrade it or attach
-  in the browser.
+  `--attach <file>`, once per file. For an image, add the alt text after `#`, as in
+  `--attach './before.png#Before: blank page'`; a video takes none, and gh rejects one given.
+  Each file is uploaded. A reference to it already in the body, such as `![Before](./before.png)`
+  inside a table, is rewritten to point at the upload; a file with no reference is appended to
+  the body. So write the table with local paths and attach the files.
+- Run `--help` for the command first. Attach in the browser instead when the flag is missing, or
+  when the upload is refused: gh uploads to the base repository, which can need more access than
+  opening a pull request from a fork.
 
 ## What goes wrong
 
-- When some uploads fail, `gh pr create` still creates the pull request with the ones that
-  succeeded, exits non-zero, and prints its URL. Do not run it again, which opens a second pull
-  request. Read the body back (`gh pr view N --json body`) and attach the missing files with
+- When `gh pr create` exits non-zero after an upload fails, check whether the pull request
+  exists (`gh pr view <branch>`) before running anything again. When only some uploads failed,
+  gh still creates it with the ones that succeeded and prints its URL; running create again
+  opens a second one. Attach the missing files to the one that exists with
   `gh pr edit N --attach`.
 - A local path in the body that no `--attach` names is not uploaded, and shows as a broken
   image. Read the body back and check that every image points at an upload.
