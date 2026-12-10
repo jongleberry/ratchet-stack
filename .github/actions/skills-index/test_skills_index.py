@@ -101,6 +101,13 @@ class SkillsIndexTest(unittest.TestCase):
                 self.assertIn("beta/SKILL.md: invalid YAML frontmatter", err)
                 self.assertEqual(index.read_bytes(), original)
 
+    def test_reports_an_impossible_date_as_invalid_frontmatter(self):
+        # The safe loader raises ValueError, not YAMLError, for a date it cannot build.
+        self.write("beta/SKILL.md", "---\nname: beta\nmetadata:\n  released: 2026-02-30\n---\n")
+        status, err = self.run_main("--check")
+        self.assertEqual(status, 1)
+        self.assertIn("beta/SKILL.md: invalid YAML frontmatter", err)
+
 
 if __name__ == "__main__":
     unittest.main()

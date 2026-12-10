@@ -53,7 +53,8 @@ def frontmatter_name(skill_md):
         raise SkillFolderError(f"{skill_md}: missing YAML frontmatter closing delimiter")
     try:
         frontmatter = YAML(typ="safe", pure=True).load("\n".join(lines[1:end]))
-    except YAMLError as err:
+    except (YAMLError, ValueError) as err:
+        # The safe loader raises ValueError for a date it parses but cannot build, such as 2026-02-30.
         raise SkillFolderError(f"{skill_md}: invalid YAML frontmatter: {err}") from err
     if not isinstance(frontmatter, dict):
         raise SkillFolderError(f"{skill_md}: YAML frontmatter must be a mapping")
