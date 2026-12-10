@@ -108,7 +108,8 @@ Each plugin's `skills/index.json` lets OpenCode fetch its skills from a raw GitH
 result; CI fails when an index is out of date. The generator, its tests, and the action other
 repositories use to check their own index are in `.github/actions/skills-index/`.
 
-`pnpm run test` needs [uv](https://docs.astral.sh/uv/); it installs coverage.py from `uv.lock`.
+`pnpm run test` and the `skills:index` scripts need [uv](https://docs.astral.sh/uv/); they install
+coverage.py and the YAML parser the index generator uses from `uv.lock`.
 
 `marketplace:check` checks that the Claude Code and Codex marketplaces list the same plugins, that
 the README lists every plugin, and that every source resolves to a manifest

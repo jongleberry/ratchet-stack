@@ -88,6 +88,36 @@ class SkillsIndexTest(unittest.TestCase):
         self.assertEqual(status, 1)
         self.assertIn("'other'", err)
 
+    def test_rejects_unclosed_name_without_rewriting_the_index(self):
+        self.assertEqual(self.run_main(), (0, ""))
+        index = self.skills / "index.json"
+        original = index.read_bytes()
+        fixture = Path(__file__).parent / "fixtures/unclosed-name/beta/SKILL.md"
+        self.write("beta/SKILL.md", fixture.read_text())
+        for args in ((), ("--check",)):
+            with self.subTest(args=args):
+                status, err = self.run_main(*args)
+                self.assertEqual(status, 1)
+                self.assertIn("beta/SKILL.md: invalid YAML frontmatter", err)
+                self.assertEqual(index.read_bytes(), original)
+
+    def test_reports_an_impossible_date_as_invalid_frontmatter(self):
+        # The safe loader raises ValueError, not YAMLError, for a date it cannot build.
+        self.write("beta/SKILL.md", "---\nname: beta\nmetadata:\n  released: 2026-02-30\n---\n")
+        status, err = self.run_main("--check")
+        self.assertEqual(status, 1)
+        self.assertIn("beta/SKILL.md: invalid YAML frontmatter", err)
+
+    def test_rejects_a_character_yaml_forbids_that_python_splits_lines_on(self):
+        # A vertical tab: splitlines() would split on it and the join would make it a newline.
+        # With splitlines() this frontmatter would read as the valid "description: a b".
+        self.write("beta/SKILL.md", "---\nname: beta\ndescription: a\x0b  b\n---\n")
+        for args in ((), ("--check",)):
+            with self.subTest(args=args):
+                status, err = self.run_main(*args)
+                self.assertEqual(status, 1)
+                self.assertIn("beta/SKILL.md: invalid YAML frontmatter", err)
+
 
 if __name__ == "__main__":
     unittest.main()
