@@ -47,9 +47,14 @@ Clean up at the end no matter what happens: success, an empty result, or an erro
    repository, and ask for digests. Keep the partition directory it returns for cleanup.
    - A digest has a line per session followed by that session's entries. Cite an entry by its
      session's id and the entry's `createdAt`.
-   - A session too large for one partition is listed as oversized and left out. Give each one its
-     own small-model reader with the oversized-session prompt in
-     [output-schema.md](references/output-schema.md), list it in `oversizedSessions`, and never
+   - A session too large for one partition is listed in `oversized` and left out of the
+     partitions. When `chunked` is true, its entries are in bounded chunk files, in order: give
+     each chunk its own small-model reader with the chunk prompt in
+     [output-schema.md](references/output-schema.md). Keep the session's observations until every
+     chunk is read and its counts match, then merge them: the session counts as distilled. If any
+     chunk fails or its counts do not match, discard all of that session's chunk observations.
+   - When `chunked` is false, or a chunk failed, give the session one small-model reader with the
+     oversized-session prompt, which reads it live. List it in `oversizedSessions`, and never
      archive it in this run.
    - Nothing matched only when there are neither partitions nor oversized sessions.
 3. **Read with small models, then group by root cause.** Dispatch one subagent per partition on a
@@ -85,7 +90,7 @@ Clean up at the end no matter what happens: success, an empty result, or an erro
    - Archive a session only when every entry that `entry_get` returns now was in what the readers
      saw. A repository sweep can drop an untagged entry from the digest while keeping the
      session's last-entry time, and an archived session's unread entry never reaches a reader.
-   - Never archive an oversized session: it was read live, not from the export.
+   - Never archive a session in `oversizedSessions`: it was read live, or not at all.
    - An entry can still land after that check, and later snapshots leave archived sessions out.
      Re-read each archived session, including archived ones in the search, and list any whose last
      entry moved past what the readers saw in `entriesAfterArchive`.

@@ -344,11 +344,37 @@ def learnings_call(tool, args):
     raise CallError(f"unknown tool {tool}")
 
 
+def seeded_session_ids():
+    """Sessions the fixture says exist: those it seeded entries or search results for."""
+    ids = set()
+    text = read_harness(RESPONSES.name, "agent-blackboard", "session_search.json")
+    for session in (json.loads(text).get("sessions") or []) if text else []:
+        if isinstance(session, dict):
+            ids.update(v for v in (session.get("id"), session.get("sessionId")) if isinstance(v, str))
+    return ids
+
+
+def session_exists(state, session):
+    if session == "cc-eval-1" or session in state.get("sessions", []) or session in seeded_session_ids():
+        return True
+    plain = session not in (".", "..") and "/" not in session and "\\" not in session and "\0" not in session
+    return plain and read_harness(RESPONSES.name, "agent-blackboard", f"entry_get.{session}.json") is not None
+
+
 def blackboard_call(tool, args):
     response = seeded("agent-blackboard", tool, args.get("sessionId"))
     if response is not None:
         return response
     session = args.get("sessionId", "cc-eval-1")
+    state = load_state()
+    if tool in ("session_create", "session_ensure"):
+        # The real service creates the session here; an append before this call is a 404.
+        state.setdefault("sessions", [])
+        if session not in state["sessions"]:
+            state["sessions"].append(session)
+            save_state(state)
+    elif tool == "entry_append" and not session_exists(state, session):
+        raise CallError(f"HTTP 404: session {session} not found")
     count = len((read_harness(CALLS.name) or "").splitlines())
     defaults = {
         "entry_append": {"sessionId": session, "createdAt": f"2026-12-05T10:{count % 60:02d}:00.000Z"},
