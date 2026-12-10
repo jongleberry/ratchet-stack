@@ -4,6 +4,31 @@ This log only grows, newest entry first. Scores in different entries are not com
 case, grader, fixture, or model changed between them; each entry says what changed. The current
 scores are in [EVALS.md](EVALS.md).
 
+## 2026-12-09: text stated twice removed, and rules are not retired on a ceiling (issue #247)
+
+No run, and no case changed. The `evals` skill's `references/eval-types.md` told a reader to
+consider deleting a rule once its case passed without the skill. That contradicted the root
+`AGENTS.md`, which keeps such a rule because the skills must also work on weaker models. The
+section now says such a case is a ceiling case, to be replaced or dropped, and that the rule stays.
+Text stated twice was removed, and no rule went with it:
+
+- The `evals` skill's priority and loading bullets now point to `references/measuring-runs.md`
+  and keep only the default targets.
+- `evals/AGENTS.md` points to the skill's case, grader, and loading rules instead of restating
+  them. "Grade the rule the case is named for" moved into `references/case-and-grader-rules.md`.
+- `npm-publishing`'s `references/release-bump-and-push.md` dropped the rules `SKILL.md` already
+  states.
+- `bounded-iteration`'s `references/sweep-patterns.md` dropped:
+  - the list-endpoint section, which `list-reads` owns;
+  - the anti-patterns table, one row per `SKILL.md` rule;
+  - the plan-reading steps, which `reading-plans.md` holds.
+
+  It keeps the sweep's expected plan shape. The rule that the server rejects a page size that is
+  not a positive integer was only in the dropped list-endpoint section, so it moved into
+  `list-reads` rule 1.
+
+The `evals`, `npm-publishing`, `bounded-iteration`, and `list-reads` rows were not re-measured.
+
 ## 2026-12-08: skills carry their own project's docs instead of linking to them
 
 No run. `skill-authoring` gains a rule and a review question: do not send the reader to your own

@@ -304,8 +304,7 @@ instead of looping on.
 
 ## Tunables
 
-Read each cap from runtime configuration with a validated default and a hard maximum. A bad value
-fails at startup, and no cap is unset or infinite:
+Rule 8 in code. A bad value fails at startup:
 
 ```ts
 interface Bound {
@@ -325,39 +324,6 @@ const batchSize = readBound('ORDER_RECONCILE_BATCH_SIZE', env.ORDER_RECONCILE_BA
   default: 200,
   max: 1000,
 })
-```
-
-Bind the value as a parameter, `LIMIT $1`, never a literal in SQL text. `LIMIT 1` for a single-row
-lookup and an external API's documented page maximum are contracts, not tunables.
-
-## List endpoint
-
-The API schema keeps a static ceiling. The runtime default and effective maximum are tunable but
-never above it, and the server rejects an invalid size and clamps a large one:
-
-```ts
-const API_MAX_PAGE_SIZE = 100
-
-export function pageSize(requested: number | undefined, config: PageConfig): number {
-  const ceiling = Math.min(config.maxPageSize, API_MAX_PAGE_SIZE)
-  const value = requested ?? config.defaultPageSize
-  if (!Number.isInteger(value) || value < 1) {
-    throw new RangeError('Page size must be a positive integer')
-  }
-  return Math.min(value, ceiling)
-}
-```
-
-Page by keyset on the key the index serves. Fetch `pageSize + 1` rows to learn whether another page
-exists, return `pageSize`, and encode the last returned `id` as the next cursor. The first page
-omits `id < $2`:
-
-```sql
-SELECT id, total_cents
-FROM orders
-WHERE account_id = $1 AND id < $2
-ORDER BY id DESC
-LIMIT $3;
 ```
 
 ## Bounded DELETE through a CTE
@@ -832,48 +798,13 @@ export async function listingJob(
 
 ## Verify with a plan
 
-Run each statement with representative parameters against representative table sizes, because a
-small table scans sequentially for good reason. The `due` query of the claim above should plan as
-a `Limit` over a `LockRows` over an index scan on the partial index, with no `Sort` between the
-scan and the `Limit`. Read the rows each node returns, not only the scan type: an index scan that
-feeds a `Sort` below the `Limit` still reads every match. A `Seq Scan` on a table that grows is
-also a finding:
+Read the plan as [reading plans](../../postgres-node-performance-tuning/references/reading-plans.md)
+says, at representative table sizes and inside a transaction you roll back when the statement
+writes. For a sweep, the `due` query of the claim above should plan as a `Limit` over a
+`LockRows` over an index scan on the partial index, with no `Sort` between the scan and the
+`Limit`: an index scan that feeds a `Sort` below the `Limit` still reads every match.
 
-```sql
-PREPARE claim_due (integer) AS
-SELECT id
-FROM invoice_delivery_work_items
-WHERE completed_at IS NULL AND available_at <= now()
-ORDER BY available_at, id
-LIMIT $1
-FOR UPDATE SKIP LOCKED;
-
-BEGIN;
-EXPLAIN (ANALYZE, BUFFERS) EXECUTE claim_due (200);
-ROLLBACK;
-```
-
-`EXPLAIN ANALYZE` runs the statement, so check the claim `UPDATE` or the `DELETE` inside a
-transaction that you roll back, or on a disposable copy. Under contention, `SKIP LOCKED` passes over rows other claimers hold, and those rows sit under the
+Under contention, `SKIP LOCKED` passes over rows other claimers hold, and those rows sit under the
 `Limit`, so the scan reads the cap plus the rows concurrent claims hold. That stays bounded by the
 number of workers times the batch size when claims are short, so keep the claim transaction to the
 claim statement, and check the index scan's actual rows while several workers claim at once.
-
-## Anti-patterns
-
-| Anti-pattern                                                | Why it is unbounded                                                      | Bounded shape                                                |
-| ----------------------------------------------------------- | ------------------------------------------------------------------------ | ------------------------------------------------------------ |
-| Loop until empty: `while (true)` claim, process, break on 0 | New and failing rows keep the run alive; the run has no end              | A batch or deadline cap, `hasMore`, and a continuation       |
-| A stream with no cap: `for await` over every account        | Memory stays flat while run time and database work grow with the table   | Stream a keyset window and cap the rows per run              |
-| A key-only walk: select every account id, then check each   | Touches every entity to find the few with work                           | Read work items, dirty markers, or a due timestamp           |
-| A literal `LIMIT 500` in SQL text                           | Cannot be tuned per environment or during an incident                    | A validated tunable with a hard maximum, bound as `LIMIT $1` |
-| `Promise.all(accounts.map(sync))` over a result of any size | One task per row exhausts the pool or the upstream API                   | A bounded batch with bounded concurrency                     |
-| An `OR` across unrelated signals in one walk                | No index serves the `OR`, so every account is read                       | One dispatcher per signal, each with its own range           |
-| Comparing a fact column with a per-row interval column      | The sum is not indexable, so every row is read                           | One bucket per interval value, bounded by a plain range      |
-| Job ids keyed only by entity                                | A running or retained job silently drops a new trigger                   | An id keyed by entity and triggering event                   |
-| A new sweeper beside an existing reconciler                 | A second pass over rows the reconciler already reads                     | Add the idempotent repair to the existing reconciler         |
-| A scheduled membership filter rebuild                       | Reads every key on every run                                             | Rebuild on operator action or detected failure only          |
-| Oldest first, a failed row left as it was                   | Failing rows hold the head of every run and starve the rest              | Back off with a due time; retire after a set number of tries |
-| Restarting an external listing at page one                  | Failing items at the front starve the rest                               | A continuation job carrying the provider's token             |
-| `OFFSET` pagination                                         | Every page rescans and discards the rows before it                       | Keyset on the indexed key                                    |
-| `UPDATE` or `DELETE` with a predicate but no `LIMIT`        | One statement locks and rewrites an unbounded row set in one transaction | A CTE that selects a capped id set; the write re-checks      |

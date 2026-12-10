@@ -53,8 +53,13 @@ each with the arms and attempt count it needs, and report each kind of result on
   mistake and check that it fails, then change the rule or description. The case measures the fix
   and catches the mistake if it returns.
 
-## Retiring a rule
+## When a case starts passing without the skill
 
-- When a case starts passing in the without arm, for example after a model upgrade, the rule it
-  tests may no longer earn its place in context. Rerun it with more attempts and, if it still
-  passes without the skill, consider deleting the rule rather than keeping it forever.
+- When a case starts passing in the without arm, for example after a model upgrade, rerun it with
+  more attempts. If it still passes, it is a ceiling case: the score is no evidence that the
+  rule helps. Still read the with arm's loading and outcome counts apart; a with arm that stops
+  loading or starts failing is a regression to fix first. Then replace the case with a harder one
+  for the same rule, or drop it and record that in the run log.
+- Keep the rule. The suite runs on one strong model, and the skill also has to work on weaker
+  models that make the mistake. Remove a rule only because it is wrong, repeated, or one
+  repository's policy.

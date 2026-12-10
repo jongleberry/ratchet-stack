@@ -10,9 +10,9 @@ Read every applicable `AGENTS.md` first. Repository-local policy overrides these
 For sweeps, exports, and scheduled jobs, use [bounded-iteration](../bounded-iteration/SKILL.md). A
 ranking over every row is its global-ranking rule, not a list read.
 
-1. **Keyset pagination.** No `OFFSET`. Clamp the client's page size on the server. The API schema
-   keeps a static ceiling; the default and the effective maximum are runtime-tunable but never
-   above it.
+1. **Keyset pagination.** No `OFFSET`. On the server, reject a page size that is not a positive
+   integer and clamp one above the maximum. The API schema keeps a static ceiling; the default
+   and the effective maximum are runtime-tunable but never above it.
 2. **A list read is one walk over the entity being listed.** Filters go in `WHERE`, served by an
    index. Order with `ORDER BY key DESC, id DESC` and `LIMIT page+1`, and continue with a plain
    keyset cursor, `(key, id) < ($1, $2)`.

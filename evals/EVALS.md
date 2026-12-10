@@ -283,6 +283,8 @@ The rows are not from one run. [HISTORY.md](HISTORY.md) has the run for each.
   (2026-12-06) and the cache rules (2026-12-07) were added, nor the other rows of
   `playwright-authoring` after the shared-page seed rule, nor the rows of
   `postgres-partitioning-uuid-v7` after the splitting step changed that day.
+- **The rows of `evals`, `npm-publishing`, `bounded-iteration`, and `list-reads`** were not re-measured after
+  text those skills stated twice was removed on 2026-12-09 (issue #247). No case changed.
 - **`pr-description/description-lists-every-trade-off`** was written on 2026-12-08 and has not
   been run. The other `pr-description` rows were not re-measured after the trade-offs step was
   added that day.
