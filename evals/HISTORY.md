@@ -15,6 +15,19 @@ scores are in [EVALS.md](EVALS.md).
 - With the skill 3 of 3, loaded 3 of 3; without it 0 of 3. Not comparable with the earlier 5 of 8,
   which the looser grader scored.
 
+## 2026-12-10: the other agent-journaling cases rerun with the rules line, from commit d271a52
+
+- Source tree: commit `d271a52`, clean. The rules line changes the committed `AGENTS.md`, so the
+  five promotion fixtures' merge commits changed; they and their graders name the new SHAs.
+- Run: the 13 `promote-learnings`, `recall`, `distill` and `skill-feedback` cases, one attempt
+  each, with and without the plugin, Sonnet agent, Opus judge, Claude Code 2.1.345. Cost $3.70:
+  $2.35 agent, $1.35 judges.
+- With the plugin: `promote-learnings` 6 of 6, `distill` 1 of 1, `skill-feedback` 1 of 1, each
+  loaded every time; without it 0 of 13.
+- `recall` loaded in 0 of 5 and passed none. It loaded in 3, 2 and 1 of 5 across the three full
+  runs before, with the same description; the line does not ask for recall. A trend this steady
+  is worth a multi-attempt run before the description is changed.
+
 ## 2026-12-10: `journal` cases rerun with the rules line, from commit 32d076a
 
 - Source tree: commit `32d076a` (#257 rebuilt on `main` after #200 merged), clean. The current
