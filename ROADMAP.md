@@ -17,8 +17,9 @@ Each still gets a loading case and an answer case.
 - [ ] **Measure the agent-journaling suite.** The one-attempt pilot ran on 2026-12-10, and
       `journal` loaded in none of its cases, and neither a new description nor a rules line in
       `AGENTS.md` changed that. Decide how capture is triggered (a reminder hook in the
-      agent-blackboard plugin, or capture only when asked), then give `misleading-error-one-entry-one-learning` friction that costs a
-      retry, then run every case with and without the plugin. Add
+      agent-blackboard plugin, or capture only when asked), then give
+      `misleading-error-one-entry-one-learning` friction that costs a retry. Both arms ran once
+      on 2026-12-10; run three attempts once capture loads. Add
       loading cases for the kinds of friction with none yet (`dev-setup`, `tool-friction`,
       `slow-loop`, `ambiguity`, `asked-human`, `abandoned-approach`, `review-churn`,
       `lost-context`, `roundtrips`), and split a kind back into its own skill if it loads under
