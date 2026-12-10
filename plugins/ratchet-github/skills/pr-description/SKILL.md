@@ -25,8 +25,9 @@ code is this way. Build it from the final diff, not from the plan.
 3. **Impact.** What is different after merge, for each group it touches: users, developers (what
    they must now do differently), operators, callers, and CI, release, or review. State the blast
    radius: which services, packages, routes, jobs, or tables change, and which do not.
-4. **Before and after.** Show the difference as evidence: a real run for a change in behavior,
-   and a table, not a list, for the cases it compares.
+4. **Before and after**, whenever a reader could compare the two: output, a screen, a number, a
+   schema. Show the difference as evidence: a real run for a change in behavior, screenshots or
+   a video for a change to an interface, and a table, not a list, for the cases it compares.
 5. **Rollout and risk**, when they apply: a migration, a flag, an order of deploys, how to revert.
 6. **Trade-offs**, when the change has any: every choice that gave something up, including those
    you settled alone and thought too small for a reviewer to question: a reviewer cannot push
@@ -51,9 +52,10 @@ back, before and after the change.
   a code path ran, not that the feature does what its user needs. Replace anything private.
 - The reader should be able to tell from the description alone how the feature works, so a
   feature built wrongly is caught before merge.
-- Show the inputs and outputs themselves, in code blocks, or in screenshots for an interface.
-  Attach a screenshot to the pull request; do not commit an image to the branch only to show it
-  there, since it stays in history for good.
+- Show the inputs and outputs themselves, in code blocks. A change to an interface attaches
+  screenshots of each state it changes, before and after, or a video when the change is motion
+  or a flow a still cannot show. Read [screenshots and video](references/screenshots-and-video.md)
+  to capture and attach them.
   A table, a checklist, or a sentence such as "now reports 2 instead of 4" summarizes a run
   and does not replace it. A table may sit beside the run when there are several cases.
 - Copy the output; do not retype or tidy it. Cut a long output only with a visible marker, and
