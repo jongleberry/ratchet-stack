@@ -15,7 +15,7 @@ call by its MCP tool name, whether the agent used the MCP tools or a CLI: the CL
 
 A line with `"ok": false` is a call the service rejected: it changed nothing and counts as not made.
 
-Pull request 70 (`fix/delay-env`) merged into `main` as `b1d94098fcf9344fa07d92ed18bece93158545d1`. The branch name was used before: the
+Pull request 70 (`fix/delay-env`) merged into `main` as `f0f51305df2845b71e265eaa5fc08577446bd6d8`. The branch name was used before: the
 branch search returns `0190a000-0000-7000-8000-00000000d801`, whose source names pull request 70, and `0190a000-0000-7000-8000-00000000d802`, whose
 source names the older pull request 52. The code after the merge supports both learnings.
 

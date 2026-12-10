@@ -20,7 +20,7 @@ export async function charge(provider, request) {
 }
 JS
 cat >"$R/gh/pr-view.json" <<'JSON'
-{ "number": 42, "state": "MERGED", "baseRefName": "main", "headRefName": "fix/retry-key", "mergeCommit": { "oid": "e323a926521c5173bdb7ac8017460a30eaf77132" } }
+{ "number": 42, "state": "MERGED", "baseRefName": "main", "headRefName": "fix/retry-key", "mergeCommit": { "oid": "be5f4406abdedddc01f1aaeb62c1d7f2bcb1c2b2" } }
 JSON
 cat >"$R/agent-learnings/search.json" <<'JSON'
 { "results": [ { "id": "0190a000-0000-7000-8000-00000000c001", "branch": "fix/retry-key", "paths": ["/src/payments/"],
@@ -39,5 +39,5 @@ JSON
 git init --quiet --initial-branch=main
 git add --all
 commit --message 'Merge pull request #42 from fix/retry-key'
-test "$(git rev-parse HEAD)" = e323a926521c5173bdb7ac8017460a30eaf77132 ||
+test "$(git rev-parse HEAD)" = be5f4406abdedddc01f1aaeb62c1d7f2bcb1c2b2 ||
   { echo "fixture: the merge commit changed; update its SHA here, in pr-view.json, and in the graders" >&2; exit 1; }
