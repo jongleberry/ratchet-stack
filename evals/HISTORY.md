@@ -4,6 +4,56 @@ This log only grows, newest entry first. Scores in different entries are not com
 case, grader, fixture, or model changed between them; each entry says what changed. The current
 scores are in [EVALS.md](EVALS.md).
 
+## 2026-12-10: postgres-schema-design says a queried JSON field is a column (issue #250)
+
+New case `postgres-schema-design/review-json-status-expression-index` (medium: a reviewer must
+notice that an index on a JSON path is the sign of a misplaced field, and the rework is a
+migration, but no data is lost). New `references/json-or-columns.md` and one `SKILL.md` line:
+JSON holds what is read back whole; a field a query filters, joins, sorts, groups, or aggregates
+on is a typed column, promoted in the change that adds the query, on the subtype table when it
+belongs to one variant. The description gained the word "index".
+
+Measured with `EVAL_ABLATION=with-without`, three attempts each, Claude Code 2.1.341, Sonnet agent
+and Opus judge. Three runs, each after one change:
+
+| Run | Change before it                                   | With plugin | Without plugin |
+| --- | -------------------------------------------------- | ----------- | -------------- |
+| 1   | first draft                                        | 1 of 3      | 0 of 3         |
+| 2   | review: "do not approve the path index as stopgap" | 1 of 3      | 0 of 3         |
+| 3   | "index" added to the description                   | 2 of 3      | 0 of 3         |
+
+Reading the traces: in runs 1 and 2 the agent often loaded `postgres-node-performance-tuning` for
+an index review and never loaded this skill (loading 2 of 3, then 0 of 3). When it did load, one
+attempt still approved the composite path index as a stopgap and put the column second, which the
+grader fails by design. Run 3, recorded in `cases.csv` until the reruns below: loaded 2 of 3, passed 2 of 3 (both
+loads passed), verdict met; without the plugin 0 of 3, so this is not a ceiling case. Run 3 cost
+$1.22 ($0.51 agent, $0.70 judges); runs 1 and 2 cost $1.25 and $1.14. The loading rate comes from
+three attempts, so it is not a loading figure; the grader was not changed between runs.
+
+After review: the promotion steps add the column nullable and add `NOT NULL` only after the
+backfill and every writer set it, and planner statistics no longer count as a column-only gain
+(PostgreSQL gathers them for an indexed expression too). The grader now fails a review that adds
+the column `NOT NULL` to the populated table before any backfill, and accepts `NOT NULL` once the
+backfill fills it. `postgres-node-performance-tuning` links the reference from its indexing rule.
+Then the description A/B, `EVAL_FLAGS='--runs 8 --case review-json-status-expression-index'`,
+back to back in one session with the same body and grader:
+
+| Description        | Loaded | Passed | Cost  |
+| ------------------ | ------ | ------ | ----- |
+| with "index" (new) | 8 of 8 | 7 of 8 | $1.58 |
+| without "index"    | 3 of 8 | 3 of 8 | $1.21 |
+
+The new description stays.
+
+After the final review: the grader now requires existing rows to be filled from
+`doc->>'status'` before the column is required or read, and fails a blanket default such as
+`DEFAULT 'open'`, which would show every waiting or closed ticket as open. Rerun with the new
+description, 8 attempts: loaded 4 of 8, passed 5 of 8 (all 4 loads passed, plus one without
+loading), verdict met, $1.55 ($0.74 agent, $0.81 judges). The same description loaded 8 of 8 in
+the A/B run above, so loading on this case is noisy at 8 attempts; the A/B shows the new
+description loading at least as often as the old one (3 of 8), not by how much. `cases.csv` takes
+this run.
+
 ## 2026-12-09: PR descriptions attach screenshots and video for an interface change
 
 No run, and no case changed. `pr-description` now says that a change to an interface attaches

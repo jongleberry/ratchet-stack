@@ -37,7 +37,9 @@ it beats that simple query, not merely the previous version; see
   [reading views by key](references/performance-patterns.md#reading-views-by-key).
 - A new query shape (a new filter, join key, or sort) gets its index in the same change. Check
   the plan at representative cardinality, add the index it needs, and do not wait to be asked. An
-  unindexed shape works in tests and fails at production row counts.
+  unindexed shape works in tests and fails at production row counts. When the shape filters or
+  sorts on a JSON path, the field belongs in a column, not a path index: see
+  [JSON or columns](../postgres-schema-design/references/json-or-columns.md).
 - Do not compare an expression over columns with an expression over another relation's columns,
   in a join, a correlated subquery, or a `LATERAL` predicate: `COALESCE(a.x, a.y) =
   COALESCE(b.x, b.y)`, a cast, a function, `CASE`, or arithmetic on both sides. Unless the inner
