@@ -53,10 +53,10 @@ description: it stays in the repository's history for good.
 ## What goes wrong
 
 - When `gh pr create` exits non-zero after an upload fails, check whether the pull request
-  exists (`gh pr view <branch>`) before running anything again. When only some uploads failed,
-  gh still creates it with the ones that succeeded and prints its URL; running create again
-  opens a second one. Attach the missing files to the one that exists with
-  `gh pr edit N --attach`.
+  exists before running anything again: look for the URL it printed, or list your own open pull
+  requests (`gh pr list --author @me`). When only some uploads failed, gh still creates it with
+  the ones that succeeded and prints its URL; running create again opens a second one. Attach
+  the missing files to the one that exists with `gh pr edit <URL> --attach`.
 - A local path in the body that no `--attach` names is not uploaded, and shows as a broken
   image. Read the body back and check that every image points at an upload.
 - Before and after shots taken with different data or window sizes show differences the change
