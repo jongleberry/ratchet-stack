@@ -17,10 +17,13 @@ index works only while every query spells the path and the cast the same way.
 A field starts in JSON and later gains a filter or a summary. Add the column in the same change
 as that query:
 
-1. Add the column, nullable if old rows lack it.
-2. Backfill it from the JSON in batches; see
-   [expand and contract](../../expand-contract-migrations/SKILL.md).
-3. Write both, then read the column, then stop writing the JSON copy.
+1. Add the column, nullable if old rows lack it. Readers do not change yet.
+2. Deploy code that writes both the JSON copy and the column on every write.
+3. Backfill the column from the JSON in batches, then verify that both copies agree; see
+   [expand and contract](../../expand-contract-migrations/SKILL.md). Backfilling before the
+   dual writes leaves rows written in the gap stale.
+4. Switch reads to the column. Keep writing both until no reader needs the JSON copy, then stop
+   writing it in a later deploy.
 
 Do not ship the query on a JSON path "for now"; the path index it needs is the debt.
 
