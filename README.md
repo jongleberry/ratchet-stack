@@ -193,7 +193,7 @@ Every skill has [eval cases](evals) run with
 - **257 cases** across 62 skills.
 - **With the plugin:** mean score 0.86.
 - **Without it:** mean score 0.36, over the 255 cases measured both ways.
-- **199 cases** are ones the model fails unaided. The other 56 it already gets right: 8 check that a skill stays out of the way, and 48 show at most that the skill loads.
+- **200 cases** are ones the model fails unaided. The other 55 it already gets right: 7 check that a skill stays out of the way, and 48 show at most that the skill loads.
 - **215 of 257 cases** meet their target: critical 3 of 5, high 27 of 37, medium 163 of 188, low 22 of 27. The rows come from different runs, and a row with fewer attempts than planned stopped early: read it as a verdict, not a rate.
 - **Loading** is counted for every case of 56 of 62 skills, and 42 of those load in at least 80% of attempts. For 1 more it is counted for some cases only, which does not show the skill meets the target. Under it on what was counted: `agent-coordination`, `debugging`, `deciding-or-asking`, `github-actions-authoring`, `implementing-changes`, `llm-calls`, `planning`, `postgres-node-performance-tuning`, `pull-requests`, `resuming-work`, `review-ci-logs`, `service-boundaries`, `skill-authoring`, `status-reports`, `typescript-authoring`.
 

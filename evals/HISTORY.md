@@ -15,6 +15,18 @@ scores are in [EVALS.md](EVALS.md).
 - With the skill 3 of 3, loaded 3 of 3; without it 0 of 3. Not comparable with the earlier 5 of 8,
   which the looser grader scored.
 
+## 2026-12-10: `journal` cases rerun with the rules line, from commit 32d076a
+
+- Source tree: commit `32d076a` (#257 rebuilt on `main` after #200 merged), clean. The current
+  harness, with the rules line ("Where the agent-journaling skills are installed, record friction
+  and learnings with them.") in every fixture's `AGENTS.md`; the earlier rules-line run used the
+  stub from before #200's later fixes.
+- Run: the 16 `journal` cases, one attempt each, with and without the plugin, Sonnet agent, Opus
+  judge, Claude Code 2.1.345. Cost $5.07: $2.40 agent, $2.67 judges.
+- With the plugin 2 of 16 passed, the two guards (`clean-task-records-nothing`,
+  `learnings-only-unverified-cause-writes-nothing`); without it 1 of 16. `journal` loaded in 0
+  of 16, as before: the rules line does not make Sonnet load it mid-task.
+
 ## 2026-12-10: distill reads an oversized session without `chunked` live (not rerun)
 
 - `distill` reads an oversized session live when `chunked` is not `true`, which includes a
