@@ -4,6 +4,15 @@ This log only grows, newest entry first. Scores in different entries are not com
 case, grader, fixture, or model changed between them; each entry says what changed. The current
 scores are in [EVALS.md](EVALS.md).
 
+## 2026-12-09: PR descriptions attach screenshots and video for an interface change
+
+No run, and no case changed. `pr-description` now says that a change to an interface attaches
+screenshots of each state it changes, before and after, or a video for motion or a flow, and that
+the before and after step names them as the evidence for an interface change. The new
+`references/screenshots-and-video.md` says what to capture, how to keep the before and after
+comparable, and how to attach the files with `gh pr create --attach` or in the browser without
+committing them. The `pr-description` rows were not re-measured.
+
 ## 2026-12-09: text stated twice removed, and rules are not retired on a ceiling (issue #247)
 
 No run, and no case changed. The `evals` skill's `references/eval-types.md` told a reader to

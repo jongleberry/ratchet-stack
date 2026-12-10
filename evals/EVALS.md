@@ -287,7 +287,8 @@ The rows are not from one run. [HISTORY.md](HISTORY.md) has the run for each.
   text those skills stated twice was removed on 2026-12-09 (issue #247). No case changed.
 - **`pr-description/description-lists-every-trade-off`** was written on 2026-12-08 and has not
   been run. The other `pr-description` rows were not re-measured after the trade-offs step was
-  added that day.
+  added that day. Nor were they after 2026-12-09, when the skill gained the rules on
+  screenshots and video for an interface change.
 - **`skill-authoring/own-docs-in-plugin`** was written on 2026-12-08 and has not been run. The
   other `skill-authoring` rows were not re-measured after the own-docs rule that day.
 - **`skill-authoring/teach-how-not-where`** was written on 2026-12-08 and has not been run. The

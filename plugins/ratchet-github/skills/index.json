@@ -70,9 +70,10 @@
       "files": [
         "SKILL.md",
         "references/examples.md",
-        "references/related-issues.md"
+        "references/related-issues.md",
+        "references/screenshots-and-video.md"
       ],
-      "version": "36ecdb204e22f3bd"
+      "version": "1801e63157cbf439"
     },
     {
       "name": "pull-requests",
