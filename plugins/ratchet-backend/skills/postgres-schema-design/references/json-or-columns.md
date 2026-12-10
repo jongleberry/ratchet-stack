@@ -9,7 +9,7 @@ An expression index on a JSON path (`CREATE INDEX ... ((doc->>'status'))`), a `W
 `doc->>'x'`, or a `GROUP BY` on one is the sign that the field is a column in the wrong place.
 In a review, ask for the column, not a tuned path index: do not approve the path index as a
 stopgap, because the column is cheaper to add before the data grows. The column gets what the path cannot: a type the database enforces, a default, a constraint, a
-plain index, planner statistics, and a name that the next migration can reference. The path
+plain index, and a name that the next migration can reference. The path
 index works only while every query spells the path and the cast the same way.
 
 ## Promote in the change that adds the query
@@ -17,12 +17,15 @@ index works only while every query spells the path and the cast the same way.
 A field starts in JSON and later gains a filter or a summary. Add the column in the same change
 as that query:
 
-1. Add the column, nullable if old rows lack it. Readers do not change yet.
+1. Add the column nullable, even when every row has the JSON field: PostgreSQL does not copy it
+   in, and writers that predate the column omit it. Readers do not change yet.
 2. Deploy code that writes both the JSON copy and the column on every write.
 3. Backfill the column from the JSON in batches, then verify that both copies agree; see
    [expand and contract](../../expand-contract-migrations/SKILL.md). Backfilling before the
    dual writes leaves rows written in the gap stale.
-4. Switch reads to the column. Keep writing both until no reader needs the JSON copy, then stop
+4. Once no row is null and every live writer and rollback target sets the column, add `NOT NULL`
+   and the `CHECK` in a later migration.
+5. Switch reads to the column. Keep writing both until no reader needs the JSON copy, then stop
    writing it in a later deploy.
 
 Do not ship the query on a JSON path "for now"; the path index it needs is the debt.

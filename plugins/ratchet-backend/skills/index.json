@@ -100,7 +100,7 @@
         "references/reading-plans.md",
         "references/search-indexes.md"
       ],
-      "version": "55359fc40bac3014"
+      "version": "2a2864f7bf9f0ebc"
     },
     {
       "name": "postgres-partitioning-uuid-v7",
@@ -120,7 +120,7 @@
         "references/shapes-to-count.md",
         "references/table-shapes.md"
       ],
-      "version": "2eee5885491b9a00"
+      "version": "4ab3d8d28fce6517"
     },
     {
       "name": "rate-limiting",

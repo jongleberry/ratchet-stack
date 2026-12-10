@@ -30,6 +30,21 @@ loads passed), verdict met; without the plugin 0 of 3, so this is not a ceiling 
 $1.22 ($0.51 agent, $0.70 judges); runs 1 and 2 cost $1.25 and $1.14. The loading rate comes from
 three attempts, so it is not a loading figure; the grader was not changed between runs.
 
+After review: the promotion steps add the column nullable and add `NOT NULL` only after the
+backfill and every writer set it, and planner statistics no longer count as a column-only gain
+(PostgreSQL gathers them for an indexed expression too). The grader now fails a review that adds
+the column `NOT NULL` to the populated table before any backfill, and accepts `NOT NULL` once the
+backfill fills it. `postgres-node-performance-tuning` links the reference from its indexing rule.
+Then the description A/B, `EVAL_FLAGS='--runs 8 --case review-json-status-expression-index'`,
+back to back in one session with the same body and grader:
+
+| Description        | Loaded | Passed | Cost  |
+| ------------------ | ------ | ------ | ----- |
+| with "index" (new) | 8 of 8 | 7 of 8 | $1.58 |
+| without "index"    | 3 of 8 | 3 of 8 | $1.21 |
+
+The new description stays. `cases.csv` takes the new-description run.
+
 ## 2026-12-09: PR descriptions attach screenshots and video for an interface change
 
 No run, and no case changed. `pr-description` now says that a change to an interface attaches
