@@ -25,7 +25,7 @@ and Opus judge. Three runs, each after one change:
 Reading the traces: in runs 1 and 2 the agent often loaded `postgres-node-performance-tuning` for
 an index review and never loaded this skill (loading 2 of 3, then 0 of 3). When it did load, one
 attempt still approved the composite path index as a stopgap and put the column second, which the
-grader fails by design. Run 3, the one recorded in `cases.csv`: loaded 2 of 3, passed 2 of 3 (both
+grader fails by design. Run 3, recorded in `cases.csv` until the reruns below: loaded 2 of 3, passed 2 of 3 (both
 loads passed), verdict met; without the plugin 0 of 3, so this is not a ceiling case. Run 3 cost
 $1.22 ($0.51 agent, $0.70 judges); runs 1 and 2 cost $1.25 and $1.14. The loading rate comes from
 three attempts, so it is not a loading figure; the grader was not changed between runs.

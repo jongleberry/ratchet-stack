@@ -285,7 +285,9 @@ The rows are not from one run. [HISTORY.md](HISTORY.md) has the run for each.
   `playwright-authoring` after the shared-page seed rule, nor the rows of
   `postgres-partitioning-uuid-v7` after the splitting step changed that day.
 - **`postgres-schema-design/review-json-status-expression-index`** was written and run on
-  2026-12-10 with only `ratchet-backend` installed, both arms, three attempts each. The other
+  2026-12-10 with only `ratchet-backend` installed. The with-plugin columns are the 8-attempt
+  rerun under the final grader; the without-plugin column is the earlier three-attempt
+  with-without run, before review (`HISTORY.md`, 2026-12-10). The other
   `postgres-schema-design` rows were not re-measured after the JSON-or-columns line and the word
   "index" in the description were added.
 - **The rows of `evals`, `npm-publishing`, `bounded-iteration`, and `list-reads`** were not re-measured after
