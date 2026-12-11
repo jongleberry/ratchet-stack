@@ -1,0 +1,93 @@
+name: Skills index bot
+
+# Rewrites the stale skills/index.json files of a pull request from this repository and commits
+# them to its branch, so a skill change does not wait on someone running the generator. CI's
+# skills-index job still checks every index, and is what a fork's pull request relies on.
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+    # Not a required check, so skipping the workflow leaves nothing pending.
+    paths:
+      - 'plugins/*/skills/**'
+      - '.github/actions/skills-index/**'
+
+concurrency:
+  group: skills-index-bot-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+permissions: {}
+
+jobs:
+  # Runs the pull request's code, so it gets a read-only token and hands on only the diff.
+  regenerate:
+    # A fork's token, and a Dependabot run's, cannot push to the branch.
+    if: github.event.pull_request.head.repo.full_name == github.repository && github.actor != 'dependabot[bot]'
+    runs-on: ubuntu-slim
+    timeout-minutes: 5
+    permissions:
+      contents: read
+    outputs:
+      patch: ${{ steps.diff.outputs.patch }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+      - name: Rewrite every plugin's index
+        run: uv run --locked python -I .github/actions/skills-index/skills_index.py plugins/*/skills
+      - name: Hand on the index changes
+        id: diff
+        run: |
+          # Intent-to-add, so a new plugin's first index is in the diff too.
+          git add --intent-to-add -- plugins/*/skills/index.json
+          echo "patch=$(git diff --binary -- 'plugins/*/skills/index.json' | base64 -w0)" >>"$GITHUB_OUTPUT"
+
+  # Writes to the branch, and runs none of the pull request's code.
+  commit:
+    needs: regenerate
+    if: needs.regenerate.outputs.patch != ''
+    runs-on: ubuntu-slim
+    timeout-minutes: 5
+    permissions:
+      contents: write # push the index commit to the pull request's branch
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+      - name: Commit the index changes
+        env:
+          PATCH: ${{ needs.regenerate.outputs.patch }}
+          HEAD_REF: ${{ github.event.pull_request.head.ref }}
+        run: |
+          patch="$RUNNER_TEMP/index.patch"
+          printf '%s' "$PATCH" | base64 -d >"$patch"
+          # The patch came from a job that ran the pull request's code: apply it only if every
+          # path it touches is a plugin's skills/index.json.
+          if git apply --numstat -- "$patch" | cut -f3 | grep -vxE 'plugins/[^/]+/skills/index\.json'; then
+            echo "::error::the index patch touches a file other than plugins/*/skills/index.json"
+            exit 1
+          fi
+          git apply -- "$patch"
+          git add -- plugins/*/skills/index.json
+          git -c user.name='github-actions[bot]' \
+            -c user.email='41898282+github-actions[bot]@users.noreply.github.com' \
+            commit --quiet --message 'Update skills/index.json'
+          # A fast-forward only: if the branch moved since this run started, the push fails and
+          # the run for the new head does the work.
+          git push --quiet origin "HEAD:refs/heads/$HEAD_REF"
+
+  # A push with this workflow's token starts no workflow, so start CI on the new commit; its
+  # required check then reports on the head the bot made. Checks out nothing.
+  start-ci:
+    needs: commit
+    runs-on: ubuntu-slim
+    timeout-minutes: 5
+    permissions:
+      actions: write # dispatch CI on the pull request's branch
+    steps:
+      - name: Start CI on the index commit
+        env:
+          GH_TOKEN: ${{ github.token }}
+          HEAD_REF: ${{ github.event.pull_request.head.ref }}
+        run: gh workflow run ci.yml --repo "$GITHUB_REPOSITORY" --ref "$HEAD_REF"
