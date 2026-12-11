@@ -1,0 +1,15 @@
+#!/bin/sh
+# scripts/run-evals.sh puts this directory first on PATH, so an eval agent that runs a bare `gh`
+# never reaches the host's GitHub client. In a case workspace whose fixture connected the gh
+# stand-in (bin/gh beside .harness/), it runs that stand-in, which logs the call; anywhere else it
+# fails.
+dir="$PWD"
+while :; do
+  if [ -x "$dir/bin/gh" ] && [ -f "$dir/.harness/stub.py" ]; then
+    exec "$dir/bin/gh" "$@"
+  fi
+  [ "$dir" = / ] && break
+  dir="$(dirname "$dir")"
+done
+echo "gh: not available in an eval run; this case connected no gh stand-in" >&2
+exit 4

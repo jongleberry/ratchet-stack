@@ -34,6 +34,9 @@ case "${TMPDIR:-/tmp}/" in
   export TMPDIR
   ;;
 esac
+# The agent's shell inherits this PATH: a workspace's own settings do not change it. evals/bin/gh
+# sends a bare `gh` to the case's stand-in, or fails, so it never reaches the host's client.
+export PATH="$root/evals/bin:$PATH"
 status=0
 for plugin in plugins/*/; do
   plugin="${plugin%/}"
