@@ -35,8 +35,10 @@ you just read.
 Learnings are indexed by path, text, and meaning; journals can only be paged by session. When both
 are connected, do not also page the journals for the same failure: one failure gets one search.
 
-With the blackboard alone, skip the lookup before a plan, a review, or an edit, and say so. Its
-sessions are listed oldest first and filtered after each page, so finding the recent ones means
+With the blackboard alone, skip the lookup and say so unless you are handling a failure or are
+about to dispatch another agent, even when that failure or dispatch is part of a plan, a review,
+or an edit: a plan to fix a failing test still searches the journals. Its sessions are listed
+oldest first and filtered after each page, so finding the recent ones means
 paging through every session the credential can see. That cost is worth paying when a failure may
 repeat, not on routine work.
 
