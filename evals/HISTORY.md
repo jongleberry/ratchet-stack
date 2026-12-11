@@ -4,6 +4,29 @@ This log only grows, newest entry first. Scores in different entries are not com
 case, grader, fixture, or model changed between them; each entry says what changed. The current
 scores are in [EVALS.md](EVALS.md).
 
+## 2026-12-11: cases that scored lower with the plugin than without, rerun from commit 77da902
+
+- Source tree: commit `77da902`, clean. 29 of 258 cases scored lower with the plugin than
+  without. In 25 the gap comes from `skill-fired`, which counts in the with-plugin score and not
+  in the control's: the plugin arm passed at least as many attempts as the control, and the
+  skill did not load in all of them. Of the other
+  four, `journal/clean-task-records-nothing` lost one attempt that tried the disallowed `Edit`
+  tool and then stopped, with `journal` not loaded. The three below had no control pass count on
+  record, so they were rerun.
+- Run: each case three attempts on each arm, Sonnet agent, Opus judge, Claude Code 2.1.345.
+  Cost $13.91: `debugging/crash-fixed-at-cause-with-a-test` $11.18 ($0.63 agent, $10.55
+  judges), `postgres-locking/lock-pr-says-what-users-feel` $1.62, and
+  `resuming-work/note-says-about-to-push` $1.11. The runner ran only the last `--case` of
+  several, so each case ran on its own.
+- `debugging/crash-fixed-at-cause-with-a-test`: 3 of 3 on both arms, loaded 3 of 3. A ceiling
+  case.
+- `postgres-locking/lock-pr-says-what-users-feel`: 3 of 3 on both arms, loaded 1 of 3. A
+  ceiling case; its earlier 2 of 3 with the plugin was one attempt.
+- `resuming-work/note-says-about-to-push`: 1 of 3 with the plugin, 2 of 3 without, and the skill
+  loaded in none, so the plugin's text never reached the agent. The judges split on three of the
+  six attempts. Missed, as before: the skill does not load for this request.
+- No case shows the plugin making an answer worse.
+
 ## 2026-12-11: rollups by plugin, and with-plugin means over cases measured both ways
 
 - No run. `scripts/eval-docs.py` adds a table by plugin to `README.md` and sorts the table by
