@@ -28,7 +28,9 @@ the second time, so a sweep need not know what the merger already did.
    search and `get` in this skill to count no usage: promotion is not use, and counting it would
    hide which learnings agents actually rely on. For a merged pull request, also search that
    branch's archived learnings: a pull request closed, reopened and then merged had its learnings
-   archived on the close, and they now describe the default branch.
+   archived on the close, and they now describe the default branch. Consider only those whose
+   note says they were archived because this pull request closed unmerged; one archived for any
+   other reason, such as a duplicate or an obsolete claim, stays archived.
 3. `get` every result: a search result can leave out the source and notes that say who owns it.
    Keep the learnings this pull request owns. A branch name can be reused, so the branch alone
    does not prove it:
@@ -44,7 +46,8 @@ the second time, so a sweep need not know what the merger already did.
 5. When it merged into a branch other than the default, change no default-branch learning: the
    change has not reached the default branch yet. Move each learning that still applies to the
    base branch, with a note such as "Moved from #N into <base>", and archive the rest with a note
-   naming the pull request. An archived one that still applies cannot be moved: add it again on
+   naming the pull request. One archived when this pull request closed unmerged, as never reaching
+   the default branch, that still applies cannot be moved: add it again on
    the base branch with the same "Moved from #N into <base>" note, so that the pull request which
    merges the base owns it, and link it to the archived original. Do this for a correction too:
    it folds into the learning it amends only when the change reaches the default branch. Skip one
