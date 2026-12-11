@@ -29,8 +29,9 @@ the second time, so a sweep need not know what the merger already did.
    hide which learnings agents actually rely on. For a merged pull request, also search that
    branch's archived learnings: a pull request closed, reopened and then merged had its learnings
    archived on the close, and they now describe the default branch. Consider only those whose
-   note says they were archived because this pull request closed unmerged; one archived for any
-   other reason, such as a duplicate or an obsolete claim, stays archived.
+   note says the change never reached the default branch, as the **Closed unmerged** row below
+   writes, with or without the pull request's number; one archived for any other reason, such as a
+   duplicate or an obsolete claim, stays archived.
 3. `get` every result: a search result can leave out the source and notes that say who owns it.
    Keep the learnings this pull request owns. A branch name can be reused, so the branch alone
    does not prove it:
@@ -59,7 +60,7 @@ the second time, so a sweep need not know what the merger already did.
 | Merged, still true, and it does not amend a linked default-branch learning                                  | **Promote in place**: update it to the default branch, with the merge commit, the pull request, and a note such as "Promoted after #N merged as <sha>". Keep its id and links                                                                             |
 | Merged, and it amends a linked default-branch learning                                                      | Update the default-branch learning with the corrected content and a note, then archive the branch learning, pointing at it, unless an earlier close already archived it                                                                                   |
 | Merged, but no longer applies                                                                               | **Archive** it with a note naming the pull request and why                                                                                                                                                                                                |
-| Closed unmerged                                                                                             | **Archive** it with a note that the change never reached the default branch                                                                                                                                                                               |
+| Closed unmerged                                                                                             | **Archive** it with a note naming the pull request and saying the change never reached the default branch                                                                                                                                                 |
 | Merged, archived on an earlier close as never reaching the default branch, and it amends no linked learning | **Restore** it if still true: the service cannot unarchive, so add it again on the default branch with the merge commit, the pull request, and a note such as "Restored after #N was reopened and merged as <sha>", then link it to the archived original |
 | Unsure                                                                                                      | Change nothing, and say so in the report                                                                                                                                                                                                                  |
 
