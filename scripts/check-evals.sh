@@ -83,7 +83,7 @@ if [ -n "$(uniq -d "$tmp/listed")" ]; then
 fi
 # A case has at most one priority tag in its frontmatter, from a known set; none means medium.
 while IFS= read -r p; do
-  tags="$(awk 'NR == 1 && /^---$/ { on = 1; next } on && /^---$/ { exit } on' "$p" |
+  tags="$(awk 'NR == 1 && /^---[ \t]*$/ { on = 1; next } on && /^---[ \t]*$/ { exit } on' "$p" |
     grep -oE 'priority-[A-Za-z0-9_-]+' || true)"
   if [ "$(grep -c . <<<"$tags")" -gt 1 ]; then
     echo "::error::$p has more than one priority tag: $(tr '\n' ' ' <<<"$tags")" >&2

@@ -41,7 +41,7 @@ def priority(prompt_text):
     """critical, high, medium, or low, from the priority-* tag in a prompt.md frontmatter. Raises
     ValueError for two tags or an unknown one, as scripts/check-evals.sh and scripts/eval-docs.py
     reject them: a mistyped tag must not run the case against the medium target."""
-    match = re.match(r"---\n(.*?)\n---\n", prompt_text, re.S)
+    match = re.match(r"---[ \t]*\n(.*?)\n---[ \t]*(?:\n|$)", prompt_text, re.S)  # as scripts/check-cases.py reads it
     found = re.findall(r"priority-[A-Za-z0-9_-]+", match[1] if match else "")
     if len(found) > 1 or any(tag not in PRIORITY_TAGS for tag in found):
         raise ValueError(f"priority tags {found}; use at most one of {', '.join(PRIORITY_TAGS)}")

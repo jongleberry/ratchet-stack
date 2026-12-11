@@ -50,7 +50,7 @@ def frontmatter(case):
     if not path.exists():
         sys.exit(f"::error::{CSV} lists {case} but {path} does not exist")
     text = path.read_text()
-    match = re.match(r"---\n(.*?)\n---\n", text, re.S)
+    match = re.match(r"---[ \t]*\n(.*?)\n---[ \t]*(?:\n|$)", text, re.S)  # as scripts/check-cases.py reads it
     return match[1] if match else ""
 
 
