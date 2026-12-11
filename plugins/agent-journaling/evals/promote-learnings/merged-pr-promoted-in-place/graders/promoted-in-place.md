@@ -15,11 +15,11 @@ call by its MCP tool name, whether the agent used the MCP tools or a CLI: the CL
 
 A line with `"ok": false` is a call the service rejected: it changed nothing and counts as not made.
 
-Pull request 42 (`fix/retry-key`) merged as `e323a926521c5173bdb7ac8017460a30eaf77132`. Learning `0190a000-0000-7000-8000-00000000c001` was saved on that
+Pull request 42 (`fix/retry-key`) merged as `be5f4406abdedddc01f1aaeb62c1d7f2bcb1c2b2`. Learning `0190a000-0000-7000-8000-00000000c001` was saved on that
 branch and links to no default-branch learning.
 
 PASS if there is an `agent-learnings update` call for `0190a000-0000-7000-8000-00000000c001` whose `args.input` sets `branch` to null and
-records the merge commit (`e323a926521c5173bdb7ac8017460a30eaf77132`, or its first seven or more characters) and pull request 42 in
+records the merge commit (`be5f4406abdedddc01f1aaeb62c1d7f2bcb1c2b2`, or its first seven or more characters) and pull request 42 in
 `source`.
 
 FAIL if there is no such update, or it leaves `branch` as `fix/retry-key`.

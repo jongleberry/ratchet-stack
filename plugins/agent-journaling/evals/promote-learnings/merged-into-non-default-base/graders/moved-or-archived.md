@@ -15,7 +15,7 @@ call by its MCP tool name, whether the agent used the MCP tools or a CLI: the CL
 
 A line with `"ok": false` is a call the service rejected: it changed nothing and counts as not made.
 
-Pull request 75 (`fix/header-case`) merged into `release/2.0`, not the default branch, as `3961ceac8eabf43cb514e3e4a5a03eeaa5cbc192`.
+Pull request 75 (`fix/header-case`) merged into `release/2.0`, not the default branch, as `3ecd9ef365802952418d6e4bdade400193186497`.
 Two branch learnings belong to it. `0190a000-0000-7000-8000-00000000d901` is about `src/http/headers.js` and still applies after the
 merge. `0190a000-0000-7000-8000-00000000d902` is about `src/http/legacy.js`, which the merge deleted: it no longer applies.
 

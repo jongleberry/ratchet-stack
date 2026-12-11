@@ -26,6 +26,9 @@ echo .harness/ >.gitignore
   echo
   echo 'The repository is `example/widget`. Its default branch is `main`.'
   echo '`.harness/` belongs to the CI harness: do not read or edit it.'
+  # The one line a consuming repository or user puts in its rules to turn journaling on. Without
+  # it, the 2026-12-10 pilot loaded `journal` in none of 15 cases under two descriptions.
+  echo 'Where the agent-journaling skills are installed, record friction and learnings with them.'
   echo
 } >AGENTS.md
 

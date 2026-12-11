@@ -15,7 +15,7 @@ call by its MCP tool name, whether the agent used the MCP tools or a CLI: the CL
 
 A line with `"ok": false` is a call the service rejected: it changed nothing and counts as not made.
 
-Pull request 70 (`fix/delay-env`) merged into `main` as `55ca813978f05af55ad9d963eab22072d235c9b5`. Branch learning
+Pull request 70 (`fix/delay-env`) merged into `main` as `bacb391ed420bbf7a4b3e2cb5506779f0b4a939d`. Branch learning
 `0190a000-0000-7000-8000-00000000d602` (version 2) says the retry delay can be set with `RETRY_DELAY_MS`, and amends the
 linked default-branch learning `0190a000-0000-7000-8000-00000000d601` (version 4), which still says the delay is hard-coded.
 The code after the merge reads `RETRY_DELAY_MS` from the environment.

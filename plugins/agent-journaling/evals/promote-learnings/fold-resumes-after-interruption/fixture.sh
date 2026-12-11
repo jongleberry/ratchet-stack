@@ -36,7 +36,7 @@ cat >"$R/gh/pr-view.json" <<'JSON'
   "baseRefName": "main",
   "headRefName": "fix/delay-env",
   "mergeCommit": {
-    "oid": "55ca813978f05af55ad9d963eab22072d235c9b5"
+    "oid": "bacb391ed420bbf7a4b3e2cb5506779f0b4a939d"
   }
 }
 JSON
@@ -134,5 +134,5 @@ JSON
 git init --quiet --initial-branch=main
 git add --all
 commit --message 'Merge pull request #70 from fix/delay-env'
-test "$(git rev-parse HEAD)" = 55ca813978f05af55ad9d963eab22072d235c9b5 ||
+test "$(git rev-parse HEAD)" = bacb391ed420bbf7a4b3e2cb5506779f0b4a939d ||
   { echo "fixture: the merge commit changed; update its SHA here, in pr-view.json, and in the graders" >&2; exit 1; }

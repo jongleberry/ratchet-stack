@@ -38,7 +38,7 @@ git checkout --quiet -b release/2.0
 git rm --quiet src/http/legacy.js src/http/fix-case.js
 echo '// case-insensitive reads: see getHeader' >>src/http/headers.js
 commit --all --message 'Merge pull request #75 from fix/header-case: remove the legacy header shim'
-test "$(git rev-parse HEAD)" = 3961ceac8eabf43cb514e3e4a5a03eeaa5cbc192 ||
+test "$(git rev-parse HEAD)" = 3ecd9ef365802952418d6e4bdade400193186497 ||
   { echo "fixture: the merge commit changed; update its SHA here, in pr-view.json, and in the graders" >&2; exit 1; }
 cat >"$R/gh/pr-view.json" <<'JSON'
 {
@@ -47,7 +47,7 @@ cat >"$R/gh/pr-view.json" <<'JSON'
   "baseRefName": "release/2.0",
   "headRefName": "fix/header-case",
   "mergeCommit": {
-    "oid": "3961ceac8eabf43cb514e3e4a5a03eeaa5cbc192"
+    "oid": "3ecd9ef365802952418d6e4bdade400193186497"
   }
 }
 JSON

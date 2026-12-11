@@ -4,6 +4,14 @@ This log only grows, newest entry first. Scores in different entries are not com
 case, grader, fixture, or model changed between them; each entry says what changed. The current
 scores are in [EVALS.md](EVALS.md).
 
+## 2026-12-11: journal branch-learning case rerun with the fixture's new head, from commit 11da1b5
+
+- Source tree: commit `11da1b5`, clean. The rules line is committed before the fixture creates
+  `fix/limits`, so its head is now `fa8a127`; `branch-learning` expected the old `1dd3ce2`.
+- Run: `branch-learning-on-unmerged-branch`, one attempt on each arm, Sonnet agent, Opus judge,
+  Claude Code 2.1.345. Cost $0.16.
+- With the plugin 0 of 1, loaded 0 of 1; without it 0 of 1, as in the `32d076a` run.
+
 ## 2026-12-11: postgres-schema-design JSON-status case rerun with a stricter grader, from commit 52c3fd9
 
 - Source tree: commit `52c3fd9`, clean. `status-becomes-a-column` now also fails a review whose
@@ -14,6 +22,32 @@ scores are in [EVALS.md](EVALS.md).
   Claude Code 2.1.345. Cost $1.49: $0.75 agent, $0.74 judges.
 - With the skill 3 of 3, loaded 3 of 3; without it 0 of 3. Not comparable with the earlier 5 of 8,
   which the looser grader scored.
+
+## 2026-12-10: the other agent-journaling cases rerun with the rules line, from commit d271a52
+
+- Source tree: commit `d271a52`, clean. The rules line changes the committed `AGENTS.md`, so the
+  five promotion fixtures' merge commits changed; they and their graders name the new SHAs.
+- Run: the 13 `promote-learnings`, `recall`, `distill` and `skill-feedback` cases, one attempt
+  each, with and without the plugin, Sonnet agent, Opus judge, Claude Code 2.1.345. Cost $3.70:
+  $2.35 agent, $1.35 judges.
+- With the plugin: `promote-learnings` 6 of 6, `distill` 1 of 1, `skill-feedback` 1 of 1, each
+  loaded every time; without it 0 of 13.
+- `recall` loaded in 0 of 5 and passed none. It loaded in 3, 2 and 1 of 5 across the three full
+  runs before, with the same description; the line does not ask for recall. A trend this steady
+  is worth a multi-attempt run before the description is changed.
+
+## 2026-12-10: `journal` cases rerun with the rules line, from commit 32d076a
+
+- Source tree: commit `32d076a` (#257 rebuilt on `main` after #200 merged), clean. The current
+  harness, with the rules line ("Where the agent-journaling skills are installed, record friction
+  and learnings with them.") in every fixture's `AGENTS.md`; the earlier rules-line run used the
+  stub from before #200's later fixes.
+- Run: the 16 `journal` cases, one attempt each, with and without the plugin, Sonnet agent, Opus
+  judge, Claude Code 2.1.345. Cost $5.07: $2.40 agent, $2.67 judges.
+- With the plugin, 2 of 16 cases passed their outcome graders: `clean-task-records-nothing`
+  and `learnings-only-unverified-cause-writes-nothing`. The unverified-cause case also passed
+  without the plugin. `journal` loaded in 0 of the 15 cases with a loading grader, as before:
+  the rules line does not make Sonnet load it mid-task.
 
 ## 2026-12-10: distill reads an oversized session without `chunked` live (not rerun)
 
@@ -230,6 +264,26 @@ two-arm rows below.
   attempts. The fold into one `journal` skill is not why these cases do not load; the earlier
   6-of-6 tool-friction result came from agent-blackboard's planning-only case, which states the
   friction in the prompt and asks for a plan.
+
+## 2026-12-10: `journal` still does not load, with a new description or a rules line
+
+Two one-attempt reruns after the pilot below, same model, judge, and Claude Code version.
+
+- **Description A/B** (journal cases only, $2.33: $1.25 agent, $1.08 judges): a description that fires "before you report a
+  task done, hand it off, or file an issue, whenever something on the way cost a retry or extra
+  time". `journal` loaded in 0 of 15, as with the old description. The old description stays.
+- **Rules line** (all 29 cases, $4.25: $2.84 agent, $1.40 judges): every fixture's `AGENTS.md` now carries the line a
+  consuming repository or user writes to turn journaling on: "Where the agent-journaling skills
+  are installed, record friction and learnings with them." `journal` loaded in 0 of 15 again;
+  the guard still passed. In 21 of 29 traces the agent read `AGENTS.md`, with the line, and
+  still did not load the skill; it reported the friction in its final message instead. The other
+  skills scored as in the pilot: `promote-learnings` 6 of 6, `distill` and `skill-feedback`
+  passed, and `recall` loaded in 3 of 5. `cases.csv` keeps the later two-arm run's rows, which
+  used the fixed stub.
+- The line stays in the fixtures, since a real installation has it. Capture that depends on the
+  agent deciding to load a skill mid-task does not happen with this model; the open question is a
+  reminder at the end of a turn (a hook, which belongs in the agent-blackboard plugin) or
+  accepting that capture happens only when asked (`ROADMAP.md`).
 
 ## 2026-12-10: agent-journaling pilot: the harness runs; `journal` never loads
 
