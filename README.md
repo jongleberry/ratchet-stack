@@ -166,8 +166,8 @@ Every skill has [eval cases](evals) run with
 - **With the plugin:** mean score 0.86.
 - **Without it:** mean score 0.37, over the 258 cases measured both ways.
 - **202 cases** are ones the model fails unaided. The other 56 it already gets right: 9 check that a skill stays out of the way, and 47 show at most that the skill loads.
-- **218 of 260 cases** meet their target: critical 3 of 5, high 29 of 39, medium 164 of 189, low 22 of 27. The rows come from different runs, and a row with fewer attempts than planned stopped early: read it as a verdict, not a rate.
-- **Loading** is counted for every case of 56 of 62 skills, and 42 of those load in at least 80% of attempts. For 4 more it is counted for some cases only, which does not show the skill meets the target. Under it on what was counted: `agent-coordination`, `debugging`, `deciding-or-asking`, `github-actions-authoring`, `implementing-changes`, `journal`, `llm-calls`, `planning`, `postgres-node-performance-tuning`, `pull-requests`, `resuming-work`, `review-ci-logs`, `service-boundaries`, `skill-authoring`, `status-reports`, `typescript-authoring`.
+- **219 of 260 cases** meet their target: critical 4 of 5, high 29 of 39, medium 164 of 189, low 22 of 27. The rows come from different runs, and a row with fewer attempts than planned stopped early: read it as a verdict, not a rate.
+- **Loading** is counted for every case of 57 of 62 skills, and 43 of those load in at least 80% of attempts. For 3 more it is counted for some cases only, which does not show the skill meets the target. Under it on what was counted: `agent-coordination`, `debugging`, `deciding-or-asking`, `github-actions-authoring`, `implementing-changes`, `journal`, `llm-calls`, `planning`, `postgres-node-performance-tuning`, `pull-requests`, `resuming-work`, `review-ci-logs`, `service-boundaries`, `skill-authoring`, `status-reports`, `typescript-authoring`.
 
 <!-- /evals:headline -->
 

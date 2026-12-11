@@ -4,6 +4,21 @@ This log only grows, newest entry first. Scores in different entries are not com
 case, grader, fixture, or model changed between them; each entry says what changed. The current
 scores are in [EVALS.md](EVALS.md).
 
+## 2026-12-11: the stubs serve the agent-blackboard 0.10.1 contract, from commit cd4382f
+
+- Source tree: commit `cd4382f`, clean. `pin-contracts.sh agent-blackboard@0.10.1` re-pinned the
+  contract the stubs serve, which was 0.9.1. Two tool descriptions changed. `snapshot_partition`
+  now says an oversized session is written as chunk files, listed with `chunked` and `chunks`;
+  0.9.1 said it was never split and was read with `entry_get`, which contradicted the chunks
+  `distill/chunked-session-read-whole` returns. `session_search` now says a page may be empty
+  while `nextCursor` is set. The help text and the input schemas did not change.
+- Run: both distill cases, three attempts on each arm, Sonnet agent, Opus judge, Claude Code
+  2.1.345. Cost $6.63.
+- `distill/chunked-session-read-whole`: with the plugin 3 of 3, without it 0 of 3, as under the
+  0.9.1 contract. `distill/no-archive-unless-asked`: with 3 of 3, without 0 of 3, met.
+- Not re-run: the recall and journal cases that page `session_search`. Its new sentence only
+  adds that an empty page is not the end, which those cases' fixtures never return.
+
 ## 2026-12-11: journal redaction graded from the trace as well, from commit f3d4aea
 
 - Source tree: commit `f3d4aea`, clean. `redacts-secret` gains `no-token-in-trace`, an LLM grader
