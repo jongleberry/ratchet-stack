@@ -11,6 +11,7 @@ target, and verdict are refreshed from the tags on every run. Each block sits be
 """
 import csv
 import io
+import math
 import re
 import sys
 from collections import defaultdict
@@ -104,7 +105,9 @@ def write_rows(rows):
 
 
 def mean(values):
-    return f"{sum(values) / len(values):.2f}" if values else "n/a"
+    # fsum is exact, so a mean on a rounding boundary prints the same on every Python version;
+    # sum() changed its float rounding in 3.12.
+    return f"{math.fsum(values) / len(values):.2f}" if values else "n/a"
 
 
 def met(group):
@@ -211,10 +214,11 @@ def blocks(all_rows):
         ]
     )
     def cells(group):
-        """The score cells every rollup row shares, over one group of measured cases."""
+        """The score cells every rollup row shares. Both means are over the cases measured both
+        ways, as in the headline, so the gap between them compares the same cases."""
         measured = [row for row in group if row["without_score"]]
         return (
-            f"{len(group)} | {mean([score(row) for row in group])} "
+            f"{len(group)} | {mean([score(row) for row in measured])} "
             f"| {mean([baseline(row) for row in measured])} "
             f"| {sum(1 for row in measured if baseline(row) == 1.0)} | {loading_cell(loading(group))} "
             f"| {met(group)} |"
