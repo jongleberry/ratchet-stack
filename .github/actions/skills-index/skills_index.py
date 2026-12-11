@@ -47,8 +47,8 @@ def listed_files(skill_dir):
 
 
 def is_fence(line):
-    """A `---` line, with only spaces or tabs after it, and the CR of a CRLF checkout."""
-    return line.removesuffix("\r").rstrip(" \t") == "---"
+    """A `---` line, with only spaces or tabs after it."""
+    return line.rstrip(" \t") == "---"
 
 
 def yaml_problem(err, first_line):
@@ -68,7 +68,8 @@ def frontmatter_name(skill_md):
     # the CR of a CRLF ending is allowed after a fence. Split on newlines only: splitlines() would
     # also split on characters YAML rejects, such as a vertical tab, and the join below would turn
     # them into newlines the parser accepts.
-    lines = skill_md.read_bytes().decode("utf-8").split("\n")
+    # A CRLF checkout reads as LF, so YAML sees the same text either way; a bare CR is kept.
+    lines = skill_md.read_bytes().decode("utf-8").replace("\r\n", "\n").split("\n")
     if not lines or not is_fence(lines[0]):
         raise SkillFolderError(f"{skill_md}: missing YAML frontmatter")
     end = next((i for i in range(1, len(lines)) if is_fence(lines[i])), None)

@@ -146,6 +146,13 @@ class SkillsIndexTest(unittest.TestCase):
         self.write_bytes("beta/SKILL.md", b"--- \t\r\nname: beta\r\n---\t\r\n\r\nBody.\r\n")
         self.assertEqual(self.run_main(), (0, ""))
 
+    def test_a_folded_name_reads_the_same_in_a_crlf_checkout(self):
+        for ending in (b"\n", b"\r\n"):
+            with self.subTest(ending=ending):
+                text = b"---\ndescription: x\nname: >\n  beta\n---\nBody.\n"
+                self.write_bytes("beta/SKILL.md", text.replace(b"\n", ending))
+                self.assertEqual(self.run_main(), (0, ""))
+
     def test_reports_a_yaml_error_on_one_line_without_its_source(self):
         self.write("beta/SKILL.md", "---\nname: beta\ndescription: [x\n  ::error::injected\n---\n")
         status, err = self.run_main("--check")
