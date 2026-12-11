@@ -39,8 +39,9 @@ def tracked(root, *patterns):
 
 
 def frontmatter(text):
-    """The frontmatter's lines, or None when the file has none."""
-    match = re.match(r"---\n(.*?)\n---(?:\n|$)", text, re.S)
+    """The frontmatter's lines, or None when the file has none. Either fence may end in spaces or
+    tabs, as YAML front matter parsers accept."""
+    match = re.match(r"---[ \t]*\n(.*?)\n---[ \t]*(?:\n|$)", text, re.S)
     return match[1].split("\n") if match else None
 
 

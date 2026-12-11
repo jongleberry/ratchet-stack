@@ -139,6 +139,13 @@ class CheckCasesTest(unittest.TestCase):
                     ],
                 )
 
+    def test_fences_may_end_in_spaces_or_tabs(self):
+        self.write(
+            "plugins/agent-journaling/skills/journal/SKILL.md",
+            "--- \t\nname: journal\ndescription: 'x'\n---  \nText.\n",
+        )
+        self.assertEqual(self.errors(), [])
+
     def test_an_unquoted_value_with_a_colon_is_reported(self):
         self.write(f"{CASE}/prompt.md", PROMPT.replace("'A case.'", "A case: broken"))
         [error] = self.errors()
