@@ -62,8 +62,11 @@ scores are in [EVALS.md](EVALS.md).
 
 ## 2026-12-11: a bare `gh` in an eval run reaches the case's stand-in, not the host's client
 
-- Change: `scripts/run-evals.sh` puts `evals/bin/` first on PATH. Its `gh` runs the case's
-  stand-in, `bin/gh`, which logs the call, and fails in a workspace that connected none (#266).
+- Change: `scripts/run-evals.sh` puts `evals/bin/` first on PATH. Its `gh` runs the stand-in a
+  case's fixture wrote at `bin/gh`, the journal harness's or a case's own such as
+  `pull-requests/stop-when-body-write-fails`, looking no higher than the workspace's repository
+  root; it fails where there is none (#266). Outside a repository it fails too: `/bin/gh` is the
+  host's client.
 - Probes, one attempt each, not kept as cases: the runner applied neither a workspace
   `.claude/settings.json` `env.PATH` nor a `SessionStart` hook writing `CLAUDE_ENV_FILE`. The
   agent's shell inherits the PATH of the process that starts `claude plugin eval`. Before the
