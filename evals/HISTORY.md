@@ -25,6 +25,16 @@ scores are in [EVALS.md](EVALS.md).
   the no-read grader cannot tell the arms apart, and the case turns on whether `recall` loads for
   a plan, which it rarely does on Sonnet (see the other `recall` plan cases).
 
+## 2026-12-11: promote-learnings marks a learning restored on a release base as moved, from commit 124ec32
+
+- Source tree: commit `124ec32`, clean. After a second review of #280: a learning archived on an
+  earlier close and restored on a non-default base carries the "Moved from #N into <base>" note, so
+  the pull request that merges the base owns it; a correction is restored there too and folds only
+  once the change reaches the default branch.
+- Run: `reopened-pr-restores-archived-learning`, three attempts on each arm, Sonnet agent, Opus
+  judge, Claude Code 2.1.345. Cost $1.07: $0.67 agent, $0.40 judges.
+- With the plugin 3 of 3, loaded 3 of 3; without it 0 of 3. Unchanged from `2b4112e`.
+
 ## 2026-12-11: promote-learnings restores on a release base and folds an archived correction, from commit 2b4112e
 
 - Source tree: commit `2b4112e`, clean. After review of #280: a learning archived on an earlier
