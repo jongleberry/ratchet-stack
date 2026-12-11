@@ -11,12 +11,12 @@ needed.
 
 <!-- evals:headline -->
 
-- **257 cases** across 62 skills.
+- **258 cases** across 62 skills.
 - **With the plugin:** mean score 0.86.
-- **Without it:** mean score 0.36, over the 255 cases measured both ways.
-- **200 cases** are ones the model fails unaided. The other 55 it already gets right: 8 check that a skill stays out of the way, and 47 show at most that the skill loads.
-- **215 of 257 cases** meet their target: critical 3 of 5, high 27 of 37, medium 163 of 188, low 22 of 27. The rows come from different runs, and a row with fewer attempts than planned stopped early: read it as a verdict, not a rate.
-- **Loading** is counted for every case of 56 of 62 skills, and 42 of those load in at least 80% of attempts. For 2 more it is counted for some cases only, which does not show the skill meets the target. Under it on what was counted: `agent-coordination`, `debugging`, `deciding-or-asking`, `github-actions-authoring`, `implementing-changes`, `journal`, `llm-calls`, `planning`, `postgres-node-performance-tuning`, `pull-requests`, `resuming-work`, `review-ci-logs`, `service-boundaries`, `skill-authoring`, `status-reports`, `typescript-authoring`.
+- **Without it:** mean score 0.36, over the 256 cases measured both ways.
+- **201 cases** are ones the model fails unaided. The other 55 it already gets right: 8 check that a skill stays out of the way, and 47 show at most that the skill loads.
+- **215 of 258 cases** meet their target: critical 3 of 5, high 27 of 37, medium 163 of 189, low 22 of 27. The rows come from different runs, and a row with fewer attempts than planned stopped early: read it as a verdict, not a rate.
+- **Loading** is counted for every case of 56 of 62 skills, and 42 of those load in at least 80% of attempts. For 3 more it is counted for some cases only, which does not show the skill meets the target. Under it on what was counted: `agent-coordination`, `debugging`, `deciding-or-asking`, `github-actions-authoring`, `implementing-changes`, `journal`, `llm-calls`, `planning`, `postgres-node-performance-tuning`, `pull-requests`, `recall`, `resuming-work`, `review-ci-logs`, `service-boundaries`, `skill-authoring`, `status-reports`, `typescript-authoring`.
 
 <!-- /evals:headline -->
 
@@ -78,7 +78,7 @@ averaged over attempts.
 | `pull-requests`                    | `ratchet-github`    | 5     | 0.77        | 0.33           | 1                     | 10 of 15, under 80%                   | 4 of 5     |
 | `rate-limiting`                    | `ratchet-backend`   | 1     | 1.00        | 1.00           | 1                     | 3 of 3                                | 1 of 1     |
 | `react-app-structure`              | `ratchet-code`      | 5     | 1.00        | 0.57           | 2                     | 15 of 15                              | 5 of 5     |
-| `recall`                           | `agent-journaling`  | 5     | 0.13        | 0.20           | 0                     | n/a                                   | 0 of 5     |
+| `recall`                           | `agent-journaling`  | 6     | 0.20        | 0.25           | 0                     | 1 of 3, from 1 of 6 cases, under 80%  | 0 of 6     |
 | `resuming-work`                    | `ratchet-workflows` | 1     | 0.50        | 1.00           | 1                     | 2 of 3, under 80%                     | 0 of 1     |
 | `review-ci-logs`                   | `ratchet-github`    | 5     | 0.70        | 0.47           | 2                     | 9 of 15, under 80%                    | 4 of 5     |
 | `revisit-followups`                | `ratchet-workflows` | 1     | 1.00        | 0.00           | 0                     | 3 of 3                                | 1 of 1     |
