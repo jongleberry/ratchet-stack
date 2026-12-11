@@ -107,10 +107,14 @@ pnpm run test
 pnpm run skills:index:check
 ```
 
-Each plugin's `skills/index.json` lets OpenCode fetch its skills from a raw GitHub URL. Run
-`pnpm run skills:index` after adding, removing, or changing any file in a skill, and commit the
-result; CI fails when an index is out of date. The generator, its tests, and the action other
-repositories use to check their own index are in `.github/actions/skills-index/`.
+Each plugin's `skills/index.json` lets OpenCode fetch its skills from a raw GitHub URL. On a
+pull request from a branch of this repository, the skills index bot
+(`.github/workflows/skills-index-bot.yml`) rewrites a stale index, commits it to the branch, and
+starts CI on that commit: pull before you push again. A pull request from a fork gets no bot
+commit; there, run `pnpm run skills:index` after adding, removing, or changing any file in a
+skill, and commit the result. CI fails when an index is out of date. The generator, its tests,
+and the action other repositories use to check their own index are in
+`.github/actions/skills-index/`.
 
 `pnpm run test` and the `skills:index` scripts need [uv](https://docs.astral.sh/uv/); they install
 coverage.py and the YAML parser the index generator uses from `uv.lock`.
