@@ -1,6 +1,6 @@
 {
   "package": "agent-blackboard",
-  "version": "0.9.1",
+  "version": "0.10.1",
   "help": "agent-blackboard \u2014 an entry stream for autonomous agents\n\nUsage:\n  agent-blackboard sessions create [<id>] [--agent <name>] --version <version> [--parent-session-id <id>]\n  agent-blackboard sessions ensure [<id>] [--agent <name>] --version <version> [--parent-session-id <id>]\n  agent-blackboard sessions list [--archived true|false] [--inactive-for-hours <hours>]\n  agent-blackboard sessions get <id>\n  agent-blackboard sessions patch <id> --data <json>\n  agent-blackboard sessions archive <id>\n  agent-blackboard append [--session-id <id>] [--schema <id>[@<version>]] [--source-event-id <id>] <json>\n  agent-blackboard append [--session-id <id>] [--schema <id>[@<version>]] [--source-event-id <id>] --file <json|markdown|text>\n  agent-blackboard get [--session-id <id>] [--format json|jsonl|markdown]\n  agent-blackboard snapshot export [--path <absolute-path>] [--agent <name>] [--version <version>]\n    [--parent-session-id <id>|--root-only] [--data <json>] [--inactive-for-hours <hours>]\n  agent-blackboard snapshot partition --path <generated-snapshot> --cleanup-token <token> [--max-sessions <count>]\n    [--max-bytes <bytes>] [--since <iso>] [--repository <owner/name>] [--digest] [--checksum <sha256>] [--sessions <count> --entries <count> --records <count> --bytes <count>]\n  agent-blackboard snapshot cleanup [--path <generated-snapshot>] [--directory <generated-partition-directory>] --cleanup-token <token>\n  agent-blackboard schemas pull [--dir <path>]\n  agent-blackboard schemas put <id> <file> [--breaking] [--shadow]\n  agent-blackboard schemas promote <id>@<version>\n  agent-blackboard schemas report <id>[@<version>] [--limit <n>]\n  agent-blackboard schemas remove <id>\n  agent-blackboard schemas list\n  agent-blackboard schemas get <id>[@<version>]\n  agent-blackboard schemas validate <id>[@<version>] <file> [--dir <path>]\n  agent-blackboard outbox status [--dir <path>]\n  agent-blackboard outbox flush [--session-id <id>] [--dir <path>]\n  agent-blackboard outbox prune [--id <id>] [--session-id <id>] [--dir <path>]\n  agent-blackboard credentials <subcommand>\n  agent-blackboard mcp\n\nOmitted session ids and agents resolve from the harness environment (CLAUDE_CODE_SESSION_ID,\nCODEX_THREAD_ID, CURSOR_SESSION_ID, GROK_SESSION_ID) or <worktree>/.local/<harness>-session-id.\nInteractive root Codex: --root-codex creates or reuses the worktree id; --new-root-codex-session rotates it.\n\nEnv:\n  AGENT_BLACKBOARD_URL            Server base URL\n  AGENT_BLACKBOARD_TOKEN          Client credential\n  AGENT_BLACKBOARD_ADMIN_TOKEN    Admin credential\n  AGENT_BLACKBOARD_SCHEMAS_DIR    Optional local schema cache directory\n  AGENT_BLACKBOARD_OUTBOX_DIR     Optional local entry outbox directory\n\n",
   "instructions": "",
   "tools": [
@@ -45,7 +45,7 @@
     },
     {
       "name": "snapshot_partition",
-      "description": "Splits a generated temporary snapshot JSONL file into bounded session-preserving read-only partitions using the cleanupToken from snapshot_export. A session larger than maxBytes is never split: it is left out and listed in oversized (sessionId, entries, bytes); read it alone with entry_get.",
+      "description": "Splits a generated temporary snapshot JSONL file into bounded session-preserving read-only partitions using the cleanupToken from snapshot_export. A session larger than maxBytes never splits across partitions: it is left out and listed in oversized (sessionId, entries, bytes, chunked, chunks), and written alone as chunk files (each with the session line, a contiguous run of its entries and a chunk index/total trailer, none above maxBytes). When one entry cannot fit a chunk, chunked is false with no chunks; read that session alone with entry_get.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -188,7 +188,7 @@
     },
     {
       "name": "session_search",
-      "description": "Searches undistilled or archived sessions using exact metadata, data, and inactivity filters. Returns one page at a time via limit/cursor; page until nextCursor is null for the complete result set.",
+      "description": "Searches undistilled or archived sessions using exact metadata, data, and inactivity filters. Returns one page at a time via limit/cursor; page until nextCursor is null for the complete result set. A page may be empty while nextCursor is set, so an empty page is not the end.",
       "inputSchema": {
         "type": "object",
         "properties": {
