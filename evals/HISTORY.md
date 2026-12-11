@@ -4,6 +4,14 @@ This log only grows, newest entry first. Scores in different entries are not com
 case, grader, fixture, or model changed between them; each entry says what changed. The current
 scores are in [EVALS.md](EVALS.md).
 
+## 2026-12-11: journal branch-learning case rerun with the fixture's new head, from commit 11da1b5
+
+- Source tree: commit `11da1b5`, clean. The rules line is committed before the fixture creates
+  `fix/limits`, so its head is now `fa8a127`; `branch-learning` expected the old `1dd3ce2`.
+- Run: `branch-learning-on-unmerged-branch`, one attempt on each arm, Sonnet agent, Opus judge,
+  Claude Code 2.1.345. Cost $0.16.
+- With the plugin 0 of 1, loaded 0 of 1; without it 0 of 1, as in the `32d076a` run.
+
 ## 2026-12-11: postgres-schema-design JSON-status case rerun with a stricter grader, from commit 52c3fd9
 
 - Source tree: commit `52c3fd9`, clean. `status-becomes-a-column` now also fails a review whose
