@@ -12,8 +12,6 @@
     "format": "oxfmt",
     "format:check": "oxfmt --check",
     "lint": "oxlint --no-error-on-unmatched-pattern",
-    "skills:index": "uv run --locked python -I .github/actions/skills-index/skills_index.py plugins/*/skills",
-    "skills:index:check": "uv run --locked python -I .github/actions/skills-index/skills_index.py --check plugins/*/skills",
     "test": "./scripts/test-skill-scripts.sh"
   },
   "devDependencies": {
