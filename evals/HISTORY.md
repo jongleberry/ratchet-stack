@@ -4,6 +4,16 @@ This log only grows, newest entry first. Scores in different entries are not com
 case, grader, fixture, or model changed between them; each entry says what changed. The current
 scores are in [EVALS.md](EVALS.md).
 
+## 2026-12-11: promote-learnings restores by the closed row's own note, from commit cc3a22f
+
+- Source tree: commit `cc3a22f`, clean, rebased onto main after #281. After a fourth review of
+  #280: restoration matches the note the **Closed unmerged** row writes, that the change never
+  reached the default branch, and that row now names the pull request as well.
+- Run: `reopened-pr-restores-archived-learning`, three attempts on each arm, Sonnet agent, Opus
+  judge, Claude Code 2.1.345. Cost $1.04: $0.70 agent, $0.34 judges.
+- With the plugin 3 of 3, loaded 3 of 3; without it 0 of 3. The earlier entries for this case
+  name commits from before the rebase; the skill text at each matched the rebased one.
+
 ## 2026-12-11: recall searches journals for a failure inside a plan, from commit 4d5e154
 
 - Source tree: commit `4d5e154`, clean. After review of #281: with the blackboard alone, a failure
