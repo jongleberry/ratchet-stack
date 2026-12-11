@@ -39,8 +39,9 @@ def tracked(root, *patterns):
 
 
 def frontmatter(text):
-    """The frontmatter's lines, or None when the file has none."""
-    match = re.match(r"---\n(.*?)\n---(?:\n|$)", text, re.S)
+    """The frontmatter's lines, or None when the file has none. Either fence may end in spaces or
+    tabs, as YAML front matter parsers accept."""
+    match = re.match(r"---[ \t]*\n(.*?)\n---[ \t]*(?:\n|$)", text, re.S)
     return match[1].split("\n") if match else None
 
 
@@ -145,7 +146,7 @@ def quote_problem(lines):
     for line in lines:
         if re.match(r"[ \t]*#", line):
             continue
-        key = re.match(r"[a-z_]+:[ \t]*(.*)$", line)
+        key = re.match(r"[A-Za-z_][\w-]*:[ \t]*(.*)$", line)
         if key:
             value = key[1]
             plain = value != "" and value[0] not in "\"'[{|>#"
@@ -183,7 +184,9 @@ def check(root):
         raise CheckError(f"no tracked eval cases under {root}/plugins/*/evals")
     for path in tracked(root, "plugins/*/skills/*/SKILL.md") + prompts:
         lines = frontmatter((root / path).read_text(encoding="utf-8"))
-        if lines and quote_problem(lines):
+        if lines is None:
+            errors.append(f"{path} has no frontmatter: a --- line at the top and a closing --- line")
+        elif quote_problem(lines):
             errors.append(
                 f"{path} has an unquoted frontmatter value containing ': ' or ' #', or a "
                 "single-quoted one with a lone '; quote it, or double the '"
