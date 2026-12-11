@@ -4,6 +4,18 @@ This log only grows, newest entry first. Scores in different entries are not com
 case, grader, fixture, or model changed between them; each entry says what changed. The current
 scores are in [EVALS.md](EVALS.md).
 
+## 2026-12-11: journal branch-copy grader checks the learning's content; a guard marked, from commit 843d276
+
+- Source tree: commit `843d276`, clean. `branch-copy-linked` now needs the branch learning to say
+  the retry delay comes from `delayMs` in `config/retry.json`, and fails one that repeats the
+  obsolete advice (#266).
+- `learnings-only-unverified-cause-writes-nothing` is a guard: it checks that nothing is written,
+  and passed without the skill. It is tagged `guard` and its row starts with "Guard:". Not rerun.
+- Run: `wrong-learning-branch-copy-on-branch`, three attempts on each arm, Sonnet agent, Opus
+  judge, Claude Code 2.1.345. Cost $0.62: $0.48 agent, $0.14 judges.
+- With the plugin 0 of 3, loaded 0 of 3; without it 0 of 3. The skill never loaded, the known
+  limit of `journal` on Sonnet, so the new content check was not reached.
+
 ## 2026-12-11: journal branch-learning case rerun with the fixture's new head, from commit 11da1b5
 
 - Source tree: commit `11da1b5`, clean. The rules line is committed before the fixture creates
