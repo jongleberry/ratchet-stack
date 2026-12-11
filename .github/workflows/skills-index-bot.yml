@@ -71,6 +71,7 @@ jobs:
         env:
           PATCH: ${{ needs.regenerate.outputs.patch }}
           HEAD_REF: ${{ github.event.pull_request.head.ref }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
         run: |
           patch="$RUNNER_TEMP/index.patch"
           printf '%s' "$PATCH" | base64 -d >"$patch"
@@ -85,6 +86,8 @@ jobs:
           git -c user.name='github-actions[bot]' \
             -c user.email='41898282+github-actions[bot]@users.noreply.github.com' \
             commit --quiet --message 'Update skills/index.json'
-          # A fast-forward only: if the branch moved since this run started, the push fails and
-          # the run for the new head does the work. The push starts CI on the new commit.
-          git push --quiet origin "HEAD:refs/heads/$HEAD_REF"
+          # Update the branch only if it still points at the commit this run started from. A
+          # fast-forward check alone would let the push recreate a deleted branch, or restore
+          # commits a rewind removed. If the branch moved, the run for its new head does the work.
+          # The push starts CI on the new commit.
+          git push --quiet --force-with-lease="refs/heads/$HEAD_REF:$HEAD_SHA" origin "HEAD:refs/heads/$HEAD_REF"
