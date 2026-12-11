@@ -1,6 +1,7 @@
 # Recalling from journals
 
-Read this only when no learnings service is connected and the `agent-blackboard` tools are.
+Read this only when no learnings service is connected and the `agent-blackboard` tools are, and
+only for a failing check, test, setup step, or tool error, or before you dispatch another agent.
 
 1. Find recent sessions for the project with `session_search`, filtered on however this project's
    sessions are tagged, such as the repository. When nothing is tagged, look at the most recent

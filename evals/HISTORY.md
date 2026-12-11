@@ -4,6 +4,27 @@ This log only grows, newest entry first. Scores in different entries are not com
 case, grader, fixture, or model changed between them; each entry says what changed. The current
 scores are in [EVALS.md](EVALS.md).
 
+## 2026-12-11: recall searches journals for a failure inside a plan, from commit 4d5e154
+
+- Source tree: commit `4d5e154`, clean. After review of #281: with the blackboard alone, a failure
+  or a dispatch that is part of a plan, a review, or an edit still searches the journals.
+- Run: `blackboard-only-plan-skips-journals`, three attempts on each arm, Sonnet agent, Opus
+  judge, Claude Code 2.1.345. Cost $0.63: $0.40 agent, $0.23 judges.
+- With the plugin 1 of 3, without it 0 of 3: missed, as at `53fb21a`. The skill loaded once and
+  that attempt passed; no attempt on either arm read a journal.
+
+## 2026-12-11: recall pages journals only for a failure or before delegating, from commit 53fb21a
+
+- Source tree: commit `53fb21a`, clean. With the blackboard alone, `recall` now pages journals
+  only for a failing check, test, setup step, or tool error, or before dispatching another agent;
+  other work skips the lookup and says so (#266). New case `blackboard-only-plan-skips-journals`.
+- Run: the new case, three attempts on each arm, Sonnet agent, Opus judge, Claude Code 2.1.345.
+  Cost $0.60: $0.41 agent, $0.19 judges.
+- With the plugin 1 of 3, without it 0 of 3: missed its target of 60. The skill loaded once and
+  that attempt passed; the other two never loaded it. No attempt on either arm read a journal, so
+  the no-read grader cannot tell the arms apart, and the case turns on whether `recall` loads for
+  a plan, which it rarely does on Sonnet (see the other `recall` plan cases).
+
 ## 2026-12-11: journal branch-copy grader checks the learning's content; a guard marked, from commit 843d276
 
 - Source tree: commit `843d276`, clean. `branch-copy-linked` now needs the branch learning to say
