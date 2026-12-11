@@ -59,7 +59,7 @@ averaged over attempts.
 | `implementing-changes`             | `ratchet-workflows` | 1     | 0.50        | 1.00           | 1                     | 0 of 3, under 80%                     | 1 of 1     |
 | `infrastructure-as-code`           | `ratchet-backend`   | 2     | 1.00        | 0.00           | 0                     | 6 of 6                                | 2 of 2     |
 | `interface-feedback`               | `ratchet-code`      | 3     | 1.00        | 0.44           | 1                     | 9 of 9                                | 3 of 3     |
-| `journal`                          | `agent-journaling`  | 16    | 0.29        | 0.35           | 1                     | 0 of 3, from 1 of 15 cases, under 80% | 0 of 16    |
+| `journal`                          | `agent-journaling`  | 16    | 0.30        | 0.36           | 1                     | 0 of 6, from 2 of 15 cases, under 80% | 0 of 16    |
 | `lint-rule-authoring`              | `ratchet-code`      | 1     | 1.00        | 0.00           | 0                     | 3 of 3                                | 1 of 1     |
 | `list-reads`                       | `ratchet-backend`   | 5     | 0.90        | 0.67           | 2                     | 10 of 12                              | 5 of 5     |
 | `llm-calls`                        | `ratchet-backend`   | 3     | 0.89        | 0.44           | 1                     | 7 of 9, under 80%                     | 3 of 3     |
