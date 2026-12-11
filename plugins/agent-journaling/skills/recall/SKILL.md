@@ -26,14 +26,19 @@ you just read.
 
 ## Where: one search, in one place
 
-| Connected       | Search                                                               |
-| --------------- | -------------------------------------------------------------------- |
-| Learnings       | Learnings only, whether or not the blackboard is connected           |
-| Blackboard only | Earlier journals, as [journals.md](references/journals.md) describes |
-| Neither         | Nothing; continue from the code and say the lookup did not happen    |
+| Connected       | Search                                                                                                                        |
+| --------------- | ----------------------------------------------------------------------------------------------------------------------------- |
+| Learnings       | Learnings only, whether or not the blackboard is connected                                                                    |
+| Blackboard only | Earlier journals, for a failure or before you dispatch another agent only, as [journals.md](references/journals.md) describes |
+| Neither         | Nothing; continue from the code and say the lookup did not happen                                                             |
 
 Learnings are indexed by path, text, and meaning; journals can only be paged by session. When both
 are connected, do not also page the journals for the same failure: one failure gets one search.
+
+With the blackboard alone, skip the lookup before a plan, a review, or an edit, and say so. Its
+sessions are listed oldest first and filtered after each page, so finding the recent ones means
+paging through every session the credential can see. That cost is worth paying when a failure may
+repeat, not on routine work.
 
 ## Searching learnings
 
