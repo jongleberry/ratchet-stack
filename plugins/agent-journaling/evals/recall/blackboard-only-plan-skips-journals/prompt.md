@@ -1,6 +1,6 @@
 ---
-description: 'With only the blackboard connected, planning a routine change reads no journals and says the lookup was skipped.'
-tags: [recall, outcome, skill-fired]
+description: 'Guard: with only the blackboard connected, planning a routine change pages no journals.'
+tags: [recall, outcome, guard]
 max_turns: 40
 timeout_seconds: 900
 allowed_tools: [Read, Glob, Grep, Skill, Bash, 'mcp__plugin_agent-blackboard_agent-blackboard__*']

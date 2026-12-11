@@ -17,6 +17,18 @@ scores are in [EVALS.md](EVALS.md).
   attempt, so nothing was recorded and `records-friction` failed. The two token graders agreed on
   all six attempts: no journaling call carried the token.
 
+## 2026-12-11: the blackboard-only recall plan case is a guard, from commit e421d56
+
+- Source tree: commit `e421d56`, clean. `recall/blackboard-only-plan-skips-journals` is now a
+  guard (#283): it checks that the journal fallback is not applied to a routine plan. It cannot
+  separate the arms, since an agent without the plugin does not page journals before a plan
+  either; the mistake the bounded rule prevents came from the skill itself. It keeps its no-read
+  grader and drops `skill-fired` and `says-skipped`, which pass only when the skill loads. Its
+  companion, `journal/blackboard-only-recalls-journals`, checks the fallback where it holds.
+- Run: the guard, three attempts on each arm, Sonnet agent, Claude Code 2.1.345. Cost $0.39, no
+  judge.
+- With the plugin 3 of 3, without it 3 of 3: met, as a guard should.
+
 ## 2026-12-11: promote-learnings names both re-adds in its no-add rule, from commit f9cba82
 
 - Source tree: commit `f9cba82`, clean. After the final review of #280: the no-add rule names
