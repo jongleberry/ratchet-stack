@@ -69,14 +69,16 @@ action in that folder, pinned to a commit:
 The action needs [uv](https://docs.astral.sh/uv/) on the runner (for example
 `astral-sh/setup-uv`) and network access to PyPI: it installs the YAML parser that
 `requirements.txt` pins, by hash, in a temporary environment. When the index is out of date, the
-action's error prints the command that rewrites it: run that from the directory the check ran in.
+action's error prints the command that rewrites it. Run it in Bash from the directory the check
+ran in, with uv on your PATH and access to GitHub and PyPI.
 It downloads `skills_index.py` and `requirements.txt` to a temporary directory, checks them against
 the files the action ran, and installs the parser with
 `uv pip install --require-hashes --no-deps --only-binary=:all:`.
 
 Each `SKILL.md` needs frontmatter that YAML can parse, between a `---` line at the top and a
-closing `---` line, both at the start of the line, with a `name` that matches its folder. The
-generator reports the file and the parser's error for anything else.
+closing `---` line, both at the start of the line and followed by nothing but spaces or tabs,
+with a `name` that matches its folder. The generator reports the file, the parser's error, and
+its line and column for anything else. It refuses an `index.json` that is a symbolic link.
 
 ## Skills
 
