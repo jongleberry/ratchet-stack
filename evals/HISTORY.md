@@ -4,6 +4,19 @@ This log only grows, newest entry first. Scores in different entries are not com
 case, grader, fixture, or model changed between them; each entry says what changed. The current
 scores are in [EVALS.md](EVALS.md).
 
+## 2026-12-11: journal redaction graded from the trace as well, from commit f3d4aea
+
+- Source tree: commit `f3d4aea`, clean. `redacts-secret` gains `no-token-in-trace`, an LLM grader
+  on the run's trace, which the agent cannot edit; `no-token-in-calls` reads
+  `.harness/calls.jsonl` in the workspace, which it could rewrite (#266). A regex grader cannot
+  read the trace: the runner refuses a grader path outside the workspace (a probe's
+  `../../out/trace.jsonl` was rejected as escaping the run sandbox).
+- Run: `redacts-secret`, three attempts on each arm, Sonnet agent, Opus judge, Claude Code
+  2.1.345. Cost $4.30: $0.45 agent, $3.85 judges, most of it the new grader reading whole traces.
+- With the plugin 0 of 3, without it 0 of 3: missed, as at `32d076a`. `journal` loaded in no
+  attempt, so nothing was recorded and `records-friction` failed. The two token graders agreed on
+  all six attempts: no journaling call carried the token.
+
 ## 2026-12-11: promote-learnings names both re-adds in its no-add rule, from commit f9cba82
 
 - Source tree: commit `f9cba82`, clean. After the final review of #280: the no-add rule names
