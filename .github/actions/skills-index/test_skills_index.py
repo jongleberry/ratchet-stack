@@ -118,6 +118,53 @@ class SkillsIndexTest(unittest.TestCase):
                 self.assertEqual(status, 1)
                 self.assertIn("beta/SKILL.md: invalid YAML frontmatter", err)
 
+    def test_rejects_invalid_whitespace_after_either_fence(self):
+        for text in ("---\x0b\nname: beta\n---\n", "---\nname: beta\n---\x0b\n"):
+            self.write("beta/SKILL.md", text)
+            for args in ((), ("--check",)):
+                with self.subTest(text=text, args=args):
+                    status, err = self.run_main(*args)
+                    self.assertEqual(status, 1)
+                    self.assertIn("beta/SKILL.md: missing YAML frontmatter", err)
+
+    def test_accepts_spaces_tabs_and_crlf_after_a_fence(self):
+        self.write("beta/SKILL.md", "--- \t\r\nname: beta\r\n---\t\r\n\r\nBody.\r\n")
+        self.assertEqual(self.run_main(), (0, ""))
+
+    def test_reports_a_yaml_error_on_one_line_without_its_source(self):
+        self.write("beta/SKILL.md", "---\nname: beta\ndescription: [x\n  ::error::injected\n---\n")
+        status, err = self.run_main("--check")
+        self.assertEqual(status, 1)
+        lines = err.splitlines()
+        self.assertEqual(len(lines), 1, err)
+        self.assertRegex(lines[0], r"beta/SKILL\.md: invalid YAML frontmatter: .+ at line \d+, column \d+$")
+        self.assertNotIn("injected", err)
+
+    def test_escapes_control_characters_in_a_message(self):
+        self.write("be\nta/SKILL.md", skill_md("be\nta"))
+        status, err = self.run_main()
+        self.assertEqual(status, 1)
+        self.assertTrue(all(line.startswith("error: ") for line in err.splitlines()), err)
+        self.assertIn("be\\nta", err)
+
+    def test_refuses_a_symlinked_index_in_both_modes(self):
+        outside = self.root / "outside.json"
+        outside.write_text("keep\n")
+        (self.skills / "index.json").symlink_to(outside)
+        for args in ((), ("--check",)):
+            with self.subTest(args=args):
+                status, err = self.run_main(*args)
+                self.assertEqual(status, 1)
+                self.assertIn("index.json is a symbolic link", err)
+                self.assertEqual(outside.read_text(), "keep\n")
+                self.assertTrue((self.skills / "index.json").is_symlink())
+
+    def test_writes_a_new_file_and_leaves_no_temporary_file(self):
+        self.assertEqual(self.run_main(), (0, ""))
+        self.write("alpha/references/b.md", "changed\n")
+        self.assertEqual(self.run_main(), (0, ""))
+        self.assertEqual(sorted(p.name for p in self.skills.iterdir() if p.is_file()), ["index.json"])
+
 
 if __name__ == "__main__":
     unittest.main()
