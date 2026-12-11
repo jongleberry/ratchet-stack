@@ -15,7 +15,7 @@ needed.
 - **With the plugin:** mean score 0.86.
 - **Without it:** mean score 0.37, over the 258 cases measured both ways.
 - **202 cases** are ones the model fails unaided. The other 56 it already gets right: 10 check that a skill stays out of the way, and 46 show at most that the skill loads.
-- **227 of 260 cases** meet their target: critical 4 of 5, high 32 of 39, medium 167 of 189, low 24 of 27. The rows come from different runs, and a row with fewer attempts than planned stopped early: read it as a verdict, not a rate.
+- **226 of 260 cases** meet their target: critical 4 of 5, high 32 of 39, medium 166 of 189, low 24 of 27. The rows come from different runs, and a row with fewer attempts than planned stopped early: read it as a verdict, not a rate.
 - **Loading** is counted for every case of 62 of 62 skills, and 45 of those load in at least 80% of attempts. For 0 more it is counted for some cases only, which does not show the skill meets the target. Under it on what was counted: `agent-coordination`, `debugging`, `deciding-or-asking`, `github-actions-authoring`, `implementing-changes`, `journal`, `llm-calls`, `planning`, `postgres-node-performance-tuning`, `pull-requests`, `recall`, `resuming-work`, `review-ci-logs`, `service-boundaries`, `skill-authoring`, `status-reports`, `typescript-authoring`.
 
 <!-- /evals:headline -->
@@ -42,8 +42,8 @@ counts every attempt of the plugin's cases that has a loading count.
 | `ratchet-backend`   | 19     | 86    | 0.95        | 0.39           | 23                    | 232 of 255           | 84 of 86   |
 | `ratchet-code`      | 12     | 44    | 0.95        | 0.31           | 6                     | 124 of 132           | 42 of 44   |
 | `ratchet-github`    | 11     | 59    | 0.88        | 0.32           | 10                    | 162 of 189           | 54 of 59   |
-| `ratchet-workflows` | 15     | 39    | 0.82        | 0.45           | 14                    | 86 of 117, under 80% | 35 of 39   |
-| All                 | 62     | 260   | 0.86        | 0.37           | 56                    | 639 of 783           | 227 of 260 |
+| `ratchet-workflows` | 15     | 39    | 0.76        | 0.45           | 14                    | 80 of 117, under 80% | 34 of 39   |
+| All                 | 62     | 260   | 0.86        | 0.37           | 56                    | 633 of 783           | 226 of 260 |
 
 <!-- /evals:plugins -->
 
@@ -110,7 +110,7 @@ Grouped by plugin.
 | `documentation`                    | `ratchet-workflows` | 3     | 0.94        | 0.56           | 1                     | 8 of 9              | 3 of 3     |
 | `evals`                            | `ratchet-workflows` | 5     | 1.00        | 0.20           | 0                     | 15 of 15            | 5 of 5     |
 | `implementing-changes`             | `ratchet-workflows` | 1     | 0.50        | 1.00           | 1                     | 0 of 3, under 80%   | 1 of 1     |
-| `planning`                         | `ratchet-workflows` | 6     | 0.81        | 0.28           | 1                     | 11 of 15, under 80% | 5 of 6     |
+| `planning`                         | `ratchet-workflows` | 6     | 0.47        | 0.28           | 1                     | 5 of 15, under 80%  | 4 of 6     |
 | `resuming-work`                    | `ratchet-workflows` | 1     | 0.17        | 0.67           | 0                     | 0 of 3, under 80%   | 0 of 1     |
 | `revisit-followups`                | `ratchet-workflows` | 1     | 1.00        | 0.00           | 0                     | 3 of 3              | 1 of 1     |
 | `skill-authoring`                  | `ratchet-workflows` | 2     | 0.58        | 0.00           | 0                     | 4 of 6, under 80%   | 1 of 2     |

@@ -4,6 +4,25 @@ This log only grows, newest entry first. Scores in different entries are not com
 case, grader, fixture, or model changed between them; each entry says what changed. The current
 scores are in [EVALS.md](EVALS.md).
 
+## 2026-12-11: distill and planning after dropping restated rules, at commit d2bd17c
+
+- Change: journal's blackboard reference drops what agent-blackboard 0.11.0's own instructions
+  say, distill drops its fallback for servers before 0.11.0, and planning's test-selection
+  commands move from `SKILL.md` to `references/impact-tracing.md`. No description changed.
+- Run: the `distill` and `planning` cases, three attempts with the plugin, Sonnet agent, Opus
+  judge, Claude Code 2.1.345. Cost $7.75 ($4.53 distill, $3.22 planning). The `planning` cases
+  were also run at `77da902`, before the change, for $2.80, since their recorded rows came from
+  Claude Code 2.1.332; those results are not recorded in `cases.csv`.
+- `distill`: both cases 3 of 3, as before.
+- `planning/plan-verification-commands`, the case on selecting tests from the change: 3 of 3 and
+  loaded 3 of 3, after the change and before it.
+- `planning/plan-states-before-after` (was 2 of 3) and `planning/plan-handoff-self-contained`
+  (was 1 of 3) fell to 0 of 3, and missed. The run before the change scored the same, 0 of 3 on
+  each, and the skill loaded in one of those six attempts and none after the change. The drop is
+  not from this change; the skill seldom loads for these requests on this Claude Code version.
+- `planning/mechanical-change-skips-plan` 2 of 3 (1 of 3 before the change) and
+  `planning/plan-saved-outside-repo` 2 of 3 (3 of 3 before) are within one attempt of each other.
+
 ## 2026-12-11: cases that scored lower with the plugin than without, rerun from commit 77da902
 
 - Source tree: commit `77da902`, clean. 29 of 258 cases scored lower with the plugin than
