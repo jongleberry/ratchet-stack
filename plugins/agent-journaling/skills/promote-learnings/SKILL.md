@@ -65,7 +65,8 @@ the second time, so a sweep need not know what the merger already did.
 | Unsure                                                                                                      | Change nothing, and say so in the report                                                                                                                                                                                                                  |
 
 Never add a new learning to promote an active one: that leaves the branch copy behind as a
-duplicate. Restoring an archived one is the only add. Before it, search the branch you restore it
+duplicate. Adding an archived one again is the only add: the **Restore** row on the default
+branch, or step 5 on another base. Before it, search the branch you restore it
 on for a learning already linked to that archived original, from an earlier run, and add nothing
 when there is one. On a version conflict, re-read and decide again.
 
