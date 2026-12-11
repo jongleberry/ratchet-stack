@@ -94,6 +94,9 @@ python3 scripts/eval-docs.py                              # rebuild EVALS.md and
   plugin under test, and refuses one inside the eval suite. Its server runs the stub in the
   workspace. `setup.sh --cli` connects them as CLIs in `bin/` instead; keep a few cases on the CLI.
   `gh` is always a CLI. `pnpm run evals:check` fails when a fixture and its `plugins:` disagree.
+  It finds a case's fixture from `context.scaffold_script` in its `case.yaml`, and needs the
+  `setup.sh` call to list its services as plain words: it reports one it cannot read, such as a
+  variable. It counts only files git tracks, so track a new case before checking it.
 - The stub serves the contract pinned from a real release in `harness/contracts/`: each tool's
   `--help`, MCP instructions, and tool list. It rejects a call the real input schema rejects and
   answers in the real response shape, from `.harness/responses/<service>/<tool>[.<id>].json` when
