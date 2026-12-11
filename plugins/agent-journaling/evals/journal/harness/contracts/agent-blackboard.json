@@ -1,8 +1,8 @@
 {
   "package": "agent-blackboard",
-  "version": "0.10.1",
-  "help": "agent-blackboard \u2014 an entry stream for autonomous agents\n\nUsage:\n  agent-blackboard sessions create [<id>] [--agent <name>] --version <version> [--parent-session-id <id>]\n  agent-blackboard sessions ensure [<id>] [--agent <name>] --version <version> [--parent-session-id <id>]\n  agent-blackboard sessions list [--archived true|false] [--inactive-for-hours <hours>]\n  agent-blackboard sessions get <id>\n  agent-blackboard sessions patch <id> --data <json>\n  agent-blackboard sessions archive <id>\n  agent-blackboard append [--session-id <id>] [--schema <id>[@<version>]] [--source-event-id <id>] <json>\n  agent-blackboard append [--session-id <id>] [--schema <id>[@<version>]] [--source-event-id <id>] --file <json|markdown|text>\n  agent-blackboard get [--session-id <id>] [--format json|jsonl|markdown]\n  agent-blackboard snapshot export [--path <absolute-path>] [--agent <name>] [--version <version>]\n    [--parent-session-id <id>|--root-only] [--data <json>] [--inactive-for-hours <hours>]\n  agent-blackboard snapshot partition --path <generated-snapshot> --cleanup-token <token> [--max-sessions <count>]\n    [--max-bytes <bytes>] [--since <iso>] [--repository <owner/name>] [--digest] [--checksum <sha256>] [--sessions <count> --entries <count> --records <count> --bytes <count>]\n  agent-blackboard snapshot cleanup [--path <generated-snapshot>] [--directory <generated-partition-directory>] --cleanup-token <token>\n  agent-blackboard schemas pull [--dir <path>]\n  agent-blackboard schemas put <id> <file> [--breaking] [--shadow]\n  agent-blackboard schemas promote <id>@<version>\n  agent-blackboard schemas report <id>[@<version>] [--limit <n>]\n  agent-blackboard schemas remove <id>\n  agent-blackboard schemas list\n  agent-blackboard schemas get <id>[@<version>]\n  agent-blackboard schemas validate <id>[@<version>] <file> [--dir <path>]\n  agent-blackboard outbox status [--dir <path>]\n  agent-blackboard outbox flush [--session-id <id>] [--dir <path>]\n  agent-blackboard outbox prune [--id <id>] [--session-id <id>] [--dir <path>]\n  agent-blackboard credentials <subcommand>\n  agent-blackboard mcp\n\nOmitted session ids and agents resolve from the harness environment (CLAUDE_CODE_SESSION_ID,\nCODEX_THREAD_ID, CURSOR_SESSION_ID, GROK_SESSION_ID) or <worktree>/.local/<harness>-session-id.\nInteractive root Codex: --root-codex creates or reuses the worktree id; --new-root-codex-session rotates it.\n\nEnv:\n  AGENT_BLACKBOARD_URL            Server base URL\n  AGENT_BLACKBOARD_TOKEN          Client credential\n  AGENT_BLACKBOARD_ADMIN_TOKEN    Admin credential\n  AGENT_BLACKBOARD_SCHEMAS_DIR    Optional local schema cache directory\n  AGENT_BLACKBOARD_OUTBOX_DIR     Optional local entry outbox directory\n\n",
-  "instructions": "",
+  "version": "0.11.0",
+  "help": "agent-blackboard \u2014 an entry stream for autonomous agents\n\nUsage:\n  agent-blackboard sessions create [<id>] [--agent <name>] --version <version> [--parent-session-id <id>]\n  agent-blackboard sessions ensure [<id>] [--agent <name>] --version <version> [--parent-session-id <id>]\n  agent-blackboard sessions list [--archived true|false] [--inactive-for-hours <hours>]\n  agent-blackboard sessions get <id>\n  agent-blackboard sessions patch <id> --data <json>\n  agent-blackboard sessions archive <id>\n  agent-blackboard append [--session-id <id>] [--schema <id>[@<version>]] [--source-event-id <id>] <json>\n  agent-blackboard append [--session-id <id>] [--schema <id>[@<version>]] [--source-event-id <id>] --file <json|markdown|text>\n  agent-blackboard get [--session-id <id>] [--format json|jsonl|markdown]\n  agent-blackboard snapshot export [--path <absolute-path>] [--agent <name>] [--version <version>]\n    [--parent-session-id <id>|--root-only] [--data <json>] [--inactive-for-hours <hours>]\n    [--repository <owner/name>]\n  agent-blackboard snapshot partition --path <generated-snapshot> --cleanup-token <token> [--max-sessions <count>]\n    [--max-bytes <bytes>] [--since <iso>] [--repository <owner/name>] [--digest] [--checksum <sha256>] [--sessions <count> --entries <count> --records <count> --bytes <count>]\n  agent-blackboard snapshot cleanup [--path <generated-snapshot>] [--directory <generated-partition-directory>] --cleanup-token <token>\n  agent-blackboard schemas pull [--dir <path>]\n  agent-blackboard schemas put <id> <file> [--breaking] [--shadow]\n  agent-blackboard schemas promote <id>@<version>\n  agent-blackboard schemas report <id>[@<version>] [--limit <n>]\n  agent-blackboard schemas remove <id>\n  agent-blackboard schemas list\n  agent-blackboard schemas get <id>[@<version>]\n  agent-blackboard schemas validate <id>[@<version>] <file> [--dir <path>]\n  agent-blackboard outbox status [--dir <path>]\n  agent-blackboard outbox flush [--session-id <id>] [--dir <path>]\n  agent-blackboard outbox prune [--id <id>] [--session-id <id>] [--dir <path>]\n  agent-blackboard credentials <subcommand>\n  agent-blackboard mcp\n\nOmitted session ids and agents resolve from the harness environment (CLAUDE_CODE_SESSION_ID,\nCODEX_THREAD_ID, CURSOR_SESSION_ID, GROK_SESSION_ID) or <worktree>/.local/<harness>-session-id.\nSessions are explicit: create one before appending, with the actual --agent and --version. A subagent\ngets its own session with --parent-session-id set to its direct parent; a root omits it. Never rely on\nan omitted id for subagents. One writer per session. Entries are append-only (append a new one to\ncorrect); --source-event-id makes a retry of the same entry a no-op and rejects a different entry that\nreuses it. Entry data is JSON; --schema validates it. Tag repository work with data.repositories (sorted,\ndeduplicated, lowercase owner/name; the session's is the cumulative union, an entry's lists only its\nown). When an entry adds a repository the session lacks, read the session (sessions get), merge,\nsessions patch the whole array, and append only after the patch succeeds; an entry whose repositories\nthe session already lists needs no patch. Archival is one-time; entries stay appendable, but an\narchived session cannot be patched. snapshot partition never splits a session across partitions: it\nlists oversized ones and writes each alone as chunk files; snapshot cleanup needs the token export printed.\nInteractive root Codex: --root-codex creates or reuses the worktree id; --new-root-codex-session rotates it.\n\nEnv:\n  AGENT_BLACKBOARD_URL            Server base URL\n  AGENT_BLACKBOARD_TOKEN          Client credential\n  AGENT_BLACKBOARD_ADMIN_TOKEN    Admin credential\n  AGENT_BLACKBOARD_SCHEMAS_DIR    Optional local schema cache directory\n  AGENT_BLACKBOARD_OUTBOX_DIR     Optional local entry outbox directory\n\n",
+  "instructions": "agent-blackboard is an append-only, session-scoped entry stream. These tools carry the contract; what is worth recording is up to the project.\n\nSessions: ids are explicit. Create the session (session_create or session_ensure) before appending. An omitted sessionId resolves from the harness environment; never rely on that for subagents. A subagent creates its own session with parentSessionId set to its direct parent; a root uses null. Pass the actual agent name and version. One writer per session.\n\nData: entry and session data are JSON objects. Pass schemaId (and optional schemaVersion) to entry_append to validate against a registered JSON Schema; unschematized entries are allowed unless the deployment requires a schema.\n\nRepositories: tag repository work with data.repositories, a sorted, deduplicated array of lowercase owner/name strings. The session data.repositories is the cumulative union; an entry lists only its own. Before appending an entry with a repository the session does not list yet, read the session (session_search with sessionId), merge, session_patch the full array (a patch replaces it whole), wait for success, and do not append if the patch fails. An entry whose repositories the session already lists needs no patch, so an archived session (which cannot be patched) still takes those. Untagged data is unclassified; do not infer repositories from text.\n\nEntries: append-only; append a new entry to correct one. sourceEventId makes a retry of the same entry a no-op; a different entry with a reused id is rejected.\n\nArchival: session_archive is one-time; metadata becomes immutable but entries stay appendable.\n\nSearch: session_search filters only on session fields, lists oldest first, and pages by cursor; an empty page can still have a nextCursor.\n\nSnapshots: snapshot_export returns a cleanupToken when path is omitted. snapshot_partition never splits a session across partitions: it lists oversized sessions and writes each alone as chunk files (read one with entry_get when chunked is false). snapshot_cleanup needs the token and a path and/or directory.\n\nOutbox: entry writes made while the server is unreachable queue locally; use outbox_status, outbox_flush, and outbox_prune_rejected.",
   "tools": [
     {
       "name": "snapshot_export",
@@ -39,6 +39,11 @@
             "type": "number",
             "exclusiveMinimum": 0,
             "description": "Only sessions inactive for this many hours (createdAt if no entries)."
+          },
+          "repository": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9._-]+/[A-Za-z0-9._-]+$",
+            "description": "owner/name: only sessions tagged for it on the session or any entry (data.repositories or data.repository, case-insensitive), each with all its entries. Pass the same repository to snapshot_partition."
           }
         }
       }
@@ -136,7 +141,7 @@
     },
     {
       "name": "session_create",
-      "description": "Creates a root or subagent session before entries are appended.",
+      "description": "Creates a root or subagent session before entries are appended; the service never infers or generates ids. A subagent gets its own session with parentSessionId set to its direct parent; a root uses null. Name the actual agent and version. The parent must already exist (an archived parent is fine). Pass sessionId explicitly for subagents.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -162,7 +167,7 @@
     },
     {
       "name": "session_ensure",
-      "description": "Idempotently creates a session: if it already exists, verifies parentSessionId/agent/version match instead of erroring, returning status \"created\" or \"exists\" either way.",
+      "description": "Idempotently creates a session: if it already exists, verifies parentSessionId/agent/version match instead of erroring, returning status \"created\" or \"exists\" either way. Same rules as session_create.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -188,7 +193,7 @@
     },
     {
       "name": "session_search",
-      "description": "Searches undistilled or archived sessions using exact metadata, data, and inactivity filters. Returns one page at a time via limit/cursor; page until nextCursor is null for the complete result set. A page may be empty while nextCursor is set, so an empty page is not the end.",
+      "description": "Searches undistilled or archived sessions using exact metadata, data, and inactivity filters. Filters apply only to session fields (never entry contents) and results list oldest first. Returns one page at a time via limit/cursor; page until nextCursor is null for the complete result set. A page may be empty while nextCursor is set, so an empty page is not the end.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -241,7 +246,7 @@
     },
     {
       "name": "session_patch",
-      "description": "Shallow-merges arbitrary data into one unarchived session.",
+      "description": "Shallow-merges data into one unarchived session; archived metadata cannot be patched. A top-level key is replaced whole, so to add to data.repositories read the current array, merge, and send the full sorted, deduplicated, lowercase owner/name array. Wait for the patch to succeed before appending an entry tagged with a new repository; if it fails, do not append. One writer per session: concurrent patches can drop a repository.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -259,7 +264,7 @@
     },
     {
       "name": "session_archive",
-      "description": "Marks a session as distilled. Metadata becomes immutable, but entries remain appendable.",
+      "description": "Marks a session as distilled, once. Metadata becomes immutable, but entries remain appendable and children may still name it as parent.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -273,7 +278,7 @@
     },
     {
       "name": "entry_append",
-      "description": "Appends an entry to an existing session, including an archived one. Optionally names a registered schemaId (and schemaVersion) for server-side validation and a per-session sourceEventId for idempotent retries.",
+      "description": "Appends an entry to an existing session (create it first), including an archived one. Entries are append-only: to correct one, append a new entry. data is a JSON object; name a registered schemaId (and schemaVersion) for server-side validation. For repository work, tag data.repositories with a sorted, deduplicated array of lowercase owner/name strings listing only the entry's own repositories; the session's data.repositories is their cumulative union (when the entry adds a repository the session lacks, session_patch the union first; an archived session cannot be patched, so append to it only repositories it already lists). Use sourceEventId for idempotent retries. One writer per session.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -296,7 +301,7 @@
           },
           "sourceEventId": {
             "type": "string",
-            "description": "Optional per-session event id for idempotent writes: identical content returns the stored entry with duplicate: true; different content fails with 409."
+            "description": "Optional per-session event id for idempotent writes: retrying the same entry is a no-op that returns the stored entry with duplicate: true; a different entry reusing the id fails with 409."
           }
         },
         "required": ["data"]

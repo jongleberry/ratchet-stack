@@ -19,9 +19,13 @@ Confirm these before starting:
 
 - **Window:** how long a session must have been inactive, and the earliest activity to include.
   Turn a phrase like "last week" into explicit dates and say which you used.
-- **Repository:** optional. Leave it off the export, whose data filters match one tag form
-  exactly, and give it to the partition step, which keeps entries tagged for the repository on
-  the entry or its session in either form. Never infer a tag from an entry's text.
+- **Repository:** optional. Give it to the export's `repository` parameter, which keeps whole
+  sessions tagged for it on the session or any entry, in either tag form, so a small
+  repository's export stays small whatever other repositories journal. Give it to the partition
+  step too, which then drops that session's entries tagged for other repositories. Never pass it
+  through the export's `data` filters, which match one tag form exactly. If the export has no
+  `repository` parameter (agent-blackboard before 0.11.0, 2026-12), leave it off the export and
+  filter at the partition step alone. Never infer a tag from an entry's text.
 - **Archival:** off unless the caller explicitly asks. Never archive otherwise.
 - **Partition size:** small enough for a small model to read whole. Do not raise it to fit an
   oversized session.
@@ -40,7 +44,7 @@ again.
 Clean up at the end no matter what happens: success, an empty result, or an error.
 
 1. **Export a snapshot** with `snapshot_export`, letting the tool choose the path so that it
-   returns a cleanup token. Pass the window and any agent filters. An export to a path you chose
+   returns a cleanup token. Pass the window, the repository, and any agent filters. An export to a path you chose
    cannot be partitioned or cleaned up through the tools.
 2. **Partition it into digests** with `snapshot_partition`, always, even for a small export, so
    readers get filtered digests instead of raw records. Pass the token, the window's start, the
