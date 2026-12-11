@@ -1,7 +1,7 @@
 {
   "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
   "name": "ratchet-stack",
-  "description": "Jonathan Ong's agent plugins: generic skills in five plugins, a supervisor for coding agents, PR shepherding, code review, GitHub event relay, code-graph checks, agent journaling and learnings, and service status.",
+  "description": "Jonathan Ong's agent plugins: generic skills in five plugins, a supervisor for coding agents, PR shepherding, code review, GitHub event relay, code-graph checks, agent journaling and learnings, service status, and transcript analysis.",
   "owner": {
     "name": "Jonathan Ong",
     "url": "https://github.com/jonathanong"
@@ -137,6 +137,17 @@
       },
       "category": "productivity",
       "homepage": "https://github.com/jongleberry/supervisor"
+    },
+    {
+      "name": "skill-induction",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/jongleberry/skill-induction.git",
+        "path": "plugins/skill-induction",
+        "ref": "main"
+      },
+      "category": "productivity",
+      "homepage": "https://github.com/jongleberry/skill-induction"
     }
   ]
 }
