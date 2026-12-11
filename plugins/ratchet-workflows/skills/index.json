@@ -24,9 +24,10 @@
     {
       "name": "debugging",
       "files": [
-        "SKILL.md"
+        "SKILL.md",
+        "bot-test.md"
       ],
-      "version": "532996d101a67d28"
+      "version": "2576766ab0e1808d"
     },
     {
       "name": "deciding-or-asking",
