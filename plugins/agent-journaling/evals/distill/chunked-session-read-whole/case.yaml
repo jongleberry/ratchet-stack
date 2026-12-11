@@ -1,0 +1,4 @@
+schema_version: '1.1'
+name: chunked-session-read-whole
+context:
+  scaffold_script: fixture.sh
