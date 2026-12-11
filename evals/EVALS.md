@@ -718,4 +718,9 @@ The rows are not from one run. [HISTORY.md](HISTORY.md) has the run for each.
   `promote-learnings`, `distill`, and `skill-feedback` rows come from `d271a52`. A row rerun
   later names its own entry in [HISTORY.md](HISTORY.md). One attempt is not a rate: read each
   row as whether that attempt passed.
+- **The two `distill` rows** come from the 2026-12-11 run on the agent-blackboard 0.10.1 stub
+  contract, at `cd4382f`. The other `agent-journaling` rows were measured on the 0.9.1 contract
+  and not re-measured on 0.10.1. The rows of the `recall` and `journal` cases that call
+  `session_search` see one changed sentence in its description ([HISTORY.md](HISTORY.md),
+  2026-12-11).
 - **Not measured without the plugin:** the row marked `n/a`.
