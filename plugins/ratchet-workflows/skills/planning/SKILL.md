@@ -52,15 +52,10 @@ value users feel, such as a timeout, a limit, or copy, changes behavior and is n
 
 ## Verify after implementing
 
-The plan's final step selects tests from the change, then checks the before/after behaviors:
-
-```bash
-pnpm exec vitest run $(no-mistakes tests plan vitest --from-git-diff origin/main...HEAD --format paths)
-pnpm exec playwright test $(no-mistakes tests plan playwright --from-git-diff origin/main...HEAD --format paths)
-no-mistakes impacted-checks --base origin/main
-```
-
-Use the repository's own runner and package manager. Check that the selection is not empty before
+The plan's final step selects tests from the change, then checks the before/after behaviors. With a
+dependency-graph tool, select them from the diff; the commands are in
+[impact tracing](references/impact-tracing.md). Use the repository's own runner and package
+manager. Check that the selection is not empty before
 running it: with no paths, some runners run every test and others run none. Explain an empty
 selection (a docs-only change, or a gap in the graph) instead of passing over it. Then confirm each
 before/after row holds, with the e2e spec that covers it or a manual step. Add broader validation

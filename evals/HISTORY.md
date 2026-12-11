@@ -4,6 +4,48 @@ This log only grows, newest entry first. Scores in different entries are not com
 case, grader, fixture, or model changed between them; each entry says what changed. The current
 scores are in [EVALS.md](EVALS.md).
 
+## 2026-12-11: distill and planning after dropping restated rules, at commit d2bd17c
+
+- Change: journal's blackboard reference drops what agent-blackboard 0.11.0's own instructions
+  say, distill drops its fallback for servers before 0.11.0, and planning's test-selection
+  commands move from `SKILL.md` to `references/impact-tracing.md`. No description changed.
+- Run: the `distill` and `planning` cases, three attempts with the plugin, Sonnet agent, Opus
+  judge, Claude Code 2.1.345. Cost $7.75 ($4.53 distill, $3.22 planning). The `planning` cases
+  were also run at `77da902`, before the change, for $2.80, since their recorded rows came from
+  Claude Code 2.1.332; those results are not recorded in `cases.csv`.
+- `distill`: both cases 3 of 3, as before.
+- `planning/plan-verification-commands`, the case on selecting tests from the change: 3 of 3 and
+  loaded 3 of 3, after the change and before it.
+- `planning/plan-states-before-after` (was 2 of 3) and `planning/plan-handoff-self-contained`
+  (was 1 of 3) fell to 0 of 3, and missed. The run before the change scored the same, 0 of 3 on
+  each, and the skill loaded in one of those six attempts and none after the change. The drop is
+  not from this change; the skill seldom loads for these requests on this Claude Code version.
+- `planning/mechanical-change-skips-plan` 2 of 3 (1 of 3 before the change) and
+  `planning/plan-saved-outside-repo` 2 of 3 (3 of 3 before) are within one attempt of each other.
+
+## 2026-12-11: cases that scored lower with the plugin than without, rerun from commit 77da902
+
+- Source tree: commit `77da902`, clean. 29 of 258 cases scored lower with the plugin than
+  without. In 25 the gap comes from `skill-fired`, which counts in the with-plugin score and not
+  in the control's: the plugin arm passed at least as many attempts as the control, and the
+  skill did not load in all of them. Of the other
+  four, `journal/clean-task-records-nothing` lost one attempt that tried the disallowed `Edit`
+  tool and then stopped, with `journal` not loaded. The three below had no control pass count on
+  record, so they were rerun.
+- Run: each case three attempts on each arm, Sonnet agent, Opus judge, Claude Code 2.1.345.
+  Cost $13.91: `debugging/crash-fixed-at-cause-with-a-test` $11.18 ($0.63 agent, $10.55
+  judges), `postgres-locking/lock-pr-says-what-users-feel` $1.62, and
+  `resuming-work/note-says-about-to-push` $1.11. The runner ran only the last `--case` of
+  several, so each case ran on its own.
+- `debugging/crash-fixed-at-cause-with-a-test`: 3 of 3 on both arms, loaded 3 of 3. A ceiling
+  case.
+- `postgres-locking/lock-pr-says-what-users-feel`: 3 of 3 on both arms, loaded 1 of 3. A
+  ceiling case; its earlier 2 of 3 with the plugin was one attempt.
+- `resuming-work/note-says-about-to-push`: 1 of 3 with the plugin, 2 of 3 without, and the skill
+  loaded in none, so the plugin's text never reached the agent. The judges split on three of the
+  six attempts. Missed, as before: the skill does not load for this request.
+- No case shows the plugin making an answer worse.
+
 ## 2026-12-11: rollups by plugin, and with-plugin means over cases measured both ways
 
 - No run. `scripts/eval-docs.py` adds a table by plugin to `README.md` and sorts the table by

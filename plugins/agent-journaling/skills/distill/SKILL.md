@@ -23,9 +23,8 @@ Confirm these before starting:
   sessions tagged for it on the session or any entry, in either tag form, so a small
   repository's export stays small whatever other repositories journal. Give it to the partition
   step too, which then drops that session's entries tagged for other repositories. Never pass it
-  through the export's `data` filters, which match one tag form exactly. If the export has no
-  `repository` parameter (agent-blackboard before 0.11.0, 2026-12), leave it off the export and
-  filter at the partition step alone. Never infer a tag from an entry's text.
+  through the export's `data` filters, which match one tag form exactly. Never infer a tag from an
+  entry's text.
 - **Archival:** off unless the caller explicitly asks. Never archive otherwise.
 - **Partition size:** small enough for a small model to read whole. Do not raise it to fit an
   oversized session.
