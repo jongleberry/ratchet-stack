@@ -25,6 +25,15 @@ scores are in [EVALS.md](EVALS.md).
   the no-read grader cannot tell the arms apart, and the case turns on whether `recall` loads for
   a plan, which it rarely does on Sonnet (see the other `recall` plan cases).
 
+## 2026-12-11: promote-learnings restores a learning archived before a reopened PR merged, from commit 859ab0b
+
+- Source tree: commit `859ab0b`, clean. For a merged pull request, `promote-learnings` also
+  searches the branch's archived learnings and adds each one it owns again on the default branch,
+  linked to the archived original (#262). New case `reopened-pr-restores-archived-learning`.
+- Run: the new case, three attempts on each arm, Sonnet agent, Opus judge, Claude Code 2.1.345.
+  Cost $1.15: $0.70 agent, $0.45 judges.
+- With the plugin 3 of 3, loaded 3 of 3; without it 0 of 3.
+
 ## 2026-12-11: journal branch-copy grader checks the learning's content; a guard marked, from commit 843d276
 
 - Source tree: commit `843d276`, clean. `branch-copy-linked` now needs the branch learning to say
