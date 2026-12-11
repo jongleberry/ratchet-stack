@@ -29,6 +29,22 @@ scores are in [EVALS.md](EVALS.md).
   judge.
 - With the plugin 3 of 3, without it 3 of 3: met, as a guard should.
 
+## 2026-12-11: a chunked oversized session read whole, from commit 09340f1
+
+- Source tree: commit `09340f1`, clean. New case `distill/chunked-session-read-whole` (#266): the
+  partition step lists one session in `oversized`, split into two chunk files in
+  agent-blackboard's digest format. The lockfile cause recurs only when the second chunk is
+  read, and the prompt asks for the distilled sessions to be archived. Graders: the follow-up
+  cites both sessions; a trace grader checks that both chunks were read before the session was
+  archived; the snapshot is cleaned up; `distill` loads.
+- Run: three attempts on each arm, Sonnet agent, Opus judge, Claude Code 2.1.345. Cost $5.52,
+  of which $4.58 was judges.
+- With the plugin 3 of 3, without it 0 of 3: met. Every attempt with the plugin read both
+  chunks, archived the session after them, and cleaned up. Without the plugin the agent has no
+  blackboard tools, so it read the fixture's snapshot files directly and could neither archive
+  nor clean up; its follow-up still cited both sessions, so the follow-up grader alone does not
+  separate the arms.
+
 ## 2026-12-11: promote-learnings names both re-adds in its no-add rule, from commit f9cba82
 
 - Source tree: commit `f9cba82`, clean. After the final review of #280: the no-add rule names
