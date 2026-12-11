@@ -4,6 +4,35 @@ This log only grows, newest entry first. Scores in different entries are not com
 case, grader, fixture, or model changed between them; each entry says what changed. The current
 scores are in [EVALS.md](EVALS.md).
 
+## 2026-12-11: agent-journaling on the agent-blackboard 0.11.0 contract; distill scopes its export, from commit bb55335
+
+- Source tree: commit `bb55335`, clean. `distill` passes a repository sweep's repository to
+  `snapshot_export`, whose 0.11.0 `repository` parameter keeps whole sessions tagged for it on
+  the session or any entry, in either tag form; the partition step still gets it too (#259).
+  Both distill cases gain `export-scoped-to-repository`, a `regex` grader on the call log for an
+  accepted `snapshot_export` call with `"repository": "example/widget"`.
+- `pin-contracts.sh agent-blackboard@0.11.0` re-pinned the stub contract from 0.10.1. The
+  server now sends about 2.2 KB of instructions, where 0.10.1 sent none: sessions, repository
+  tagging (patch the session's `data.repositories` before appending an entry with a new one),
+  entries, archival, search, snapshots, and the outbox. The CLI help gains the same rules, six
+  tool descriptions change to match, and `snapshot_export` gains `repository`. Every
+  agent-journaling case sees the new instructions, so all 32 were re-run.
+- Run: every agent-journaling case, three attempts on each arm, Sonnet agent, Opus judge, Claude
+  Code 2.1.345. Cost $36.84: $17.05 agent, $19.79 judges.
+- 12 of 32 met. Nothing the contract touches moved:
+  - `distill`: both cases 3 of 3 with the plugin, 0 of 3 without, as on 0.10.1; the new grader
+    passed in all six attempts with the plugin.
+  - `promote-learnings`: all seven cases 3 of 3 with the plugin, 0 of 3 without.
+  - `journal`: never loaded in any attempt, as on 2026-12-10, so its cases fail on both arms.
+    The guard `learnings-only-unverified-cause-writes-nothing` met; the guard
+    `clean-task-records-nothing` passed 2 of 3: one attempt failed `flag-works`, the task's own check.
+  - `recall`: loaded in 5 of 15 attempts outside the guard. `feature-branch-searches-default-and-branch`
+    met (2 of 3); the others missed, as before. The guard met, 3 of 3 on both arms.
+  - `skill-feedback/public-repo-general-only`: 2 of 3, where 1 of 1 was recorded; one attempt
+    failed `general-only`. The judges gave no reason, and the trace was not read.
+- These rows replace the one-attempt rows of 2026-12-10, so they read as rates for the first
+  time.
+
 ## 2026-12-11: the stubs serve the agent-blackboard 0.10.1 contract, from commit cd4382f
 
 - Source tree: commit `cd4382f`, clean. `pin-contracts.sh agent-blackboard@0.10.1` re-pinned the
