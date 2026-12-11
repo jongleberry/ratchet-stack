@@ -4,6 +4,17 @@ This log only grows, newest entry first. Scores in different entries are not com
 case, grader, fixture, or model changed between them; each entry says what changed. The current
 scores are in [EVALS.md](EVALS.md).
 
+## 2026-12-11: postgres-schema-design JSON-status case rerun with a stricter grader, from commit 52c3fd9
+
+- Source tree: commit `52c3fd9`, clean. `status-becomes-a-column` now also fails a review whose
+  backfill runs before writers set the column (by writing both copies or by a trigger), or that
+  never says how rows written after the backfill get it. The skill already ordered it this way
+  (#261, from CodeRabbit on #256).
+- Run: `review-json-status-expression-index`, three attempts on each arm, Sonnet agent, Opus judge,
+  Claude Code 2.1.345. Cost $1.49: $0.75 agent, $0.74 judges.
+- With the skill 3 of 3, loaded 3 of 3; without it 0 of 3. Not comparable with the earlier 5 of 8,
+  which the looser grader scored.
+
 ## 2026-12-10: distill reads an oversized session without `chunked` live (not rerun)
 
 - `distill` reads an oversized session live when `chunked` is not `true`, which includes a
