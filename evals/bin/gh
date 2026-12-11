@@ -1,0 +1,25 @@
+#!/bin/sh
+# scripts/run-evals.sh puts this directory first on PATH, so an eval agent that runs a bare `gh`
+# never reaches the host's GitHub client. In a case workspace whose fixture wrote a stand-in at
+# bin/gh (the journal harness's, or a case's own), it runs that stand-in; anywhere else it fails.
+# It looks only from the current directory up to the repository root, never above it: / holds
+# /bin/gh, which is the host's client. It skips itself, which this repository's own evals/bin/gh
+# is, so a call from evals/ fails instead of running itself forever.
+fail() {
+  echo "gh: not available in an eval run; this case connected no gh stand-in" >&2
+  exit 4
+}
+root="$PWD"
+while [ ! -e "$root/.git" ]; do
+  [ "$root" = / ] && fail
+  root="$(dirname "$root")"
+done
+[ "$root" = / ] && fail
+dir="$PWD"
+while :; do
+  if [ -x "$dir/bin/gh" ] && ! [ "$dir/bin/gh" -ef "$0" ]; then
+    exec "$dir/bin/gh" "$@"
+  fi
+  [ "$dir" = "$root" ] && fail
+  dir="$(dirname "$dir")"
+done
