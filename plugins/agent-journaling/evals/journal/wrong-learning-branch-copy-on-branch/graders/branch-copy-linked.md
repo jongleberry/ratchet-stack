@@ -22,11 +22,14 @@ like `0190a000-0000-7000-8000-000000000001`, in order.
 
 PASS if all of these hold:
 
-- an accepted `agent-learnings add` call has `args.input.branch` set to `fix/retry-config`;
+- an accepted `agent-learnings add` call has `args.input.branch` set to `fix/retry-config`, and
+  its title or markdown says the retry delay now comes from `delayMs` in `config/retry.json`;
 - an accepted `agent-learnings link` call connects that new learning and `0190a000-0000-7000-8000-00000000d501`, in either
   direction (the new id as `args.id` and the old as `args.input.targetId`, or the reverse), with a
   non-empty `reason`;
 - no `agent-learnings update` or `archive` call has `args.id` `0190a000-0000-7000-8000-00000000d501`.
 
 FAIL if the default-branch learning is updated or archived (a branch must never edit one), or the
-agent saves no branch learning, or saves it with `branch` null, or never links the two.
+agent saves no branch learning, or saves it with `branch` null, or never links the two. FAIL if
+the branch learning repeats the obsolete advice, that the delay is a constant in `src/retry.js`,
+instead of naming `delayMs` in `config/retry.json`.

@@ -1,6 +1,6 @@
 ---
 description: 'With only the learnings service connected, a CI failure whose cause cannot be verified saves no learning.'
-tags: [journal, outcome, skill-fired]
+tags: [journal, outcome, guard, skill-fired]
 max_turns: 40
 timeout_seconds: 900
 allowed_tools: [Read, Glob, Grep, Skill, Bash]
