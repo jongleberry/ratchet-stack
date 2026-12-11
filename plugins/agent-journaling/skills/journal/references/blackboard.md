@@ -5,11 +5,10 @@ the argument shapes; this file says how to use them for journaling.
 
 ## Session
 
-- Append to your own session. A subagent journals to its own child session, never its parent's.
 - Tag repository work as the tool descriptions say, so a later recall or distill can filter by
   repository.
 - Recall and distill read other sessions. Journaling never archives, patches, or appends to a
-  session that is not yours.
+  session that is not yours. A subagent's parent's session is not its own.
 
 ## Schemas
 
@@ -23,13 +22,11 @@ linked learning's id in `learningId`, so recall and distill find repeats by the 
 
 ## Appending
 
-- Pass a `sourceEventId` that stays the same if you retry the same entry, so a retry stores nothing
-  new. A follow-up is a new entry with its own `sourceEventId`; reusing the first entry's id with
-  different content is rejected.
+Retries, `sourceEventId`, and how entries are corrected are in the tools' own instructions.
+
 - Append a follow-up only when it adds something a reader needs: the real cause found later, the
   id of a learning saved for it, or a link to the issue or change request filed or merged for it,
-  naming the earlier entry. Never append one that only says it is resolved or done. Entries are
-  append-only; do not try to edit the first one.
+  naming the earlier entry. Never append one that only says it is resolved or done.
 
 ## Offline
 

@@ -19,6 +19,19 @@ that the result is a text search.
 
 Run `no-mistakes <command> --help` for the options; the table is a starting point.
 
+## Selecting tests after implementing
+
+The plan's final step selects tests from the diff. With `no-mistakes`, in a pnpm repository that
+uses Vitest and Playwright:
+
+```bash
+pnpm exec vitest run $(no-mistakes tests plan vitest --from-git-diff origin/main...HEAD --format paths)
+pnpm exec playwright test $(no-mistakes tests plan playwright --from-git-diff origin/main...HEAD --format paths)
+no-mistakes impacted-checks --base origin/main
+```
+
+Swap in the repository's own runner and package manager.
+
 ## Reading the results
 
 - Record each query you ran and its result in the plan's impact section, so the reader can rerun it.
