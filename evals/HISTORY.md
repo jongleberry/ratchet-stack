@@ -4,6 +4,15 @@ This log only grows, newest entry first. Scores in different entries are not com
 case, grader, fixture, or model changed between them; each entry says what changed. The current
 scores are in [EVALS.md](EVALS.md).
 
+## 2026-12-11: recall searches journals for a failure inside a plan, from commit 4d5e154
+
+- Source tree: commit `4d5e154`, clean. After review of #281: with the blackboard alone, a failure
+  or a dispatch that is part of a plan, a review, or an edit still searches the journals.
+- Run: `blackboard-only-plan-skips-journals`, three attempts on each arm, Sonnet agent, Opus
+  judge, Claude Code 2.1.345. Cost $0.63: $0.40 agent, $0.23 judges.
+- With the plugin 1 of 3, without it 0 of 3: missed, as at `53fb21a`. The skill loaded once and
+  that attempt passed; no attempt on either arm read a journal.
+
 ## 2026-12-11: recall pages journals only for a failure or before delegating, from commit 53fb21a
 
 - Source tree: commit `53fb21a`, clean. With the blackboard alone, `recall` now pages journals
