@@ -127,6 +127,18 @@ class CheckCasesTest(unittest.TestCase):
         self.write(f"{CASE}/prompt.md", PROMPT.replace("    '../../..',\n", ""))
         self.assertEqual(self.errors(), [f"{CASE}: plugins: must list the plugin under test, '../../..'"])
 
+    def test_missing_or_unclosed_frontmatter_is_reported(self):
+        for text in ("No frontmatter.\n", "---\nname: journal\ndescription: x\n"):
+            with self.subTest(text=text):
+                self.write("plugins/agent-journaling/skills/journal/SKILL.md", text)
+                self.assertEqual(
+                    self.errors(),
+                    [
+                        "plugins/agent-journaling/skills/journal/SKILL.md has no frontmatter: "
+                        "a --- line at the top and a closing --- line"
+                    ],
+                )
+
     def test_an_unquoted_value_with_a_colon_is_reported(self):
         self.write(f"{CASE}/prompt.md", PROMPT.replace("'A case.'", "A case: broken"))
         [error] = self.errors()
@@ -191,6 +203,8 @@ class QuoteProblemTest(unittest.TestCase):
             ("description: plain", "  wraps: here"),
             ("description: 'it's not doubled'",),
             ("description: 'ends early' text # it's",),
+            ("allowed-tools: a: b",),
+            ("description: >", "  a: b", "allowed-tools: Read", "  wraps: here"),
         ]:
             with self.subTest(lines=lines):
                 self.assertTrue(self.problem(*lines))
