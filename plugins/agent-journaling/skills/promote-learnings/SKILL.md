@@ -44,8 +44,11 @@ the second time, so a sweep need not know what the merger already did.
 5. When it merged into a branch other than the default, change no default-branch learning: the
    change has not reached the default branch yet. Move each learning that still applies to the
    base branch, with a note such as "Moved from #N into <base>", and archive the rest with a note
-   naming the pull request. An archived one cannot be moved: restore it on the base branch, as the
-   **Restore** row below says, with the base in place of the default branch. Then stop.
+   naming the pull request. An archived one that still applies cannot be moved: add it again on
+   the base branch with the same "Moved from #N into <base>" note, so that the pull request which
+   merges the base owns it, and link it to the archived original. Do this for a correction too:
+   it folds into the learning it amends only when the change reaches the default branch. Skip one
+   already added on the base from an earlier run, as for a restore. Then stop.
 6. Otherwise decide, then act:
 
 | Situation                                                                                                   | Action                                                                                                                                                                                                                                                    |
