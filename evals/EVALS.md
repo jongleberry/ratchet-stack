@@ -710,8 +710,9 @@ The rows are not from one run. [HISTORY.md](HISTORY.md) has the run for each.
   plugin. The "Without plugin" scores of `evals/effort-impact-sets-priority`,
   `evals/document-new-suite`, and `evals/record-partial-rerun` are from two-arm runs of each in the
   same session; the other two `evals` rows keep their "Without plugin" scores from 2026-11-26.
-- **The 29 `agent-journaling` rows** (`journal`, `recall`, `promote-learnings`, `distill`,
-  `skill-feedback`) are from a one-attempt run of both arms on 2026-12-10, the last run in
-  `HISTORY.md` ("rerun from commit 9e6bef0"), so every row is scored by its
-  current grader. One attempt is not a rate: read each row as whether that attempt passed.
+- **The 29 `agent-journaling` rows** come from two runs on 2026-12-10 with Claude Code 2.1.345,
+  one attempt per arm. The 16 `journal` rows come from `32d076a`. The 13 `recall`,
+  `promote-learnings`, `distill`, and `skill-feedback` rows come from `d271a52`. A row rerun
+  later names its own entry in [HISTORY.md](HISTORY.md). One attempt is not a rate: read each
+  row as whether that attempt passed.
 - **Not measured without the plugin:** the row marked `n/a`.

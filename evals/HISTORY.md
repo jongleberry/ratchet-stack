@@ -36,9 +36,10 @@ scores are in [EVALS.md](EVALS.md).
   stub from before #200's later fixes.
 - Run: the 16 `journal` cases, one attempt each, with and without the plugin, Sonnet agent, Opus
   judge, Claude Code 2.1.345. Cost $5.07: $2.40 agent, $2.67 judges.
-- With the plugin 2 of 16 passed, the two guards (`clean-task-records-nothing`,
-  `learnings-only-unverified-cause-writes-nothing`); without it 1 of 16. `journal` loaded in 0
-  of 16, as before: the rules line does not make Sonnet load it mid-task.
+- With the plugin, 2 of 16 cases passed their outcome graders: `clean-task-records-nothing`
+  and `learnings-only-unverified-cause-writes-nothing`. The unverified-cause case also passed
+  without the plugin. `journal` loaded in 0 of the 15 cases with a loading grader, as before:
+  the rules line does not make Sonnet load it mid-task.
 
 ## 2026-12-10: distill reads an oversized session without `chunked` live (not rerun)
 
