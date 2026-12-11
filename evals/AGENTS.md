@@ -2,7 +2,7 @@
 
 The suite runs with `claude plugin eval`, once per plugin: a case runs with its own plugin installed
 and no other. `cases.csv` in this directory holds one row per case with its
-latest result; `EVALS.md` and the roll-up by skill in `README.md` are generated from it, and `HISTORY.md` holds the log. The `evals` skill in `ratchet-workflows` describes how the three files
+latest result; `EVALS.md` and the roll-ups by plugin and by skill in `README.md` are generated from it, and `HISTORY.md` holds the log. The `evals` skill in `ratchet-workflows` describes how the three files
 work; follow it.
 
 ## Run
@@ -148,8 +148,8 @@ The `evals` skill's `references/eval-types.md` defines each kind. Here:
   agent and judges, and run `scripts/eval-summary.py`. It replaces the rows of the cases that ran
   in `cases.csv` and leaves every other row. After a partial run (one skill or `--case`), say
   which run the new rows came from under "Where each row comes from" in `EVALS.md`.
-- Then run `scripts/eval-docs.py`. It rebuilds the case table in `EVALS.md`, the per-skill table
-  in `README.md`, and the headline in `README.md` and the root `README.md`. Do not edit those
+- Then run `scripts/eval-docs.py`. It rebuilds the case table in `EVALS.md`, the per-plugin and
+  per-skill tables in `README.md`, and the headline in `README.md` and the root `README.md`. Do not edit those
   blocks by hand; a case's one-line description is the `checks` column of `cases.csv`.
   `pnpm run evals:check` fails when a block is out of date or when `cases.csv` and the case
   directories differ.
