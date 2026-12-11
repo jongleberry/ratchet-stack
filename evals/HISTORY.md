@@ -4,6 +4,16 @@ This log only grows, newest entry first. Scores in different entries are not com
 case, grader, fixture, or model changed between them; each entry says what changed. The current
 scores are in [EVALS.md](EVALS.md).
 
+## 2026-12-11: rollups by plugin, and with-plugin means over cases measured both ways
+
+- No run. `scripts/eval-docs.py` adds a table by plugin to `README.md` and sorts the table by
+  skill by plugin.
+- The "With plugin" mean of a skill or plugin row now covers only the cases with a control run,
+  as the headline already did, so both means in a row cover the same cases. Two skill rows moved
+  for this alone: `postgres-node-performance-tuning` from 0.85 to 0.90, and
+  `typescript-authoring` from 0.58 to 0.61. Each has a case with no control run. Compare those
+  rows with earlier entries knowing that.
+
 ## 2026-12-11: agent-journaling on the agent-blackboard 0.11.0 contract; distill scopes its export, from commit bb55335
 
 - Source tree: commit `bb55335`, clean. `distill` passes a repository sweep's repository to

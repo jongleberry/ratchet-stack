@@ -6,11 +6,12 @@ Usage: scripts/eval-docs.py          refresh the CSV and rewrite the generated b
 
 Each case's priority comes from the `priority-*` tag in its prompt.md, so the CSV's priority,
 target, and verdict are refreshed from the tags on every run. Each block sits between
-`<!-- evals:NAME -->` and `<!-- /evals:NAME -->`: `cases` in evals/EVALS.md, `groups` in
-evals/README.md, `headline` in evals/README.md and README.md.
+`<!-- evals:NAME -->` and `<!-- /evals:NAME -->`: `cases` in evals/EVALS.md, `plugins` and
+`groups` in evals/README.md, `headline` in evals/README.md and README.md.
 """
 import csv
 import io
+import math
 import re
 import sys
 from collections import defaultdict
@@ -104,7 +105,9 @@ def write_rows(rows):
 
 
 def mean(values):
-    return f"{sum(values) / len(values):.2f}" if values else "n/a"
+    # fsum is exact, so a mean on a rounding boundary prints the same on every Python version;
+    # sum() changed its float rounding in 3.12.
+    return f"{math.fsum(values) / len(values):.2f}" if values else "n/a"
 
 
 def met(group):
@@ -210,22 +213,35 @@ def blocks(all_rows):
             + (f" Under it on what was counted: {', '.join(f'`{skill}`' for skill in low)}." if low else ""),
         ]
     )
-    table = [
-        "| Skill | Plugin | Cases | With plugin | Without plugin | Already right unaided | Loaded "
-        "| Met target |",
-        "| --- | --- | --- | --- | --- | --- | --- | --- |",
-    ]
-    for skill in sorted(skills):
-        group = skills[skill]
+    def cells(group):
+        """The score cells every rollup row shares. Both means are over the cases measured both
+        ways, as in the headline, so the gap between them compares the same cases."""
         measured = [row for row in group if row["without_score"]]
-        rate = rates.get(skill)
-        loaded = loading_cell(rate)
-        table.append(
-            f"| `{skill}` | `{plugin_of(skill)}` | {len(group)} | {mean([score(row) for row in group])} "
+        return (
+            f"{len(group)} | {mean([score(row) for row in measured])} "
             f"| {mean([baseline(row) for row in measured])} "
-            f"| {sum(1 for row in measured if baseline(row) == 1.0)} | {loaded} | {met(group)} |"
+            f"| {sum(1 for row in measured if baseline(row) == 1.0)} | {loading_cell(loading(group))} "
+            f"| {met(group)} |"
         )
-    return {"cases": cases_table(all_rows), "headline": headline, "groups": "\n".join(table)}
+
+    header = "Cases | With plugin | Without plugin | Already right unaided | Loaded | Met target |"
+    table = [f"| Skill | Plugin | {header}", "| --- | --- | --- | --- | --- | --- | --- | --- |"]
+    for skill in sorted(skills, key=lambda skill: (plugin_of(skill), skill)):
+        table.append(f"| `{skill}` | `{plugin_of(skill)}` | {cells(skills[skill])}")
+    plugins = defaultdict(list)
+    for row in rows:
+        plugins[plugin_of(row["skill"])].append(row)
+    by_plugin = [f"| Plugin | Skills | {header}", "| --- | --- | --- | --- | --- | --- | --- | --- |"]
+    for plugin in sorted(plugins):
+        group = plugins[plugin]
+        by_plugin.append(f"| `{plugin}` | {len({row['skill'] for row in group})} | {cells(group)}")
+    by_plugin.append(f"| All | {len(skills)} | {cells(rows)}")
+    return {
+        "cases": cases_table(all_rows),
+        "headline": headline,
+        "plugins": "\n".join(by_plugin),
+        "groups": "\n".join(table),
+    }
 
 
 def squash(text):
