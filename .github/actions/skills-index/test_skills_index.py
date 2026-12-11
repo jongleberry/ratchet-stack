@@ -30,6 +30,12 @@ class SkillsIndexTest(unittest.TestCase):
         target.parent.mkdir(parents=True, exist_ok=True)
         target.write_text(text)
 
+    def write_bytes(self, path, data):
+        """Writes exactly these bytes: write_text() would translate line endings on some platforms."""
+        target = self.skills / path
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_bytes(data)
+
     def run_main(self, *args):
         err = io.StringIO()
         with contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(err):
@@ -127,8 +133,17 @@ class SkillsIndexTest(unittest.TestCase):
                     self.assertEqual(status, 1)
                     self.assertIn("beta/SKILL.md: missing YAML frontmatter", err)
 
+    def test_rejects_a_bare_carriage_return_after_either_fence(self):
+        for text in ("---\rname: beta\n---\n", "---\nname: beta\n---\rbody\n"):
+            self.write_bytes("beta/SKILL.md", text.encode())
+            for args in ((), ("--check",)):
+                with self.subTest(text=text, args=args):
+                    status, err = self.run_main(*args)
+                    self.assertEqual(status, 1)
+                    self.assertIn("beta/SKILL.md: missing YAML frontmatter", err)
+
     def test_accepts_spaces_tabs_and_crlf_after_a_fence(self):
-        self.write("beta/SKILL.md", "--- \t\r\nname: beta\r\n---\t\r\n\r\nBody.\r\n")
+        self.write_bytes("beta/SKILL.md", b"--- \t\r\nname: beta\r\n---\t\r\n\r\nBody.\r\n")
         self.assertEqual(self.run_main(), (0, ""))
 
     def test_reports_a_yaml_error_on_one_line_without_its_source(self):
