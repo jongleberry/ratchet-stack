@@ -99,6 +99,21 @@ class CheckCasesTest(unittest.TestCase):
         self.write(f"{CASE}/fixture.sh", FIXTURE.replace(" gh", " agent-blackbord"))
         self.assertEqual(self.errors(), [f"{CASE}: the setup.sh call has unknown arguments ['agent-blackbord']"])
 
+    def test_comments_around_the_setup_call_are_ignored(self):
+        fixture = FIXTURE.replace("bash ", "# setup.sh connects the services.\nbash ").replace(
+            "agent-blackboard gh", "agent-blackboard gh # and gh"
+        )
+        self.write(f"{CASE}/fixture.sh", fixture)
+        self.assertEqual(self.errors(), [])
+
+    def test_a_commented_context_still_names_its_fixture(self):
+        self.write(f"{CASE}/case.yaml", CASE_YAML.replace("context:", "context: # the fixture").replace("fixture.sh", "gone.sh"))
+        self.assertEqual(self.errors(), [f"{CASE}: case.yaml names the fixture gone.sh, which git does not track"])
+
+    def test_a_scaffold_script_it_cannot_read_is_reported(self):
+        self.write(f"{CASE}/case.yaml", "name: redacts\ncontext: {scaffold_script: fixture.sh}\n")
+        self.assertEqual(self.errors(), [f"{CASE}: could not read context.scaffold_script in case.yaml"])
+
     def test_a_fixture_needs_exactly_one_setup_call(self):
         self.write(f"{CASE}/fixture.sh", "#!/usr/bin/env bash\n")
         self.assertEqual(self.errors(), [f"{CASE}: expected one setup.sh call, found 0"])
@@ -127,6 +142,7 @@ class ListedPluginsTest(unittest.TestCase):
         self.assertEqual(self.plugins("plugins:\n  [\n    a,\n    'b',\n  ]"), ["a", "b"])
         self.assertEqual(self.plugins("plugins:\n  - a # note\n\n  # c\n  - 'b'\nmax_turns: 3"), ["a", "b"])
         self.assertEqual(self.plugins("max_turns: 3"), [])
+        self.assertEqual(self.plugins("plugins: # stand-ins\n  - a"), ["a"])
 
     def test_ignores_text_outside_the_frontmatter(self):
         self.assertEqual(check_cases.listed_plugins("---\nmax_turns: 3\n---\nplugins: [a]\n"), [])
@@ -136,6 +152,7 @@ class ListedPluginsTest(unittest.TestCase):
             ("plugins: [a, b", "no closing ]"),
             ("plugins:\n  [\n    a,\nmax_turns: 3", "no closing ]"),
             ("plugins: [a] b", "text after its closing ]"),
+            ("plugins: [a],", "text after its closing ]"),
             ("plugins: a", "is not a list"),
             ("plugins: [[a], b]", "not a string"),
             ("plugins: [{a: 1}]", "not a string"),

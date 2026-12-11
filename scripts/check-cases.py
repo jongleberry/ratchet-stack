@@ -45,7 +45,8 @@ def frontmatter(text):
 
 
 def strip_comment(text):
-    return text.split(" #")[0].strip()
+    """The text before a YAML or shell comment: a # at the start or after whitespace."""
+    return re.sub(r"(?:^|\s)#.*$", "", text).strip()
 
 
 def scalar(item):
@@ -81,7 +82,7 @@ def listed_plugins(text):
                 value += " " + strip_comment(lines[j])
             if re.search(r"[\[{]", value[1 : value.index("]")]):
                 raise CheckError(f"a plugins entry is not a string: {value!r}")
-            if value.rstrip().rstrip(",") != value[: value.index("]") + 1]:
+            if value.rstrip() != value[: value.index("]") + 1]:
                 raise CheckError("the plugins list has text after its closing ]")
             items = [item for item in value[1 : value.index("]")].split(",") if item.strip()]
         elif value:
@@ -101,10 +102,12 @@ def listed_plugins(text):
 
 
 def scaffold_script(case_yaml):
-    """The fixture script a case.yaml names under context.scaffold_script, or None."""
+    """The fixture script a case.yaml names under context.scaffold_script, or None when it names
+    none. Raises CheckError when scaffold_script appears in a form this check cannot read, such
+    as a flow mapping, so a configured fixture is never skipped."""
     in_context = False
     for line in case_yaml.split("\n"):
-        if re.match(r"context\s*:\s*$", line):
+        if re.match(r"context\s*:\s*(?:#.*)?$", line):
             in_context = True
             continue
         if in_context and line and not line[0].isspace():
@@ -113,13 +116,16 @@ def scaffold_script(case_yaml):
         if name:
             value = strip_comment(name[1])
             return value[1:-1] if value[:1] in "'\"" and value[-1:] == value[:1] else value
+    if "scaffold_script" in case_yaml:
+        raise CheckError("could not read context.scaffold_script in case.yaml")
     return None
 
 
 def setup_words(fixture):
     """The arguments of the fixture's one setup.sh call. Raises CheckError when the call is
     missing, repeated, or has an argument this check cannot read, such as a variable."""
-    calls = [line for line in fixture.split("\n") if "setup.sh" in line]
+    # A comment line is not a call, and a comment after the call is not one of its arguments.
+    calls = [strip_comment(line) for line in fixture.split("\n") if "setup.sh" in strip_comment(line)]
     if len(calls) != 1:
         raise CheckError(f"expected one setup.sh call, found {len(calls)}")
     call = re.fullmatch(r'\s*bash "\$here/[^"]*harness/setup\.sh"((?: +[a-z-]+)*)\s*', calls[0])
@@ -185,7 +191,11 @@ def check(root):
     files = set(tracked(root, "plugins/*/evals/*/*/**"))
     for case_yaml in sorted(f for f in files if re.fullmatch(r"plugins/[^/]+/evals/[^/]+/[^/]+/case\.yaml", f)):
         case = case_yaml.rsplit("/", 1)[0]
-        script = scaffold_script((root / case_yaml).read_text(encoding="utf-8"))
+        try:
+            script = scaffold_script((root / case_yaml).read_text(encoding="utf-8"))
+        except CheckError as err:
+            errors.append(f"{case}: {err}")
+            continue
         if script is None:
             continue
         if f"{case}/{script}" not in files:
