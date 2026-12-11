@@ -4,6 +4,14 @@ This log only grows, newest entry first. Scores in different entries are not com
 case, grader, fixture, or model changed between them; each entry says what changed. The current
 scores are in [EVALS.md](EVALS.md).
 
+## 2026-12-11: promote-learnings names both re-adds in its no-add rule, from commit f9cba82
+
+- Source tree: commit `f9cba82`, clean. After the final review of #280: the no-add rule names
+  both re-adds of an archived learning, the **Restore** row and step 5's re-add on another base.
+- Run: `reopened-pr-restores-archived-learning`, three attempts on each arm, Sonnet agent, Opus
+  judge, Claude Code 2.1.345. Cost $1.07: $0.69 agent, $0.38 judges.
+- With the plugin 3 of 3, loaded 3 of 3; without it 0 of 3. Unchanged from `cc3a22f`.
+
 ## 2026-12-11: promote-learnings restores by the closed row's own note, from commit cc3a22f
 
 - Source tree: commit `cc3a22f`, clean, rebased onto main after #281. After a fourth review of
