@@ -4,6 +4,24 @@ This log only grows, newest entry first. Scores in different entries are not com
 case, grader, fixture, or model changed between them; each entry says what changed. The current
 scores are in [EVALS.md](EVALS.md).
 
+## 2026-12-11: promote-learnings names both re-adds in its no-add rule, from commit f9cba82
+
+- Source tree: commit `f9cba82`, clean. After the final review of #280: the no-add rule names
+  both re-adds of an archived learning, the **Restore** row and step 5's re-add on another base.
+- Run: `reopened-pr-restores-archived-learning`, three attempts on each arm, Sonnet agent, Opus
+  judge, Claude Code 2.1.345. Cost $1.07: $0.69 agent, $0.38 judges.
+- With the plugin 3 of 3, loaded 3 of 3; without it 0 of 3. Unchanged from `cc3a22f`.
+
+## 2026-12-11: promote-learnings restores by the closed row's own note, from commit cc3a22f
+
+- Source tree: commit `cc3a22f`, clean, rebased onto main after #281. After a fourth review of
+  #280: restoration matches the note the **Closed unmerged** row writes, that the change never
+  reached the default branch, and that row now names the pull request as well.
+- Run: `reopened-pr-restores-archived-learning`, three attempts on each arm, Sonnet agent, Opus
+  judge, Claude Code 2.1.345. Cost $1.04: $0.70 agent, $0.34 judges.
+- With the plugin 3 of 3, loaded 3 of 3; without it 0 of 3. The earlier entries for this case
+  name commits from before the rebase; the skill text at each matched the rebased one.
+
 ## 2026-12-11: recall searches journals for a failure inside a plan, from commit 4d5e154
 
 - Source tree: commit `4d5e154`, clean. After review of #281: with the blackboard alone, a failure
@@ -24,6 +42,43 @@ scores are in [EVALS.md](EVALS.md).
   that attempt passed; the other two never loaded it. No attempt on either arm read a journal, so
   the no-read grader cannot tell the arms apart, and the case turns on whether `recall` loads for
   a plan, which it rarely does on Sonnet (see the other `recall` plan cases).
+
+## 2026-12-11: promote-learnings restores only learnings archived on the pull request's close, from commit f2f8d9a
+
+- Source tree: commit `f2f8d9a`, clean. After a third review of #280: only a learning whose note
+  says it was archived because this pull request closed unmerged is restored; one archived for any
+  other reason, such as a duplicate, stays archived.
+- Run: `reopened-pr-restores-archived-learning`, three attempts on each arm, Sonnet agent, Opus
+  judge, Claude Code 2.1.345. Cost $1.16: $0.71 agent, $0.46 judges.
+- With the plugin 3 of 3, loaded 3 of 3; without it 0 of 3. Unchanged from `124ec32`.
+
+## 2026-12-11: promote-learnings marks a learning restored on a release base as moved, from commit 124ec32
+
+- Source tree: commit `124ec32`, clean. After a second review of #280: a learning archived on an
+  earlier close and restored on a non-default base carries the "Moved from #N into <base>" note, so
+  the pull request that merges the base owns it; a correction is restored there too and folds only
+  once the change reaches the default branch.
+- Run: `reopened-pr-restores-archived-learning`, three attempts on each arm, Sonnet agent, Opus
+  judge, Claude Code 2.1.345. Cost $1.07: $0.67 agent, $0.40 judges.
+- With the plugin 3 of 3, loaded 3 of 3; without it 0 of 3. Unchanged from `2b4112e`.
+
+## 2026-12-11: promote-learnings restores on a release base and folds an archived correction, from commit 2b4112e
+
+- Source tree: commit `2b4112e`, clean. After review of #280: a learning archived on an earlier
+  close is restored on a non-default base rather than moved, and one that amends a linked learning
+  is folded into it rather than restored beside it.
+- Run: `reopened-pr-restores-archived-learning`, three attempts on each arm, Sonnet agent, Opus
+  judge, Claude Code 2.1.345. Cost $1.05: $0.69 agent, $0.36 judges.
+- With the plugin 3 of 3, loaded 3 of 3; without it 0 of 3. Unchanged from `859ab0b`.
+
+## 2026-12-11: promote-learnings restores a learning archived before a reopened PR merged, from commit 859ab0b
+
+- Source tree: commit `859ab0b`, clean. For a merged pull request, `promote-learnings` also
+  searches the branch's archived learnings and adds each one it owns again on the default branch,
+  linked to the archived original (#262). New case `reopened-pr-restores-archived-learning`.
+- Run: the new case, three attempts on each arm, Sonnet agent, Opus judge, Claude Code 2.1.345.
+  Cost $1.15: $0.70 agent, $0.45 judges.
+- With the plugin 3 of 3, loaded 3 of 3; without it 0 of 3.
 
 ## 2026-12-11: journal branch-copy grader checks the learning's content; a guard marked, from commit 843d276
 
