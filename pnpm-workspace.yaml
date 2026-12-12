@@ -5,3 +5,7 @@ packages:
 minimumReleaseAgeExclude:
   - agent-blackboard
   - agent-learnings
+
+# Remove when an eligible Mermaid lint release brings in patched KaTeX (alert #3).
+overrides:
+  'mermaid@11.16.1>katex': ^0.18.2
