@@ -70,10 +70,10 @@ feeds, and pagination are in [list-reads](../list-reads/SKILL.md).
    need to be shared, move the position into the job's data instead of adding the guard: that
    removes the race, and a guard only survives it. A sweep that keeps any persisted cursor says
    why a predicate the processed row leaves, as in rule 16, does not work.
-6. **Runs that must not overlap do not start; a job that stands down claims, it does not check.**
-   Check the queue for a run in progress before starting one, without counting starters, or let
-   one conditional write decide who runs. Two jobs that check at the same moment must not both
-   stand down. Read [overlapping runs](references/overlapping-runs.md) before writing either.
+6. **Runs that must not overlap do not start.** The starter checks the queue for a run in
+   progress and does nothing when it finds one. The check counts neither itself nor another
+   starter, so two that start together cannot both stand down. Read
+   [overlapping runs](references/overlapping-runs.md) before writing or reviewing either side.
 7. **No unbounded fan-out.** Use `Promise.all` only over a bounded result, with bounded
    concurrency.
 8. **Tunables are runtime configuration.** Batch sizes, page sizes, caps, and windows come from the

@@ -16,10 +16,10 @@ row, or take a lock to keep runs apart. A second run that slips past the check o
 work. When something does need a run to finish by a deadline, what to do depends on the feature;
 most likely, add capacity, or concurrency inside the run, so it finishes in time.
 
-## A job that stands down claims; it does not check
+## A check that sees other checkers
 
-A job that looks for another of its kind and stands down when it finds one has to make the look
-and the decision one atomic write. Check-then-skip fails two ways:
+The check above counts only a run in progress. A job that instead writes a "running" or heartbeat
+row and then stands down when it sees another one counts the other checkers, and fails two ways:
 
 - **Two that check at the same moment both stand down.** Each writes a "running" or heartbeat row,
   then looks for another one: each finds the other's row, both skip, and the work never runs. A
@@ -28,8 +28,9 @@ and the decision one atomic write. Check-then-skip fails two ways:
   only when the one who wrote it won the right to do it. A row written before that is decided
   looks the same from an actor that is only checking.
 
-Make exactly one proceed with a single conditional write that one starter wins, and read the row
-count: `UPDATE ... SET run_id = $mine, claimed_at = now() WHERE job = $1 AND (run_id IS NULL OR
+Check the queue as above when the run is a queue job. When there is no queue to check, such as a
+cron registered in every replica, make exactly one proceed with a single conditional write that
+one starter wins, and read the row count: `UPDATE ... SET run_id = $mine, claimed_at = now() WHERE job = $1 AND (run_id IS NULL OR
 claimed_at < now() - interval '...') RETURNING run_id`, or `INSERT ... ON CONFLICT DO NOTHING` on
 a unique key. The winner runs and the loser stands down. This is a conditional write, not a lock
 ([postgres-locking](../../postgres-locking/SKILL.md)): nothing is held while it runs.
@@ -37,6 +38,6 @@ a unique key. The winner runs and the loser stands down. This is a conditional w
 - The claim expires, longer than the longest run, so a winner that crashed does not stop every
   later run. Release it with a write that names the holder (`WHERE run_id = $mine`), so a run
   that outlived its claim cannot clear its successor's.
-- A job whose overlap is harmless needs neither the claim nor the check; see rule 6.
+- A job whose overlap is harmless needs neither the claim nor the check.
 - Test it by starting two at the same instant, and expect exactly one to run; start one while
   another is mid-run and expect it to skip; expire the claim and expect the next to run.
