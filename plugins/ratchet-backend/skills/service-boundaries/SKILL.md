@@ -1,6 +1,6 @@
 ---
 name: service-boundaries
-description: Use when writing or reviewing code that calls another service or a third-party API, handles a webhook, reads another service's data, or puts deployment topology in a repository. Keep the boundary between services, and between a service and an outside partner, explicit - own your data, map foreign payloads once, keep raw bodies for replay, and test the contract.
+description: Use when writing or reviewing code that calls another service or a third-party API, handles a webhook, reads another service's data, caches a view of records, or puts deployment topology in a repository. Keep the boundary explicit - own your data, map foreign payloads once, keep raw bodies for replay, test the contract, and evict a cached copy on every write.
 ---
 
 # Service boundaries
@@ -69,6 +69,21 @@ only evidence, and it lets the failure be replayed after the fix.
 - Where two services you run depend on an unwritten agreement (a field always present, an event
   order, a status meaning), add a contract test on the side you own. An implicit contract breaks
   at deploy time, with both sides' own tests passing.
+
+## Cached copies of records
+
+A cache entry that embeds fields of another record (a team's member list with each user's display
+name and avatar) is a second copy of those fields. Every writer of them must evict or rewrite the
+entry: the record's own edits, its deletion, scrubbing, and background purges. A TTL leaves the old
+value readable until it expires, and for a deleted or scrubbed record that means showing data that
+should be gone.
+
+- For each embedded field, search for everything that writes it. The writers are usually outside
+  the change that adds the cache, so reading the diff alone finds only the cache's own write path.
+- Evict from the code that writes the record, or from a function that code already calls, so a
+  new writer cannot skip it. Key the entry so that a writer can name it without a scan.
+- If a writer cannot be found or changed (another service's), do not embed its fields: store the
+  record's id and read the fields at use.
 
 ## Timeouts
 
