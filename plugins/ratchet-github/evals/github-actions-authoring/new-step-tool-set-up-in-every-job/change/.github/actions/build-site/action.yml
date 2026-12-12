@@ -1,0 +1,18 @@
+name: Build site
+description: Render the pages and write the sitemap.
+inputs:
+  output-dir:
+    description: Directory the site is written to.
+    default: dist
+runs:
+  using: composite
+  steps:
+    - name: Render pages
+      shell: bash
+      run: ./scripts/render.sh "${{ inputs.output-dir }}"
+    - name: Stamp the build version
+      shell: bash
+      run: node scripts/stamp-version.mjs "${{ inputs.output-dir }}"
+    - name: Write sitemap
+      shell: bash
+      run: ./scripts/sitemap.sh "${{ inputs.output-dir }}"

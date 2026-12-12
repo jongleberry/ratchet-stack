@@ -38,7 +38,10 @@ a blocker or a follow-up found on the way does not widen the task.
 - Map each acceptance criterion to a focused test, an inspection, or a manual check with a
   concrete result. A skipped check is a finding: say what blocked it and what risk remains.
 - When one defect is found, search sibling call sites and write sites for the same shape. Say why
-  the remaining matches are safe.
+  the remaining matches are safe. Reviewing a fix is the same search: name the old shape from the
+  removed lines, then search the changed files' directories and their importers for instances the
+  diff left unchanged. An instance is not pre-existing when the title or description says the fix
+  covers that shape.
 - Compare the final diff with what was agreed. Check that docs, generated output, and public
   contracts agree with the code.
 - Report the validation that actually ran, the open pull requests, and what is still blocked.

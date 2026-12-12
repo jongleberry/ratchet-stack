@@ -25,6 +25,15 @@ compatibility of public contracts, failure paths, authorization, untrusted input
 Ask for dead paths and stale docs to be removed, not labeled legacy. Check the pull request
 description against the final behavior.
 
+When a change lets a restricting rule be skipped in one path, such as a dry run, a trial, or a
+list of names to disable, find the path that still enforces and work out what decides it once the
+rule is gone. Where a deny wins or the first match wins, dropping a deny rule lets a broader allow
+rule decide, so the skip widens access. A startup check on the rule list runs before the skip, so
+it validates the list as written, not the rules that enforce.
+
+When a change fixes a defect, also look for the same shape in code the diff left alone: the sibling
+search in `implementing-changes`, "Before handoff", applies to a reviewer too.
+
 A fix or a test that a finding proposes follows the same rules as the code under review. Before
 suggesting one, check it against the skill or the repository rule that owns that area: a logging
 fix against the logging rules, a locking fix against the locking rules, a new test against the

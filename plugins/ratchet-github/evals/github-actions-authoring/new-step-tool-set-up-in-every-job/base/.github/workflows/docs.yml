@@ -1,0 +1,19 @@
+name: docs
+on:
+  push:
+    branches: [main]
+    paths: ['docs/**']
+jobs:
+  docs-site:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    # The docs toolchain ships in this image. It is Python only: no Node.js.
+    container: ghcr.io/example-org/docs-builder:py3.12@sha256:5b1c0e5d0f3a9e7c2d4b6a8f1e3c5d7b9a0f2e4c6d8b0a1c3e5f7a9b1d3c5e7f
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/build-site
+        with:
+          output-dir: site
+      - run: ./scripts/upload.sh site
