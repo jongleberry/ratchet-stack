@@ -70,18 +70,10 @@ feeds, and pagination are in [list-reads](../list-reads/SKILL.md).
    need to be shared, move the position into the job's data instead of adding the guard: that
    removes the race, and a guard only survives it. A sweep that keeps any persisted cursor says
    why a predicate the processed row leaves, as in rule 16, does not work.
-6. **Runs that must not overlap do not start.** Whether runs may overlap depends on what the sweep
-   does: overlapping runs of an idempotent sweep only repeat work, but runs that together overload
-   the database or an upstream must be kept apart. When they must not overlap, and nothing needs a
-   run to finish by a deadline, do not start a new run while one is active: the job that starts a
-   run first checks the queue for a waiting, delayed, or active job of a run in progress, and does
-   nothing when it finds one. Give the starter its own job name, or mark the jobs that continue a
-   run, so the check can tell them apart. It does not count itself or another starter, or two
-   starters would each defer to the other and no run would start. The run stays a chain of capped
-   jobs with its own position. Do not fold it into one long job, move the position into a shared
-   row, or take a lock to keep runs apart. A second run that slips past the check only repeats
-   work. When something does need a run to finish by a deadline, what to do depends on the feature;
-   most likely, add capacity, or concurrency inside the run, so it finishes in time.
+6. **Runs that must not overlap do not start.** The starter checks the queue for a run in
+   progress and does nothing when it finds one. The check counts neither itself nor another
+   starter, so two that start together cannot both stand down. Read
+   [overlapping runs](references/overlapping-runs.md) before writing or reviewing either side.
 7. **No unbounded fan-out.** Use `Promise.all` only over a bounded result, with bounded
    concurrency.
 8. **Tunables are runtime configuration.** Batch sizes, page sizes, caps, and windows come from the

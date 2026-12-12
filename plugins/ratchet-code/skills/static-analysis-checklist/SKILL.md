@@ -36,11 +36,17 @@ syntax, and rollout policy.
    rule. Make suppressions and allowlists narrow, justified, and mechanically checked for
    freshness where practical. An allow or disable entry names a tracking issue, or a reason
    that goes stale visibly: one a check or a reader can see is no longer true.
-5. Run the focused fixture test and analyzer, then the local aggregate checks. Keep diagnostics
+5. When a change adds or widens a gate over a set of files (coverage, complexity, size, format),
+   check every kind of file its include pattern now admits: empty, declarations only, re-exports,
+   constants, generated, files with no executable code. Find what the tool that supplies the
+   gate's data writes for each, and what the gate does with no record. A gate that fails a file
+   it has no data for blocks every change that touches such a file; give each kind an empty
+   record, or exclude it, or treat missing data as a pass. The tool is often outside the diff.
+6. Run the focused fixture test and analyzer, then the local aggregate checks. Keep diagnostics
    actionable and deterministic. A new enforcement rule that reports nothing on the real
    repository has not been shown to work, as a glob that matches nothing also passes silently:
    confirm it fires on a real or seeded violation.
-6. In an existing repository where a new guard flags many files, one approach keeps each pull
+7. In an existing repository where a new guard flags many files, one approach keeps each pull
    request reviewable: the guard, its CI wiring, and an externalized baseline of the current hits
    in the first (not a warn level: `static-code-analysis` treats warnings as errors); the remediation, which
    shrinks the baseline to empty, in the second. A guard with zero or a few hits lands with its
@@ -48,5 +54,5 @@ syntax, and rollout policy.
    off, with an issue that links its remediation, and be switched on once the code is clean. This
    is for an existing repository; `static-code-analysis` says not to start a new one with a
    baseline.
-7. Update the local inventory or documentation and delete superseded migration artifacts only when
+8. Update the local inventory or documentation and delete superseded migration artifacts only when
    the replacement invariant is demonstrably enforced.

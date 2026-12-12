@@ -38,7 +38,8 @@ a blocker or a follow-up found on the way does not widen the task.
 - Map each acceptance criterion to a focused test, an inspection, or a manual check with a
   concrete result. A skipped check is a finding: say what blocked it and what risk remains.
 - When one defect is found, search sibling call sites and write sites for the same shape. Say why
-  the remaining matches are safe.
+  the remaining matches are safe. A reviewer of a fix runs the same search; see
+  [change-review](../change-review/SKILL.md).
 - Compare the final diff with what was agreed. Check that docs, generated output, and public
   contracts agree with the code.
 - Report the validation that actually ran, the open pull requests, and what is still blocked.

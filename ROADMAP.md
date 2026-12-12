@@ -11,6 +11,17 @@ Each still gets a loading case and an answer case.
 
 ## Evals
 
+- [ ] **Review requests do not load `pr-description` or `github-actions-authoring`.**
+      `pr-description/review-flags-claim-without-a-real-run` loaded 0 of 8 and
+      `github-actions-authoring/new-step-tool-set-up-in-every-job` 0 of 8 on 2026-12-12. Run a
+      description A/B naming a review of a pull request or of a composite action change.
+- [ ] **Harder cases for the checks moved from the code reviewer (issue 294).** The defect cases
+      for `gate-scope-has-data`, `unneeded-concurrency-guard`, `peers-stand-down`,
+      `restriction-dropped-in-one-pass`, `sibling-keeps-old-shape`, the cache-eviction rule, and
+      `matcher-input-can-occur` pass without the plugin. Find shapes the model misses unaided;
+      then add the clean twin of each as a guard (a widened gate that handles files without data,
+      a guard two enqueuers need, a claim by conditional write, a trial that takes only allow
+      rules, a fix that covers both queries).
 - [ ] **`glide-mq/reset-email-worker-safe-to-retry` passes without the plugin.** Sonnet 3 of 3
       unaided on 2026-12-05. Find a harder shape: a
       webhook worker where the tempting fix is a "delivered" ledger table.
