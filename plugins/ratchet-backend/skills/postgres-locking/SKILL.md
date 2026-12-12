@@ -129,12 +129,12 @@ Adding a lock is the repository owner's decision.
   description for the owner to decide. Where none applies, such as a cap, there is no lock to
   propose or to offer as an option.
 - Before adding a guard against two runs overlapping (a lock, a compare-and-set claim, a retry on
-  conflict), check that they can overlap at all, from outside the diff. Find every caller of the
-  guarded code and how each is enqueued or scheduled, then what already serialises them: a queue
-  with concurrency 1 or an ordering group, a fixed job id or dedupe key, a single schedule, a
-  unique constraint, a lock that already exists. When one does, the guard is not needed: leave it
-  out, and say what serialises the callers. When a caller bypasses it (an enqueue without the
-  key, parallel workers with no group), the guard is justified, and the options below apply.
+  conflict), check that they can overlap at all, from outside the diff. Find every caller and how
+  each is enqueued or scheduled, then what serialises them: a queue with concurrency 1 or an
+  ordering group, a job id or dedupe key held while a run is active, a unique constraint, an
+  existing lock; not one schedule, since a run that outlasts its interval overlaps the next. When
+  something does, leave the guard out and say what. When a caller bypasses it (an enqueue without
+  the key, parallel workers with no group), the guard is justified, and the options below apply.
 - A reviewer's "race condition" finding, from a person or a bot, never by itself justifies a lock,
   a wider lock, or a coordination column. First verify
   it (`ratchet-workflows:change-review`): name the two writers, trace what each writes,

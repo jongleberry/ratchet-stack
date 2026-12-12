@@ -42,8 +42,9 @@ scores are in [EVALS.md](EVALS.md).
     at 02:00; the grader requires that. The reference then gained the sentence on finding what starts the job, and the case
     scored 3 of 3 with the plugin. The without-arm 3 of 3 is from the first run.
   - `github-actions-authoring/new-step-tool-set-up-in-every-job`: 3 of 3 on both arms, and the
-    skill loaded in none: a review request for a branch that edits a composite action does not
-    load it.
+    skill loaded in none. After review it ran eight more attempts with the plugin, for $1.37: 8 of
+    8, loaded 0 of 8. A review request for a branch that edits a composite action does not load
+    it; the row now holds the eight-attempt run, with the earlier without-plugin result.
   - `pr-description/review-flags-claim-without-a-real-run`: 8 of 8, without 7 of 8, loaded 0 of 8.
     The issue's loading miss reproduces: a review of a pull request does not load
     `pr-description`.
@@ -64,8 +65,12 @@ scores are in [EVALS.md](EVALS.md).
   Their without-plugin results are the earlier ones.
 - After review: `postgres-locking`'s new rule no longer calls a guard justified just because the
   queue runs several workers; an ordering group serialises those too. Only a caller that bypasses
-  what serialises the runs justifies it. `review-claim-where-the-queue-already-serialises` was not
-  rerun for this sentence.
+  what serialises the runs justifies it. A second review: one schedule no longer counts as
+  serialising runs, since a run that outlasts its interval overlaps the next, and a job id or
+  dedupe key counts only while it is held for an active run. The copied `review-checks/` file still
+  lists "a single schedule"; it is kept unchanged from the code reviewer, which owns its wording.
+  `review-claim-where-the-queue-already-serialises` (a fixed job id on a one-at-a-time queue) was
+  not rerun for these sentences.
 - The sibling cases first sat in `implementing-changes`, which did not load for a review request
   (`change-review` did); the reviewer side moved to `change-review`.
 
