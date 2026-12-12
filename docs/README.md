@@ -10,13 +10,17 @@ evidence to judge the result without following every tool call.
 
 ## Goals
 
+- **Let people focus on business outcomes.** People should be able to judge whether the
+  export meets the customer's needs without watching for engineering mistakes at every step.
+  Skills guide agents away from known mistakes. Lint rules and tests catch them before release.
+  When a mistake slips through, improve the guidance or add a check that catches it next time.
 - **Spend fewer tokens per successful change.** Put repeatable decisions in code. Use the
   smallest model that passes the task's evaluations and reserve harder reasoning for the
   decisions that still need it.
 - **Give agents room to finish.** Make ownership, acceptance criteria and merge permissions
   explicit. Bring people the evidence and a recommendation when a real decision remains.
-- **Learn across sessions.** Turn recurring friction into a fix, a shared lesson or an
-  executable check. Verify that the next agent benefits, even if it uses another model.
+- **Learn across sessions.** Share verified lessons across workers and reviewers. Check that
+  the next agent benefits, even if it uses another model.
 - **Keep each part optional.** Use a single skill, call a command-line tool from your own
   harness, or coordinate many workers. Each loop below has a useful starting point on its own.
 
