@@ -28,6 +28,10 @@ row and then stands down when it sees another one counts the other checkers, and
   only when the one who wrote it won the right to do it. A row written before that is decided
   looks the same from an actor that is only checking.
 
+Before calling the race real or impossible, find what starts the job, usually outside the change:
+a cron registered in every replica or process, a retry, a manual trigger, a deploy hook. Name the
+starts that coincide, and how often, in the finding.
+
 Check the queue as above when the run is a queue job. When there is no queue to check, such as a
 cron registered in every replica, make exactly one proceed with a single conditional write that
 one starter wins, and read the row count: `UPDATE ... SET run_id = $mine, claimed_at = now() WHERE job = $1 AND (run_id IS NULL OR
