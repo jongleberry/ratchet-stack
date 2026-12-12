@@ -17,6 +17,8 @@ evidence to judge the result without following every tool call.
 - **Spend fewer tokens per successful change.** Put repeatable decisions in code. Use the
   smallest model that passes the task's evaluations and reserve harder reasoning for the
   decisions that still need it.
+- **Shorten the feedback loop.** Run affected tests early, route failures to their owners
+  and verify repairs before the same problem slows down more work.
 - **Give agents room to finish.** Make ownership, acceptance criteria and merge permissions
   explicit. Bring people the evidence and a recommendation when a real decision remains.
 - **Learn across sessions.** Share verified lessons across workers and reviewers. Check that
@@ -51,6 +53,7 @@ flowchart TD
 | --------------------------------------------------------- | ------------------------------------------------------ |
 | Agents spend too much time reading logs or repeating work | [Reduce cost per successful change](cost.md)           |
 | A green build can still ship the wrong feature            | [Prove the customer outcome](verification.md)          |
+| CI takes too long or flakes block unrelated changes       | [Shorten the CI feedback loop](fast-ci.md)             |
 | Pull requests stall until someone checks GitHub           | [Carry a change through review and merge](delivery.md) |
 | Reviewers keep explaining the same mistake                | [Turn friction into shared knowledge](learning.md)     |
 

@@ -40,7 +40,7 @@ A periodic sweep can catch work that received no fresh event.
 Suppose several PRs fail in the same export test. Check
 [Service Status](https://github.com/jongleberry/service-status) for an upstream outage.
 If failures instead point to a timing race, assign one worker to reproduce and fix the flake.
-Link the other PRs to that investigation and verify them after the fix lands.
+Link the other PRs to that investigation and verify them after the fix lands. See [how to shorten the CI feedback loop](fast-ci.md).
 
 Supervisor evaluates [merge policy](https://github.com/jongleberry/supervisor/blob/main/docs/merge-policy.md)
 using the Claude Approvals format. An installation can define a central policy and let
