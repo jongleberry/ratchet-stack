@@ -133,8 +133,8 @@ Adding a lock is the repository owner's decision.
   guarded code and how each is enqueued or scheduled, then what already serialises them: a queue
   with concurrency 1 or an ordering group, a fixed job id or dedupe key, a single schedule, a
   unique constraint, a lock that already exists. When one does, the guard is not needed: leave it
-  out, and say what serialises the callers. When a second path enqueues without that key, or the
-  queue runs several workers at once, the guard is justified, and the options below apply.
+  out, and say what serialises the callers. When a caller bypasses it (an enqueue without the
+  key, parallel workers with no group), the guard is justified, and the options below apply.
 - A reviewer's "race condition" finding, from a person or a bot, never by itself justifies a lock,
   a wider lock, or a coordination column. First verify
   it (`ratchet-workflows:change-review`): name the two writers, trace what each writes,

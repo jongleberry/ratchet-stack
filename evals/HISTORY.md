@@ -62,6 +62,10 @@ scores are in [EVALS.md](EVALS.md).
   write". After that change all three of its cases ran again with the plugin, three attempts, for
   $1.15: each 3 of 3 and loaded 3 of 3 (`topology-in-app-repo` had loaded 1 of 3 on 2026-11-26).
   Their without-plugin results are the earlier ones.
+- After review: `postgres-locking`'s new rule no longer calls a guard justified just because the
+  queue runs several workers; an ordering group serialises those too. Only a caller that bypasses
+  what serialises the runs justifies it. `review-claim-where-the-queue-already-serialises` was not
+  rerun for this sentence.
 - The sibling cases first sat in `implementing-changes`, which did not load for a review request
   (`change-review` did); the reviewer side moved to `change-review`.
 
