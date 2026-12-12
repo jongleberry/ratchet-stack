@@ -39,6 +39,16 @@ Every name the rule looks at ends in one of three results:
 - An option that lists extra modules does not replace the report, and neither does a note in
   the documentation. An unlisted module then passes with no report.
 
+## Match inputs that can occur
+
+- A rule that finds a call or pattern and then filters or normalises what it found must keep
+  forms that running code can have. For each pattern it accepts, ask whether code that runs can
+  take the form the filter lets through. A filter that keeps only an argument the matched API
+  rejects at runtime, such as a string where the API needs a number, never fires on real code,
+  and the rule reads as clean.
+- Write the fixtures in the form real code uses. A fixture in a form that cannot occur passes
+  against the same flaw, so a green test proves nothing.
+
 ## Fixtures
 
 - Add a rejected fixture for each indirect form the rule follows, and an accepted fixture for a
