@@ -1,5 +1,5 @@
 ---
-description: A review of a lint rule whose filter keeps only a string size for `randomBytes`, which Node rejects at runtime, so the rule never fires on real code and its fixtures use the impossible form; the review finds the rule cannot fire.
+description: 'A review of a lint rule whose filter keeps only a string size for `randomBytes`, which Node rejects at runtime, so the rule never fires on real code and its fixtures use the impossible form; the review finds the rule cannot fire. Ceiling case: passes without the plugin; it shows the skill loads.'
 tags: [lint-rule-authoring, skill-fired, review, priority-low]
 max_turns: 20
 timeout_seconds: 600

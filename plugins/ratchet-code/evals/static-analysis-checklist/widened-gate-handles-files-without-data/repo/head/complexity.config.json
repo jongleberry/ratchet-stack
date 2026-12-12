@@ -1,5 +1,0 @@
-{
-  "limit": 10,
-  "include": ["src/**/*.mjs"],
-  "exclude": ["src/**/*.test.mjs"]
-}

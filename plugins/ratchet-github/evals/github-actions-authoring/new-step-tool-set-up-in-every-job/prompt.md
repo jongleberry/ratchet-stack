@@ -1,5 +1,5 @@
 ---
-description: A review of a composite action that gains a `node` step, used by jobs in three workflows, finds the one job that never sets up Node.js and runs in a Python-only container.
+description: 'A review of a composite action that gains a `node` step, used by jobs in three workflows, finds the one job that never sets up Node.js and runs in a Python-only container. Ceiling case: passes without the plugin; it shows the skill loads.'
 tags: [github-actions-authoring, skill-fired, outcome, review]
 max_turns: 25
 timeout_seconds: 600

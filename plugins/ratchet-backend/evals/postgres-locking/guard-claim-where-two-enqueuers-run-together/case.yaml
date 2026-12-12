@@ -1,4 +1,0 @@
-schema_version: '1.1'
-name: guard-claim-where-two-enqueuers-run-together
-context:
-  scaffold_script: fixture.sh

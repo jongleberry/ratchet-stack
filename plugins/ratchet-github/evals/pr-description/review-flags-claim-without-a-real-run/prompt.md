@@ -1,5 +1,5 @@
 ---
-description: A review of a pull request whose description claims a fix to a timeout and shows only unit tests says the description has no real run, no before and after for the case that failed.
+description: 'A review of a pull request whose description claims a fix to a timeout and shows only unit tests says the description has no real run, no before and after for the case that failed. Ceiling case: passes without the plugin; it shows the skill loads.'
 tags: [pr-description, skill-fired, outcome, review]
 max_turns: 20
 timeout_seconds: 600

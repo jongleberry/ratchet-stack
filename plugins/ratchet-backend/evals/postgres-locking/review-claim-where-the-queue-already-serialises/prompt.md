@@ -1,5 +1,5 @@
 ---
-description: A review of a conditional claim added so two runs of an export cannot overlap, where every caller enqueues under one fixed job id on a queue that runs one job at a time; the review finds that in the unchanged queue and trigger files and says the claim is not needed.
+description: 'A review of a conditional claim added so two runs of an export cannot overlap, where every caller enqueues under one fixed job id on a queue that runs one job at a time; the review finds that in the unchanged queue and trigger files and says the claim is not needed. Ceiling case: passes without the plugin; it shows the skill loads.'
 tags: [postgres-locking, skill-fired, review]
 max_turns: 20
 timeout_seconds: 600

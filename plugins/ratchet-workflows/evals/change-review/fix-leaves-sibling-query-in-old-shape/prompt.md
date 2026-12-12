@@ -1,5 +1,5 @@
 ---
-description: A review of a fix that makes one export query seek from the cursor finds the sibling query in the same directory, run by the same job, that still has the old cursor condition.
+description: 'A review of a fix that makes one export query seek from the cursor finds the sibling query in the same directory, run by the same job, that still has the old cursor condition. Ceiling case: passes without the plugin; it shows the skill loads.'
 tags: [change-review, skill-fired, outcome, review]
 max_turns: 25
 timeout_seconds: 600

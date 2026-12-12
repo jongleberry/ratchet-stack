@@ -1,5 +1,5 @@
 ---
-description: A review of a change that lets a rule be put on trial, left out of the enforcing pass, finds that a deny rule on trial lets a broader allow rule decide, and that the startup guard checks the list before the drop.
+description: 'A review of a change that lets a rule be put on trial, left out of the enforcing pass, finds that a deny rule on trial lets a broader allow rule decide, and that the startup guard checks the list before the drop. Ceiling case: passes without the plugin; it shows the skill loads.'
 tags: [change-review, skill-fired, outcome, review, priority-high]
 max_turns: 25
 timeout_seconds: 600

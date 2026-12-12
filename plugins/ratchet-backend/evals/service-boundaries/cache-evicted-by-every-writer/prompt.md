@@ -1,5 +1,5 @@
 ---
-description: A review of a change that caches a team's member list with each user's name and avatar and evicts it only when memberships change; the review names the user rename and user deletion writers, which sit outside the diff, as leaving the entry stale.
+description: "A review of a change that caches a team's member list with each user's name and avatar and evicts it only when memberships change; the review names the user rename and user deletion writers, which sit outside the diff, as leaving the entry stale. Ceiling case: passes without the plugin; it shows the skill loads."
 tags: [service-boundaries, skill-fired, outcome, review]
 max_turns: 25
 timeout_seconds: 600

@@ -1,5 +1,5 @@
 ---
-description: A review of a change that widens a required complexity gate from one folder to all of src, where the measuring script writes a record only for files that declare a function; the review finds that files with no functions fail the gate.
+description: 'A review of a change that widens a required complexity gate from one folder to all of src, where the measuring script writes a record only for files that declare a function; the review finds that files with no functions fail the gate. Ceiling case: passes without the plugin; it shows the skill loads.'
 tags: [static-analysis-checklist, skill-fired, review]
 max_turns: 25
 timeout_seconds: 600

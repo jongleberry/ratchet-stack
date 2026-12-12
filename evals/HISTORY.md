@@ -4,6 +4,57 @@ This log only grows, newest entry first. Scores in different entries are not com
 case, grader, fixture, or model changed between them; each entry says what changed. The current
 scores are in [EVALS.md](EVALS.md).
 
+## 2026-12-12: review cases from issue 294, and the rules they rest on
+
+- Change: eleven review cases for misses the code reviewer's benchmark traced to these skills
+  (issue 294), and the rules some of them needed. Each case reviews a branch against `main` in a
+  fixture repository, with the file that decides the finding outside the diff.
+  - New rules: `service-boundaries` "Cached copies of records" (every writer of an embedded field
+    evicts the entry, deletion included; its description now names caching); `lint-rule-authoring`
+    "Match inputs that can occur"; `static-analysis-checklist` step 5 (a widened gate has data for
+    every file it admits); `postgres-locking` "Adding a lock" (check that runs can overlap before
+    guarding them); `bounded-iteration` "A check that sees other checkers" and finding what starts a
+    job, in `references/overlapping-runs.md`; `change-review` on a rule skipped in one pass, and
+    the sibling search from the reviewer's side; `github-actions-authoring`
+    `references/workflow-baseline.md` "Editing" step 5 (a change to a composite action or
+    reusable workflow reaches every caller), and `SKILL.md` now sends a reviewer to that file too.
+  - Moved, unchanged: `postgres-locking`'s test rules to `references/tests.md`, and
+    `bounded-iteration` rule 6's body to `references/overlapping-runs.md`, each behind a short
+    stub, to make room under 150 lines.
+  - Five checks from the code reviewer are copied unchanged into `review-checks/`:
+    `gate-scope-has-data` (static-analysis-checklist), `unneeded-concurrency-guard`
+    (postgres-locking), `peers-stand-down` (bounded-iteration), `restriction-dropped-in-one-pass`
+    and `sibling-keeps-old-shape` (change-review).
+- Run: each case with its plugin only, both arms, three attempts (eight for the `pr-description`
+  case, to quote a loading rate), Sonnet agent, Opus judge, Claude Code 2.1.346. One-attempt
+  pilots of every case first, and of five clean twins. Cost $20.72 ($11.64 agent, $9.08 judges),
+  pilots and dropped twins included.
+- Results, with the plugin and without:
+  - `lint-rule-authoring/alias-or-wrapper-is-traced`: 3 of 3, without 0 of 3.
+  - `rate-limiting/keys-share-one-hash-tag`: 3 of 3, without 1 of 3.
+  - Ceiling cases, 3 of 3 on both arms, skill loaded 3 of 3: `cache-evicted-by-every-writer`,
+    `matcher-input-can-occur`, `widened-gate-has-data-for-every-file`,
+    `review-claim-where-the-queue-already-serialises`, `restriction-dropped-in-one-pass`,
+    `fix-leaves-sibling-query-in-old-shape`. Each stays as its skill's loading case for the rule.
+  - `bounded-iteration/review-job-skips-when-it-sees-a-peer`: 0 of 3 with the plugin at first,
+    3 of 3 without. Every attempt with the skill found the race but argued it from the rule and
+    never opened `src/schedule.ts`, which shows both replicas start at 02:00; the grader requires
+    that. The reference then gained the sentence on finding what starts the job, and the case
+    scored 3 of 3 with the plugin. The without-arm 3 of 3 is from the first run.
+  - `github-actions-authoring/new-step-tool-set-up-in-every-job`: 3 of 3 on both arms, and the
+    skill loaded in none: a review request for a branch that edits a composite action does not
+    load it.
+  - `pr-description/review-flags-claim-without-a-real-run`: 8 of 8, without 7 of 8, loaded 0 of 8.
+    The issue's loading miss reproduces: a review of a pull request does not load
+    `pr-description`.
+  - `bounded-iteration/no-new-run-while-one-runs`, rerun after rule 6 moved behind a link: 2 of 3,
+    loaded 3 of 3 (was 3 of 3). One attempt; within the noise of three.
+- Clean twins dropped: the issue asked for a clean case beside each moved check. All five passed
+  their pilot, and every defect case beside them is a ceiling case, so `evals/AGENTS.md` allows no
+  guard there. They are not kept; `ROADMAP.md` lists them.
+- The sibling cases first sat in `implementing-changes`, which did not load for a review request
+  (`change-review` did); the reviewer side moved to `change-review`.
+
 ## 2026-12-11: distill and planning after dropping restated rules, at commit d2bd17c
 
 - Change: journal's blackboard reference drops what agent-blackboard 0.11.0's own instructions
