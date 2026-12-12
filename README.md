@@ -3,6 +3,8 @@
 The `ratchet-stack` marketplace of agent plugins for Claude Code and Codex. Add the marketplace
 once, then install any plugin from it.
 
+[How Ratchet Stack works](docs/README.md) covers model cost, verification, autonomous delivery and shared learning.
+
 ## Plugins
 
 | Plugin                                                                                              | Type                                 | What it does                                                                                                                                                                                                  |
