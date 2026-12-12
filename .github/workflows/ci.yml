@@ -41,6 +41,7 @@ jobs:
           activate-environment: true
       - run: uv sync --locked
       - run: pnpm run lint
+      - run: pnpm run lint:mermaid
       - run: pnpm run format:check
       - name: Every skill has a skill-fired eval case
         run: pnpm run evals:check
@@ -64,6 +65,6 @@ jobs:
           # Claude Code documents but does not serve.
           args: >-
             --no-progress --exclude '\.example' --exclude 'marketplace\.schema\.json'
-            '*.md' 'plugins/**/*.md' 'evals/**/*.md'
+            '*.md' 'docs/**/*.md' 'plugins/**/*.md' 'evals/**/*.md'
             .claude-plugin/marketplace.json .agents/plugins/marketplace.json
           fail: true

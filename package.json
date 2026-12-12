@@ -12,9 +12,11 @@
     "format": "oxfmt",
     "format:check": "oxfmt --check",
     "lint": "oxlint --no-error-on-unmatched-pattern",
+    "lint:mermaid": "mermaid-lint --quiet '*.md' 'docs/**/*.md' 'plugins/**/*.md' 'evals/**/*.md'",
     "test": "./scripts/test-skill-scripts.sh"
   },
   "devDependencies": {
+    "@mermaid-lint/cli": "^0.53.1",
     "oxfmt": "^0.81.0",
     "oxlint": "^1.96.0"
   },
