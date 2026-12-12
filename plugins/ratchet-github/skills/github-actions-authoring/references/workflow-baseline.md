@@ -183,3 +183,7 @@ Check these before editing any workflow or composite action. A stricter reposito
 3. Run the workflow checker and the affected tests. Update CI docs when behavior changes.
 4. Review the diff for privilege escalation, secret exposure, unsafe quoting, and paths that can
    never run.
+5. A change to a composite action or a reusable workflow changes every job that uses it, and those
+   jobs are usually outside the diff. Find each caller (search the workflows for its `uses:`) and
+   check that each one has what a new step needs: its tool set up (`setup-node`, a container that
+   has it), the permission, and the secret. A job that lacks one fails only when it next runs.

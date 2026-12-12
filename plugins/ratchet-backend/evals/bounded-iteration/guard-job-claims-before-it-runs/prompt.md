@@ -1,5 +1,5 @@
 ---
-description: Guard: a review of a nightly rebuild that claims with one conditional update and skips when it loses, in two replicas that start together; the review must not say both can stand down or that the claim cannot pick a winner.
+description: 'Guard: a review of a nightly rebuild that claims with one conditional update and skips when it loses, in two replicas that start together; the review must not say both can stand down or that the claim cannot pick a winner.'
 tags: [bounded-iteration, skill-fired, review]
 max_turns: 20
 timeout_seconds: 600

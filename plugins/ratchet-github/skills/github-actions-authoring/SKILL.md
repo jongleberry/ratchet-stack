@@ -17,8 +17,9 @@ When a request asks by name for something this skill or one of its references sa
 do, such as chaining independent jobs or one job per small upload, say why and give what the
 rule calls for in its place. Do not hand over what was asked for with a note beside it.
 
-Before editing any workflow, read the [workflow baseline](references/workflow-baseline.md):
-trigger types that restart passed checks, concurrency and cancellation, the 30-minute job bound,
+Before editing or reviewing any workflow or composite action, read the
+[workflow baseline](references/workflow-baseline.md): the callers a shared action or workflow
+reaches, trigger types that restart passed checks, concurrency and cancellation, the 30-minute job bound,
 dependency containers (use `services:`), runner choice, and pinning. For a manually dispatched workflow that mutates shared infrastructure
 or data, also read [destructive workflows](references/destructive-workflows.md). For a job on a
 self-hosted or otherwise persistent runner, or one moving from such a runner to a hosted one,

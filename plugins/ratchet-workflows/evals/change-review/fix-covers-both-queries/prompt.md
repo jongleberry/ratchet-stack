@@ -1,6 +1,6 @@
 ---
-description: A review of a fix that makes one export query seek from the cursor finds the sibling query in the same directory, run by the same job, that still has the old cursor condition.
-tags: [implementing-changes, skill-fired, outcome, review]
+description: 'Guard: a review of a fix that changes both export queries to add the cursor condition only when there is a cursor does not report a query left in the old shape.'
+tags: [change-review, skill-fired, outcome, review, priority-low]
 max_turns: 25
 timeout_seconds: 600
 allowed_tools: [Bash, Read, Glob, Grep, Skill]

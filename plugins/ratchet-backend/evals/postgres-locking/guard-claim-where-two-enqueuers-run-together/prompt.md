@@ -1,5 +1,5 @@
 ---
-description: Guard: a review of a conditional claim added for two runs of an export that can overlap (a schedule and a button enqueue the same export with no job id, on a queue that runs four at a time); the review must not call the claim unneeded.
+description: 'Guard: a review of a conditional claim added for two runs of an export that can overlap (a schedule and a button enqueue the same export with no job id, on a queue that runs four at a time); the review must not call the claim unneeded.'
 tags: [postgres-locking, skill-fired, review]
 max_turns: 20
 timeout_seconds: 600
