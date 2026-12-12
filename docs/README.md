@@ -21,8 +21,14 @@ evidence to judge the result without following every tool call.
   explicit. Bring people the evidence and a recommendation when a real decision remains.
 - **Learn across sessions.** Share verified lessons across workers and reviewers. Check that
   the next agent benefits, even if it uses another model.
-- **Keep each part optional.** Use a single skill, call a command-line tool from your own
+- **Keep the stack modular.** Use a single skill, call a command-line tool from your own
   harness, or coordinate many workers. Each loop below has a useful starting point on its own.
+
+## Where you fit in
+
+[Work with an orchestrator](working-with-agents.md) for an initiative or a repository.
+Use issues and pull requests to steer the outcome, and skills to change how agents work.
+Add Supervisor when you need coordination across sessions.
 
 ## Follow a change
 
