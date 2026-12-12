@@ -67,8 +67,9 @@ scores are in [EVALS.md](EVALS.md).
   queue runs several workers; an ordering group serialises those too. Only a caller that bypasses
   what serialises the runs justifies it. A second review: one schedule no longer counts as
   serialising runs, since a run that outlasts its interval overlaps the next, and a job id or
-  dedupe key counts only while it is held for an active run. The copied `review-checks/` file still
-  lists "a single schedule"; it is kept unchanged from the code reviewer, which owns its wording.
+  dedupe key counts only while it is held for an active run. The copied
+  `review-checks/unneeded-concurrency-guard.md` gets the same correction, so it now differs from
+  the code reviewer's built-in copy; this file is the one the reviewer reads once it drops its own.
   `review-claim-where-the-queue-already-serialises` (a fixed job id on a one-at-a-time queue) was
   not rerun for these sentences.
 - The sibling cases first sat in `implementing-changes`, which did not load for a review request
