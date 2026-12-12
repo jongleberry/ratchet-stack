@@ -16,7 +16,7 @@ needed.
 - **Without it:** mean score 0.39, over the 269 cases measured both ways.
 - **205 cases** are ones the model fails unaided. The other 64 it already gets right: 10 check that a skill stays out of the way, and 54 show at most that the skill loads.
 - **237 of 271 cases** meet their target: critical 4 of 5, high 34 of 41, medium 174 of 197, low 25 of 28. The rows come from different runs, and a row with fewer attempts than planned stopped early: read it as a verdict, not a rate.
-- **Loading** is counted for every case of 62 of 62 skills, and 44 of those load in at least 80% of attempts. For 0 more it is counted for some cases only, which does not show the skill meets the target. Under it on what was counted: `agent-coordination`, `debugging`, `deciding-or-asking`, `github-actions-authoring`, `implementing-changes`, `journal`, `llm-calls`, `planning`, `postgres-node-performance-tuning`, `pr-description`, `pull-requests`, `recall`, `resuming-work`, `review-ci-logs`, `service-boundaries`, `skill-authoring`, `status-reports`, `typescript-authoring`.
+- **Loading** is counted for every case of 62 of 62 skills, and 45 of those load in at least 80% of attempts. For 0 more it is counted for some cases only, which does not show the skill meets the target. Under it on what was counted: `agent-coordination`, `debugging`, `deciding-or-asking`, `github-actions-authoring`, `implementing-changes`, `journal`, `llm-calls`, `planning`, `postgres-node-performance-tuning`, `pr-description`, `pull-requests`, `recall`, `resuming-work`, `review-ci-logs`, `skill-authoring`, `status-reports`, `typescript-authoring`.
 
 <!-- /evals:headline -->
 
@@ -39,11 +39,11 @@ counts every attempt of the plugin's cases that has a loading count.
 | Plugin              | Skills | Cases | With plugin | Without plugin | Already right unaided | Loaded               | Met target |
 | ------------------- | ------ | ----- | ----------- | -------------- | --------------------- | -------------------- | ---------- |
 | `agent-journaling`  | 5      | 32    | 0.55        | 0.35           | 3                     | 35 of 90, under 80%  | 12 of 32   |
-| `ratchet-backend`   | 19     | 90    | 0.95        | 0.41           | 26                    | 244 of 267           | 88 of 90   |
+| `ratchet-backend`   | 19     | 90    | 0.95        | 0.41           | 26                    | 246 of 267           | 88 of 90   |
 | `ratchet-code`      | 12     | 47    | 0.95        | 0.34           | 8                     | 133 of 141           | 45 of 47   |
 | `ratchet-github`    | 11     | 61    | 0.87        | 0.34           | 11                    | 162 of 200           | 56 of 61   |
 | `ratchet-workflows` | 15     | 41    | 0.78        | 0.48           | 16                    | 86 of 123, under 80% | 36 of 41   |
-| All                 | 62     | 271   | 0.86        | 0.39           | 64                    | 660 of 821           | 237 of 271 |
+| All                 | 62     | 271   | 0.86        | 0.39           | 64                    | 662 of 821           | 237 of 271 |
 
 <!-- /evals:plugins -->
 
@@ -76,7 +76,7 @@ Grouped by plugin.
 | `postgres-partitioning-uuid-v7`    | `ratchet-backend`   | 6     | 0.89        | 0.39           | 1                     | 16 of 18            | 6 of 6     |
 | `postgres-schema-design`           | `ratchet-backend`   | 8     | 1.00        | 0.50           | 3                     | 24 of 24            | 8 of 8     |
 | `rate-limiting`                    | `ratchet-backend`   | 2     | 1.00        | 0.67           | 1                     | 6 of 6              | 2 of 2     |
-| `service-boundaries`               | `ratchet-backend`   | 3     | 0.89        | 0.78           | 2                     | 7 of 9, under 80%   | 3 of 3     |
+| `service-boundaries`               | `ratchet-backend`   | 3     | 1.00        | 0.78           | 2                     | 9 of 9              | 3 of 3     |
 | `structured-logging`               | `ratchet-backend`   | 3     | 0.94        | 0.00           | 0                     | 8 of 9              | 3 of 3     |
 | `webhooks`                         | `ratchet-backend`   | 1     | 1.00        | 1.00           | 1                     | 3 of 3              | 1 of 1     |
 | `interface-feedback`               | `ratchet-code`      | 3     | 1.00        | 0.44           | 1                     | 9 of 9              | 3 of 3     |

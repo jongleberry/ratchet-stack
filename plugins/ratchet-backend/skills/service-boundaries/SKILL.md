@@ -1,6 +1,6 @@
 ---
 name: service-boundaries
-description: Use when writing or reviewing code that calls another service or a third-party API, handles a webhook, reads another service's data, caches a view of records, or puts deployment topology in a repository. Keep the boundary explicit - own your data, map foreign payloads once, keep raw bodies for replay, test the contract, and evict a cached copy on every write.
+description: Use when writing or reviewing code that calls another service or a third-party API, handles a webhook, reads another service's data, caches records, or puts deployment topology in a repository. Keep the boundary between services, and with an outside partner, explicit - own your data, map foreign payloads once, keep raw bodies for replay, test the contract, evict cached copies on every write.
 ---
 
 # Service boundaries

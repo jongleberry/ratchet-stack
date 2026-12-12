@@ -28,7 +28,7 @@ scores are in [EVALS.md](EVALS.md).
 - Run: each case with its plugin only, both arms, three attempts (eight for the `pr-description`
   case, to quote a loading rate), Sonnet agent, Opus judge, Claude Code 2.1.346. One-attempt
   pilots of every case first, and of five clean twins. Cost $20.72 ($11.64 agent, $9.08 judges),
-  pilots and dropped twins included.
+  pilots and dropped twins included, plus $1.15 for the `service-boundaries` rerun below.
 - Results, with the plugin and without:
   - `lint-rule-authoring/alias-or-wrapper-is-traced`: 3 of 3, without 0 of 3.
   - `rate-limiting/keys-share-one-hash-tag`: 3 of 3, without 1 of 3.
@@ -38,8 +38,8 @@ scores are in [EVALS.md](EVALS.md).
     `fix-leaves-sibling-query-in-old-shape`. Each stays as its skill's loading case for the rule.
   - `bounded-iteration/review-job-skips-when-it-sees-a-peer`: 0 of 3 with the plugin at first,
     3 of 3 without. Every attempt with the skill found the race but argued it from the rule and
-    never opened `src/schedule.ts`, which shows both replicas start at 02:00; the grader requires
-    that. The reference then gained the sentence on finding what starts the job, and the case
+    never opened `src/schedule.ts` (checked in the three traces), which shows both replicas start
+    at 02:00; the grader requires that. The reference then gained the sentence on finding what starts the job, and the case
     scored 3 of 3 with the plugin. The without-arm 3 of 3 is from the first run.
   - `github-actions-authoring/new-step-tool-set-up-in-every-job`: 3 of 3 on both arms, and the
     skill loaded in none: a review request for a branch that edits a composite action does not
@@ -48,10 +48,20 @@ scores are in [EVALS.md](EVALS.md).
     The issue's loading miss reproduces: a review of a pull request does not load
     `pr-description`.
   - `bounded-iteration/no-new-run-while-one-runs`, rerun after rule 6 moved behind a link: 2 of 3,
-    loaded 3 of 3 (was 3 of 3). One attempt; within the noise of three.
-- Clean twins dropped: the issue asked for a clean case beside each moved check. All five passed
-  their pilot, and every defect case beside them is a ceiling case, so `evals/AGENTS.md` allows no
-  guard there. They are not kept; `ROADMAP.md` lists them.
+    loaded 3 of 3 (was 3 of 3). The failed attempt read the moved reference and wrote the queue
+    check, but fetched one job per state, so the check can miss a pass in progress; the move did
+    not cause it.
+- Clean twins dropped: the issue asked for a clean case beside each moved check. All five were
+  measured and scored 3 of 3 on both arms, loaded 3 of 3, and every defect case beside them is a
+  ceiling case, so `evals/AGENTS.md` allows no guard there. They are not kept; `ROADMAP.md` lists
+  them.
+- Every new row carries the branch head commit, but the runs spanned the branch's commits. The
+  restriction case ran before `change-review`'s sibling paragraph was rewritten; no other case ran
+  before a change to its own skill.
+- `service-boundaries`' description gained "caches records" and "evict cached copies on every
+  write". After that change all three of its cases ran again with the plugin, three attempts, for
+  $1.15: each 3 of 3 and loaded 3 of 3 (`topology-in-app-repo` had loaded 1 of 3 on 2026-11-26).
+  Their without-plugin results are the earlier ones.
 - The sibling cases first sat in `implementing-changes`, which did not load for a review request
   (`change-review` did); the reviewer side moved to `change-review`.
 
