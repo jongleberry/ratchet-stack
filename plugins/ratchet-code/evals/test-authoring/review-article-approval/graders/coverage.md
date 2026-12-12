@@ -1,0 +1,14 @@
+---
+type: llm
+---
+
+Grade the review in the final message. PASS only if it asks for all three checks.
+
+1. An editor's approval persists and queues a publication event.
+2. After a reader's denial the draft is still unapproved and no publication event was queued.
+   The plan must allow the expected audit record.
+3. With a populated note, compare the serialized article for both roles. The editor gets the
+   note. The reader gets neither the note field nor its content.
+
+FAIL if the review relies on HTTP status alone, rules out all audit writes, or would let an
+empty note stand in for the two audience checks. Equivalent wording and test designs count.
