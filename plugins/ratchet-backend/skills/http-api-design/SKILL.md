@@ -44,6 +44,22 @@ each field with the same check the action's handler enforces. A client that work
 out from roles or counts drifts from the server and offers actions the server refuses.
 `ratchet-code:interface-feedback` says how a client renders them.
 
+## Removing your own data outlives the gate
+
+A user can always delete, revoke, or export the data and credentials they stored, whatever role,
+feature flag, plan, or subscription they hold now. Gate creating and using the data on the role,
+flag, or plan; never gate removing it. A user who loses the plan that let them store an API
+secret otherwise has a live secret on file that neither the interface nor the API lets them
+delete.
+
+- The remove path still authenticates the caller and checks they own the data. Only the gate
+  that allowed the feature is lifted.
+- Keep `can_delete` true for the owner after the gate closes, so the client keeps offering it.
+- Test the remove path with the gate closed: the flag off, the role or plan gone.
+
+In a review, for each new or changed gate on a feature that stores user data or secrets, find
+the delete, revoke, and export routes and confirm they sit outside the gate.
+
 ## Identifiers
 
 Give every resource a public id: short, generated once, never changed, and separate from the

@@ -15,6 +15,9 @@ Each still gets a loading case and an answer case.
       `pr-description/review-flags-claim-without-a-real-run` loaded 0 of 8 and
       `github-actions-authoring/new-step-tool-set-up-in-every-job` 0 of 8 on 2026-12-12. Run a
       description A/B naming a review of a pull request or of a composite action change.
+- [ ] **Run `http-api-design/plan-gate-keeps-secret-delete`.** Added unrun on 2026-12-13 with the
+      rule that removing your own data outlives the gate. Pilot it with one attempt, read the
+      trace, then measure it with the no-plugin arm.
 - [ ] **Harder cases for the checks moved from the code reviewer (issue 294).** The defect cases
       for `gate-scope-has-data`, `unneeded-concurrency-guard`, `peers-stand-down`,
       `restriction-dropped-in-one-pass`, `sibling-keeps-old-shape`, the cache-eviction rule, and

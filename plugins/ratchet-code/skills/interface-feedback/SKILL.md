@@ -22,6 +22,9 @@ these pieces, use `react-app-structure`.
   click: show it disabled with the reason, or show the reason in its place ("You can start a
   discussion after 7 days"). Hiding the reason until an error after the click teaches the
   viewer only that the button is broken.
+- Keep the way to delete, revoke, or export a viewer's own data reachable after they lose the
+  role, flag, or plan that let them create it; the server keeps that action allowed. See
+  "Removing your own data outlives the gate" in `ratchet-backend:http-api-design`.
 - A link to a page is an action too. Do not send a viewer to a page where they can do nothing,
   such as an admin page with no action they are allowed.
 
