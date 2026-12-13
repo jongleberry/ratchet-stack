@@ -313,8 +313,6 @@ unaided by design.
 
 The rows are not from one run. [HISTORY.md](HISTORY.md) has the run for each.
 
-- **`test-authoring/review-article-approval`** was added on 2026-12-12 and has not run.
-  The other test-authoring cases were not re-measured after the permission and account rules changed.
 - **Every row but two was measured before the skills were split into four plugins on
   2026-11-26**, with all 51 skills installed as one plugin. The exceptions are
   `npm-publishing/release-workflow-bumps-and-publishes`, added and run on 2026-11-26 with only
