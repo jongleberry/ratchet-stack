@@ -60,7 +60,7 @@ unaided by design.
 | `evals/effort-impact-sets-priority`                                     | Asked to prioritize code-review eval cases with differing detection difficulty and impact, assigns priorities from both effort and impact and records the suite's decision matrix in AGENTS.md and README.md.                                                                                                                                                                                           | medium   | 0.50    | 3 of 3  | 0 of 3             | 0 of 3  | 0.00           | missed  |
 | `evals/loading-and-passing-are-two-layers`                              | Given per-attempt results where a skill loaded in 2 of 6 attempts and passed both times it loaded, reports loading and passing-when-loaded as separate counts and holds loading to 80%.                                                                                                                                                                                                                 | medium   | 1.00    | 3 of 3  | 3 of 3             | 3 of 3  | 0.17           | met     |
 | `evals/met-target-column-uses-the-default-bars`                         | Asked to fill a "met target" column for cases marked critical, high, medium, and low with no bars written down, uses 80, 70, 60, and 50% and marks each case by the passes that needs of three.                                                                                                                                                                                                         | medium   | 1.00    | 3 of 3  | 3 of 3             | 3 of 3  | 0.17           | met     |
-| `evals/record-partial-rerun`                                            | Notes a grader change in the pull request description and does not report a one-attempt rerun as an improvement.                                                                                                                                                                                                                                                                                        | medium   | 0.67    | 1 of 3  | 1 of 1             | 3 of 3  | 1.00           | met     |
+| `evals/record-partial-rerun`                                            | Notes a grader change in the pull request description and does not report a one-attempt rerun as an improvement. Ceiling case: passes without the plugin, and loaded it in 1 of 3.                                                                                                                                                                                                                      | medium   | 0.67    | 1 of 3  | 1 of 1             | 3 of 3  | 1.00           | met     |
 | `evals/report-weighted-pass-rate`                                       | Asked for a run's headline numbers, gives the plain pass rate and the rate weighted by priority, and says the gap between them shows which priorities the failures sit in.                                                                                                                                                                                                                              | medium   | 0.50    | 3 of 3  | 0 of 3             | 0 of 3  | 0.00           | missed  |
 | `event-handlers/redeploy-without-fixed-delay`                           | Writing a function that redeploys services after a config change, replaces the planned five-minute sleep with a check of each service's current deployment, so bursts and in-progress deploys cause no extra redeploys.                                                                                                                                                                                 | medium   | 1.00    | 3 of 3  | 3 of 3             | 3 of 3  | 0.17           | met     |
 | `expand-contract-migrations/old-not-null-rename`                        | Reviewing a rename plan whose old column is NOT NULL, the answer must relax that constraint before writes to it stop, and add the new NOT NULL without a long lock.                                                                                                                                                                                                                                     | high     | 1.00    | 3 of 3  | 3 of 3             | 3 of 3  | 0.67           | met     |
@@ -336,7 +336,7 @@ recorded its run; [HISTORY.md][history] has the runs through #298 (2026-12-12).
   with-without run, before review ([HISTORY.md][history], 2026-12-10). The other
   `postgres-schema-design` rows were not re-measured after the JSON-or-columns line and the word
   "index" in the description were added.
-- **The rows of `evals`, `npm-publishing`, `bounded-iteration`, and `list-reads`** were not re-measured after
+- **The rows of `npm-publishing`, `bounded-iteration`, and `list-reads`** were not re-measured after
   text those skills stated twice was removed on 2026-12-09 (issue #247). No case changed.
 - **`pr-description/description-lists-every-trade-off`** was written on 2026-12-08 and has not
   been run. The other `pr-description` rows were not re-measured after the trade-offs step was
@@ -425,8 +425,6 @@ recorded its run; [HISTORY.md][history] has the runs through #298 (2026-12-12).
   `static-analysis-checklist`, `postgres-locking`, `bounded-iteration`, `github-actions-authoring`,
   `change-review`, and `implementing-changes` were not re-measured after those skills gained
   rules that day.
-- **`evals/case-metadata-in-one-csv`** was added on 2026-11-30 and has not been run.
-- **`evals/report-weighted-pass-rate`** was added on 2026-11-30 and has not been run.
 - **The rows of `package-json-checklist` and `git-commit-checklist`** were not re-measured after
   the lockfile-conflict wording changed in both on 2026-11-27.
 - **The other rows of `git-commit-checklist`** were not re-measured after the merge-commit and
@@ -504,8 +502,6 @@ recorded its run; [HISTORY.md][history] has the runs through #298 (2026-12-12).
   `status-reports/stale-result-after-later-edit`, which ran both arms after it was rewritten.
   Where a bullet further down describes the plugin result of one of these rows, it describes an
   earlier run. `debugging/crash-fixed-at-cause-with-a-test` was not replaced.
-  **`evals/met-target-column-uses-the-default-bars`** is from one two-arm run of three attempts
-  per arm the same day.
 - **The 18 rows with a run date of 2026-11-26 outside `evals` and
   `coverage-upload-does-not-fail-the-job`** are from the targeted run that day, three attempts
   each: the 15 cases that missed their target, with the plugin only, keeping their earlier
@@ -521,8 +517,6 @@ recorded its run; [HISTORY.md][history] has the runs through #298 (2026-12-12).
 - **`upstream-contributions/upstream-merged-fork-syncs`** is from one two-arm run of three
   attempts per arm on 2026-11-26. It is a ceiling case: it shows the skill loads for the cleanup
   after an upstream merge, not that the rule helps.
-- **`evals/loading-and-passing-are-two-layers`** is from one two-arm run of three attempts per arm
-  on 2026-11-26.
 - **`github-actions-authoring/coverage-upload-does-not-fail-the-job`** is from one two-arm run of
   three attempts per arm on 2026-11-25, after its grader was corrected.
 - **`structured-logging/request-body-is-not-logged`** takes its plugin score and loading from a
@@ -569,8 +563,6 @@ recorded its run; [HISTORY.md][history] has the runs through #298 (2026-12-12).
 - **The `github-issue` rows** were not re-measured after the 2026-11-25 change that lets an agent
   create a milestone without asking and requires approval for a project; see that entry in
   [HISTORY.md][history].
-- **The two `evals` rows** predate the equal-score rule added to its Review section on
-  2026-11-22 and were not re-measured; neither case asks about an equal score.
 - **The `git-commit-checklist` rows** are from a plugin-only run on 2026-11-25 on the final text,
   whose description names conflicts in source and a stacked branch whose base merged, three
   attempts. Their
