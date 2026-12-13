@@ -13,8 +13,8 @@ Run it, or import it from the script that summarizes a run, before writing the a
 - Record each run's cost in two parts, the agent's attempts and the judges, when the runner
   reports them apart; otherwise record the total. Also record cost per attempt. Compare cost per
   attempt between runs, since the total moves with the number of cases.
-- Put the cost in every `HISTORY.md` entry and above the `README.md` table, so a rise shows up in
-  the next run. Cost per attempt should fall over time, as cases stop early and graders move from
+- Put the cost in every run's pull request description and above the `README.md` table, so a rise
+  shows up in the next run. Cost per attempt should fall over time, as cases stop early and graders move from
   a model to a deterministic check.
 - Use a deterministic grader whenever the check is a string, a file, or a tool call. A model judge
   adds cost to every attempt and noise of its own.
@@ -244,6 +244,6 @@ When the way a number is counted changes, the old rows are no longer comparable 
 ones. Mark them, and rerun them in order of priority, critical and high first, instead of
 paying for the whole suite at once. Say in `README.md` which rows still use the old count.
 
-The CSV holds the current state, and its git history shows each row's changes; `HISTORY.md` is
-still where a run is explained. In a generated table, mark any row whose run differs from the
+The CSV holds the current state, and its git history shows each row's changes and leads to the
+pull request whose description explains the run. In a generated table, mark any row whose run differs from the
 newest.

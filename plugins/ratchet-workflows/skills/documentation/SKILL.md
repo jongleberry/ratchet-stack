@@ -32,8 +32,8 @@ the code.
     committed anywhere in the repository.
   - History ("previously", "we used to") goes in commit messages and the tracker.
 
-  A record kept beside something that is not the product's code, such as an eval suite's
-  `HISTORY.md` or `ROADMAP.md`, is not one of these pages, and its own skill says what it holds.
+  A record kept beside something that is not the product's code, such as the `ROADMAP.md` an
+  eval suite's next steps go in, is not one of these pages, and its own skill says what it holds.
 
 - In a public repository, leave out private detail: internal hostnames, customer names,
   incident narratives, unreleased plans.

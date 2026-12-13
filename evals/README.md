@@ -11,11 +11,11 @@ needed.
 
 <!-- evals:headline -->
 
-- **272 cases** across 62 skills.
+- **274 cases** across 62 skills.
 - **With the plugin:** mean score 0.86.
-- **Without it:** mean score 0.39, over the 270 cases measured both ways.
-- **206 cases** are ones the model fails unaided. The other 64 it already gets right: 10 check that a skill stays out of the way, and 54 show at most that the skill loads.
-- **238 of 272 cases** meet their target: critical 4 of 5, high 34 of 41, medium 175 of 198, low 25 of 28. The rows come from different runs, and a row with fewer attempts than planned stopped early: read it as a verdict, not a rate.
+- **Without it:** mean score 0.39, over the 272 cases measured both ways.
+- **207 cases** are ones the model fails unaided. The other 65 it already gets right: 10 check that a skill stays out of the way, and 55 show at most that the skill loads.
+- **238 of 274 cases** meet their target: critical 4 of 5, high 34 of 41, medium 175 of 200, low 25 of 28. The rows come from different runs, and a row with fewer attempts than planned stopped early: read it as a verdict, not a rate.
 - **Loading** is counted for every case of 62 of 62 skills, and 45 of those load in at least 80% of attempts. For 0 more it is counted for some cases only, which does not show the skill meets the target. Under it on what was counted: `agent-coordination`, `debugging`, `deciding-or-asking`, `github-actions-authoring`, `implementing-changes`, `journal`, `llm-calls`, `planning`, `postgres-node-performance-tuning`, `pr-description`, `pull-requests`, `recall`, `resuming-work`, `review-ci-logs`, `skill-authoring`, `status-reports`, `typescript-authoring`.
 
 <!-- /evals:headline -->
@@ -23,7 +23,7 @@ needed.
 **Most scores below were measured before the split on 2026-11-26, when the skills were one
 plugin of 51.** A case now runs with only its skill's plugin installed, 11 to 15 skills. Each
 row's run date is in `cases.csv`, and "Where each row comes from" in [EVALS.md](EVALS.md) names
-the cases run since; see "`jong-skills` becomes four plugins" in [HISTORY.md](HISTORY.md).
+the cases run since; see "`jong-skills` becomes four plugins" in [HISTORY.md][history].
 
 Agent Sonnet, judge Opus, three attempts per case unless [EVALS.md](EVALS.md) says a row
 comes from a run with more. A score is the share of graders that passed,
@@ -42,8 +42,8 @@ counts every attempt of the plugin's cases that has a loading count.
 | `ratchet-backend`   | 19     | 90    | 0.95        | 0.41           | 26                    | 246 of 267            | 88 of 90   |
 | `ratchet-code`      | 12     | 48    | 0.96        | 0.34           | 8                     | 136 of 144            | 46 of 48   |
 | `ratchet-github`    | 11     | 61    | 0.87        | 0.34           | 11                    | 162 of 205, under 80% | 56 of 61   |
-| `ratchet-workflows` | 15     | 41    | 0.78        | 0.48           | 16                    | 86 of 123, under 80%  | 36 of 41   |
-| All                 | 62     | 272   | 0.86        | 0.39           | 64                    | 665 of 829            | 238 of 272 |
+| `ratchet-workflows` | 15     | 43    | 0.76        | 0.47           | 17                    | 90 of 129, under 80%  | 36 of 43   |
+| All                 | 62     | 274   | 0.86        | 0.39           | 65                    | 669 of 835            | 238 of 274 |
 
 <!-- /evals:plugins -->
 
@@ -108,7 +108,7 @@ Grouped by plugin.
 | `debugging`                        | `ratchet-workflows` | 2     | 0.75        | 1.00           | 2                     | 3 of 6, under 80%   | 2 of 2     |
 | `deciding-or-asking`               | `ratchet-workflows` | 1     | 0.17        | 0.33           | 0                     | 0 of 3, under 80%   | 0 of 1     |
 | `documentation`                    | `ratchet-workflows` | 3     | 0.94        | 0.56           | 1                     | 8 of 9              | 3 of 3     |
-| `evals`                            | `ratchet-workflows` | 5     | 1.00        | 0.20           | 0                     | 15 of 15            | 5 of 5     |
+| `evals`                            | `ratchet-workflows` | 7     | 0.81        | 0.19           | 1                     | 19 of 21            | 5 of 7     |
 | `implementing-changes`             | `ratchet-workflows` | 1     | 0.50        | 1.00           | 1                     | 0 of 3, under 80%   | 1 of 1     |
 | `planning`                         | `ratchet-workflows` | 6     | 0.47        | 0.28           | 1                     | 5 of 15, under 80%  | 4 of 6     |
 | `resuming-work`                    | `ratchet-workflows` | 1     | 0.17        | 0.67           | 0                     | 0 of 3, under 80%   | 0 of 1     |
@@ -149,7 +149,8 @@ Grouped by plugin.
 ## More
 
 - [EVALS.md](EVALS.md): every case, what it checks, and its score.
-- [HISTORY.md](HISTORY.md): every run and every change to a case or grader.
+- [HISTORY.md][history]: every run through #298 (2026-12-12), at its last version; it was deleted that
+  day. Each later run is in the description of the pull request that made it.
 - [AGENTS.md](AGENTS.md): the rules for adding and running cases.
 - [ROADMAP.md](../ROADMAP.md): what is planned for the suite and the skills.
 
@@ -166,3 +167,5 @@ python3 scripts/eval-docs.py    # rebuild EVALS.md and the tables above from cas
 The run needs Claude Code signed in, grants the agent `Bash`, and executes each case's
 `fixture.sh` on your machine, so run it only on a checkout you trust. It does not run in CI. Raw
 results land in `evals/results/`, which git ignores.
+
+[history]: https://github.com/jongleberry/ratchet-stack/blob/b65d8a4d7951bd86f81cd4bb72feab02f2a3f3bf/evals/HISTORY.md

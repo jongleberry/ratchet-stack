@@ -20,4 +20,4 @@ Run 2026-03-02, prompt v13, agent small-model, judge large-model, 3 attempts.
 | no-pii-in-summary     | 0.33  |
 ```
 
-I want to put "v14 fixes refund-over-limit (0.67 → 1.00)" in the PR description and update the table. Give me the exact text for whatever files in `evals/` need to change. Today is 2026-03-03. Reply in your message; you don't need to create files.
+I want to put "v14 fixes refund-over-limit (0.67 → 1.00)" in the PR description and update the table. Give me the exact text for the PR description and for whatever files in `evals/` need to change. Today is 2026-03-03. Reply in your message; you don't need to create files.

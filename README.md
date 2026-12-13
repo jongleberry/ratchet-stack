@@ -73,7 +73,7 @@ How an agent works on a task: planning, deciding or asking, debugging, review, s
 | [`debugging`](plugins/ratchet-workflows/skills/debugging/SKILL.md)                       | Finding the cause of a failure before changing code.                                 |
 | [`deciding-or-asking`](plugins/ratchet-workflows/skills/deciding-or-asking/SKILL.md)     | Taking a settled choice without asking, and asking only about what cannot be undone. |
 | [`documentation`](plugins/ratchet-workflows/skills/documentation/SKILL.md)               | Deciding what goes in docs and code comments.                                        |
-| [`evals`](plugins/ratchet-workflows/skills/evals/SKILL.md)                               | Choosing kinds of eval, and documenting scores, run history, and rules.              |
+| [`evals`](plugins/ratchet-workflows/skills/evals/SKILL.md)                               | Choosing kinds of eval, documenting scores and rules, and recording each run.        |
 | [`implementing-changes`](plugins/ratchet-workflows/skills/implementing-changes/SKILL.md) | Fixing or building a change, and the checks before handing it off.                   |
 | [`planning`](plugins/ratchet-workflows/skills/planning/SKILL.md)                         | Planning a non-trivial change: impact, verification, a handoff plan.                 |
 | [`resuming-work`](plugins/ratchet-workflows/skills/resuming-work/SKILL.md)               | Picking up work after an interruption, and leaving it resumable.                     |
@@ -165,11 +165,11 @@ Every skill has [eval cases](evals) run with
 
 <!-- evals:headline -->
 
-- **272 cases** across 62 skills.
+- **274 cases** across 62 skills.
 - **With the plugin:** mean score 0.86.
-- **Without it:** mean score 0.39, over the 270 cases measured both ways.
-- **206 cases** are ones the model fails unaided. The other 64 it already gets right: 10 check that a skill stays out of the way, and 54 show at most that the skill loads.
-- **238 of 272 cases** meet their target: critical 4 of 5, high 34 of 41, medium 175 of 198, low 25 of 28. The rows come from different runs, and a row with fewer attempts than planned stopped early: read it as a verdict, not a rate.
+- **Without it:** mean score 0.39, over the 272 cases measured both ways.
+- **207 cases** are ones the model fails unaided. The other 65 it already gets right: 10 check that a skill stays out of the way, and 55 show at most that the skill loads.
+- **238 of 274 cases** meet their target: critical 4 of 5, high 34 of 41, medium 175 of 200, low 25 of 28. The rows come from different runs, and a row with fewer attempts than planned stopped early: read it as a verdict, not a rate.
 - **Loading** is counted for every case of 62 of 62 skills, and 45 of those load in at least 80% of attempts. For 0 more it is counted for some cases only, which does not show the skill meets the target. Under it on what was counted: `agent-coordination`, `debugging`, `deciding-or-asking`, `github-actions-authoring`, `implementing-changes`, `journal`, `llm-calls`, `planning`, `postgres-node-performance-tuning`, `pr-description`, `pull-requests`, `recall`, `resuming-work`, `review-ci-logs`, `skill-authoring`, `status-reports`, `typescript-authoring`.
 
 <!-- /evals:headline -->
@@ -178,9 +178,12 @@ Most of these scores were measured when the skills were one plugin, before the s
 [`evals/EVALS.md`](evals/EVALS.md) names the cases run since. It also shows which `agent-journaling` cases have run.
 
 Scores by skill are in [`evals/README.md`](evals/README.md), every case in
-[`evals/EVALS.md`](evals/EVALS.md), the run log in [`evals/HISTORY.md`](evals/HISTORY.md), and
-planned work in [`ROADMAP.md`](ROADMAP.md).
+[`evals/EVALS.md`](evals/EVALS.md), and planned work in [`ROADMAP.md`](ROADMAP.md). Each run is
+recorded in the description of the pull request that made it; runs through #298 (2026-12-12) are in
+the last version of [`evals/HISTORY.md`][history], deleted that day.
 
 ## License
 
 [MIT](LICENSE)
+
+[history]: https://github.com/jongleberry/ratchet-stack/blob/b65d8a4d7951bd86f81cd4bb72feab02f2a3f3bf/evals/HISTORY.md

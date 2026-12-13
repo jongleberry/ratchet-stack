@@ -59,7 +59,7 @@ each with the arms and attempt count it needs, and report each kind of result on
   more attempts. If it still passes, it is a ceiling case: the score is no evidence that the
   rule helps. Still read the with arm's loading and outcome counts apart; a with arm that stops
   loading or starts failing is a regression to fix first. Then replace the case with a harder one
-  for the same rule, or drop it and record that in the run log.
+  for the same rule, or drop it and say so in the pull request description.
 - Keep the rule. The suite runs on one strong model, and the skill also has to work on weaker
   models that make the mistake. Remove a rule only because it is wrong, repeated, or one
   repository's policy.
