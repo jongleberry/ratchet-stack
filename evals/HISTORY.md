@@ -4,6 +4,19 @@ This log only grows, newest entry first. Scores in different entries are not com
 case, grader, fixture, or model changed between them; each entry says what changed. The current
 scores are in [EVALS.md](EVALS.md).
 
+## 2026-12-12: test coverage for permissions and account changes
+
+- Change: the test-authoring skill now checks the effects of permission decisions, field
+  visibility in serialized responses, and account changes against product policy. The new
+  `test-authoring/review-article-approval` case covers the first two rules.
+- Run: that case only, three attempts on each arm, Sonnet agent, Opus judge, Claude Code
+  2.1.346. Cost $1.00: $0.41 agent, $0.59 judges.
+- `test-authoring/review-article-approval`: 3 of 3 with the plugin, loaded 3 of 3; 2 of 3
+  without. The failed attempt without the plugin asked for an audit record on denial but split
+  the judges 2 to 1. Close to a ceiling; the other test-authoring rows were not re-measured.
+- After review: the grader also accepts a null or redacted note for the reader, since the prompt
+  says only that readers do not see it. No attempt was graded on that difference; not rerun.
+
 ## 2026-12-12: review cases from issue 294, and the rules they rest on
 
 - Change: eleven review cases for misses the code reviewer's benchmark traced to these skills

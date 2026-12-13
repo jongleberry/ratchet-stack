@@ -89,8 +89,13 @@ its public URL, listed from the seed's own output, catches the row that exists b
   the action that emits it. A bare one-shot listener hangs until the whole shard times out, and
   the failure names no event. The deadline is a failure bound, not a sleep. Read
   [vitest](references/vitest.md) for the helper.
-- Test the failure paths, authorization, and security-relevant validation, not only the path
-  that succeeds.
+- Test failures and security-relevant validation. Compare an allowed actor with one who lacks
+  only the required permission. Check the response, saved state and queued work in both cases.
+  On denial, expect only intended effects such as audit records.
+- Give restricted fields distinct values. Compare the serialized responses for each audience.
+  Where a field must be omitted, check that both the field and its value are absent.
+- For sensitive account changes, check the required proof, which sessions survive success,
+  concurrent attempts and rollback against the product's policy.
 - A test counts as evidence for an acceptance criterion only when it could have failed. The
   `implementing-changes` skill owns mapping each criterion to its evidence before handoff.
 - For a contract about docs or instructions, test real paths, links, or executable behavior. Do
