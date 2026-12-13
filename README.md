@@ -165,11 +165,11 @@ Every skill has [eval cases](evals) run with
 
 <!-- evals:headline -->
 
-- **272 cases** across 62 skills.
+- **274 cases** across 62 skills.
 - **With the plugin:** mean score 0.86.
-- **Without it:** mean score 0.39, over the 270 cases measured both ways.
-- **206 cases** are ones the model fails unaided. The other 64 it already gets right: 10 check that a skill stays out of the way, and 54 show at most that the skill loads.
-- **238 of 272 cases** meet their target: critical 4 of 5, high 34 of 41, medium 175 of 198, low 25 of 28. The rows come from different runs, and a row with fewer attempts than planned stopped early: read it as a verdict, not a rate.
+- **Without it:** mean score 0.39, over the 272 cases measured both ways.
+- **207 cases** are ones the model fails unaided. The other 65 it already gets right: 10 check that a skill stays out of the way, and 55 show at most that the skill loads.
+- **238 of 274 cases** meet their target: critical 4 of 5, high 34 of 41, medium 175 of 200, low 25 of 28. The rows come from different runs, and a row with fewer attempts than planned stopped early: read it as a verdict, not a rate.
 - **Loading** is counted for every case of 62 of 62 skills, and 45 of those load in at least 80% of attempts. For 0 more it is counted for some cases only, which does not show the skill meets the target. Under it on what was counted: `agent-coordination`, `debugging`, `deciding-or-asking`, `github-actions-authoring`, `implementing-changes`, `journal`, `llm-calls`, `planning`, `postgres-node-performance-tuning`, `pr-description`, `pull-requests`, `recall`, `resuming-work`, `review-ci-logs`, `skill-authoring`, `status-reports`, `typescript-authoring`.
 
 <!-- /evals:headline -->

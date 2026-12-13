@@ -98,7 +98,13 @@ Each still gets a loading case and an answer case.
       (`evals/HISTORY.md`, 2026-11-25), so every rule that lives only in a reference is unmeasured,
       and "no agent opened the link" in earlier entries may be this denial. Find a runner setting
       that allows the read, or report it upstream; until then a case needs its rule in
-      `SKILL.md`.
+      `SKILL.md`. Still true on 2026-12-13 (Claude Code 2.1.346): `evals/effort-impact-sets-priority`
+      and `evals/report-weighted-pass-rate` scored 0 of 3, every attempt denied
+      `references/measuring-runs.md`.
+- [ ] **`evals/record-partial-rerun` loaded the skill in 1 of 3 and passes 3 of 3 without it**
+      (2026-12-13), after its prompt began asking for the pull request description text. It
+      loaded 3 of 3 on 2026-11-28. Run eight attempts to see whether loading fell, and find a
+      harder shape for the rule: a rerun whose grader change sits only in the diff.
 - [ ] **`evals` has no case for stopping early or for intervals.** Two drafts passed unaided
       (`evals/HISTORY.md`, 2026-11-25). Candidate: a gap quoted from attempts that stopped
       early.
