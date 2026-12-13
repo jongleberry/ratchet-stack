@@ -37,8 +37,8 @@ attempts per arm. Cost $2.10: $0.90 agent, $1.20 judges ($0.12 per attempt).
   was made and name the rows that are no longer comparable.
 - A correction links the pull request whose number it replaces and says what was wrong there.
   Leave the old description as it is; the new one is the record.
-- When the description changes after review, such as a rerun after a fix, update the section to
-  the final run. The reviewer approves the head, and the section describes that head.
+- After a rerun, add a dated record for it to the section and identify which run measures the
+  final head. Keep the earlier run records and say which results the rerun supersedes.
 
 ## The roadmap item
 
