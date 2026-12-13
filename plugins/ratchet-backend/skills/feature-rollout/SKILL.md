@@ -62,6 +62,9 @@ rows hold the state (see [glide-mq](../glide-mq/SKILL.md)).
 
 - State what the flag gates and what it does not. A migration, a new column, a changed job
   schedule, or a client release is usually outside the flag and takes effect on deploy.
+- A flag on a feature that stores user data or secrets gates creating and using them, not
+  deleting, revoking, or exporting them; see
+  [http-api-design](../http-api-design/SKILL.md#removing-your-own-data-outlives-the-gate).
 - Test both states while the flag exists.
 - Remove the flag and the old path once the behavior is fully on and stable. Record who removes
   it and when at the time the flag is added.
