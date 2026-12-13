@@ -95,7 +95,7 @@ Each still gets a loading case and an answer case.
       handle, a sender that rebuilds the payload on retry, or one that shows the response body to the
       customer.
 - [ ] **An eval agent cannot read a skill's `references/` files.** The runner denies the read
-      (`evals/HISTORY.md`, 2026-11-25), so every rule that lives only in a reference is unmeasured,
+      ([`evals/HISTORY.md`][history], 2026-11-25), so every rule that lives only in a reference is unmeasured,
       and "no agent opened the link" in earlier entries may be this denial. Find a runner setting
       that allows the read, or report it upstream; until then a case needs its rule in
       `SKILL.md`. Still true on 2026-12-13 (Claude Code 2.1.346): `evals/effort-impact-sets-priority`
@@ -105,11 +105,16 @@ Each still gets a loading case and an answer case.
       (2026-12-13), after its prompt began asking for the pull request description text. It
       loaded 3 of 3 on 2026-11-28. Run eight attempts to see whether loading fell, and find a
       harder shape for the rule: a rerun whose grader change sits only in the diff.
+- [ ] **Rows whose evidence is only in the deleted run log.** `evals/HISTORY.md` was deleted on
+      2026-12-12; `evals/EVALS.md` and this file cite [its last version][history] for rows measured
+      before then. When a skill's rows are rerun, record the run in its pull request and drop the
+      citations to the log from that skill's notes here and in `evals/EVALS.md`. Once no row
+      depends on it, remove the link.
 - [ ] **`evals` has no case for stopping early or for intervals.** Two drafts passed unaided
-      (`evals/HISTORY.md`, 2026-11-25). Candidate: a gap quoted from attempts that stopped
+      ([`evals/HISTORY.md`][history], 2026-11-25). Candidate: a gap quoted from attempts that stopped
       early.
 - [ ] **`review-ci-logs`, "retry a download once", has no case.** A draft on 2026-11-26 was a
-      ceiling case and loaded the skill in one attempt of three; `evals/HISTORY.md` has the runs.
+      ceiling case and loaded the skill in one attempt of three; [`evals/HISTORY.md`][history] has the runs.
       A working case needs a prompt where the model unaided adds several retries, and a request
       that reads as a CI failure so the skill loads.
 - [ ] **`usage-aware-dispatch` needs harder cases for floors, waiting, and quick tasks.** Three of
@@ -190,7 +195,7 @@ Each still gets a loading case and an answer case.
       and naming refactoring in the description did not help.
 - [ ] **`error-handling` needs a reporting case the model fails unaided.** Its reporting case
       is a ceiling case, and so were two pilots on a ten-file fixture, where the model
-      followed the imports to the tracker call (`evals/HISTORY.md`, 2026-11-23). Try a fixture
+      followed the imports to the tracker call ([`evals/HISTORY.md`][history], 2026-11-23). Try a fixture
       where that path is longer, or a review of a diff that reports a caller's mistake.
 - [ ] **`agent-coordination` loaded in 0 of 3** for a request to brief a second agent on 2026-11-26, as its earlier direct-question case did in 0 of 15, and a plainer description did
       not change that: their cases ask a direct question and the agent answers it. Each needs a
@@ -207,7 +212,7 @@ Each still gets a loading case and an answer case.
       that share a directory, `pull-requests/stop-when-body-write-fails` stands in for the
       failure path in one worker.
 - [ ] **`debugging` needs a case the model fails unaided.** Its fixture case loads the skill
-      in 14 of 15 and passes without it (`evals/HISTORY.md`, 2026-11-22). Candidates: a failure
+      in 14 of 15 and passes without it ([`evals/HISTORY.md`][history], 2026-11-22). Candidates: a failure
       that cannot be reproduced locally, and one that needs a bisect to find.
 - [ ] **Three cases load their skill in most attempts, not all:**
       `review-ci-logs/quiet-log-keeps-errors` in 7 of 9,
@@ -223,7 +228,7 @@ Each still gets a loading case and an answer case.
       fix, and a race finding that the unaided model accepts (the case built on 2026-11-24 passes
       unaided).
       Single-attempt pilots passed unaided for entity references in `http-api-design` and the
-      static system prompt in `llm-calls` (`evals/HISTORY.md`, 2026-11-23).
+      static system prompt in `llm-calls` ([`evals/HISTORY.md`][history], 2026-11-23).
 - [ ] **Skills that give way to a request by name.** Three rules did on 2026-11-23: asked
       for an override, a polling loop, or a whole run's log, an answer that loaded the skill
       gave the thing anyway. Try the same kind of request on other skills' "do not" rules.
@@ -301,3 +306,5 @@ Each still gets a loading case and an answer case.
       the plugin, even with the single-row reads hidden in shared SQL fragments. Try a
       larger fixture where the stale reads sit in a query builder, an ORM `findOne` wrapper, and a
       report outside `src/`, and the prompt names only the migration.
+
+[history]: https://github.com/jongleberry/ratchet-stack/blob/b65d8a4d7951bd86f81cd4bb72feab02f2a3f3bf/evals/HISTORY.md

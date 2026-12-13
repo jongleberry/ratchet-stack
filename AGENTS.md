@@ -56,7 +56,7 @@ An agent pays for every line of a skill it loads, so load detail only when the t
   use it ("Use when writing or reviewing ..."), then say what the skill covers. Name the plain
   requests that should trigger it, such as a review of a diff, as well as the topic. Keep it under
   400 characters. An agent loads a skill far more often when its description opens with the
-  trigger; see `evals/HISTORY.md`, 2026-11-21.
+  trigger; see [`evals/HISTORY.md`][history], 2026-11-21.
 - `SKILL.md` holds what every use of the skill needs: the decisions, the defaults, and the reasons.
   Keep it to 150 lines. `pnpm run evals:check` enforces that.
 - Put anything only one branch of the work needs in the skill's `references/<topic>.md`: long
@@ -95,7 +95,8 @@ Every skill has eval cases under `plugins/<plugin>/evals/<skill>/`. The rules ar
 `evals/cases.csv` in the same pull request, records the run (or says that none was made) in the
 pull request description, and runs `scripts/eval-docs.py` to rebuild the tables in
 `evals/EVALS.md`, `evals/README.md`, and `README.md` from the CSV. Next steps a run finds go in
-`ROADMAP.md`. `evals/HISTORY.md` is closed: it holds the runs before 2026-12-12.
+`ROADMAP.md`. Runs before 2026-12-12 were logged in `evals/HISTORY.md`, deleted that day;
+[its last version][history] stays readable, and the citations to it link there.
 
 ## Checks
 
@@ -123,3 +124,5 @@ source.
 
 - Do not add a workflow that auto-merges Dependabot pull requests; a person merges each one.
   Auto-merge on other pull requests is fine.
+
+[history]: https://github.com/jongleberry/ratchet-stack/blob/b65d8a4d7951bd86f81cd4bb72feab02f2a3f3bf/evals/HISTORY.md

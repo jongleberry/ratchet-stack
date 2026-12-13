@@ -2,7 +2,7 @@
 
 One row per case: what it checks and its current score. The roll-up for people is in
 [README.md](README.md). Each run is in the description of the pull request that made it; runs
-before 2026-12-12 are in [HISTORY.md](HISTORY.md).
+before 2026-12-12 are in the last version of [HISTORY.md][history], deleted that day.
 
 The table is generated from [cases.csv](cases.csv) by `scripts/eval-docs.py`; do not edit it.
 
@@ -313,7 +313,7 @@ unaided by design.
 ## Where each row comes from
 
 The rows are not from one run. `git log cases.csv` leads from a row to the pull request that
-recorded its run; [HISTORY.md](HISTORY.md) has the runs before 2026-12-12.
+recorded its run; [HISTORY.md][history] has the runs before 2026-12-12.
 
 - **Every row but two was measured before the skills were split into four plugins on
   2026-11-26**, with all 51 skills installed as one plugin. The exceptions are
@@ -333,7 +333,7 @@ recorded its run; [HISTORY.md](HISTORY.md) has the runs before 2026-12-12.
 - **`postgres-schema-design/review-json-status-expression-index`** was written and run on
   2026-12-10 with only `ratchet-backend` installed. The with-plugin columns are the 8-attempt
   rerun under the final grader; the without-plugin column is the earlier three-attempt
-  with-without run, before review (`HISTORY.md`, 2026-12-10). The other
+  with-without run, before review ([HISTORY.md][history], 2026-12-10). The other
   `postgres-schema-design` rows were not re-measured after the JSON-or-columns line and the word
   "index" in the description were added.
 - **The rows of `evals`, `npm-publishing`, `bounded-iteration`, and `list-reads`** were not re-measured after
@@ -496,9 +496,9 @@ recorded its run; [HISTORY.md](HISTORY.md) has the runs before 2026-12-12.
   `postgres-node-performance-tuning`, and `static-analysis-checklist`** other than that new case
   were not re-measured after those skills changed on 2026-11-27.
   No other row was re-measured after the split; see the entry "`jong-skills` becomes four plugins" in
-  [HISTORY.md](HISTORY.md).
+  [HISTORY.md][history].
 - **The 123 cases of the plugin-only run on 2026-11-26** (see the entry "every case now has a
-  loading count" in [HISTORY.md](HISTORY.md)) take their plugin result and loading from that run: three attempts each, and six for the two `github-ci-operations` cases about stuck and
+  loading count" in [HISTORY.md][history]) take their plugin result and loading from that run: three attempts each, and six for the two `github-ci-operations` cases about stuck and
   superseded runs, `github-issue/shared-label-goes-through-the-label-source`, and
   `documentation/write-scale-numbers`. Each keeps its earlier "Without plugin" value, except
   `status-reports/stale-result-after-later-edit`, which ran both arms after it was rewritten.
@@ -565,10 +565,10 @@ recorded its run; [HISTORY.md](HISTORY.md) has the runs before 2026-12-12.
 - **The three issue-taxonomy rows** (`github-issue/one-off-work-gets-a-milestone-not-a-label`,
   `github-issue/shared-label-goes-through-the-label-source`, and
   `github-repository-settings/label-audit-finds-sprawl-and-drift`) were added on 2026-11-25
-  without a run: not piloted, and with no baseline. See that entry in [HISTORY.md](HISTORY.md).
+  without a run: not piloted, and with no baseline. See that entry in [HISTORY.md][history].
 - **The `github-issue` rows** were not re-measured after the 2026-11-25 change that lets an agent
   create a milestone without asking and requires approval for a project; see that entry in
-  [HISTORY.md](HISTORY.md).
+  [HISTORY.md][history].
 - **The two `evals` rows** predate the equal-score rule added to its Review section on
   2026-11-22 and were not re-measured; neither case asks about an equal score.
 - **The `git-commit-checklist` rows** are from a plugin-only run on 2026-11-25 on the final text,
@@ -653,7 +653,7 @@ recorded its run; [HISTORY.md](HISTORY.md) has the runs before 2026-12-12.
   other two rows keep "Without plugin" values from earlier two-arm runs.
 - **`pull-requests/review-round-dispositions` and `agent-workflow/status-note-asks-only-what-it-must`**
   are each from a two-arm run of three attempts on 2026-11-24, after `agent-workflow` gained
-  "Verify a finding"; see that entry in [HISTORY.md](HISTORY.md). The other `pull-requests` rows
+  "Verify a finding"; see that entry in [HISTORY.md][history]. The other `pull-requests` rows
   were not rerun; the rule text they test did not change.
 - **The three `agent-rules` rows** are from 2026-11-24. `path-scoped-rules` and
   `root-agents-md-placement` are from a two-arm run of all three cases, three attempts per arm,
@@ -678,7 +678,7 @@ recorded its run; [HISTORY.md](HISTORY.md) has the runs before 2026-12-12.
   `uploads-are-not-one-job-each`, before the skill changed; of three attempts on 2026-11-23 for
   `main-runs-are-not-cancelled` and, under an earlier grader, `working-shards-stay-parallel`; of
   six attempts on 2026-11-23 for `short-shards-are-merged`. Earlier runs with more attempts are in
-  HISTORY and are on earlier text: `main-runs-are-not-cancelled` 3 of 6 and 5 of 6,
+  [HISTORY.md][history] and are on earlier text: `main-runs-are-not-cancelled` 3 of 6 and 5 of 6,
   `working-shards-stay-parallel` 6 of 6. The two new cases each had a plugin-only run of six
   attempts on an intermediate text, with one of the two edits or before the description changed,
   not on the committed text; each gave 5 of 6, loaded 5 of 6. The grader of
@@ -709,13 +709,13 @@ recorded its run; [HISTORY.md](HISTORY.md) has the runs before 2026-12-12.
   passed 1 of 8. "Without plugin" is from the earlier two-arm run.
 - **The nine `bounded-iteration` rows** take "Score" and "Passed" from one plugin-only run of
   three attempts on 2026-11-25, after rule 17 (a failed row leaves the front) was added; see that
-  entry in [HISTORY.md](HISTORY.md). "Without plugin" for the eight older rows is from the
+  entry in [HISTORY.md][history]. "Without plugin" for the eight older rows is from the
   two-arm run after the one-statement sweep page, the same day;
   `sync-sweep-moves-failed-rows-aside` has its own two-arm run.
   `review-sweep-whose-trigger-is-elsewhere` scored 2 of 3 both here and on `main` in the same
   session.
 - **The twelve `postgres-locking` rows** take "Score" and "Passed" from a plugin-only run of three
-  attempts on the final text, in the HISTORY entry "`agent-workflow` and `postgres-locking` say
+  attempts on the final text, in the [HISTORY.md][history] entry "`agent-workflow` and `postgres-locking` say
   who a change affects"; "Without plugin" is from the two-arm run in that entry.
   `lock-pr-says-what-users-feel` missed once in each run that had the plugin: both descriptions
   said what users saw and the added wait, but not what a user sees past the 2-second limit.
@@ -738,21 +738,23 @@ recorded its run; [HISTORY.md](HISTORY.md) has the runs before 2026-12-12.
   (an earlier run; its row is now from 2026-11-24),
   and the "Without plugin" score of `postgres-node-performance-tuning/index-change-rechecks-neighbors`**
   are from the two-arm run on 2026-11-22 after the second round of generic rules, three attempts
-  per arm. The other rows of the skills that round changed were not replaced; HISTORY.md has their
+  per arm. The other rows of the skills that round changed were not replaced; [HISTORY.md][history] has their
   scores from that run.
 - **The seven `evals` rows** are from one run on 2026-12-13 at `32e17b6`, three attempts per arm,
-  Claude Code 2.1.346, recorded in the pull request that moved run records out of `HISTORY.md`.
+  Claude Code 2.1.346, recorded in the pull request that deleted `HISTORY.md`.
   `evals/effort-impact-sets-priority` and `evals/report-weighted-pass-rate` missed because the
   runner denied every attempt's read of the skill's `references/measuring-runs.md`, which holds
   the rules they test (see `ROADMAP.md`).
 - **The other 30 `agent-journaling` rows** come from one run on 2026-12-11 at `bb55335`, on the
   agent-blackboard 0.11.0 stub contract, three attempts per arm, Claude Code 2.1.345
-  ([HISTORY.md](HISTORY.md), 2026-12-11).
+  ([HISTORY.md][history], 2026-12-11).
 - **`debugging/crash-fixed-at-cause-with-a-test`, `postgres-locking/lock-pr-says-what-users-feel`
   and `resuming-work/note-says-about-to-push`** come from reruns on 2026-12-11 at `77da902`,
-  three attempts per arm, each case run alone ([HISTORY.md](HISTORY.md), 2026-12-11).
+  three attempts per arm, each case run alone ([HISTORY.md][history], 2026-12-11).
 - **The `planning` rows and both `distill` rows** come from a run on 2026-12-11 at `d2bd17c`,
   three attempts with the plugin, Claude Code 2.1.345. The `planning` rows keep their "Without
   plugin" scores from 2026-11-26, and the `distill` rows theirs from 2026-12-11 at `bb55335`
-  ([HISTORY.md](HISTORY.md), 2026-12-11).
+  ([HISTORY.md][history], 2026-12-11).
 - **Not measured without the plugin:** the row marked `n/a`.
+
+[history]: https://github.com/jongleberry/ratchet-stack/blob/b65d8a4d7951bd86f81cd4bb72feab02f2a3f3bf/evals/HISTORY.md

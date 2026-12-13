@@ -23,7 +23,7 @@ needed.
 **Most scores below were measured before the split on 2026-11-26, when the skills were one
 plugin of 51.** A case now runs with only its skill's plugin installed, 11 to 15 skills. Each
 row's run date is in `cases.csv`, and "Where each row comes from" in [EVALS.md](EVALS.md) names
-the cases run since; see "`jong-skills` becomes four plugins" in [HISTORY.md](HISTORY.md).
+the cases run since; see "`jong-skills` becomes four plugins" in [HISTORY.md][history].
 
 Agent Sonnet, judge Opus, three attempts per case unless [EVALS.md](EVALS.md) says a row
 comes from a run with more. A score is the share of graders that passed,
@@ -149,8 +149,8 @@ Grouped by plugin.
 ## More
 
 - [EVALS.md](EVALS.md): every case, what it checks, and its score.
-- [HISTORY.md](HISTORY.md): every run before 2026-12-12. Each later run is in the description of
-  the pull request that made it.
+- [HISTORY.md][history]: every run before 2026-12-12, at its last version; it was deleted that
+  day. Each later run is in the description of the pull request that made it.
 - [AGENTS.md](AGENTS.md): the rules for adding and running cases.
 - [ROADMAP.md](../ROADMAP.md): what is planned for the suite and the skills.
 
@@ -167,3 +167,5 @@ python3 scripts/eval-docs.py    # rebuild EVALS.md and the tables above from cas
 The run needs Claude Code signed in, grants the agent `Bash`, and executes each case's
 `fixture.sh` on your machine, so run it only on a checkout you trust. It does not run in CI. Raw
 results land in `evals/results/`, which git ignores.
+
+[history]: https://github.com/jongleberry/ratchet-stack/blob/b65d8a4d7951bd86f81cd4bb72feab02f2a3f3bf/evals/HISTORY.md
