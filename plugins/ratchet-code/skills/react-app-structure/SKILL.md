@@ -19,6 +19,8 @@ and the API readable by a person or a tool without running the app.
 - When the endpoints belong to a separate backend service, do not add API route handlers to the
   web app. A second place that serves the API splits auth, validation, and versioning across two
   codebases. A thin proxy the platform requires is the exception; keep logic out of it.
+- Batch row reads by page. A missing key in a complete positives-only map means false.
+  Treating it as unknown causes per-row requests. Count calls on hydration and pagination.
 
 ## Superseded requests
 
@@ -42,9 +44,11 @@ useEffect(() => {
 Polling and scope-switching hooks (a tab, filter, or workspace switch that refetches) follow the
 same rule: tag each request, ignore a response that is no longer current, and never start a
 refresh while one is in flight or while the user is saving.
+Pause display-only polling when hidden and refresh on resume.
 
 ## Server and client components
 
+- Keep display-only sections on the server. Measure both client JavaScript and serialized props.
 - A server component reads the current user directly. A client component gets it from a client
   auth hook or context. Do not pass the user as a prop across the boundary: the serialized copy
   goes stale after sign-in or sign-out and widens what ships to the browser.
