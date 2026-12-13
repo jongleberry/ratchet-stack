@@ -2,8 +2,10 @@
 
 The suite runs with `claude plugin eval`, once per plugin: a case runs with its own plugin installed
 and no other. `cases.csv` in this directory holds one row per case with its
-latest result; `EVALS.md` and the roll-ups by plugin and by skill in `README.md` are generated from it, and `HISTORY.md` holds the log. The `evals` skill in `ratchet-workflows` describes how the three files
-work; follow it.
+latest result; `EVALS.md` and the roll-ups by plugin and by skill in `README.md` are generated from
+it. Each run is recorded in the description of the pull request that made it. `HISTORY.md` is
+closed: it holds the runs before 2026-12-12; add no entry. The `evals` skill in `ratchet-workflows`
+describes how these work; follow it.
 
 ## Run
 
@@ -22,7 +24,7 @@ python3 scripts/eval-docs.py                              # rebuild EVALS.md and
 - `pnpm run evals` keeps every attempt's trace, under the path each failed attempt prints. Do
   not turn that off: a run without traces cannot say why an attempt did not load.
 - The default run has no no-plugin arm. Run that arm once for a new case, to check that the model
-  does not already pass it without the skill, and record what it scored in `HISTORY.md`.
+  does not already pass it without the skill, and record what it scored in the pull request.
 - `scripts/eval-summary.py` records two layers for each case: `loaded`, the attempts where
   `skill-fired` passed, and `with_passed`, the attempts where every other grader passed. A
   case's verdict is on `with_passed`. A skill's loading is judged apart, against 80% of the
@@ -64,7 +66,7 @@ python3 scripts/eval-docs.py                              # rebuild EVALS.md and
   both is fine.
 - Write the prompt and choose the decision it tests by the Cases rules in the `evals` skill's
   `references/case-and-grader-rules.md`. Here that also means the prompt never names the skill.
-- A case the model passes without the skill may be dropped, and `HISTORY.md` records it. The rule
+- A case the model passes without the skill may be dropped, and the pull request says so. The rule
   it covered stays in the skill, because weaker models need it: the change names the mistake the
   rule prevents, as the Review section of the `evals` skill requires. Never cite a ceiling case as a reason to
   remove a rule or to hold back a new one. A new skill whose drafted cases all pass without it
@@ -73,7 +75,7 @@ python3 scripts/eval-docs.py                              # rebuild EVALS.md and
   way when it is the case that shows the skill loads.
 - The exception is a guard case: one that checks a rule is not applied where it does not hold.
   It may pass without the skill. Add one only beside a case for the same rule that the model
-  fails without the skill, and start its `EVALS.md` row with "Guard:" and say so in `HISTORY.md`. A guard for a skill
+  fails without the skill, and start its `EVALS.md` row with "Guard:" and say so in the pull request. A guard for a skill
   that should not act at all (a plan for a trivial change) has no `skill-fired` grader, because
   loading the skill is not the thing it checks; tag it `guard`, not `skill-fired`.
 - Keep prompts and fixtures free of the names of real organizations and of private repositories
@@ -101,7 +103,7 @@ python3 scripts/eval-docs.py                              # rebuild EVALS.md and
   `--help`, MCP instructions, and tool list. It rejects a call the real input schema rejects and
   answers in the real response shape, from `.harness/responses/<service>/<tool>[.<id>].json` when
   the fixture seeds one. Never hand-edit a contract: run `harness/pin-contracts.sh
-  <package>@<version>` when a tool releases a new contract, and record it in `HISTORY.md`.
+  <package>@<version>` when a tool releases a new contract, and name it in the pull request.
 - The stub appends every call to `.harness/calls.jsonl`, named by its MCP tool name whichever path
   the agent took, with `"ok": false` for a rejected call. Grade a fact about it, such as a call
   that must not appear, with a `regex` grader whose `target` is `{source: file, path:
@@ -144,8 +146,8 @@ The `evals` skill's `references/eval-types.md` defines each kind. Here:
 
 ## Record
 
-- After a measured run, add an entry at the top of `HISTORY.md` with the run's cost, split into
-  agent and judges, and run `scripts/eval-summary.py`. It replaces the rows of the cases that ran
+- After a measured run, write the "Evals" section of the pull request description by the `evals`
+  skill's `references/run-record.md`, with the run's cost split into agent and judges, and run `scripts/eval-summary.py`. It replaces the rows of the cases that ran
   in `cases.csv` and leaves every other row. After a partial run (one skill or `--case`), say
   which run the new rows came from under "Where each row comes from" in `EVALS.md`.
 - Then run `scripts/eval-docs.py`. It rebuilds the case table in `EVALS.md`, the per-plugin and
@@ -157,7 +159,9 @@ The `evals` skill's `references/eval-types.md` defines each kind. Here:
   not a rate; do not quote it as one.
 - When the way a count is made changes, rerun the old rows by priority, critical and high first,
   not the whole suite, and say in `README.md` which rows still use the old count.
-- A change to a case, grader, or fixture with no run still gets a `HISTORY.md` entry. Say under
-  "Where each row comes from" that the affected rows were not re-measured.
-- Planned work goes in the root `ROADMAP.md`, not in `README.md` or `EVALS.md`.
-- `evals/results/` is ignored by git, so `cases.csv` and `HISTORY.md` are the only durable record.
+- A change to a case, grader, or fixture with no run still says so in the pull request description.
+  Say under "Where each row comes from" that the affected rows were not re-measured.
+- Planned work, and each next step a run finds, goes in the root `ROADMAP.md`, not in `README.md`
+  or `EVALS.md`. Link a follow-up issue from the item when the work needs a decision or an owner.
+- `evals/results/` is ignored by git, so `cases.csv` and the pull request description are the only
+  durable record. Write both before discarding the results.

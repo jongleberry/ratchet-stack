@@ -73,7 +73,7 @@ How an agent works on a task: planning, deciding or asking, debugging, review, s
 | [`debugging`](plugins/ratchet-workflows/skills/debugging/SKILL.md)                       | Finding the cause of a failure before changing code.                                 |
 | [`deciding-or-asking`](plugins/ratchet-workflows/skills/deciding-or-asking/SKILL.md)     | Taking a settled choice without asking, and asking only about what cannot be undone. |
 | [`documentation`](plugins/ratchet-workflows/skills/documentation/SKILL.md)               | Deciding what goes in docs and code comments.                                        |
-| [`evals`](plugins/ratchet-workflows/skills/evals/SKILL.md)                               | Choosing kinds of eval, and documenting scores, run history, and rules.              |
+| [`evals`](plugins/ratchet-workflows/skills/evals/SKILL.md)                               | Choosing kinds of eval, documenting scores and rules, and recording each run.        |
 | [`implementing-changes`](plugins/ratchet-workflows/skills/implementing-changes/SKILL.md) | Fixing or building a change, and the checks before handing it off.                   |
 | [`planning`](plugins/ratchet-workflows/skills/planning/SKILL.md)                         | Planning a non-trivial change: impact, verification, a handoff plan.                 |
 | [`resuming-work`](plugins/ratchet-workflows/skills/resuming-work/SKILL.md)               | Picking up work after an interruption, and leaving it resumable.                     |
@@ -178,8 +178,9 @@ Most of these scores were measured when the skills were one plugin, before the s
 [`evals/EVALS.md`](evals/EVALS.md) names the cases run since. It also shows which `agent-journaling` cases have run.
 
 Scores by skill are in [`evals/README.md`](evals/README.md), every case in
-[`evals/EVALS.md`](evals/EVALS.md), the run log in [`evals/HISTORY.md`](evals/HISTORY.md), and
-planned work in [`ROADMAP.md`](ROADMAP.md).
+[`evals/EVALS.md`](evals/EVALS.md), and planned work in [`ROADMAP.md`](ROADMAP.md). Each run is
+recorded in the description of the pull request that made it; runs before 2026-12-12 are in
+[`evals/HISTORY.md`](evals/HISTORY.md).
 
 ## License
 

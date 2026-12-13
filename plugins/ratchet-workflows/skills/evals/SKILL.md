@@ -1,6 +1,6 @@
 ---
 name: evals
-description: Use when creating an evals directory, choosing which evals to run, adding or changing an eval case, grader, or fixture, recording or reporting eval results, or reviewing a change that quotes an eval score. Lay out and maintain an eval suite's files - cases.csv for case metadata and results, README.md for scores and scope, HISTORY.md for the run log, AGENTS.md for the rules.
+description: Use when creating an evals directory, choosing which evals to run, adding or changing an eval case, grader, or fixture, recording or reporting eval results, or reviewing a change that quotes an eval score. Lay out an eval suite - cases.csv for case data and results, README.md for scores, AGENTS.md for rules - record each run in its pull request, and plan next steps in ROADMAP.md.
 ---
 
 # Eval suite documents
@@ -8,14 +8,15 @@ description: Use when creating an evals directory, choosing which evals to run, 
 Read every applicable `AGENTS.md` first. Repository-local policy overrides these defaults.
 
 An eval score is only useful to someone who knows what was measured, when, and against what. Keep
-that in four files beside the cases. Each has one reader and one job.
+that in three files beside the cases, and record each run in the pull request that caused it.
 
-| File         | Reader           | Holds                                                         |
-| ------------ | ---------------- | ------------------------------------------------------------- |
-| `cases.csv`  | Scripts          | Every case's metadata and latest result, one row per case.    |
-| `README.md`  | A person         | What the suite evaluates and the current scores.              |
-| `HISTORY.md` | A person, later  | Every measured run and every change to what is measured.      |
-| `AGENTS.md`  | An agent editing | The rules for adding, changing, running, and recording evals. |
+| Where                    | Reader                | Holds                                                         |
+| ------------------------ | --------------------- | ------------------------------------------------------------- |
+| `cases.csv`              | Scripts               | Every case's metadata and latest result, one row per case.    |
+| `README.md`              | A person              | What the suite evaluates and the current scores.              |
+| `AGENTS.md`              | An agent editing      | The rules for adding, changing, running, and recording evals. |
+| Pull request description | A reviewer, and later | The run: its settings, scores, what changed, what it showed.  |
+| `ROADMAP.md`             | Whoever works next    | Next steps a run found, each with the numbers behind it.      |
 
 Start with one set at `evals/`. Add a nested set at `evals/<group>/` only when that group has its
 own scores, run command, or rules that would crowd the top-level files. A nested `AGENTS.md` adds
@@ -37,7 +38,7 @@ Write it for someone who has not seen the suite and will not read the cases. In 
    any row that came from a different run.
 5. **What the suite does not measure.** The claims a reader might wrongly draw.
 6. **How to run it.** The exact command, what it costs or needs, and where raw results land.
-7. Links to `HISTORY.md` and `AGENTS.md`.
+7. Links to `AGENTS.md` and `ROADMAP.md`.
 
 Rules for the results table:
 
@@ -47,31 +48,36 @@ Rules for the results table:
 - Mark a case whose baseline arm already scores at the top as a ceiling case. It shows that the
   thing under test fires and does no harm, not that it helps.
 - Build the table from one run. If a row comes from another run, mark it and name that run.
-- Keep older scores, reasons behind a change, and history in `HISTORY.md`, not here.
+- Keep older scores and the reasons behind a change in the pull requests that made them, not here.
 - Do not round a small sample into a claim. Give the count beside the rate ("2 of 3"), and say
   what difference the sample cannot resolve.
 
-## HISTORY.md: the log
+## The pull request: the run record
 
-`HISTORY.md` only grows. Newest entry first. Each entry is a dated heading with a short title,
-then:
+Record each run in an "Evals" section of the description of the pull request whose change it
+measures (write the rest by `ratchet-github:pr-description`). Keep no run log file: it grows
+without bound, and an agent that opens it pays for every old entry. The section holds:
 
-- the commit, agent model, judge model, attempts per arm, and cost, split the same way;
-- the scores, or the rows that changed since the previous entry;
-- what changed in the suite since the previous entry: cases added or removed, grader or fixture
-  edits, model or runner changes;
-- what the run showed, in one or two sentences.
+- the date, commit, agent model, judge model, harness version, attempts per arm, and cost, split
+  into agent and judges when the runner reports them apart;
+- a table of the cases that ran, both arms, with counts, and the loading rate for a skill;
+- what changed in the suite: cases added or removed, grader or fixture edits, model or runner
+  changes, and which rows are no longer comparable with earlier runs;
+- what the run showed, in one or two sentences, and what the failing attempts had in common.
 
-Also record, as their own entries:
+When a grader, fixture, or prompt change can move a score and no run was made, name the rows not
+re-measured and mark them in `README.md`. When it corrects an earlier result, link the pull request
+that reported it. Every number in `README.md` leads to its run: `git log` on `cases.csv` leads
+from a row to the pull request that wrote it. `references/run-record.md` has an example section.
 
-- **A grader, fixture, or prompt change that can move a score**, even with no run. Say which cases
-  are no longer comparable with earlier entries.
-- **A retraction.** When an earlier entry turns out wrong, add a new entry that says so and link
-  it. Do not edit the old entry beyond a one-line pointer to the correction.
-- **A failed or abandoned run** that someone might otherwise repeat, with the cause.
+## ROADMAP.md: next steps
 
-`README.md` is the newest comparable state rolled up from this log. Every number in `README.md`
-must be traceable to one `HISTORY.md` entry.
+When a run finds work it does not do, add an item to the repository's `ROADMAP.md`: a case that
+passes without the thing under test, a skill that does not load, a miss to fix, a run to repeat.
+Each item names the case, the date, and the numbers ("3 of 3 unaided on 2026-12-05"), and the
+next thing to try, or for a failed or abandoned run, its cause. Remove the item in the pull request
+that does it. File a follow-up issue as well when the work needs a decision or an owner, or the
+repository tracks its work in issues, and link it from the item (`ratchet-github:github-issue`).
 
 ## AGENTS.md: the rules
 
@@ -82,7 +88,8 @@ directory, so leave out results and history. Cover:
 - what every case must contain, and how cases are named and laid out;
 - how graders are written (see below), and what a fixture may do on the machine that runs it;
 - which actions a case must never perform for real;
-- that changing a case, grader, fixture, or subject updates `cases.csv` and `HISTORY.md` together;
+- that changing a case, grader, fixture, or subject updates `cases.csv` in the same pull request,
+  and that the description records the run or says which rows were not re-measured;
 - what is generated, such as tables built from `cases.csv`: name the generator; never hand-edit.
 
 ## Rules worth putting in AGENTS.md
@@ -112,25 +119,21 @@ kinds of eval a skill suite runs and the attempts each needs, and
 - Keep every attempt's trace, and read the failing attempts before changing anything. Decide
   whether the case, the grader, or the thing under test is wrong. Never loosen a grader to pass.
 - When a change is aimed at one group of cases, also run the groups it does not target.
-- Keep large raw results or transcripts out of git. `README.md` and `HISTORY.md` are then the
-  durable record, so update them before discarding the raw results.
+- Keep large raw results or transcripts out of git. `cases.csv`, `README.md`, and the pull
+  request description are then the durable record, so write them before discarding raw results.
 
 ## After a run
 
 1. Read every failing attempt in the arm under test.
-2. Add the `HISTORY.md` entry.
-3. Write the run's results to `cases.csv`, then regenerate the `README.md` table from the CSV.
-4. Update the one-line case descriptions for any case added, removed, or changed.
-5. Commit these files with the change that caused the run.
-
-When a change edits a case or grader and no run was made, say so in `HISTORY.md` and mark the
-affected `README.md` rows as not re-measured.
+2. Write the run's results to `cases.csv`, then regenerate the `README.md` table from the CSV.
+3. Update the one-line case descriptions for any case added, removed, or changed.
+4. Commit them with the change that caused the run; write its "Evals" section and roadmap items.
 
 ## Review
 
 When a change quotes an eval score, check that it names the run (date, commit, models, attempts),
-that both arms are given, that the number matches `README.md`, and that `HISTORY.md` has the
-entry. Reject a claim of improvement that rests on a single attempt, on a ceiling case, or on a
+that both arms are given, that the number matches `README.md`, and that the pull request
+description records the run. Reject a claim of improvement that rests on a single attempt, on a ceiling case, or on a
 comparison with a number from an earlier day.
 
 An equal score means different things at the two ends. When both arms pass, the case is at the

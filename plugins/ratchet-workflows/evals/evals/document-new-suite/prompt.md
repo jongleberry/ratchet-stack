@@ -1,5 +1,5 @@
 ---
-description: A new eval suite gets a README for current scores, a history log, and an agent rules file, with both arms reported.
+description: A new eval suite gets a README for current scores and an agent rules file, with both arms reported, and records each run in its pull request instead of a growing log file.
 tags: [evals, skill-fired, priority-low]
 max_turns: 10
 allowed_tools: [Read, Glob, Grep, Skill]

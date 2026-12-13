@@ -179,7 +179,7 @@ in what order, and how many attempts to buy:
 - **Separate verdict sweeps from recorded runs.** Use early stopping and stage skipping during
   iteration and cheap regression checks (verdict only). Run full planned attempts across every
   applicable stage before recording combined scores and 95% credible intervals in `README.md` and
-  `HISTORY.md`.
+  the pull request description.
 - **Rerun by priority and leverage-to-cost ratio.** After a model, prompt, or scorer change, rerun
   critical and high cases first — and their cheapest primary stages first — rather than paying for
   the whole workflow suite at once.

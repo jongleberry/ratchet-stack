@@ -3,7 +3,7 @@
 # tools/list, read from a published release, so the stubs never drift into a hand-written summary.
 # Usage: pin-contracts.sh agent-learnings@0.2.1 agent-blackboard@0.10.1
 # Needs pnpm and the npm registry. Writes contracts/<name>.json next to this script; commit them, and
-# record the new versions in evals/HISTORY.md, because a new contract can move scores.
+# name the new versions in the pull request description, because a new contract can move scores.
 set -euo pipefail
 
 here="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"

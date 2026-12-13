@@ -149,7 +149,8 @@ Grouped by plugin.
 ## More
 
 - [EVALS.md](EVALS.md): every case, what it checks, and its score.
-- [HISTORY.md](HISTORY.md): every run and every change to a case or grader.
+- [HISTORY.md](HISTORY.md): every run before 2026-12-12. Each later run is in the description of
+  the pull request that made it.
 - [AGENTS.md](AGENTS.md): the rules for adding and running cases.
 - [ROADMAP.md](../ROADMAP.md): what is planned for the suite and the skills.
 

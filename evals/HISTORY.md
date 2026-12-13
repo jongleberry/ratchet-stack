@@ -1,8 +1,12 @@
 # Eval history
 
-This log only grows, newest entry first. Scores in different entries are not comparable when a
-case, grader, fixture, or model changed between them; each entry says what changed. The current
-scores are in [EVALS.md](EVALS.md).
+**This log is closed as of 2026-12-12.** Each run since is recorded in the description of the
+pull request that made it, and `git log evals/cases.csv` leads from a row to that pull request.
+The entries below stay so that earlier citations still resolve; add none.
+
+Newest entry first. Scores in different entries are not comparable when a case, grader, fixture,
+or model changed between them; each entry says what changed. The current scores are in
+[EVALS.md](EVALS.md).
 
 ## 2026-12-12: test coverage for permissions and account changes
 

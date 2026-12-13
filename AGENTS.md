@@ -92,9 +92,10 @@ An agent pays for every line of a skill it loads, so load detail only when the t
 
 Every skill has eval cases under `plugins/<plugin>/evals/<skill>/`. The rules are in
 [`evals/AGENTS.md`](evals/AGENTS.md). A change to a skill, a case, a grader, or a fixture updates
-`evals/cases.csv` and `evals/HISTORY.md` in the same pull request, and runs
-`scripts/eval-docs.py` to rebuild the tables in `evals/EVALS.md`, `evals/README.md`, and
-`README.md` from the CSV.
+`evals/cases.csv` in the same pull request, records the run (or says that none was made) in the
+pull request description, and runs `scripts/eval-docs.py` to rebuild the tables in
+`evals/EVALS.md`, `evals/README.md`, and `README.md` from the CSV. Next steps a run finds go in
+`ROADMAP.md`. `evals/HISTORY.md` is closed: it holds the runs before 2026-12-12.
 
 ## Checks
 
