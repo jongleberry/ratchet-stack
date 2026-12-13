@@ -179,7 +179,7 @@ Most of these scores were measured when the skills were one plugin, before the s
 
 Scores by skill are in [`evals/README.md`](evals/README.md), every case in
 [`evals/EVALS.md`](evals/EVALS.md), and planned work in [`ROADMAP.md`](ROADMAP.md). Each run is
-recorded in the description of the pull request that made it; runs before 2026-12-12 are in
+recorded in the description of the pull request that made it; runs through #298 (2026-12-12) are in
 the last version of [`evals/HISTORY.md`][history], deleted that day.
 
 ## License

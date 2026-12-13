@@ -107,7 +107,7 @@ Each still gets a loading case and an answer case.
       harder shape for the rule: a rerun whose grader change sits only in the diff.
 - [ ] **Rows whose evidence is only in the deleted run log.** `evals/HISTORY.md` was deleted on
       2026-12-12; `evals/EVALS.md` and this file cite [its last version][history] for rows measured
-      before then. When a skill's rows are rerun, record the run in its pull request and drop the
+      through #298. When a skill's rows are rerun, record the run in its pull request and drop the
       citations to the log from that skill's notes here and in `evals/EVALS.md`. Once no row
       depends on it, remove the link.
 - [ ] **`evals` has no case for stopping early or for intervals.** Two drafts passed unaided

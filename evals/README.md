@@ -149,7 +149,7 @@ Grouped by plugin.
 ## More
 
 - [EVALS.md](EVALS.md): every case, what it checks, and its score.
-- [HISTORY.md][history]: every run before 2026-12-12, at its last version; it was deleted that
+- [HISTORY.md][history]: every run through #298 (2026-12-12), at its last version; it was deleted that
   day. Each later run is in the description of the pull request that made it.
 - [AGENTS.md](AGENTS.md): the rules for adding and running cases.
 - [ROADMAP.md](../ROADMAP.md): what is planned for the suite and the skills.

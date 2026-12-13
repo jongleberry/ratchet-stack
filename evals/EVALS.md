@@ -2,7 +2,7 @@
 
 One row per case: what it checks and its current score. The roll-up for people is in
 [README.md](README.md). Each run is in the description of the pull request that made it; runs
-before 2026-12-12 are in the last version of [HISTORY.md][history], deleted that day.
+through #298 (2026-12-12) are in the last version of [HISTORY.md][history], deleted that day.
 
 The table is generated from [cases.csv](cases.csv) by `scripts/eval-docs.py`; do not edit it.
 
@@ -312,8 +312,8 @@ unaided by design.
 
 ## Where each row comes from
 
-The rows are not from one run. `git log cases.csv` leads from a row to the pull request that
-recorded its run; [HISTORY.md][history] has the runs before 2026-12-12.
+The rows are not from one run. `git log -- evals/cases.csv` leads from a row to the pull request that
+recorded its run; [HISTORY.md][history] has the runs through #298 (2026-12-12).
 
 - **Every row but two was measured before the skills were split into four plugins on
   2026-11-26**, with all 51 skills installed as one plugin. The exceptions are

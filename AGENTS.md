@@ -95,7 +95,7 @@ Every skill has eval cases under `plugins/<plugin>/evals/<skill>/`. The rules ar
 `evals/cases.csv` in the same pull request, records the run (or says that none was made) in the
 pull request description, and runs `scripts/eval-docs.py` to rebuild the tables in
 `evals/EVALS.md`, `evals/README.md`, and `README.md` from the CSV. Next steps a run finds go in
-`ROADMAP.md`. Runs before 2026-12-12 were logged in `evals/HISTORY.md`, deleted that day;
+`ROADMAP.md`. Runs through #298 (2026-12-12) were logged in `evals/HISTORY.md`, deleted that day;
 [its last version][history] stays readable, and the citations to it link there.
 
 ## Checks

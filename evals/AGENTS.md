@@ -3,8 +3,8 @@
 The suite runs with `claude plugin eval`, once per plugin: a case runs with its own plugin installed
 and no other. `cases.csv` in this directory holds one row per case with its
 latest result; `EVALS.md` and the roll-ups by plugin and by skill in `README.md` are generated from
-it. Each run is recorded in the description of the pull request that made it. Runs before
-2026-12-12 are in [the last version of `HISTORY.md`][history], deleted that day; do not recreate
+it. Each run is recorded in the description of the pull request that made it. Runs through #298
+(2026-12-12) are in [the last version of `HISTORY.md`][history], deleted that day; do not recreate
 it. The `evals` skill in `ratchet-workflows` describes how these work; follow it.
 
 ## Run
