@@ -16,7 +16,7 @@
     "test": "./scripts/test-skill-scripts.sh"
   },
   "devDependencies": {
-    "@mermaid-lint/cli": "^0.53.1",
+    "@mermaid-lint/cli": "^0.53.2",
     "oxfmt": "^0.82.0",
     "oxlint": "^1.97.0"
   },
