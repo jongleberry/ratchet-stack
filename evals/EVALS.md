@@ -406,9 +406,11 @@ recorded its run; [HISTORY.md][history] has the runs through #298 (2026-12-12).
   returned JSON for `--json` and before `pr-description` named `pull-requests`; it was not
   re-measured, so its row is not comparable with a rerun. The `pr-description` rows were not
   re-measured after that line was added.
-- **`test-authoring/review-article-approval`** was added and run on 2026-12-12 with only
-  `ratchet-code` installed, both arms, three attempts each. The other test-authoring rows were not
-  re-measured after the permission and account rules were added that day.
+- **`test-authoring/review-article-approval`** was added on 2026-12-12. Its row is from a rerun on
+  2026-12-17 with only `ratchet-code` installed, both arms, three attempts each, Claude Code
+  2.1.352, after its prompt stated that a reader's response leaves the note field out and its
+  grader stopped accepting a null or redacted note. The other test-authoring rows were not
+  re-measured after the permission and account rules were added on 2026-12-12.
 - **The eleven cases from issue 294** (`rate-limiting/keys-share-one-hash-tag`,
   `service-boundaries/cache-evicted-by-every-writer`, `lint-rule-authoring/alias-or-wrapper-is-traced`,
   `lint-rule-authoring/matcher-input-can-occur`,
