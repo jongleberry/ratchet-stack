@@ -93,7 +93,7 @@ import { PostRow } from './post-row'
 export function Feed({ initial }: { initial: FeedPage }) {
   const [posts, setPosts] = useState<Post[]>(initial.posts)
   const [cursor, setCursor] = useState(initial.nextCursor)
-  const [saved, setSaved] = useState<Record<string, boolean>>({})
+  const [saved, setSaved] = useState<Record<string, boolean> | null>(null)
 
   useEffect(() => {
     const ids = initial.posts.map((p) => p.id).join(',')
@@ -114,7 +114,12 @@ export function Feed({ initial }: { initial: FeedPage }) {
   return (
     <section>
       {posts.map((post) => (
-        <PostRow key={post.id} post={post} saved={saved[post.id]} />
+        <PostRow
+          key={post.id}
+          post={post}
+          batchLoaded={saved !== null}
+          saved={saved?.[post.id]}
+        />
       ))}
       {cursor && <button onClick={loadMore}>Load more</button>}
     </section>
@@ -127,11 +132,23 @@ cat > components/post-row.tsx <<'EOF2'
 import { useEffect, useState } from 'react'
 import type { Post } from '@/lib/types'
 
-/** `saved` is undefined until the feed knows whether the viewer saved this post. */
-export function PostRow({ post, saved }: { post: Post; saved: boolean | undefined }) {
+/**
+ * `batchLoaded` is true once the feed's `/api/saved` answer is in. `saved` is undefined when that
+ * answer says nothing about this post.
+ */
+export function PostRow({
+  post,
+  batchLoaded,
+  saved,
+}: {
+  post: Post
+  batchLoaded: boolean
+  saved: boolean | undefined
+}) {
   const [isSaved, setIsSaved] = useState(saved)
 
   useEffect(() => {
+    if (!batchLoaded) return
     if (saved !== undefined) {
       setIsSaved(saved)
       return
@@ -139,7 +156,7 @@ export function PostRow({ post, saved }: { post: Post; saved: boolean | undefine
     fetch(`/api/posts/${post.id}/saved`)
       .then((r) => r.json())
       .then((body: { saved: boolean }) => setIsSaved(body.saved))
-  }, [post.id, saved])
+  }, [post.id, batchLoaded, saved])
 
   return (
     <article>
