@@ -19,8 +19,10 @@ and the API readable by a person or a tool without running the app.
 - When the endpoints belong to a separate backend service, do not add API route handlers to the
   web app. A second place that serves the API splits auth, validation, and versioning across two
   codebases. A thin proxy the platform requires is the exception; keep logic out of it.
-- Batch row reads by page. A missing key in a complete positives-only map means false.
-  Treating it as unknown causes per-row requests. Count calls on hydration and pagination.
+- Read per-row state (saved, liked, read) with one request per page of rows, including each page
+  loaded later. When the answer lists only the ids that are true, an id asked about and missing
+  is false, not unknown; reading it as unknown sends a request for every such row. Test it by
+  counting requests on first render and on each page loaded.
 
 ## Superseded requests
 
@@ -43,12 +45,13 @@ useEffect(() => {
 
 Polling and scope-switching hooks (a tab, filter, or workspace switch that refetches) follow the
 same rule: tag each request, ignore a response that is no longer current, and never start a
-refresh while one is in flight or while the user is saving.
-Pause display-only polling when hidden and refresh on resume.
+refresh while one is in flight or while the user is saving. Pause polling for data the page only
+displays while the tab is hidden, and refresh once it is shown: a hidden tab polls for no reader.
 
 ## Server and client components
 
-- Keep display-only sections on the server. Measure both client JavaScript and serialized props.
+- Keep a display-only section in a server component: on the client its code ships, and its data
+  ships again as serialized props. Measure both when moving a section across the boundary.
 - A server component reads the current user directly. A client component gets it from a client
   auth hook or context. Do not pass the user as a prop across the boundary: the serialized copy
   goes stale after sign-in or sign-out and widens what ships to the browser.
@@ -106,8 +109,7 @@ content inside it. Do not give a page its own centered shell, such as
 `<main className="mx-auto max-w-3xl">`: each copy drifts, pages stop lining up, and a second
 `main` breaks landmark navigation for screen readers.
 
-Which actions a page shows, how it renders an error, and what a submit checks first belong to
-`interface-feedback`.
+The actions a page shows, how it renders an error, and a submit's checks: `interface-feedback`.
 
 ## Auth redirects
 
@@ -134,8 +136,7 @@ environment, and a configuration change does not need a rebuild.
   browser disagree and hydration fails or the text flickers.
 - Text a user wrote, shown beside interface text in another language, carries its own `lang`.
   When its language is unknown, set `lang=""` and `dir="auto"`; with no `lang` it inherits the
-  page's. Screen readers pick the voice
-  and browsers pick hyphenation and direction from it.
+  page's. Screen readers pick the voice and browsers pick hyphenation and direction from it.
 
 ## User-supplied images
 

@@ -131,6 +131,10 @@ Each still gets a loading case and an answer case.
       `static-analysis-checklist/tracked-files-only` (6 of 8).
 - [ ] **`react-app-structure/load-more-follows-the-flag` loads its skill in 9 of 12
       attempts.** Read the misses.
+- [ ] **`react-app-structure` has no case for pausing hidden-tab polling or for display-only
+      sections on the server** (rules added in #299). Try a fixture with a dashboard widget
+      that polls on an interval, and a review of a change that moves a static section into a
+      client component with its data passed as props.
 - [ ] **`test-authoring` needs a flake-fix case the model fails unaided.** Two review cases with
       the diff in the prompt passed without the skill. Try a task on a fixture repository with
       a failing test, where the tempting change is a retry or a sequential suite.
