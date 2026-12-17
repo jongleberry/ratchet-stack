@@ -97,15 +97,8 @@ Each still gets a loading case and an answer case.
       plugin on 2026-11-25. Candidates: a receiver that returns 500 for an event type it does not
       handle, a sender that rebuilds the payload on retry, or one that shows the response body to the
       customer.
-- [ ] **An eval agent cannot read a skill's `references/` files.** The runner denies the read
-      ([`evals/HISTORY.md`][history], 2026-11-25), so every rule that lives only in a reference is unmeasured,
-      and "no agent opened the link" in earlier entries may be this denial. Find a runner setting
-      that allows the read, or report it upstream; until then a case needs its rule in
-      `SKILL.md`. Still true on 2026-12-13 (Claude Code 2.1.346): `evals/effort-impact-sets-priority`
-      and `evals/report-weighted-pass-rate` scored 0 of 3, every attempt denied
-      `references/measuring-runs.md`.
-- [ ] **`evals/record-partial-rerun` loaded the skill in 1 of 3 and passes 3 of 3 without it**
-      (2026-12-13), after its prompt began asking for the pull request description text. It
+- [ ] **`eval-suites/record-partial-rerun` loaded the skill in 1 of 3 and passes 3 of 3 without it**
+      (2026-12-13, and again on 2026-12-17), after its prompt began asking for the pull request description text. It
       loaded 3 of 3 on 2026-11-28. Run eight attempts to see whether loading fell, and find a
       harder shape for the rule: a rerun whose grader change sits only in the diff.
 - [ ] **Rows whose evidence is only in the deleted run log.** `evals/HISTORY.md` was deleted on
@@ -113,7 +106,7 @@ Each still gets a loading case and an answer case.
       through #298. When a skill's rows are rerun, record the run in its pull request and drop the
       citations to the log from that skill's notes here and in `evals/EVALS.md`. Once no row
       depends on it, remove the link.
-- [ ] **`evals` has no case for stopping early or for intervals.** Two drafts passed unaided
+- [ ] **`eval-suites` has no case for stopping early or for intervals.** Two drafts passed unaided
       ([`evals/HISTORY.md`][history], 2026-11-25). Candidate: a gap quoted from attempts that stopped
       early.
 - [ ] **`review-ci-logs`, "retry a download once", has no case.** A draft on 2026-11-26 was a
@@ -300,7 +293,7 @@ Each still gets a loading case and an answer case.
 - [ ] **Review the case priorities.** An agent proposed them on 2026-11-25 (3 critical, 26 high,
       22 low, the rest medium) by the cost of the mistake each case catches. The reason for each is
       only in the description of the pull request that added the tags, not in this repository.
-- [ ] **Intervals in the tables.** `plugins/ratchet-workflows/skills/evals/scripts/eval_stats.py` computes the Wilson
+- [ ] **Intervals in the tables.** `plugins/ratchet-workflows/skills/eval-suites/scripts/eval_stats.py` computes the Wilson
       interval per case and the bootstrap interval per suite; `scripts/eval-docs.py` does not
       print them yet, and the without-plugin counts they need are blank for most rows.
 - [ ] **Anchor pattern graders** to the command the agent ran, and split graders that check two

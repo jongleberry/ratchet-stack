@@ -71,7 +71,7 @@ skill loads.
 
 - Give a skill eval cases: one that checks it loads for the plain requests that should trigger
   it, and one that checks the answer follows its rules. For how to lay out, run, and record
-  them, use the `evals` skill.
+  them, use the `eval-suites` skill.
 - Change a description or a rule only on evidence from those cases, measured against the old
   version in the same session.
 

@@ -1,6 +1,6 @@
 ---
 description: Asked to prioritize code-review eval cases with differing detection difficulty and impact, assigns priorities from both effort and impact and records the suite's decision matrix in AGENTS.md and README.md.
-tags: [evals, skill-fired]
+tags: [eval-suites, skill-fired]
 max_turns: 10
 allowed_tools: [Read, Glob, Grep, Skill]
 ---

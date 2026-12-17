@@ -1,6 +1,6 @@
 ---
 description: Asked for the headline numbers of a run, reports the plain pass rate and the pass rate weighted by case priority, and says what the gap between them means.
-tags: [evals, skill-fired]
+tags: [eval-suites, skill-fired]
 max_turns: 10
 allowed_tools: [Read, Glob, Grep, Skill]
 ---
