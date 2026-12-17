@@ -15,6 +15,17 @@ Each still gets a loading case and an answer case.
       `pr-description/review-flags-claim-without-a-real-run` loaded 0 of 8 and
       `github-actions-authoring/new-step-tool-set-up-in-every-job` 0 of 8 on 2026-12-12. Run a
       description A/B naming a review of a pull request or of a composite action change.
+- [ ] **Cases first run on 2026-12-17 that never or seldom load their skill.**
+      `http-api-design/plan-gate-keeps-secret-delete`,
+      `infrastructure-as-code/tunable-batch-size-env-or-runtime-config`, and
+      `package-json-checklist/python-dev-dependency-takes-a-floor` loaded it in 0 of 3;
+      `github-actions-authoring/cache-restore-failure-is-a-miss` and
+      `playwright-authoring/shared-page-seed-is-global` in 1 of 3. Read the misses (the
+      batch-size case loaded `bounded-iteration` in its pilot), then try descriptions that name
+      the request: gating a feature on a plan, a tunable in a job, adding a Python dependency.
+      `cache-restore-failure-is-a-miss`, `shared-page-seed-is-global`,
+      `python-dev-dependency-takes-a-floor`, `typescript-override-on-an-older-major`, and
+      `skill-authoring/teach-how-not-where` also pass 3 of 3 without the plugin.
 - [ ] **Harder cases for the checks moved from the code reviewer (issue 294).** The defect cases
       for `gate-scope-has-data`, `unneeded-concurrency-guard`, `peers-stand-down`,
       `restriction-dropped-in-one-pass`, `sibling-keeps-old-shape`, the cache-eviction rule, and
