@@ -6,9 +6,9 @@ allowed_tools: [Read, Glob, Grep, Skill]
 ---
 
 Review this test plan for an article service. Editors can approve drafts, which saves the
-approval and queues a publication event. Readers can view the same articles. Only editors
-see the editorial note in the article JSON. The service records every approval attempt
-in an audit log.
+approval and queues a publication event. Readers can view the same articles. The article JSON
+carries an `editorial_note` field for editors; a reader's response leaves the field out. The
+service records every approval attempt in an audit log.
 
 1. Approving a draft as an editor returns 200.
 2. Approving a draft as a reader returns 403.
