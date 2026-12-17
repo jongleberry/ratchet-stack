@@ -170,8 +170,8 @@ importers:
   .:
     devDependencies:
       '@mermaid-lint/cli':
-        specifier: ^0.54.0
-        version: 0.54.0
+        specifier: ^0.55.1
+        version: 0.55.1
       oxfmt:
         specifier: ^0.82.0
         version: 0.82.0
@@ -243,13 +243,13 @@ packages:
     resolution: {integrity: sha512-j37dj/h6p6pots1L7pLPPNuABEEu9WP4OYg9pW1g+nYG331j0+3canE9OagtYdytYvdSAMG+2fKU5cxep6LgjA==}
     engines: {node: '>=22.12.0'}
 
-  '@mermaid-lint/cli@0.54.0':
-    resolution: {integrity: sha512-VZ+pLHyitUcoty9FWFT3jYn3aYqXapFWsiQihDXwj5Uy0IwP/swGGM2D3EuVbX+nVpjjhFwVq836zEfqb/DJDw==}
+  '@mermaid-lint/cli@0.55.1':
+    resolution: {integrity: sha512-VvP00xQfZ6bqhUCWQSia5N2QWY7hmQCx89z5lmJ0eNAuUdggVg1P4pIlyfVy3wWXpJ2f5GcD+bs+Hu4QU9ujiA==}
     engines: {node: '>=22.12.0'}
     hasBin: true
 
-  '@mermaid-lint/core@0.54.0':
-    resolution: {integrity: sha512-heiOOm8wU0ywNs9o0BZsdkw4qfntlw+V298z/5bxqk5nbTNBAH1JQuUXrHKxeXKpxathnyhMBs67eTLkUJEclw==}
+  '@mermaid-lint/core@0.55.1':
+    resolution: {integrity: sha512-XkcvYhkUj5H+sd63Uqv3DnrvSBvj0+EotehyE7m+Ix+m+PYkqWJ98mTKCW11AciL0BE633j34+ZKiWfU9Fn3zQ==}
     engines: {node: '>=22.12.0'}
 
   '@mermanjs/web-analysis@0.12.2':
@@ -1174,9 +1174,9 @@ snapshots:
     dependencies:
       '@chevrotain/types': 13.2.0
 
-  '@mermaid-lint/cli@0.54.0':
+  '@mermaid-lint/cli@0.55.1':
     dependencies:
-      '@mermaid-lint/core': 0.54.0
+      '@mermaid-lint/core': 0.55.1
       chalk: 5.6.2
       fast-glob: 3.3.3
     transitivePeerDependencies:
@@ -1185,7 +1185,7 @@ snapshots:
       - supports-color
       - utf-8-validate
 
-  '@mermaid-lint/core@0.54.0':
+  '@mermaid-lint/core@0.55.1':
     dependencies:
       '@mermanjs/web-analysis': 0.12.2
       dompurify: 3.5.1
