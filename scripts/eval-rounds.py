@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Runs the eval suite in rounds, two attempts and then one at a time, and stops each case once
-the attempts left cannot change its verdict against its priority target, as the `evals` skill's references/measuring-runs.md
+the attempts left cannot change its verdict against its priority target, as the `eval-suites` skill's references/measuring-runs.md
 ("Stopping early") describes. Runs one plugin, and writes the merged result to
 evals/results/latest-<plugin>.json.
 
@@ -20,7 +20,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-sys.path.insert(0, str(ROOT / "plugins/ratchet-workflows/skills/evals/scripts"))
+sys.path.insert(0, str(ROOT / "plugins/ratchet-workflows/skills/eval-suites/scripts"))
 from eval_stats import TARGETS, verdict  # noqa: E402
 
 RESULTS = "evals/results"

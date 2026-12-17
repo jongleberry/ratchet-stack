@@ -100,5 +100,5 @@ keeps the account it merges with.
 ## What this does not cover
 
 - A dispatcher program, and the claim and sweep rules of any one supervisor.
-- Which model passes which kind of work. Measure that with the `evals` skill, and route each kind
+- Which model passes which kind of work. Measure that with the `eval-suites` skill, and route each kind
   to the cheapest model whose cases pass.

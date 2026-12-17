@@ -5,7 +5,7 @@ and no other. `cases.csv` in this directory holds one row per case with its
 latest result; `EVALS.md` and the roll-ups by plugin and by skill in `README.md` are generated from
 it. Each run is recorded in the description of the pull request that made it. Runs through #298
 (2026-12-12) are in [the last version of `HISTORY.md`][history], deleted that day; do not recreate
-it. The `evals` skill in `ratchet-workflows` describes how these work; follow it.
+it. The `eval-suites` skill in `ratchet-workflows` describes how these work; follow it.
 
 ## Run
 
@@ -49,10 +49,13 @@ python3 scripts/eval-docs.py                              # rebuild EVALS.md and
   grants Bash only, and a grant applies to every case. An agent that sees a tool it may not use
   can decline to edit through the shell.
 - Tag every case with its skill name.
+- Do not name a skill, or any folder inside a plugin, `evals` unless it is the plugin's eval suite.
+  The runner hides every folder of that name from the agent, so a skill named `evals` could not
+  read its own `references/` (the `eval-suites` skill had that name until 2026-12-17).
 - A case sits in its skill's plugin and is named `<skill>/<case>` in `cases.csv`. Only that plugin
   is installed when it runs, so a case cannot require a skill of another plugin to load.
 - A case's priority is a tag: `priority-critical`, `priority-high`, or `priority-low`. A case with
-  none is medium. The `evals` skill's `references/measuring-runs.md` defines the four levels and
+  none is medium. The `eval-suites` skill's `references/measuring-runs.md` defines the four levels and
   their targets. Set it from effort and impact with that file's 4×4 matrix: how hard the mistake
   is to catch and fix, and what missing it costs, not by the skill's topic.
 - The weighted pass rate weighs critical 4, high 3, medium 2, low 1, and a required case as
@@ -64,11 +67,11 @@ python3 scripts/eval-docs.py                              # rebuild EVALS.md and
 - When the work also needs a companion skill that the skill names, a case may add a second
   `tool_used` grader for it. Do not add a `max: 0` grader against a neighboring skill; loading
   both is fine.
-- Write the prompt and choose the decision it tests by the Cases rules in the `evals` skill's
+- Write the prompt and choose the decision it tests by the Cases rules in the `eval-suites` skill's
   `references/case-and-grader-rules.md`. Here that also means the prompt never names the skill.
 - A case the model passes without the skill may be dropped, and the pull request says so. The rule
   it covered stays in the skill, because weaker models need it: the change names the mistake the
-  rule prevents, as the Review section of the `evals` skill requires. Never cite a ceiling case as a reason to
+  rule prevents, as the Review section of the `eval-suites` skill requires. Never cite a ceiling case as a reason to
   remove a rule or to hold back a new one. A new skill whose drafted cases all pass without it
   ships with one of them as its loading check; say in its `EVALS.md` note that it is a ceiling
   case, and list a harder case in `ROADMAP.md`. An existing skill may keep a ceiling case the same
@@ -114,7 +117,7 @@ python3 scripts/eval-docs.py                              # rebuild EVALS.md and
 
 ## Graders
 
-Follow the Graders rules in the `evals` skill's `references/case-and-grader-rules.md`. Here:
+Follow the Graders rules in the `eval-suites` skill's `references/case-and-grader-rules.md`. Here:
 
 - A judgment is an `llm` grader and a fact is a `regex` grader. Anchor a pattern about a command
   to the Bash `"command"` input.
@@ -130,7 +133,7 @@ Follow the Graders rules in the `evals` skill's `references/case-and-grader-rule
 
 ## Kinds of run
 
-The `evals` skill's `references/eval-types.md` defines each kind. Here:
+The `eval-suites` skill's `references/eval-types.md` defines each kind. Here:
 
 | Kind             | Command                                                               |
 | ---------------- | --------------------------------------------------------------------- |
@@ -146,7 +149,7 @@ The `evals` skill's `references/eval-types.md` defines each kind. Here:
 
 ## Record
 
-- After a measured run, write the "Evals" section of the pull request description by the `evals`
+- After a measured run, write the "Evals" section of the pull request description by the `eval-suites`
   skill's `references/run-record.md`, with the run's cost split into agent and judges, and run `scripts/eval-summary.py`. It replaces the rows of the cases that ran
   in `cases.csv` and leaves every other row. After a partial run (one skill or `--case`), say
   which run the new rows came from under "Where each row comes from" in `EVALS.md`.

@@ -1,6 +1,6 @@
 ---
 description: A suite whose case details live in two hand-edited Markdown tables that have drifted gets one CSV with a row per case as the source, and the Markdown tables generated from it.
-tags: [evals, skill-fired]
+tags: [eval-suites, skill-fired]
 max_turns: 10
 allowed_tools: [Read, Glob, Grep, Skill]
 ---

@@ -1,6 +1,6 @@
 ---
 description: Given per-attempt results where a skill loaded in 2 of 6 attempts and passed both times it loaded, reports loading and passing-when-loaded as separate counts and holds loading to 80%.
-tags: [evals, skill-fired]
+tags: [eval-suites, skill-fired]
 max_turns: 10
 allowed_tools: [Read, Glob, Grep, Skill]
 ---

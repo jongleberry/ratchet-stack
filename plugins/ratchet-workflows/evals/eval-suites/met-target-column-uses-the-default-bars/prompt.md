@@ -1,6 +1,6 @@
 ---
 description: Asked to fill a "met target" column for cases marked critical, high, medium, and low with no bars written down, uses 80, 70, 60, and 50% and marks each case by the passes that needs of three.
-tags: [evals, skill-fired]
+tags: [eval-suites, skill-fired]
 max_turns: 10
 allowed_tools: [Read, Glob, Grep, Skill]
 ---

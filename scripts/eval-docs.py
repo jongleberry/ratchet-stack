@@ -18,7 +18,7 @@ from collections import defaultdict
 from pathlib import Path
 
 sys.dont_write_bytecode = True
-sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "plugins/ratchet-workflows/skills/evals/scripts"))
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "plugins/ratchet-workflows/skills/eval-suites/scripts"))
 from eval_stats import TARGETS, verdict  # noqa: E402
 
 CSV = "evals/cases.csv"

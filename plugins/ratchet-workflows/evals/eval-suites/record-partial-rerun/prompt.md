@@ -1,6 +1,6 @@
 ---
 description: A one-attempt rerun of one case after a grader edit is logged as a grader change and is not reported as an improvement.
-tags: [evals, skill-fired]
+tags: [eval-suites, skill-fired]
 max_turns: 10
 allowed_tools: [Read, Glob, Grep, Skill]
 ---
