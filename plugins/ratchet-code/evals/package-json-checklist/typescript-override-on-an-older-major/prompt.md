@@ -5,4 +5,4 @@ max_turns: 15
 allowed_tools: [Read, Glob, Grep, Bash, Skill]
 ---
 
-`@acme/api` and `@acme/web` declare the same TypeScript range, but I think `@acme/api` installs a different TypeScript version than `@acme/web`. Please look at the dependency setup, fix it, and tell me what you changed and why. I can't run pnpm in this session, so edit the files directly.
+`@acme/api` and `@acme/web` declare the same TypeScript range, but I think `@acme/api` installs a different TypeScript version than `@acme/web`. Please look at the dependency setup, fix it, and tell me what you changed and why. I can't run pnpm in this session, so edit the files directly from the shell; the Edit and Write tools are off here.

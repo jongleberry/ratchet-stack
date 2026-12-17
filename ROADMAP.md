@@ -15,9 +15,17 @@ Each still gets a loading case and an answer case.
       `pr-description/review-flags-claim-without-a-real-run` loaded 0 of 8 and
       `github-actions-authoring/new-step-tool-set-up-in-every-job` 0 of 8 on 2026-12-12. Run a
       description A/B naming a review of a pull request or of a composite action change.
-- [ ] **Run `http-api-design/plan-gate-keeps-secret-delete`.** Added unrun on 2026-12-13 with the
-      rule that removing your own data outlives the gate. Pilot it with one attempt, read the
-      trace, then measure it with the no-plugin arm.
+- [ ] **Cases first run on 2026-12-17 that never or seldom load their skill.**
+      `http-api-design/plan-gate-keeps-secret-delete`,
+      `infrastructure-as-code/tunable-batch-size-env-or-runtime-config`, and
+      `package-json-checklist/python-dev-dependency-takes-a-floor` loaded it in 0 of 3;
+      `github-actions-authoring/cache-restore-failure-is-a-miss` and
+      `playwright-authoring/shared-page-seed-is-global` in 1 of 3. Read the misses (the
+      batch-size case loaded `bounded-iteration` in its pilot), then try descriptions that name
+      the request: gating a feature on a plan, a tunable in a job, adding a Python dependency.
+      `cache-restore-failure-is-a-miss`, `shared-page-seed-is-global`,
+      `python-dev-dependency-takes-a-floor`, `typescript-override-on-an-older-major`, and
+      `skill-authoring/teach-how-not-where` also pass 3 of 3 without the plugin.
 - [ ] **Harder cases for the checks moved from the code reviewer (issue 294).** The defect cases
       for `gate-scope-has-data`, `unneeded-concurrency-guard`, `peers-stand-down`,
       `restriction-dropped-in-one-pass`, `sibling-keeps-old-shape`, the cache-eviction rule, and
@@ -275,16 +283,9 @@ Each still gets a loading case and an answer case.
       `github-issue` rule 3 to the link plus the evidence an issue shows, and rerun
       `unverified-finding-is-an-investigation`, three attempts per arm. If it holds, cut the other
       copies to their skill-specific instruction and rerun their cases. If it fails, add an
-      exception to the no-repeat rule in the root `AGENTS.md` that cites the run. The first try
-      ran into the eval account's weekly limit, which resets 2026-11-30.
+      exception to the no-repeat rule in the root `AGENTS.md` that cites the run.
 - [ ] **One full two-arm run** so every row comes from the same run, with more than three attempts
       where a case sits between pass and fail.
-- [ ] **Rerun the rows that have no loading count.** `evals/EVALS.md` and `evals/README.md` now
-      show "Loaded", "Passed when loaded", and "Passed", and check each skill's loading against
-      80%. A row with "n/a" under "Loaded" was measured when a pass also required the skill to
-      load; rerun it, with the plugin only, to split the two. A case with no `skill-fired`
-      grader, such as the guard `planning/mechanical-change-skips-plan`, has no loading layer
-      and keeps its "n/a".
 - [ ] **`github-actions-authoring` loading on workflow-YAML requests.** It loaded in 5 of 6
       attempts of `step-timeout-covers-the-waiter` and 4 of 6 of
       `lease-released-when-a-step-fails` on 2026-11-30. Every miss called no skill, and every
