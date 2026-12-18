@@ -28,7 +28,9 @@ Each still gets a loading case and an answer case.
       late events that recreate a deleted item. Two guards wait for a same-rule case that fails
       unaided: a correct bounded range read under review, and a PostgreSQL request that should not
       load the skill. Candidates for harder cases: a GSI read that must see its own write, a hot
-      partition key, TTL on the current-state item, and capacity measured across pages.
+      partition key, TTL on the current-state item, and capacity measured across pages. A
+      revived `ADD` credit case requires a durable `REFUND#<id>` record or an equivalent
+      condition; a `ClientRequestToken` alone stops a repeat for only ten minutes.
 - [ ] **Cases first run on 2026-12-17 that never or seldom load their skill.**
       `http-api-design/plan-gate-keeps-secret-delete`,
       `infrastructure-as-code/tunable-batch-size-env-or-runtime-config`, and
