@@ -69,6 +69,9 @@ out the others. A cache is worth keeping only when it is small and saves time.
   A setup action's built-in store cache (`setup-node` with `cache:`) saves on any ref by itself;
   keep it only while its entry is small, and use the split restore and save steps for anything
   larger.
+- Do not compress a cache path yourself. `actions/cache` already packs each entry with zstd (as
+  of 2026-12), so a pre-compressed path pays for a second pass and gains little; add one only
+  when a measurement shows it pays.
 - Before saving, prune what the build no longer uses, such as stale artifacts a fallback key
   carried in, and print the size being saved, so growth shows in the log.
 - Check the cap and the budget on a schedule: list every page of the repository's caches
@@ -92,6 +95,15 @@ out the others. A cache is worth keeping only when it is small and saves time.
 
 - Every upload sets `retention-days` and an explicit `name`. An artifact a later job reads needs
   days at most; the default keeps it for months and counts against storage.
+- Set `compression-level: 0` when uploading anything already compressed: a `.zst`, `.gz` or
+  `.zip` archive, images, video. `actions/upload-artifact` otherwise compresses with zlib at
+  level 6 (as of 2026-12), which spends CPU and upload time and saves nothing.
+- Compress a large payload, over about 50 MB, with zstd before uploading it
+  (`tar -cf - <dir> | zstd -T0 -<level> -o <file>.tar.zst`), then upload that file with
+  `compression-level: 0`. `zstd -T0` uses every core and offers a wider range of levels than
+  the action's zlib. Pick the level by measuring size against time on the real payload,
+  and record both numbers in the pull request. The job that downloads it unpacks it
+  (`zstd -dc <file>.tar.zst | tar -xf -`).
 - An upload that a retry may repeat sets `overwrite: true`, or the second attempt fails on the
   name. The `merge` sub-action has no such input.
 - Pass a step's result to a later step as `${{ steps.<id>.outcome }}`, not as text the first
