@@ -38,8 +38,10 @@ a backfill or a manual fix, store the value the table used to refuse.
 ```sql
 CREATE DOMAIN report_label AS text
   CONSTRAINT ck_report_label__length CHECK (length(VALUE) BETWEEN 1 AND 40);
+-- The domain does not reach a NULL element, so the column's CHECK rejects it.
 ALTER TABLE saved_reports ADD COLUMN labels report_label[] NOT NULL DEFAULT '{}'
-  CONSTRAINT ck_saved_reports__labels_count CHECK (cardinality(labels) <= 20);
+  CONSTRAINT ck_saved_reports__labels CHECK (
+    cardinality(labels) <= 20 AND array_position(labels, NULL) IS NULL);
 
 -- The same bounds on a jsonb array, through a function:
 CREATE FUNCTION report_labels_are_valid(labels jsonb) RETURNS boolean
@@ -53,9 +55,13 @@ CREATE FUNCTION report_labels_are_valid(labels jsonb) RETURNS boolean
 --   CONSTRAINT ck_saved_reports__labels CHECK (report_labels_are_valid(labels))
 ```
 
-PostgreSQL does not recheck existing rows when such a function changes. To change the bound, add
-a new function and a new constraint `NOT VALID`, `VALIDATE` it, then drop the old pair; do not
-edit the function in place.
+PostgreSQL does not recheck existing rows when such a function changes, so do not edit the
+function in place. To change the bound, first make every writer keep the new bound and fix the
+rows that break it: the new constraint refuses a breaking write from the moment it is added, and
+`VALIDATE` fails on a breaking row. Then add a new function and a new constraint `NOT VALID`,
+commit, and `VALIDATE` it in a separate transaction, as in
+[constraints](../../expand-contract-migrations/SKILL.md#constraints). Drop the old constraint,
+then the old function.
 
 Use a child table instead when any of these holds:
 
