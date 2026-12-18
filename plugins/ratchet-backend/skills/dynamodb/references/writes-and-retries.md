@@ -86,6 +86,10 @@ item in the same write (`SET last_request = :requestId`), and return success whe
 carries it. A version match alone is no evidence, since two writers that both read version 7 both
 write version 8, and a match can mean the other writer won and this update never applied.
 
+A `last_request` field proves the write only until the next write replaces it. When a write must
+never apply twice, keep a per-request item (`CREDIT#<request-id>`, as in the transaction above)
+instead: it stays until you delete it, whatever writes the item gets meanwhile.
+
 ## Transactions
 
 - At most 100 actions on 100 distinct items, 4 MB in total (as of 2026-12). Two actions on the
@@ -93,6 +97,9 @@ write version 8, and a match can mean the other writer won and this update never
 - A cancelled transaction raises `TransactionCanceledException` with `CancellationReasons`, one
   entry per action in the order sent. Read the codes:
   - `ConditionalCheckFailed`: the data said no. Return that answer; a retry gets the same one.
+    The exception is the condition on a request-id item (`attribute_not_exists` on
+    `CREDIT#<request-id>`): failing it means this request already applied, so return success
+    with the earlier result, not a rejection.
   - `TransactionConflict`: another transaction held an item. Retry with backoff.
   - A throttling or capacity code: retry with backoff.
   - `ValidationError`: a bug in the request. Do not retry.
@@ -106,11 +113,17 @@ write version 8, and a match can mean the other writer won and this update never
 not done.
 
 ```ts
+class UnprocessedWritesError extends Error {
+  constructor(readonly pending: WriteRequest[]) {
+    super(`${pending.length} writes left unprocessed`)
+  }
+}
+
 async function writeAll(requests: WriteRequest[], maxAttempts = 6) {
   let pending = requests
   for (let attempt = 0; pending.length > 0; attempt++) {
     if (attempt === maxAttempts) {
-      throw new Error(`${pending.length} writes left unprocessed after ${maxAttempts} attempts`)
+      throw new UnprocessedWritesError(pending) // the caller resubmits exactly these
     }
     if (attempt > 0) await sleep(Math.random() * Math.min(5_000, 100 * 2 ** attempt)) // full jitter
     const res = await client.send(new BatchWriteCommand({ RequestItems: { [TABLE]: pending } }))
@@ -123,7 +136,8 @@ async function writeAll(requests: WriteRequest[], maxAttempts = 6) {
   Resending the whole batch repeats writes that succeeded.
 - Back off exponentially with jitter. AWS recommends exponential backoff; retrying at once hits
   the same throttled partition.
-- Cap the attempts, and fail with what is left. Dropping the unprocessed items loses writes
+- Cap the attempts, and fail with what is left, carrying the items on the error so the caller
+  can resubmit exactly those. Dropping the unprocessed items loses writes
   silently; looping forever hangs the job.
 - Split input longer than the limit into chunks before sending.
 
