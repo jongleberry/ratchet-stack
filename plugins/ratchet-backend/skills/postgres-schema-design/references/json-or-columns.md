@@ -12,6 +12,39 @@ stopgap, because the column is cheaper to add before the data grows. The column 
 plain index, and a name that the next migration can reference. The path
 index works only while every query spells the path and the cast the same way.
 
+## Lists and envelopes of plain values
+
+An ordered list of plain values (labels, filter selectors, display options) or an
+envelope of settings, which names no other row and which the code loads and replaces as a whole,
+is one `jsonb` array or object, or a `text[]`, on the row that owns it. Do not give it a child
+table with a `position` column, and do not split an envelope into one column per key. The child
+table buys nothing the single value lacks: no row references an element, and no query reads one
+element alone. It costs a second read on every load and a delete-and-reinsert on every save.
+
+```sql
+-- Not: CREATE TABLE report_sort_keys (report_id, position, field, direction)
+ALTER TABLE reports ADD COLUMN sort_keys jsonb NOT NULL DEFAULT '[]'
+  CONSTRAINT ck_reports__sort_keys_is_array CHECK (jsonb_typeof(sort_keys) = 'array');
+```
+
+The application validates the elements' shape before writing, as for any JSON.
+
+Use a child table instead when any of these holds:
+
+- An element names another row: a user, a product, a tag with its own table. That is a live
+  relation and gets an FK child row; see [relations](relations.md).
+- A query filters, joins, sorts, or counts on an element ("every view that filters on
+  `status`"), or a write changes one element without the rest.
+- Elements carry their own lifecycle: timestamps, an author, per-element permissions.
+
+When one of these appears later, move the list to a child table in that change, as for a column
+promoted from JSON below.
+
+An envelope keeps as columns the keys the database must protect: a key that needs a type, a
+default, a `NOT NULL`, or a `CHECK` the database enforces, or that a query filters on, stays a
+typed column beside the JSON, as the rules above say. Only the rest, which the application
+validates, moves into the one value.
+
 ## Promote in the change that adds the query
 
 A field starts in JSON and later gains a filter or a summary. Add the column in the same change
