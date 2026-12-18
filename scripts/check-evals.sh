@@ -3,7 +3,8 @@
 # Skill tool that names the skill and does not allow zero calls. Also fails when a SKILL.md is
 # longer than 150 lines; detail belongs in the skill's references/. Also fails when the cases in
 # evals/cases.csv differ from the case directories (plugins/<plugin>/evals/<skill>/<case>), when a
-# case has more than one priority tag or an unknown one, or when a generated table is out of date.
+# case has more than one priority tag or an unknown one, when a folder inside a plugin other than
+# its eval suite is named evals, or when a generated table is out of date.
 # scripts/check-cases.py checks frontmatter quoting and the cases' fixtures.
 # Only files git tracks count, so an untracked draft cannot change the result.
 set -euo pipefail
@@ -59,6 +60,14 @@ if [ -n "$dup" ]; then
   echo "::error::more than one plugin has a skill named: $dup" >&2
   status=1
 fi
+# The eval runner hides every folder named evals from the agent, so only the plugin's own
+# eval suite, plugins/<plugin>/evals, may have that name (evals/AGENTS.md).
+while IFS= read -r dir; do
+  echo "::error::$dir is a folder named evals inside a plugin; the eval runner hides it from the agent. Rename it." >&2
+  status=1
+done < <(git ls-files -- 'plugins/' | awk -F/ '{
+  for (i = 4; i < NF; i++) if ($i == "evals") { d = $1; for (j = 2; j <= i; j++) d = d "/" $j; print d; break }
+}' | sort -u)
 while IFS= read -r dir; do
   if ! grep -qxF "${dir%/evals/*}/skills/${dir##*/}/SKILL.md" "$tmp/skills"; then
     echo "::error::$dir has cases for a skill that is not in the same plugin" >&2
