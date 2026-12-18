@@ -27,7 +27,41 @@ ALTER TABLE reports ADD COLUMN sort_keys jsonb NOT NULL DEFAULT '[]'
   CONSTRAINT ck_reports__sort_keys_is_array CHECK (jsonb_typeof(sort_keys) = 'array');
 ```
 
-The application validates the elements' shape before writing, as for any JSON.
+The application validates the elements' shape before writing, as for any JSON. A bound the
+database enforced on each element moves with the list: when the child table it replaces had a
+`CHECK` on its value (a label's length, a value in a set), the single value keeps the same bound.
+For an array, declare the element as a domain: PostgreSQL checks the domain's `CHECK` on every
+element. For a bound on the whole list, or on `jsonb`, use a `CHECK` that calls an immutable
+function over every element. Moving the bound into application code alone lets any other writer,
+a backfill or a manual fix, store the value the table used to refuse.
+
+```sql
+CREATE DOMAIN report_label AS text
+  CONSTRAINT ck_report_label__length CHECK (length(VALUE) BETWEEN 1 AND 40);
+-- The domain does not reach a NULL element, so the column's CHECK rejects it.
+ALTER TABLE saved_reports ADD COLUMN labels report_label[] NOT NULL DEFAULT '{}'
+  CONSTRAINT ck_saved_reports__labels CHECK (
+    cardinality(labels) <= 20 AND array_position(labels, NULL) IS NULL);
+
+-- The same bounds on a jsonb array, through a function:
+CREATE FUNCTION report_labels_are_valid(labels jsonb) RETURNS boolean
+  LANGUAGE sql IMMUTABLE STRICT
+  AS $$ SELECT CASE WHEN jsonb_typeof(labels) <> 'array' THEN false
+                    ELSE jsonb_array_length(labels) <= 20 AND NOT EXISTS (
+                      SELECT 1 FROM jsonb_array_elements(labels) AS l
+                      WHERE jsonb_typeof(l) <> 'string' OR length(l #>> '{}') NOT BETWEEN 1 AND 40)
+               END $$;
+-- labels jsonb NOT NULL DEFAULT '[]'
+--   CONSTRAINT ck_saved_reports__labels CHECK (report_labels_are_valid(labels))
+```
+
+PostgreSQL does not recheck existing rows when such a function changes, so do not edit the
+function in place. To change the bound, first make every writer keep the new bound and fix the
+rows that break it: the new constraint refuses a breaking write from the moment it is added, and
+`VALIDATE` fails on a breaking row. Then add a new function and a new constraint `NOT VALID`,
+commit, and `VALIDATE` it in a separate transaction, as in
+[constraints](../../expand-contract-migrations/SKILL.md#constraints). Drop the old constraint,
+then the old function.
 
 Use a child table instead when any of these holds:
 

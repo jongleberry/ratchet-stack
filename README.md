@@ -166,12 +166,12 @@ Every skill has [eval cases](evals) run with
 
 <!-- evals:headline -->
 
-- **293 cases** across 63 skills.
-- **Pass rate with the plugin:** 87%; weighted by priority (critical, high, medium, low = 4, 3, 2, 1): 87%. Over the 288 cases that ran every planned attempt.
+- **294 cases** across 63 skills.
+- **Pass rate with the plugin:** 87%; weighted by priority (critical, high, medium, low = 4, 3, 2, 1): 87%. Over the 289 cases that ran every planned attempt.
 - **With the plugin:** mean score 0.85.
-- **Without it:** mean score 0.39, over the 291 cases measured both ways.
-- **220 cases** are ones the model fails unaided. The other 71 it already gets right: 10 check that a skill stays out of the way, and 61 show at most that the skill loads.
-- **258 of 293 cases** meet their target: critical 4 of 5, high 38 of 45, medium 191 of 215, low 25 of 28. The rows come from different runs, and a row with fewer attempts than planned stopped early: read it as a verdict, not a rate.
+- **Without it:** mean score 0.39, over the 292 cases measured both ways.
+- **220 cases** are ones the model fails unaided. The other 72 it already gets right: 11 check that a skill stays out of the way, and 61 show at most that the skill loads.
+- **259 of 294 cases** meet their target: critical 4 of 5, high 38 of 45, medium 192 of 216, low 25 of 28. The rows come from different runs, and a row with fewer attempts than planned stopped early: read it as a verdict, not a rate.
 - **Loading** is counted for every case of 62 of 63 skills, and 44 of those load in at least 80% of attempts. For 1 more it is counted for some cases only, which does not show the skill meets the target. Under it on what was counted: `agent-coordination`, `debugging`, `deciding-or-asking`, `github-actions-authoring`, `implementing-changes`, `infrastructure-as-code`, `journal`, `llm-calls`, `package-json-checklist`, `planning`, `postgres-node-performance-tuning`, `pr-description`, `pull-requests`, `react-app-structure`, `recall`, `resuming-work`, `review-ci-logs`, `status-reports`, `typescript-authoring`.
 
 <!-- /evals:headline -->
