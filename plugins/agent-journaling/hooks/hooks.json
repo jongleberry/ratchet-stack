@@ -1,0 +1,16 @@
+{
+  "description": "Reminds the agent once to journal friction: at Stop, when the session has two or more failed tool calls since the last journal entry or reminder.",
+  "hooks": {
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 \"${CLAUDE_PLUGIN_ROOT}/skills/journal/scripts/friction_hook.py\"",
+            "timeout": 10
+          }
+        ]
+      }
+    ]
+  }
+}
