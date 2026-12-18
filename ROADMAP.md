@@ -107,6 +107,10 @@ Each still gets a loading case and an answer case.
       Sonnet 3 of 3 unaided on 2026-11-29. Try a fixture of several migration files where the
       identity table, the ledger and its retention are in separate files, and the request is to add
       a feature table, not to review a diff.
+- [ ] **`postgres-schema-design/review-saved-filter-selector-rows` loaded the skill in 2 of 3
+      attempts.** On 2026-12-18 the attempt that did not load also kept the child table; both
+      loaded attempts passed. Run the case for six or more attempts to get a loading rate, and if it
+      stays below 80%, read the miss's trace for what the PR review loaded instead.
 - [ ] **`review-ci-logs` needs cases for searching before filing a flake and for not
       rerunning a failure the change caused.** Both drafted with the log in the prompt passed
       without the plugin. Try a fixture repository with an issue list and a log, where the
