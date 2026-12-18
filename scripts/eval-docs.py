@@ -19,7 +19,7 @@ from pathlib import Path
 
 sys.dont_write_bytecode = True
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "plugins/ratchet-workflows/skills/eval-suites/scripts"))
-from eval_stats import TARGETS, verdict  # noqa: E402
+from eval_stats import TARGETS, parse_weights, verdict  # noqa: E402
 
 CSV = "evals/cases.csv"
 COLUMNS = [
@@ -33,6 +33,8 @@ PRIORITY_TAGS = {"priority-critical": "critical", "priority-high": "high", "prio
 PRIORITIES = ["critical", "high", "medium", "low"]
 # The share of attempts in which an on-demand skill must load, judged per skill.
 LOADING_TARGET = 80
+# The priority weights evals/AGENTS.md fixes for the weighted pass rate.
+WEIGHTS = "4,3,2,1"
 
 
 def plugin_of(skill):
@@ -175,6 +177,21 @@ def cases_table(rows):
     return "\n".join(table)
 
 
+def pass_rates(rows):
+    """The plugin arm's pass rate, plain and weighted by priority, over the rows that ran every
+    planned attempt: a row that stopped early is not a rate. Each is the mean of the per-case
+    rates, as eval-suites' measuring-runs reference defines them. None when no row qualifies."""
+    full = [row for row in rows if int(row["with_attempts"]) >= int(row["attempts_planned"])]
+    if not full:
+        return None
+    weights = parse_weights(WEIGHTS)
+    rate = lambda row: int(row["with_passed"]) / int(row["with_attempts"])  # noqa: E731
+    plain = math.fsum(rate(row) for row in full) / len(full)
+    weight = [weights[row["priority"]] for row in full]
+    weighted = math.fsum(w * rate(row) for w, row in zip(weight, full)) / math.fsum(weight)
+    return len(full), plain, weighted
+
+
 def blocks(all_rows):
     rows = [row for row in all_rows if row["with_attempts"]]
     skills = defaultdict(list)
@@ -193,9 +210,18 @@ def blocks(all_rows):
     rates = {skill: rate for skill, group in skills.items() if (rate := loading(group))}
     low = sorted(skill for skill, rate in rates.items() if not rate[2])
     full = {skill for skill, rate in rates.items() if rate[3] == rate[4]}
+    rates_line = []
+    if counted := pass_rates(rows):
+        rated, plain, weighted = counted
+        rates_line = [
+            f"- **Pass rate with the plugin:** {plain:.0%}; weighted by priority (critical, high,"
+            f" medium, low = {WEIGHTS.replace(',', ', ')}): {weighted:.0%}. Over the {rated} cases"
+            " that ran every planned attempt."
+        ]
     headline = "\n".join(
         [
             f"- **{len(rows)} cases** across {len(skills)} skills.",
+            *rates_line,
             f"- **With the plugin:** mean score {mean([score(row) for row in both])}.",
             f"- **Without it:** mean score {mean([baseline(row) for row in both])},"
             f" over the {len(both)} cases measured both ways.",

@@ -42,5 +42,28 @@ class RollupTest(unittest.TestCase):
         self.assertEqual([cell.strip() for cell in cells[3:6]], ["2", "0.50", "0.25"])
 
 
+class PassRateTest(unittest.TestCase):
+    def test_weights_each_case_by_priority(self):
+        # The measuring-runs example: 80% plain, 72% weighted.
+        rows = [
+            row("a/critical", "") | {"priority": "critical", "with_passed": "1"},
+            row("a/high", "") | {"priority": "high"},
+            row("a/medium", ""),
+            row("a/low", "") | {"priority": "low"},
+            row("a/medium-two", "") | {"with_passed": "2"},
+        ]
+        count, plain, weighted = eval_docs.pass_rates(rows)
+        self.assertEqual((count, f"{plain:.0%}", f"{weighted:.0%}"), (5, "80%", "72%"))
+
+    def test_leaves_out_a_row_that_stopped_early(self):
+        rows = [row("a/full", ""), row("a/early", "") | {"with_attempts": "2", "with_passed": "0"}]
+        self.assertEqual(eval_docs.pass_rates(rows), (1, 1.0, 1.0))
+
+    def test_no_rate_without_a_full_row(self):
+        rows = [row("a/early", "") | {"with_attempts": "2"}]
+        self.assertIsNone(eval_docs.pass_rates(rows))
+        self.assertNotIn("Pass rate", eval_docs.blocks(rows)["headline"])
+
+
 if __name__ == "__main__":
     unittest.main()

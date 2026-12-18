@@ -57,9 +57,6 @@ Each still gets a loading case and an answer case.
       `pull-requests/stop-when-body-write-fails` (2026-12-06); and
       `review-ci-logs/checksum-mismatch-fetches-again` (2026-12-01). Read each trace and decide
       whether the case, the grader, or the skill is wrong.
-- [ ] **Show the weighted pass rate in this suite's headline.** `scripts/eval-docs.py` builds the
-      headline from a plain mean score. Add the pass rate weighted by priority (the weights in
-      `evals/AGENTS.md`) beside it, from rows that ran every planned attempt.
 - [ ] **Replace cases the model passes unaided.** [evals/EVALS.md](evals/EVALS.md) lists them:
       every row with 1.00 in "Without plugin" that is not a guard (71 rows marked ceiling on
       2026-12-18). A ceiling case may stay as its skill's loading check; replace it when a
