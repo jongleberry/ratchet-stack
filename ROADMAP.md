@@ -41,12 +41,6 @@ Each still gets a loading case and an answer case.
       capacity measured across pages. A revived `ADD` credit case requires a durable
       `REFUND#<id>` record or an equivalent condition; a `ClientRequestToken` alone stops a
       repeat for only ten minutes.
-- [ ] **`postgres-schema-design`: the envelope half of the list rule has no case, and a list's
-      per-element `CHECK` has no guidance.** The 2026-12-18 rule covers a list in a child table
-      and an envelope of plain values split into one column per key, but both cases test the
-      list. Add a review case where a migration splits an opaque settings envelope into columns,
-      and a guard where a key with a `CHECK` stays a column. Then settle
-      jongleberry/ratchet-stack#321.
 - [ ] **Rerun the rows measured before the plugin split.** 142 of the 293 rows in `cases.csv`
       were last run on or before 2026-11-26, with every skill installed as one plugin. Rerun them
       with only their own plugin, three attempts per arm, critical and high priority first. Many
