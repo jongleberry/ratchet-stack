@@ -11,12 +11,12 @@ needed.
 
 <!-- evals:headline -->
 
-- **290 cases** across 62 skills.
+- **291 cases** across 63 skills.
 - **With the plugin:** mean score 0.85.
-- **Without it:** mean score 0.39, over the 288 cases measured both ways.
-- **218 cases** are ones the model fails unaided. The other 70 it already gets right: 10 check that a skill stays out of the way, and 60 show at most that the skill loads.
-- **255 of 290 cases** meet their target: critical 4 of 5, high 38 of 45, medium 188 of 212, low 25 of 28. The rows come from different runs, and a row with fewer attempts than planned stopped early: read it as a verdict, not a rate.
-- **Loading** is counted for every case of 61 of 62 skills, and 43 of those load in at least 80% of attempts. For 1 more it is counted for some cases only, which does not show the skill meets the target. Under it on what was counted: `agent-coordination`, `debugging`, `deciding-or-asking`, `github-actions-authoring`, `implementing-changes`, `infrastructure-as-code`, `journal`, `llm-calls`, `package-json-checklist`, `planning`, `postgres-node-performance-tuning`, `pr-description`, `pull-requests`, `react-app-structure`, `recall`, `resuming-work`, `review-ci-logs`, `status-reports`, `typescript-authoring`.
+- **Without it:** mean score 0.39, over the 289 cases measured both ways.
+- **218 cases** are ones the model fails unaided. The other 71 it already gets right: 10 check that a skill stays out of the way, and 61 show at most that the skill loads.
+- **256 of 291 cases** meet their target: critical 4 of 5, high 38 of 45, medium 189 of 213, low 25 of 28. The rows come from different runs, and a row with fewer attempts than planned stopped early: read it as a verdict, not a rate.
+- **Loading** is counted for every case of 62 of 63 skills, and 44 of those load in at least 80% of attempts. For 1 more it is counted for some cases only, which does not show the skill meets the target. Under it on what was counted: `agent-coordination`, `debugging`, `deciding-or-asking`, `github-actions-authoring`, `implementing-changes`, `infrastructure-as-code`, `journal`, `llm-calls`, `package-json-checklist`, `planning`, `postgres-node-performance-tuning`, `pr-description`, `pull-requests`, `react-app-structure`, `recall`, `resuming-work`, `review-ci-logs`, `status-reports`, `typescript-authoring`.
 
 <!-- /evals:headline -->
 
@@ -39,11 +39,11 @@ counts every attempt of the plugin's cases that has a loading count.
 | Plugin              | Skills | Cases | With plugin | Without plugin | Already right unaided | Loaded                                       | Met target |
 | ------------------- | ------ | ----- | ----------- | -------------- | --------------------- | -------------------------------------------- | ---------- |
 | `agent-journaling`  | 5      | 32    | 0.55        | 0.35           | 3                     | 35 of 90, under 80%                          | 12 of 32   |
-| `ratchet-backend`   | 19     | 95    | 0.94        | 0.40           | 26                    | 255 of 282                                   | 93 of 95   |
+| `ratchet-backend`   | 20     | 96    | 0.95        | 0.41           | 27                    | 261 of 288                                   | 94 of 96   |
 | `ratchet-code`      | 12     | 52    | 0.94        | 0.38           | 11                    | 127 of 141, from 47 of 52 cases              | 50 of 52   |
 | `ratchet-github`    | 11     | 66    | 0.85        | 0.34           | 12                    | 181 of 235, under 80%                        | 60 of 66   |
 | `ratchet-workflows` | 15     | 45    | 0.78        | 0.47           | 18                    | 96 of 135, under 80%                         | 40 of 45   |
-| All                 | 62     | 290   | 0.85        | 0.39           | 70                    | 694 of 883, from 279 of 284 cases, under 80% | 255 of 290 |
+| All                 | 63     | 291   | 0.85        | 0.39           | 71                    | 700 of 889, from 280 of 285 cases, under 80% | 256 of 291 |
 
 <!-- /evals:plugins -->
 
@@ -61,6 +61,7 @@ Grouped by plugin.
 | `recall`                           | `agent-journaling`  | 6     | 0.50        | 0.33           | 1                     | 5 of 15, under 80%                   | 2 of 6     |
 | `skill-feedback`                   | `agent-journaling`  | 1     | 0.83        | 0.00           | 0                     | 3 of 3                               | 0 of 1     |
 | `bounded-iteration`                | `ratchet-backend`   | 12    | 0.94        | 0.19           | 1                     | 34 of 36                             | 12 of 12   |
+| `dynamodb`                         | `ratchet-backend`   | 1     | 1.00        | 1.00           | 1                     | 6 of 6                               | 1 of 1     |
 | `error-handling`                   | `ratchet-backend`   | 3     | 1.00        | 0.33           | 1                     | 9 of 9                               | 3 of 3     |
 | `event-handlers`                   | `ratchet-backend`   | 1     | 1.00        | 0.17           | 0                     | 3 of 3                               | 1 of 1     |
 | `expand-contract-migrations`       | `ratchet-backend`   | 3     | 1.00        | 0.89           | 2                     | 9 of 9                               | 3 of 3     |

@@ -20,6 +20,17 @@ Each still gets a loading case and an answer case.
       artifacts," to the description loaded it 4 of 8 but dropped `working-shards-stay-parallel`
       from 6 of 8 to 2 of 8 (A/B on 2026-12-18), so the description is unchanged. Try a trigger
       that names passing build output between jobs, measured the same way.
+- [ ] **`dynamodb` needs cases the model fails unaided.** On 2026-12-18 Sonnet passed every
+      drafted defect case 3 of 3 without the plugin, so the skill ships with one,
+      `orders-endpoint-reads-one-page`, as its loading check. The dropped drafts, all ceiling
+      cases: a window filtered after the read, a batch retry loop, a retried `ADD` credit,
+      `hasNextPage` from the item count under a filter, a retried `ConditionalCheckFailed`, and
+      late events that recreate a deleted item. Two guards wait for a same-rule case that fails
+      unaided: a correct bounded range read under review, and a PostgreSQL request that should not
+      load the skill. Candidates for harder cases: a GSI read that must see its own write, a hot
+      partition key, TTL on the current-state item, and capacity measured across pages. A
+      revived `ADD` credit case requires a durable `REFUND#<id>` record or an equivalent
+      condition; a `ClientRequestToken` alone stops a repeat for only ten minutes.
 - [ ] **Cases first run on 2026-12-17 that never or seldom load their skill.**
       `http-api-design/plan-gate-keeps-secret-delete`,
       `infrastructure-as-code/tunable-batch-size-env-or-runtime-config`, and
