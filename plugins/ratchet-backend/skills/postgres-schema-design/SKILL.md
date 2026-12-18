@@ -76,8 +76,9 @@ you rejected and why:
   (labels, filter selectors, display options) is one `jsonb` or array column on its owner, not a
   child table or split columns, also when reviewing a migration that adds the table. A child
   table is for rows that other rows reference, or that a query reads, filters, or changes one at a
-  time. A key the database must type, default, or constrain stays a column, and a bound the
-  child table enforced on each element moves into a `CHECK` on the value; see
+  time. A key the database must type, default, or constrain stays a column. A bound the child
+  table enforced on each element goes in the same migration, as a domain for the array's elements
+  or a `CHECK` over every element, never into application code alone; see
   [JSON or columns](references/json-or-columns.md#lists-and-envelopes-of-plain-values).
 - Use canonical [table shapes](references/table-shapes.md) for revisions, changes, work, and cursors.
 - Default to finite retention for everything except user content; each durable table's comment
