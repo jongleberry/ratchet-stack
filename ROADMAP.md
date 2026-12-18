@@ -38,12 +38,12 @@ Each still gets a loading case and an answer case.
       were last run on or before 2026-11-26, with every skill installed as one plugin. Rerun them
       with only their own plugin, three attempts per arm, critical and high priority first. Many
       of the 35 rows that miss their target are among them; read a miss only after its rerun.
-- [ ] **Misses measured after the split.** `planning/plan-handoff-self-contained`,
-      `planning/plan-states-before-after`, `resuming-work/note-says-about-to-push`, and
-      `skill-feedback/public-repo-general-only` (2026-12-11);
-      `pull-requests/stop-when-body-write-fails` (2026-12-06); and
-      `review-ci-logs/checksum-mismatch-fetches-again` (2026-12-01). Read each trace and decide
-      whether the case, the grader, or the skill is wrong.
+- [ ] **Misses left after the 2026-12-18 rerun.** `planning/plan-handoff-self-contained` loads
+      3 of 3 but passes 0 of 3; `resuming-work/note-says-about-to-push` loads 1 of 3;
+      `pull-requests/stop-when-body-write-fails` passes 2 of 3. Read each trace and decide whether
+      the case, the grader, or the skill is wrong. `planning/plan-verification-commands` passed
+      3 of 9 after the `planning` description changed and 4 of 6 before it: rerun both sides
+      before reading more into it.
 - [ ] **Replace cases the model passes unaided.** [evals/EVALS.md](evals/EVALS.md) lists them:
       every row with 1.00 in "Without plugin" that is not a guard (71 rows marked ceiling on
       2026-12-18). A ceiling case may stay as its skill's loading check; replace it when a
