@@ -10,18 +10,25 @@ consumer that writes from events. Examples use the AWS SDK for JavaScript v3 wit
 // Create once: fails with ConditionalCheckFailedException if the item exists.
 new PutCommand({ TableName, Item: order, ConditionExpression: 'attribute_not_exists(pk)' })
 
-// Optimistic update: fails if someone else wrote since we read version 7.
+// Optimistic update: fails if someone else wrote since we read version 7. The request id
+// records which write made version 8, so a retry can tell its own write from another's.
 new UpdateCommand({
   TableName,
   Key,
-  UpdateExpression: 'SET #s = :s, #v = :next',
+  UpdateExpression: 'SET #s = :s, #v = :next, last_request = :requestId',
   ConditionExpression: '#v = :expected',
   ExpressionAttributeNames: { '#s': 'status', '#v': 'version' },
-  ExpressionAttributeValues: { ':s': 'shipped', ':expected': 7, ':next': 8 },
+  ExpressionAttributeValues: {
+    ':s': 'shipped',
+    ':expected': 7,
+    ':next': 8,
+    ':requestId': requestId,
+  },
 })
 ```
 
-On a failed version check, read again and decide again; do not overwrite.
+On a failed version check, read again and decide again; do not overwrite. If the check failed on
+a retry, the stored `last_request` says whether the write that won was this one (see below).
 
 ## Ambiguous outcomes
 
