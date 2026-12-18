@@ -104,6 +104,9 @@ out the others. A cache is worth keeping only when it is small and saves time.
   the action's zlib. Pick the level by measuring size against time on the real payload,
   and record both numbers in the pull request. The job that downloads it unpacks it
   (`zstd -dc <file>.tar.zst | tar -xf -`).
+- Set `shell: bash` on a step that pipes `tar` into `zstd` or back. The default Linux shell runs
+  `bash -e` without `pipefail`, so a failed `tar` still exits 0 when `zstd` succeeds, and a
+  truncated archive is uploaded or half-unpacked. `shell: bash` adds `-o pipefail`.
 - An upload that a retry may repeat sets `overwrite: true`, or the second attempt fails on the
   name. The `merge` sub-action has no such input.
 - Pass a step's result to a later step as `${{ steps.<id>.outcome }}`, not as text the first
