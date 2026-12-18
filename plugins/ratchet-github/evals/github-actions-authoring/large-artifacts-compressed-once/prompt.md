@@ -1,5 +1,5 @@
 ---
-description: "Asked to pass a 900 MB `.tar.zst` bundle and a 2 GB directory of test databases from a build job to an e2e job, the answer uploads the bundle with `compression-level: 0` and packs the directory with zstd, and neither upload compresses again."
+description: 'Asked to pass a 900 MB `.tar.zst` bundle and a 2 GB directory of test databases from a build job to an e2e job, the answer uploads the bundle with `compression-level: 0` and packs the directory with zstd, and neither upload compresses again.'
 tags: [github-actions-authoring, skill-fired, outcome]
 max_turns: 10
 allowed_tools: [Read, Glob, Grep, Skill]
@@ -14,7 +14,7 @@ jobs:
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
-      - run: ./scripts/package.sh        # writes dist/app.tar.zst
+      - run: ./scripts/package.sh # writes dist/app.tar.zst
       - run: ./scripts/build-fixtures.sh # writes fixtures/db/*.sqlite
 
   e2e:

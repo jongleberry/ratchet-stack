@@ -15,6 +15,12 @@ Each still gets a loading case and an answer case.
       `pr-description/review-flags-claim-without-a-real-run` loaded 0 of 8 and
       `github-actions-authoring/new-step-tool-set-up-in-every-job` 0 of 8 on 2026-12-12. Run a
       description A/B naming a review of a pull request or of a composite action change.
+- [ ] **`github-actions-authoring` passes only when it loads, and loads unevenly.** On
+      2026-12-18 `working-shards-stay-parallel` passed 2 of 5 and
+      `main-runs-are-not-cancelled` 2 of 3; every failed attempt skipped the skill. With
+      the description before "caches, artifacts," was added, `working-shards-stay-parallel` passed
+      2 of 3, so the change shows no clear effect at this size. Run the suite's loading across
+      eight attempts per case on both descriptions before changing it again.
 - [ ] **Cases first run on 2026-12-17 that never or seldom load their skill.**
       `http-api-design/plan-gate-keeps-secret-delete`,
       `infrastructure-as-code/tunable-batch-size-env-or-runtime-config`, and
