@@ -72,6 +72,10 @@ you rejected and why:
 - Split differing shapes, share identical values, and keep history documents as JSON.
 - A field a query filters, joins, sorts, groups, or aggregates on is a typed column, not a JSON
   path with an expression index (also when reviewing a migration that adds one); see [JSON or columns](references/json-or-columns.md).
+- A list or envelope of plain values that names no other row and is read and replaced whole
+  (labels, filter selectors, settings) is one `jsonb` or array column on its owner, not a child
+  table or split columns, also when reviewing a migration that adds the table. A child table is for rows that other rows reference, or
+  that a query reads, filters, or changes one at a time; see [JSON or columns](references/json-or-columns.md#lists-and-envelopes-of-plain-values).
 - Use canonical [table shapes](references/table-shapes.md) for revisions, changes, work, and cursors.
 - Default to finite retention for everything except user content; each durable table's comment
   names who owns retention and the window, and cites the duty for any indefinite one. See

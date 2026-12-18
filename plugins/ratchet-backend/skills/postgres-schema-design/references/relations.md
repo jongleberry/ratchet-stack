@@ -12,7 +12,10 @@ their reviewed exception instead of inventing a foreign key.
 Split tables when their columns or FK targets differ; share a table when only a value differs.
 Identical lookup values share a row without a source discriminator. Put subtype-only columns in
 a subtype table whose primary key also references the base row (`business_accounts.account_id`
-references `accounts.id`). A 1:N child remains an ordinary child table.
+references `accounts.id`). A 1:N child that other rows reference, or that a query reads, filters, or
+changes one row at a time, remains an ordinary child table. A list of plain values that names no
+other row and is read and replaced whole is one `jsonb` or array column on its owner instead; see
+[JSON or columns](json-or-columns.md#lists-and-envelopes-of-plain-values).
 
 For one of several sources, use an exclusive arc:
 
