@@ -1,6 +1,6 @@
 ---
 name: infrastructure-as-code
-description: Use when writing or reviewing OpenTofu or Terraform, an IAM policy, or deploy and recovery code that finds or restores infrastructure, or when planning an apply that grants, destroys, or replaces resources. Covers grants used in the same apply, parent-resource permissions, alarms on new compute, plan-time artifacts, published identifiers, and rollback.
+description: Use when writing or reviewing OpenTofu or Terraform, an IAM policy, deploy and recovery code, or deciding where a setting lives (an environment variable, runtime config, or a tunable such as a job's batch size), or planning an apply that grants, destroys, or replaces resources. Covers grants, parent permissions, alarms on new compute, plan-time artifacts, published identifiers, and rollback.
 ---
 
 # Infrastructure as code

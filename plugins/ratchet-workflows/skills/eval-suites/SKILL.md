@@ -1,6 +1,6 @@
 ---
 name: eval-suites
-description: Use when creating an evals directory, choosing which evals to run, adding or changing an eval case, grader, or fixture, recording or reporting eval results, or reviewing a change that quotes an eval score. Lay out an eval suite - cases.csv for case data and results, README.md for scores, AGENTS.md for rules - record each run in its pull request, and plan next steps in ROADMAP.md.
+description: Use when creating an evals directory, choosing which evals to run, adding or changing an eval case, grader, or fixture, recording eval results, or writing or reviewing a pull request description or table that quotes an eval score or rerun. Lay out an eval suite - cases.csv for results, README.md for scores, AGENTS.md for rules - record each run in its pull request, and plan in ROADMAP.md.
 ---
 
 # Eval suite documents

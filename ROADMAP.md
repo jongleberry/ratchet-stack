@@ -11,24 +11,16 @@ Each still gets a loading case and an answer case.
 
 ## Evals
 
-- [ ] **Review requests do not load `pr-description` or `github-actions-authoring`.**
-      `pr-description/review-flags-claim-without-a-real-run` loaded 0 of 8 and
-      `github-actions-authoring/new-step-tool-set-up-in-every-job` 0 of 8 on 2026-12-12. Run a
-      description A/B naming a review of a pull request or of a composite action change.
 - [ ] **`github-actions-authoring/large-artifacts-compressed-once` loads its skill 3 of 8.** It
       passes on every attempt that loads (3 of 3) and 0 of 3 without the plugin. Adding "caches,
       artifacts," to the description loaded it 4 of 8 but dropped `working-shards-stay-parallel`
       from 6 of 8 to 2 of 8 (A/B on 2026-12-18), so the description is unchanged. Try a trigger
       that names passing build output between jobs, measured the same way.
-- [ ] **Cases first run on 2026-12-17 that never or seldom load their skill.**
-      `http-api-design/plan-gate-keeps-secret-delete`,
-      `infrastructure-as-code/tunable-batch-size-env-or-runtime-config`, and
-      `package-json-checklist/python-dev-dependency-takes-a-floor` loaded it in 0 of 3;
-      `github-actions-authoring/cache-restore-failure-is-a-miss`,
-      `playwright-authoring/shared-page-seed-is-global`, and `eval-suites/record-partial-rerun`
-      in 1 of 3. Read the misses (the batch-size case loaded `bounded-iteration` in its pilot),
-      then try descriptions that name the request: gating a feature on a plan, a tunable in a
-      job, adding a Python dependency, a rerun's pull request description.
+- [ ] **Seldom-loading cases left after the 2026-12-18 description A/B.**
+      `github-actions-authoring/cache-restore-failure-is-a-miss` loaded 3 of 6 and
+      `playwright-authoring/shared-page-seed-is-global` 1 of 3 (not in that A/B).
+      `infrastructure-as-code/tunable-batch-size-env-or-runtime-config` now loads 8 of 8 but
+      passes 3 of 8: read its misses.
 - [ ] **The agent-journaling suite does not load.** On 2026-12-18, with the friction Stop hook,
       `journal` still loaded in none of its 16 cases and 15 missed their target; 3 of the 6
       `recall` cases missed. The hook fires only on failed tool calls, and these cases put the
