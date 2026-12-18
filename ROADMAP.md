@@ -107,10 +107,6 @@ Each still gets a loading case and an answer case.
       Sonnet 3 of 3 unaided on 2026-11-29. Try a fixture of several migration files where the
       identity table, the ledger and its retention are in separate files, and the request is to add
       a feature table, not to review a diff.
-- [ ] **`postgres-schema-design/review-saved-filter-selector-rows` loaded the skill in 2 of 3
-      attempts.** On 2026-12-18 the attempt that did not load also kept the child table; both
-      loaded attempts passed. Run the case for six or more attempts to get a loading rate, and if it
-      stays below 80%, read the miss's trace for what the PR review loaded instead.
 - [ ] **`postgres-schema-design` has no case for an envelope split into columns.** The 2026-12-18
       rule covers both a list in a child table and an envelope of plain values split into one
       column per key, but both cases test the list. Add a review case where a migration splits an
