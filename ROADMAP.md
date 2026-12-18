@@ -111,6 +111,10 @@ Each still gets a loading case and an answer case.
       attempts.** On 2026-12-18 the attempt that did not load also kept the child table; both
       loaded attempts passed. Run the case for six or more attempts to get a loading rate, and if it
       stays below 80%, read the miss's trace for what the PR review loaded instead.
+- [ ] **`postgres-schema-design` has no case for an envelope split into columns.** The 2026-12-18
+      rule covers both a list in a child table and an envelope of plain values split into one
+      column per key, but both cases test the list. Add a review case where a migration splits an
+      opaque settings envelope into columns, and a guard where a key with a `CHECK` stays a column.
 - [ ] **`review-ci-logs` needs cases for searching before filing a flake and for not
       rerunning a failure the change caused.** Both drafted with the log in the prompt passed
       without the plugin. Try a fixture repository with an issue list and a log, where the

@@ -40,6 +40,11 @@ Use a child table instead when any of these holds:
 When one of these appears later, move the list to a child table in that change, as for a column
 promoted from JSON below.
 
+An envelope keeps as columns the keys the database must protect: a key that needs a type, a
+default, a `NOT NULL`, or a `CHECK` the database enforces, or that a query filters on, stays a
+typed column beside the JSON, as the rules above say. Only the rest, which the application
+validates, moves into the one value.
+
 ## Promote in the change that adds the query
 
 A field starts in JSON and later gains a filter or a summary. Add the column in the same change
