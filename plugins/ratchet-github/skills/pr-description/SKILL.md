@@ -1,6 +1,6 @@
 ---
 name: pr-description
-description: Use when opening or updating a pull request, writing its title or body, or reviewing a description. Write a pull request description a reviewer can act on without opening the diff - the problem, the change, the impact, and before/after evidence.
+description: Use when opening or updating a pull request, writing its title or body, or reviewing a branch or pull request before it merges, including whether its description's claims (tests run, fixed, now works) match the diff. Write a pull request description a reviewer can act on without opening the diff - the problem, the change, the impact, and before/after evidence.
 ---
 
 # Pull request descriptions
