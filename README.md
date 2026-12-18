@@ -151,6 +151,10 @@ Writing code and its checks: TypeScript, Rust, React and native apps, tests, pac
 
 Recording and reusing what agents learn from friction, through `agent-blackboard` and `agent-learnings`.
 
+The plugin also registers a Stop hook. When a turn ends with two or more failed tool calls since
+the last journal entry, it asks the agent once to journal what cost it time. It runs `python3`
+with the standard library only.
+
 | Skill                                                                             | Use it when                                                                                      |
 | --------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------ |
 | [`distill`](plugins/agent-journaling/skills/distill/SKILL.md)                     | Turning journal entries into tickets, rules, tests, and learnings to save or archive.            |
@@ -168,10 +172,10 @@ Every skill has [eval cases](evals) run with
 
 - **294 cases** across 63 skills.
 - **Pass rate with the plugin:** 87%; weighted by priority (critical, high, medium, low = 4, 3, 2, 1): 87%. Over the 289 cases that ran every planned attempt.
-- **With the plugin:** mean score 0.85.
+- **With the plugin:** mean score 0.86.
 - **Without it:** mean score 0.39, over the 292 cases measured both ways.
 - **220 cases** are ones the model fails unaided. The other 72 it already gets right: 11 check that a skill stays out of the way, and 61 show at most that the skill loads.
-- **259 of 294 cases** meet their target: critical 4 of 5, high 38 of 45, medium 192 of 216, low 25 of 28. The rows come from different runs, and a row with fewer attempts than planned stopped early: read it as a verdict, not a rate.
+- **261 of 294 cases** meet their target: critical 4 of 5, high 38 of 45, medium 193 of 216, low 26 of 28. The rows come from different runs, and a row with fewer attempts than planned stopped early: read it as a verdict, not a rate.
 - **Loading** is counted for every case of 62 of 63 skills, and 44 of those load in at least 80% of attempts. For 1 more it is counted for some cases only, which does not show the skill meets the target. Under it on what was counted: `agent-coordination`, `debugging`, `deciding-or-asking`, `github-actions-authoring`, `implementing-changes`, `infrastructure-as-code`, `journal`, `llm-calls`, `package-json-checklist`, `planning`, `postgres-node-performance-tuning`, `pr-description`, `pull-requests`, `react-app-structure`, `recall`, `resuming-work`, `review-ci-logs`, `status-reports`, `typescript-authoring`.
 
 <!-- /evals:headline -->

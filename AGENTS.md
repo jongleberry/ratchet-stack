@@ -37,9 +37,11 @@ every installed skill in context.
 - A skill is prose, and may bundle small scripts that carry out a procedure it describes, in
   `plugins/<plugin>/skills/<skill>/scripts/`. A script is Python or TypeScript and uses only the standard library
   (Node's built-in modules for TypeScript). Its tests live in the skill's `tests/` and cover
-  every line and branch; `pnpm run test` runs them in CI. Anything that needs a dependency or a running
-  service, such as a hook, an MCP server, or a larger CLI tool, belongs in its own repository, and
-  a skill may tell the reader to use it. The scripts under `scripts/` check this repository, run
+  every line and branch; `pnpm run test` runs them in CI. A plugin may register a hook in its
+  `hooks/hooks.json` that runs one of those scripts, when the skill cannot fire on its own because
+  its moment comes in the middle of other work (the `journal` skill's friction reminder). Anything
+  that needs a dependency or a running service, such as an MCP server or a larger CLI tool, belongs
+  in its own repository, and a skill may tell the reader to use it. The scripts under `scripts/` check this repository, run
   its evals, and run the skills' script tests.
 - Keep a rule even when the evals show no improvement from it. The evals run on one strong
   model, and these skills also have to work on weaker models that do not already follow the rule.

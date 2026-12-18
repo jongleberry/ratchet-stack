@@ -29,11 +29,12 @@ Each still gets a loading case and an answer case.
       in 1 of 3. Read the misses (the batch-size case loaded `bounded-iteration` in its pilot),
       then try descriptions that name the request: gating a feature on a plan, a tunable in a
       job, adding a Python dependency, a rerun's pull request description.
-- [ ] **The agent-journaling suite does not load.** In the run of 2026-12-11, `journal` loaded in
-      none of its 16 cases and 15 missed their target; 4 of the 6 `recall` cases missed. A new
-      description and a rules line in `AGENTS.md` did not change that. Decide how capture is
-      triggered (a reminder hook in the agent-blackboard plugin, or capture only when asked),
-      then rerun the suite three attempts per case.
+- [ ] **The agent-journaling suite does not load.** On 2026-12-18, with the friction Stop hook,
+      `journal` still loaded in none of its 16 cases and 15 missed their target; 3 of the 6
+      `recall` cases missed. The hook fires only on failed tool calls, and these cases put the
+      friction in a misleading message from a call that succeeds. Add a case whose friction is
+      failed calls (a command that fails twice on a real cause before a fix) to measure the hook,
+      and decide whether friction in output needs its own trigger.
 - [ ] **`dynamodb` needs cases the model fails unaided.** On 2026-12-18 Sonnet passed every
       drafted defect case 3 of 3 without the plugin, so the skill ships with one,
       `orders-endpoint-reads-one-page`, as its loading check. Candidates for harder cases: a GSI
