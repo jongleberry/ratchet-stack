@@ -11,11 +11,11 @@ needed.
 
 <!-- evals:headline -->
 
-- **289 cases** across 62 skills.
-- **With the plugin:** mean score 0.86.
-- **Without it:** mean score 0.39, over the 287 cases measured both ways.
-- **217 cases** are ones the model fails unaided. The other 70 it already gets right: 10 check that a skill stays out of the way, and 60 show at most that the skill loads.
-- **255 of 289 cases** meet their target: critical 4 of 5, high 38 of 45, medium 188 of 211, low 25 of 28. The rows come from different runs, and a row with fewer attempts than planned stopped early: read it as a verdict, not a rate.
+- **290 cases** across 62 skills.
+- **With the plugin:** mean score 0.85.
+- **Without it:** mean score 0.39, over the 288 cases measured both ways.
+- **218 cases** are ones the model fails unaided. The other 70 it already gets right: 10 check that a skill stays out of the way, and 60 show at most that the skill loads.
+- **255 of 290 cases** meet their target: critical 4 of 5, high 38 of 45, medium 188 of 212, low 25 of 28. The rows come from different runs, and a row with fewer attempts than planned stopped early: read it as a verdict, not a rate.
 - **Loading** is counted for every case of 61 of 62 skills, and 43 of those load in at least 80% of attempts. For 1 more it is counted for some cases only, which does not show the skill meets the target. Under it on what was counted: `agent-coordination`, `debugging`, `deciding-or-asking`, `github-actions-authoring`, `implementing-changes`, `infrastructure-as-code`, `journal`, `llm-calls`, `package-json-checklist`, `planning`, `postgres-node-performance-tuning`, `pr-description`, `pull-requests`, `react-app-structure`, `recall`, `resuming-work`, `review-ci-logs`, `status-reports`, `typescript-authoring`.
 
 <!-- /evals:headline -->
@@ -41,9 +41,9 @@ counts every attempt of the plugin's cases that has a loading count.
 | `agent-journaling`  | 5      | 32    | 0.55        | 0.35           | 3                     | 35 of 90, under 80%                          | 12 of 32   |
 | `ratchet-backend`   | 19     | 95    | 0.94        | 0.40           | 26                    | 255 of 282                                   | 93 of 95   |
 | `ratchet-code`      | 12     | 52    | 0.94        | 0.38           | 11                    | 127 of 141, from 47 of 52 cases              | 50 of 52   |
-| `ratchet-github`    | 11     | 65    | 0.87        | 0.35           | 12                    | 171 of 217, under 80%                        | 60 of 65   |
+| `ratchet-github`    | 11     | 66    | 0.85        | 0.34           | 12                    | 181 of 235, under 80%                        | 60 of 66   |
 | `ratchet-workflows` | 15     | 45    | 0.78        | 0.47           | 18                    | 96 of 135, under 80%                         | 40 of 45   |
-| All                 | 62     | 289   | 0.86        | 0.39           | 70                    | 684 of 865, from 278 of 283 cases, under 80% | 255 of 289 |
+| All                 | 62     | 290   | 0.85        | 0.39           | 70                    | 694 of 883, from 279 of 284 cases, under 80% | 255 of 290 |
 
 <!-- /evals:plugins -->
 
@@ -93,7 +93,7 @@ Grouped by plugin.
 | `typescript-authoring`             | `ratchet-code`      | 4     | 0.61        | 0.00           | 0                     | 6 of 12, under 80%                   | 2 of 4     |
 | `dependabot`                       | `ratchet-github`    | 4     | 1.00        | 0.50           | 1                     | 12 of 12                             | 4 of 4     |
 | `git-commit-checklist`             | `ratchet-github`    | 6     | 0.97        | 0.22           | 1                     | 17 of 18                             | 6 of 6     |
-| `github-actions-authoring`         | `ratchet-github`    | 17    | 0.75        | 0.33           | 4                     | 34 of 56, under 80%                  | 14 of 17   |
+| `github-actions-authoring`         | `ratchet-github`    | 18    | 0.71        | 0.32           | 4                     | 44 of 74, under 80%                  | 14 of 18   |
 | `github-ci-operations`             | `ratchet-github`    | 7     | 0.92        | 0.26           | 1                     | 24 of 27                             | 7 of 7     |
 | `github-issue`                     | `ratchet-github`    | 5     | 0.93        | 0.20           | 0                     | 18 of 18                             | 5 of 5     |
 | `github-repository-settings`       | `ratchet-github`    | 3     | 1.00        | 0.33           | 0                     | 9 of 9                               | 3 of 3     |
