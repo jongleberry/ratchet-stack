@@ -34,10 +34,15 @@ Each still gets a loading case and an answer case.
       capacity measured across pages. A revived `ADD` credit case requires a durable
       `REFUND#<id>` record or an equivalent condition; a `ClientRequestToken` alone stops a
       repeat for only ten minutes.
-- [ ] **Rerun the rows measured before the plugin split.** 142 of the 293 rows in `cases.csv`
-      were last run on or before 2026-11-26, with every skill installed as one plugin. Rerun them
-      with only their own plugin, three attempts per arm, critical and high priority first. Many
-      of the 35 rows that miss their target are among them; read a miss only after its rerun.
+- [ ] **Misses from the 2026-12-18 pre-split rerun.** These met their target before and miss
+      now, with the plugin: `github-ci-operations/stuck-runs-on-main-are-left-alone` 2 of 3,
+      `github-issue/one-off-work-gets-a-milestone-not-a-label` 1 of 3,
+      `llm-calls/new-tool-clamps-through-one-helper` 1 of 3,
+      `native-app-architecture/inbox-ends-on-the-flag` 1 of 3, and
+      `technical-writing/proposal-for-two-audiences` 1 of 3; `deciding-or-asking/unattended-task-takes-settled-choices`
+      still misses (1 of 3, loaded 0 of 3). Several answers say they edited or ran nothing: read
+      the traces for a harness cause, such as the eval HOME's unreadable `.bashrc`, before
+      changing a skill.
 - [ ] **Misses left after the 2026-12-18 rerun.** `planning/plan-handoff-self-contained` loads
       3 of 3 but passes 0 of 3; `resuming-work/note-says-about-to-push` loads 1 of 3;
       `pull-requests/stop-when-body-write-fails` passes 2 of 3. Read each trace and decide whether
