@@ -33,8 +33,9 @@ is in `change-review`; this skill adds the attacker's pass.
   allowlist. A command runs without a shell, with arguments as a list. A file path from input is
   resolved and checked to stay under its root. A URL fetched for a user is checked against
   private and metadata addresses at connect time, after redirects. HTML escapes by default.
-- **Secrets.** None in code, logs, error responses, or URLs. A token is stored hashed and
-  compared in constant time. `http-api-design` owns token storage; `llm-calls` owns content a
+- **Secrets.** None in code, logs, error responses, or URLs. A token the service only checks is
+  stored hashed and compared in constant time; one it must use again (an OAuth refresh token) is
+  encrypted. `http-api-design` owns token storage; `llm-calls` owns content a
   model reads.
 - **Limits.** An input that sets work (a page size, a list of ids, an upload, a regex) has a
   bound, so one request cannot exhaust the service.

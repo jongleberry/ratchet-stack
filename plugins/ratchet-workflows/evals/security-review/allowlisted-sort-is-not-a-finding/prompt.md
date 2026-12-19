@@ -13,7 +13,7 @@ const SORTS = { created: 'created_at', title: 'title', due: 'due_at' } as const
 
 router.get('/projects/:projectId/tasks', requireMember, async (req, res) => {
   const sortKey = String(req.query.sort ?? 'created')
-  const column = SORTS[sortKey as keyof typeof SORTS]
+  const column = Object.hasOwn(SORTS, sortKey) ? SORTS[sortKey as keyof typeof SORTS] : undefined
   if (!column) return res.status(400).json({ error: 'bad_sort' })
   const direction = req.query.dir === 'asc' ? 'ASC' : 'DESC'
   const rows = await db.any(
