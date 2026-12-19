@@ -78,6 +78,7 @@ How an agent works on a task: planning, deciding or asking, debugging, review, s
 | [`planning`](plugins/ratchet-workflows/skills/planning/SKILL.md)                         | Planning a non-trivial change: impact, verification, a handoff plan.                 |
 | [`resuming-work`](plugins/ratchet-workflows/skills/resuming-work/SKILL.md)               | Picking up work after an interruption, and leaving it resumable.                     |
 | [`revisit-followups`](plugins/ratchet-workflows/skills/revisit-followups/SKILL.md)       | Sweeping merged work for deferred follow-ups that are still needed.                  |
+| [`security-review`](plugins/ratchet-workflows/skills/security-review/SKILL.md)           | Reviewing a change for security: what an attacker controls, authorization, findings. |
 | [`skill-authoring`](plugins/ratchet-workflows/skills/skill-authoring/SKILL.md)           | Writing a skill: description, body, references, splitting, and evals.                |
 | [`status-reports`](plugins/ratchet-workflows/skills/status-reports/SKILL.md)             | Writing a status or handoff note: checked claims, who is affected, who decided.      |
 | [`technical-writing`](plugins/ratchet-workflows/skills/technical-writing/SKILL.md)       | Structuring a document for scanning: summary first, audiences, facts, terms.         |
@@ -97,6 +98,7 @@ Git and GitHub work: commits, pull requests, issues, Actions, CI, Dependabot, an
 | [`github-repository-settings`](plugins/ratchet-github/skills/github-repository-settings/SKILL.md) | Limiting pull requests to collaborators, gating outside contributors' CI, and auditing labels, milestones, and projects. |
 | [`pr-description`](plugins/ratchet-github/skills/pr-description/SKILL.md)                         | Writing a pull request description: problem, change, impact, before/after.                                               |
 | [`pull-requests`](plugins/ratchet-github/skills/pull-requests/SKILL.md)                           | Scoping, stacking, answering review on, finishing, and merging pull requests.                                            |
+| [`release-notes`](plugins/ratchet-github/skills/release-notes/SKILL.md)                           | Writing release notes and a changelog, and choosing the version number.                                                  |
 | [`review-ci-logs`](plugins/ratchet-github/skills/review-ci-logs/SKILL.md)                         | Diagnosing a CI failure or noisy CI output from the logs.                                                                |
 | [`triage-codex-security`](plugins/ratchet-github/skills/triage-codex-security/SKILL.md)           | Triaging Codex Security findings into explicitly approved actions.                                                       |
 | [`upstream-contributions`](plugins/ratchet-github/skills/upstream-contributions/SKILL.md)         | Contributing to a repository you do not own: its rules first, its templates, and a pull request in the fork too.         |
@@ -115,6 +117,7 @@ Backend design: PostgreSQL, migrations, lists and loops, queues, HTTP APIs, webh
 | [`feature-rollout`](plugins/ratchet-backend/skills/feature-rollout/SKILL.md)                                   | Adding a feature flag, or a table or service that needs an entry point.                                          |
 | [`glide-mq`](plugins/ratchet-backend/skills/glide-mq/SKILL.md)                                                 | Designing glide-mq queues, lanes, concurrency, rate limits, and leases.                                          |
 | [`http-api-design`](plugins/ratchet-backend/skills/http-api-design/SKILL.md)                                   | Shaping an HTTP API: resources, thin handlers, identifiers, secrets.                                             |
+| [`incident-response`](plugins/ratchet-backend/skills/incident-response/SKILL.md)                               | Responding to a production incident: mitigate first, timeline, status updates.                                   |
 | [`infrastructure-as-code`](plugins/ratchet-backend/skills/infrastructure-as-code/SKILL.md)                     | Writing OpenTofu, IAM policies, and deploy or recovery code that reads infrastructure.                           |
 | [`list-reads`](plugins/ratchet-backend/skills/list-reads/SKILL.md)                                             | Writing a list endpoint, feed, or paginated query.                                                               |
 | [`llm-calls`](plugins/ratchet-backend/skills/llm-calls/SKILL.md)                                               | Calling a language model: one call per decision, untrusted content in prompts, tools.                            |
@@ -139,6 +142,7 @@ Writing code and its checks: TypeScript, Rust, React and native apps, tests, pac
 | [`native-app-architecture`](plugins/ratchet-code/skills/native-app-architecture/SKILL.md)     | Structuring a native app around a portable core with thin views.                          |
 | [`npm-publishing`](plugins/ratchet-code/skills/npm-publishing/SKILL.md)                       | A first npm publish, trusted publishing, and a release workflow that bumps and publishes. |
 | [`package-json-checklist`](plugins/ratchet-code/skills/package-json-checklist/SKILL.md)       | Changing `package.json`, a lockfile, or a package entry point.                            |
+| [`performance-measurement`](plugins/ratchet-code/skills/performance-measurement/SKILL.md)     | Measuring performance: baselines, profiles, benchmarks, and claims beyond the noise.      |
 | [`playwright-authoring`](plugins/ratchet-code/skills/playwright-authoring/SKILL.md)           | Writing browser tests: what needs a browser, locators, and test ids.                      |
 | [`react-app-structure`](plugins/ratchet-code/skills/react-app-structure/SKILL.md)             | Structuring API calls, links, redirects, and config in a React app.                       |
 | [`rust-authoring`](plugins/ratchet-code/skills/rust-authoring/SKILL.md)                       | Laying out Rust tests and caches, and running heavy cargo builds.                         |
