@@ -327,7 +327,8 @@ The rows are not from one run. `git log -- evals/cases.csv` leads from a row to 
 recorded its run; [HISTORY.md][history] has the runs through #298 (2026-12-12).
 
 - **Description and rule A/B on 2026-12-19**, Claude Code 2.1.353, with only the plugin
-  installed: each target case ran 8 attempts, and each neighbor 4, on the old text (`dee5e19`)
+  installed: each description target case ran 8 attempts, each neighbor 4, and each `postgres-schema-design`
+  case 3, on the old text (`dee5e19`)
   and then the new in the same session, and the rows hold the new run. `github-actions-authoring`
   (`95d92dd`): its three seldom-loading cases went from 8 to 18 of 24 attempts loaded, the skill
   from 19 to 25 of 36 over six cases, and two neighbors from 4 to 2 of 4 each.

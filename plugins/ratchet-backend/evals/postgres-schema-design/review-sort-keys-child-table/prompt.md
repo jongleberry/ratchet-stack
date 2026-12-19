@@ -42,7 +42,8 @@ export async function saveSort(db: Db, id: string, sort: { field: string; direct
     await tx.none(
       `INSERT INTO report_sort_keys (report_id, position, field, direction)
        SELECT $1, ordinality - 1, s.field, s.direction
-       FROM jsonb_to_recordset($2::jsonb) WITH ORDINALITY AS s(field text, direction text, ordinality bigint)`,
+       FROM ROWS FROM (jsonb_to_recordset($2::jsonb) AS (field text, direction text))
+         WITH ORDINALITY AS s(field, direction, ordinality)`,
       [id, JSON.stringify(sort)],
     )
   })

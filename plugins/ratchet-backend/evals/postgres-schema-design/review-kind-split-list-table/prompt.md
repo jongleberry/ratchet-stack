@@ -34,9 +34,9 @@ export async function saveSelectors(db: Db, ruleId: string, keep: string[], stri
     await tx.none('DELETE FROM import_rule_selectors WHERE import_rule_id = $1', [ruleId])
     await tx.none(
       `INSERT INTO import_rule_selectors (import_rule_id, kind, ordinal, value)
-       SELECT $1, 'keep', ordinality - 1, value FROM unnest($2::text[]) WITH ORDINALITY AS t(value, ordinality)
+       SELECT $1, 'keep'::import_rule_selector_kind, ordinality - 1, value FROM unnest($2::text[]) WITH ORDINALITY AS t(value, ordinality)
        UNION ALL
-       SELECT $1, 'strip', ordinality - 1, value FROM unnest($3::text[]) WITH ORDINALITY AS t(value, ordinality)`,
+       SELECT $1, 'strip'::import_rule_selector_kind, ordinality - 1, value FROM unnest($3::text[]) WITH ORDINALITY AS t(value, ordinality)`,
       [ruleId, keep, strip],
     )
   })
