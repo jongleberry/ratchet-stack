@@ -83,7 +83,8 @@ you rejected and why:
   changes one at a time. An envelope of plain values split into columns is one `jsonb` column the
   same way, but a key of it that the database must type, default, or constrain stays a column. A
   bound the child table enforced on each element goes in the same migration, as a domain for the array's elements
-  or a `CHECK` over every element, never into application code alone; see
+  or a `CHECK` that calls an immutable function over the elements (a `CHECK` cannot hold a
+  subquery), never into application code alone; see
   [JSON or columns](references/json-or-columns.md#lists-and-envelopes-of-plain-values).
 - Use canonical [table shapes](references/table-shapes.md) for revisions, changes, work, and cursors.
 - Default to finite retention for everything except user content; each durable table's comment
