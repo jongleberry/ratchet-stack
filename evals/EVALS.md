@@ -371,8 +371,8 @@ recorded its run; [HISTORY.md][history] has the runs through #298 (2026-12-12).
   `66ef027`, Claude Code 2.1.353: a review of a whole twelve-file API where one route deletes by
   id without the project scope. Two runs of three attempts per arm: 3 of 3 and 2 of 3, then 3 of
   3 and 3 of 3; the row holds the second. The one miss found the delete but showed no request
-  that exploits it. The skill loaded in all six with-plugin attempts. It is a ceiling case, kept
-  as the check for the whole-service rule.
+  that exploits it. The skill loaded in all six with-plugin attempts. It is a ceiling case, kept as the check that the one unscoped route is found across a
+  service; its grader does not check that every entry point is listed.
 - **Harder cases and description A/Bs, evening of 2026-12-19 (Pacific)**, Claude Code 2.1.353,
   three attempts per arm. Five cases added for the four new skills pass 3 of 3 in both arms:
   `security-review/injectable-sort-direction` and `export-attachments-skip-the-project`, and
