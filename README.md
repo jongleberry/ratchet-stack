@@ -78,6 +78,7 @@ How an agent works on a task: planning, deciding or asking, debugging, review, s
 | [`planning`](plugins/ratchet-workflows/skills/planning/SKILL.md)                         | Planning a non-trivial change: impact, verification, a handoff plan.                 |
 | [`resuming-work`](plugins/ratchet-workflows/skills/resuming-work/SKILL.md)               | Picking up work after an interruption, and leaving it resumable.                     |
 | [`revisit-followups`](plugins/ratchet-workflows/skills/revisit-followups/SKILL.md)       | Sweeping merged work for deferred follow-ups that are still needed.                  |
+| [`security-review`](plugins/ratchet-workflows/skills/security-review/SKILL.md)           | Reviewing a change for security: what an attacker controls, authorization, findings. |
 | [`skill-authoring`](plugins/ratchet-workflows/skills/skill-authoring/SKILL.md)           | Writing a skill: description, body, references, splitting, and evals.                |
 | [`status-reports`](plugins/ratchet-workflows/skills/status-reports/SKILL.md)             | Writing a status or handoff note: checked claims, who is affected, who decided.      |
 | [`technical-writing`](plugins/ratchet-workflows/skills/technical-writing/SKILL.md)       | Structuring a document for scanning: summary first, audiences, facts, terms.         |
@@ -97,6 +98,7 @@ Git and GitHub work: commits, pull requests, issues, Actions, CI, Dependabot, an
 | [`github-repository-settings`](plugins/ratchet-github/skills/github-repository-settings/SKILL.md) | Limiting pull requests to collaborators, gating outside contributors' CI, and auditing labels, milestones, and projects. |
 | [`pr-description`](plugins/ratchet-github/skills/pr-description/SKILL.md)                         | Writing a pull request description: problem, change, impact, before/after.                                               |
 | [`pull-requests`](plugins/ratchet-github/skills/pull-requests/SKILL.md)                           | Scoping, stacking, answering review on, finishing, and merging pull requests.                                            |
+| [`release-notes`](plugins/ratchet-github/skills/release-notes/SKILL.md)                           | Writing release notes and a changelog, and choosing the version number.                                                  |
 | [`review-ci-logs`](plugins/ratchet-github/skills/review-ci-logs/SKILL.md)                         | Diagnosing a CI failure or noisy CI output from the logs.                                                                |
 | [`triage-codex-security`](plugins/ratchet-github/skills/triage-codex-security/SKILL.md)           | Triaging Codex Security findings into explicitly approved actions.                                                       |
 | [`upstream-contributions`](plugins/ratchet-github/skills/upstream-contributions/SKILL.md)         | Contributing to a repository you do not own: its rules first, its templates, and a pull request in the fork too.         |
@@ -115,6 +117,7 @@ Backend design: PostgreSQL, migrations, lists and loops, queues, HTTP APIs, webh
 | [`feature-rollout`](plugins/ratchet-backend/skills/feature-rollout/SKILL.md)                                   | Adding a feature flag, or a table or service that needs an entry point.                                          |
 | [`glide-mq`](plugins/ratchet-backend/skills/glide-mq/SKILL.md)                                                 | Designing glide-mq queues, lanes, concurrency, rate limits, and leases.                                          |
 | [`http-api-design`](plugins/ratchet-backend/skills/http-api-design/SKILL.md)                                   | Shaping an HTTP API: resources, thin handlers, identifiers, secrets.                                             |
+| [`incident-response`](plugins/ratchet-backend/skills/incident-response/SKILL.md)                               | Responding to a production incident: mitigate first, timeline, status updates.                                   |
 | [`infrastructure-as-code`](plugins/ratchet-backend/skills/infrastructure-as-code/SKILL.md)                     | Writing OpenTofu, IAM policies, and deploy or recovery code that reads infrastructure.                           |
 | [`list-reads`](plugins/ratchet-backend/skills/list-reads/SKILL.md)                                             | Writing a list endpoint, feed, or paginated query.                                                               |
 | [`llm-calls`](plugins/ratchet-backend/skills/llm-calls/SKILL.md)                                               | Calling a language model: one call per decision, untrusted content in prompts, tools.                            |
@@ -139,6 +142,7 @@ Writing code and its checks: TypeScript, Rust, React and native apps, tests, pac
 | [`native-app-architecture`](plugins/ratchet-code/skills/native-app-architecture/SKILL.md)     | Structuring a native app around a portable core with thin views.                          |
 | [`npm-publishing`](plugins/ratchet-code/skills/npm-publishing/SKILL.md)                       | A first npm publish, trusted publishing, and a release workflow that bumps and publishes. |
 | [`package-json-checklist`](plugins/ratchet-code/skills/package-json-checklist/SKILL.md)       | Changing `package.json`, a lockfile, or a package entry point.                            |
+| [`performance-measurement`](plugins/ratchet-code/skills/performance-measurement/SKILL.md)     | Measuring performance: baselines, profiles, benchmarks, and claims beyond the noise.      |
 | [`playwright-authoring`](plugins/ratchet-code/skills/playwright-authoring/SKILL.md)           | Writing browser tests: what needs a browser, locators, and test ids.                      |
 | [`react-app-structure`](plugins/ratchet-code/skills/react-app-structure/SKILL.md)             | Structuring API calls, links, redirects, and config in a React app.                       |
 | [`rust-authoring`](plugins/ratchet-code/skills/rust-authoring/SKILL.md)                       | Laying out Rust tests and caches, and running heavy cargo builds.                         |
@@ -170,13 +174,13 @@ Every skill has [eval cases](evals) run with
 
 <!-- evals:headline -->
 
-- **299 cases** across 63 skills.
-- **Pass rate with the plugin:** 90%; weighted by priority (critical, high, medium, low = 4, 3, 2, 1): 90%. Over the 294 cases that ran every planned attempt.
-- **With the plugin:** mean score 0.90.
-- **Without it:** mean score 0.38, over the 299 cases measured both ways.
-- **222 cases** are ones the model fails unaided. The other 77 it already gets right: 12 check that a skill stays out of the way, and 65 show at most that the skill loads.
-- **279 of 299 cases** meet their target: critical 7 of 9, high 38 of 40, medium 209 of 225, low 25 of 25. The rows come from different runs, and a row with fewer attempts than planned stopped early: read it as a verdict, not a rate.
-- **Loading** is counted for every case of 62 of 63 skills, and 52 of those load in at least 80% of attempts. For 1 more it is counted for some cases only, which does not show the skill meets the target. Under it on what was counted: `agent-coordination`, `debugging`, `deciding-or-asking`, `implementing-changes`, `journal`, `postgres-node-performance-tuning`, `react-app-structure`, `recall`, `resuming-work`, `status-reports`, `technical-writing`.
+- **307 cases** across 67 skills.
+- **Pass rate with the plugin:** 90%; weighted by priority (critical, high, medium, low = 4, 3, 2, 1): 90%. Over the 302 cases that ran every planned attempt.
+- **With the plugin:** mean score 0.89.
+- **Without it:** mean score 0.39, over the 307 cases measured both ways.
+- **224 cases** are ones the model fails unaided. The other 83 it already gets right: 13 check that a skill stays out of the way, and 70 show at most that the skill loads.
+- **287 of 307 cases** meet their target: critical 8 of 10, high 39 of 41, medium 215 of 231, low 25 of 25. The rows come from different runs, and a row with fewer attempts than planned stopped early: read it as a verdict, not a rate.
+- **Loading** is counted for every case of 66 of 67 skills, and 54 of those load in at least 80% of attempts. For 1 more it is counted for some cases only, which does not show the skill meets the target. Under it on what was counted: `agent-coordination`, `debugging`, `deciding-or-asking`, `implementing-changes`, `journal`, `performance-measurement`, `postgres-node-performance-tuning`, `react-app-structure`, `recall`, `resuming-work`, `security-review`, `status-reports`, `technical-writing`.
 
 <!-- /evals:headline -->
 
