@@ -14,8 +14,9 @@ Release notes tell the people who use a release what changed for them and what t
 - List what merged between the previous release's tag and this one (`git log <prev>..<new>`,
   or the pull requests merged into that range). A pull request merged after the tag, or still
   open, is not in the release.
-- Check each entry against its diff, not only its title. A title can overstate a change, and a
-  later revert in the same range removes it: leave a reverted change out.
+- Check each entry against the net diff between the two tags, not only its title or commit. A
+  title can overstate a change. Leave out a change a later commit in the range reverted, and keep
+  one that was reverted and then restored before the tag.
 - When the project keeps a `CHANGELOG.md`, the notes and the changelog say the same thing.
 
 ## Write them for the user

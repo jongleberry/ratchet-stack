@@ -13,6 +13,10 @@ During an incident the goal is to stop the harm, not to understand it. Understan
 
 - When the harm started with a change (a deploy, a flag, a config or data change), undo that
   change before you look for the cause: roll back, turn the flag off, or restore the config.
+- Before rolling back code, check that the old version still runs against the current schema and
+  data. A deploy that dropped, renamed, or retyped a column, or wrote data the old code cannot
+  read, is not undone by a redeploy; there, turn the change off with its flag or roll forward
+  with a fix. `expand-contract-migrations` keeps deploys reversible.
 - Prefer the step that is easiest to reverse and the smallest that stops the harm. Scaling up,
   shedding load, or failing over can buy time when no change is to blame.
 - Change one thing at a time and record it, so you know which step helped.
