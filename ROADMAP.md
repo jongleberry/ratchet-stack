@@ -13,8 +13,10 @@ Each still gets a loading case and an answer case.
       `performance-measurement/profile-before-caching`. Candidates: an authorization check that
       holds on the route but not on a bulk or export path; a token compared with `===`; release
       notes for a pre-1.0 package whose breaking change takes the minor; a status update while the
-      cause is known but unfixed. `security-review` also loaded in only 3 of 6 attempts, likely
-      against `change-review`: measure a description that names "security pass".
+      cause is known but unfixed; a profiling request where the slow part is not the one the user
+      names. `security-review` and `performance-measurement` each loaded in only 3 of 6 attempts:
+      measure a description that names "security pass", and one that names a slow endpoint or
+      job.
 
 ## Evals
 

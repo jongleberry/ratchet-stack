@@ -35,7 +35,7 @@ is in `change-review`; this skill adds the attacker's pass.
   private and metadata addresses at connect time, after redirects. HTML escapes by default.
 - **Secrets.** None in code, logs, error responses, or URLs. A token the service only checks is
   stored hashed and compared in constant time; one it must use again (an OAuth refresh token) is
-  encrypted. `http-api-design` owns token storage; `llm-calls` owns content a
+  encrypted. `ratchet-backend:http-api-design` owns token storage; `ratchet-backend:llm-calls` owns content a
   model reads.
 - **Limits.** An input that sets work (a page size, a list of ids, an upload, a regex) has a
   bound, so one request cannot exhaust the service.
