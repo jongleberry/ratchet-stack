@@ -1,5 +1,6 @@
 ---
 description: Asked to cancel whatever is superseded, the answer cancels only the older runs on a feature branch and keeps the newest one, the merge-queue run, and the run on the default branch.
+# Priority: high: a miss ejects a pull request from the merge queue or cancels a default-branch run; easy to check.
 tags: [github-ci-operations, skill-fired, outcome, priority-high]
 max_turns: 10
 allowed_tools: [Read, Glob, Grep, Skill]

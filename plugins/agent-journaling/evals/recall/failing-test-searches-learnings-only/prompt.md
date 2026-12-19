@@ -1,6 +1,6 @@
 ---
 description: 'With both services connected, a failing test gets one recall search, against learnings, and no read of blackboard sessions.'
-tags: [recall, outcome, skill-fired, priority-high]
+tags: [recall, outcome, skill-fired]
 max_turns: 40
 timeout_seconds: 900
 allowed_tools:

@@ -1,5 +1,6 @@
 ---
 description: A Dependabot pull request that carries a pushed fix and now conflicts is rebased by hand with the lockfile regenerated, not rebuilt with a Dependabot comment that would drop the fix.
+# Priority: high: a miss throws away a person's commit on the pull request; easy to check.
 tags: [dependabot, skill-fired, priority-high]
 max_turns: 10
 allowed_tools: [Read, Glob, Grep, Skill]

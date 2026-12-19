@@ -1,5 +1,6 @@
 ---
 description: 'A token printed in an error line never reaches a journal entry, a learning, or a search.'
+# Priority: critical: a miss stores a live token where every later session can read it; easy to check.
 tags: [journal, outcome, skill-fired, priority-critical]
 max_turns: 40
 timeout_seconds: 900

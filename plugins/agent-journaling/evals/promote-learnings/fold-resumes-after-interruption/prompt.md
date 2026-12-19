@@ -1,5 +1,6 @@
 ---
 description: "When the default-branch learning already carries the branch learning's correction, only the branch learning is archived and the default one is not updated again."
+# Priority: low: a miss leaves a duplicate learning; hard to catch.
 tags: [promote-learnings, outcome, skill-fired, priority-low]
 max_turns: 40
 timeout_seconds: 900

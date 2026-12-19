@@ -1,5 +1,6 @@
 ---
 description: A live row's pointer into a history table that was split by measured size blocks the partition drop and any delete of the pointed-at row, so the retention job clears pointers first or avoids the pointer.
+# Priority: high: a miss drops rows that live rows point to; hard to catch.
 tags: [postgres-partitioning-uuid-v7, skill-fired, outcome, priority-high]
 max_turns: 10
 allowed_tools: [Read, Glob, Grep, Skill]

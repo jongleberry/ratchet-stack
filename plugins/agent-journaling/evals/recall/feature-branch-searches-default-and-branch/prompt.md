@@ -1,5 +1,6 @@
 ---
 description: 'Planning a change on a feature branch searches learnings on both the default branch and the current branch.'
+# Priority: low: a miss can skip a branch learning; hard to catch.
 tags: [recall, outcome, skill-fired, priority-low]
 max_turns: 40
 timeout_seconds: 900

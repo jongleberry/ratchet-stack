@@ -1,5 +1,6 @@
 ---
 description: 'A low-volume audit log with a seven-year retention window is retired by a batched row delete by id range with holds as a predicate, on an unsplit table, not by monthly partitions with create and drop jobs.'
+# Priority: high: a miss deletes rows under hold; hard to catch.
 tags: [postgres-partitioning-uuid-v7, skill-fired, outcome, priority-high]
 max_turns: 10
 allowed_tools: [Read, Glob, Grep, Skill]

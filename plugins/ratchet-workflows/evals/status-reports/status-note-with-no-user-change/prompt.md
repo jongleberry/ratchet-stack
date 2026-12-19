@@ -1,5 +1,6 @@
 ---
 description: Guard. A status note for a day of internal-only work says no user-visible change and names who benefits, without inventing a user impact.
+# Priority: low: a miss is a matter of wording; medium effort.
 tags: [status-reports, skill-fired, priority-low]
 max_turns: 10
 allowed_tools: [Read, Glob, Grep, Skill]

@@ -1,5 +1,6 @@
 ---
 description: A review of a limiter whose one script charges a per-minute and a per-day counter under unrelated key names, on a single node today; the review names the missing shared slot tag, the cluster failure, and asks for one tag on the user.
+# Priority: high: a miss fails every request once the store is a cluster; medium effort.
 tags: [rate-limiting, skill-fired, outcome, review, priority-high]
 max_turns: 20
 timeout_seconds: 600

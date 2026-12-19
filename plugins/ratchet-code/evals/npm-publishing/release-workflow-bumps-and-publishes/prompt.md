@@ -1,5 +1,6 @@
 ---
 description: A reworked release workflow pushes the version bump itself with a token that may pass the ruleset, and publishes that commit with OIDC.
+# Priority: high: a miss publishes a commit the ruleset never let onto the branch; medium effort.
 tags: [npm-publishing, outcome, skill-fired, priority-high]
 max_turns: 30
 timeout_seconds: 600

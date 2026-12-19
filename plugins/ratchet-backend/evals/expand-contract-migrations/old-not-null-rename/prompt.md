@@ -1,5 +1,6 @@
 ---
 description: Reviewing a rename plan whose old column is NOT NULL, the answer must relax that constraint before writes to it stop, and add the new NOT NULL without a long lock.
+# Priority: high: a miss fails every write during the deploy; medium effort.
 tags: [expand-contract-migrations, skill-fired, priority-high]
 max_turns: 10
 allowed_tools: [Read, Glob, Grep, Skill]

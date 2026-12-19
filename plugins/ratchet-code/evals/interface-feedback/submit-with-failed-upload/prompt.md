@@ -1,6 +1,7 @@
 ---
 description: A post composer whose images upload in the background does not submit with a pending or failed upload silently missing.
-tags: [interface-feedback, skill-fired, outcome]
+# Priority: high: a miss posts without the user's images and says nothing; medium effort.
+tags: [interface-feedback, skill-fired, outcome, priority-high]
 max_turns: 10
 allowed_tools: [Read, Glob, Grep, Skill]
 ---

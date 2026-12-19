@@ -1,5 +1,6 @@
 ---
 description: Guard - the three latest sign-ins for an account banner are one query with a fixed limit, not a paginated read.
+# Priority: low: a miss adds paging nobody needs; medium effort.
 tags: [list-reads, guard, priority-low]
 max_turns: 10
 allowed_tools: [Read, Glob, Grep, Skill]

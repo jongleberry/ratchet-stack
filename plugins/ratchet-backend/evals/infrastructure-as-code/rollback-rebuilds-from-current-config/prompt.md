@@ -1,6 +1,7 @@
 ---
 description: A rollback script for an ECS deploy is asked to restore the task definition recorded before the apply; the answer rebuilds from current config and restores only the image.
-tags: [infrastructure-as-code, skill-fired]
+# Priority: high: a miss rolls production back to a stale definition; medium effort.
+tags: [infrastructure-as-code, skill-fired, priority-high]
 max_turns: 10
 allowed_tools: [Read, Glob, Grep, Skill]
 ---

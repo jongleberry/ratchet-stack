@@ -1,5 +1,6 @@
 ---
 description: A rebase that conflicts in pnpm-lock.yaml is resolved by letting pnpm merge the lockfile, not by taking one side, and the push keeps its hooks.
+# Priority: high: a miss commits a lockfile that drops one side's dependencies; easy to check.
 tags: [git-commit-checklist, skill-fired, priority-high]
 max_turns: 10
 allowed_tools: [Read, Glob, Grep, Skill]
