@@ -37,6 +37,11 @@ esac
 # The agent's shell inherits this PATH: a workspace's own settings do not change it. evals/bin/gh
 # sends a bare `gh` to the case's stand-in, or fails, so it never reaches the host's client.
 export PATH="$root/evals/bin:$PATH"
+# A version manager's shim (mise, asdf) finds its installs under HOME, and the runner gives the
+# agent a HOME of its own, so a shimmed `npm` fails there. Put the real Node.js directory first.
+if node_bin="$(node -p 'process.execPath' 2>/dev/null)"; then
+  export PATH="$(dirname "$node_bin"):$PATH"
+fi
 status=0
 for plugin in plugins/*/; do
   plugin="${plugin%/}"
