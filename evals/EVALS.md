@@ -368,13 +368,14 @@ recorded its run; [HISTORY.md][history] has the runs through #298 (2026-12-12).
   plugin only at `caaffd1`, whose description opens on a build, generator, test, or command that
   failed before it worked: the skill loaded in 4 of 25 attempts and 2 passed, and
   `clean-task-records-nothing` still wrote nothing. Their rows hold that run, with the
-  without-plugin columns of the `c3cacc5` run (of 2026-12-18 for `clean-task-records-nothing`, and of `a9399eb` for `failed-commands-get-journaled`).
+  without-plugin columns of the `c3cacc5` run (of 2026-12-11 for `clean-task-records-nothing`, and of `a9399eb` for `failed-commands-get-journaled`).
   `github-actions-authoring/uploads-are-not-one-job-each` and `short-shards-are-merged` ran 8
   attempts with the plugin at `c3cacc5`: both passed 8 of 8, and the skill loaded in 8 and 6, so
   their 2 of 4 earlier that day was noise.
   `infrastructure-as-code/tunable-batch-size-env-or-runtime-config` ran 8 attempts at `caaffd1`,
-  after the skill stated the hard maximum that `bounded-iteration` rule 8 requires: 6 of 8, up
-  from 3 of 8. The 2026-12-18 misses validated each setting but set no maximum.
+  after the skill stated the hard maximum that `bounded-iteration` rule 8 requires: 6 of 8.
+  The text before it, at `c3cacc5`, ran 8 attempts in the same session as a control and passed 3
+  of 8, as on 2026-12-18; its misses validated each setting but set no maximum.
 - **Four skills added on 2026-12-19 at `af21d48`**, Claude Code 2.1.353, two cases each, both
   arms, three attempts. `performance-measurement/speedup-inside-the-noise` (3 of 3 with, 0 of 3
   without) and `incident-response/status-update-gives-impact-and-next-time` (3 of 3, 1 of 3) show
