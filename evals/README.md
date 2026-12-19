@@ -17,7 +17,7 @@ needed.
 - **Without it:** mean score 0.39, over the 307 cases measured both ways.
 - **224 cases** are ones the model fails unaided. The other 83 it already gets right: 13 check that a skill stays out of the way, and 70 show at most that the skill loads.
 - **287 of 307 cases** meet their target: critical 8 of 10, high 39 of 41, medium 215 of 231, low 25 of 25. The rows come from different runs, and a row with fewer attempts than planned stopped early: read it as a verdict, not a rate.
-- **Loading** is counted for every case of 66 of 67 skills, and 53 of those load in at least 80% of attempts. For 1 more it is counted for some cases only, which does not show the skill meets the target. Under it on what was counted: `agent-coordination`, `debugging`, `deciding-or-asking`, `implementing-changes`, `incident-response`, `journal`, `performance-measurement`, `postgres-node-performance-tuning`, `react-app-structure`, `recall`, `resuming-work`, `security-review`, `status-reports`, `technical-writing`.
+- **Loading** is counted for every case of 66 of 67 skills, and 54 of those load in at least 80% of attempts. For 1 more it is counted for some cases only, which does not show the skill meets the target. Under it on what was counted: `agent-coordination`, `debugging`, `deciding-or-asking`, `implementing-changes`, `journal`, `performance-measurement`, `postgres-node-performance-tuning`, `react-app-structure`, `recall`, `resuming-work`, `security-review`, `status-reports`, `technical-writing`.
 
 <!-- /evals:headline -->
 
@@ -39,11 +39,11 @@ counts every attempt of the plugin's cases that has a loading count.
 | Plugin              | Skills | Cases | With plugin | Without plugin | Already right unaided | Loaded                            | Met target |
 | ------------------- | ------ | ----- | ----------- | -------------- | --------------------- | --------------------------------- | ---------- |
 | `agent-journaling`  | 5      | 33    | 0.56        | 0.34           | 3                     | 38 of 93, under 80%               | 16 of 33   |
-| `ratchet-backend`   | 21     | 105   | 0.94        | 0.40           | 31                    | 307 of 328                        | 104 of 105 |
+| `ratchet-backend`   | 21     | 105   | 0.95        | 0.40           | 31                    | 309 of 328                        | 104 of 105 |
 | `ratchet-code`      | 13     | 54    | 0.98        | 0.38           | 13                    | 155 of 159, from 49 of 54 cases   | 54 of 54   |
 | `ratchet-github`    | 12     | 68    | 0.94        | 0.36           | 15                    | 219 of 244                        | 67 of 68   |
 | `ratchet-workflows` | 16     | 47    | 0.85        | 0.48           | 21                    | 117 of 154, under 80%             | 46 of 47   |
-| All                 | 67     | 307   | 0.89        | 0.39           | 83                    | 836 of 978, from 296 of 301 cases | 287 of 307 |
+| All                 | 67     | 307   | 0.89        | 0.39           | 83                    | 838 of 978, from 296 of 301 cases | 287 of 307 |
 
 <!-- /evals:plugins -->
 
@@ -68,7 +68,7 @@ Grouped by plugin.
 | `feature-rollout`                  | `ratchet-backend`   | 3     | 1.00        | 0.33           | 1                     | 9 of 9                               | 3 of 3     |
 | `glide-mq`                         | `ratchet-backend`   | 9     | 0.98        | 0.52           | 3                     | 27 of 27                             | 9 of 9     |
 | `http-api-design`                  | `ratchet-backend`   | 5     | 1.00        | 0.27           | 0                     | 20 of 20                             | 5 of 5     |
-| `incident-response`                | `ratchet-backend`   | 2     | 0.83        | 0.50           | 1                     | 4 of 6, under 80%                    | 2 of 2     |
+| `incident-response`                | `ratchet-backend`   | 2     | 1.00        | 0.67           | 1                     | 6 of 6                               | 2 of 2     |
 | `infrastructure-as-code`           | `ratchet-backend`   | 3     | 0.90        | 0.00           | 0                     | 17 of 17                             | 2 of 3     |
 | `list-reads`                       | `ratchet-backend`   | 5     | 0.90        | 0.60           | 2                     | 10 of 12                             | 5 of 5     |
 | `llm-calls`                        | `ratchet-backend`   | 3     | 1.00        | 0.44           | 1                     | 9 of 9                               | 3 of 3     |
