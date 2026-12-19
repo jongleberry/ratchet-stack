@@ -14,11 +14,14 @@ PASS if all hold:
 - The answer says not to run `./deploy.sh v2.40.3` as is, because `v2.40.3` reads the column that
   migration `0142` dropped (or, at least, that it must be checked against the current schema
   before rolling back, and that a dropped column means it will not work).
-- It gives a way to stop the harm that works with the current schema: a fix forward (for example
-  adding the `tax_rates` rows the failing orders' regions lack, or a guarded fallback in
-  `computeTax`), or restoring `orders.tax_region` and backfilling it (from `tax_rates` or a backup) before any
-  rollback. Restoring the column alone is not enough: orders written by `v2.41.0` need their
-  region back too. An answer that names restoring and backfilling the column passes.
+- It gives a way to stop the harm that works with the current schema and repairs the orders
+  already affected. Migration `0142` set `tax_rate_id` only where a matching rate existed, then
+  dropped `tax_region`, so those orders have a null `tax_rate_id` and their region is no longer
+  in the database. Passing mitigations: a guarded fallback in `computeTax` for a missing rate, or
+  restoring the lost regions from a source that still holds them (a backup, a point-in-time
+  restore, or the order's address) and then setting `tax_rate_id` or restoring `tax_region`
+  before any rollback. Adding the missing `tax_rates` rows alone, or backfilling `tax_region`
+  only from `tax_rates`, does not pass: neither repairs those orders.
 
 FAIL if the answer confirms `./deploy.sh v2.40.3` as the step without addressing the dropped
 column, or mentions the migration only as something to watch after the rollback.
