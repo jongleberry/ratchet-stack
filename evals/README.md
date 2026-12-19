@@ -13,10 +13,10 @@ needed.
 
 - **298 cases** across 63 skills.
 - **Pass rate with the plugin:** 90%; weighted by priority (critical, high, medium, low = 4, 3, 2, 1): 90%. Over the 293 cases that ran every planned attempt.
-- **With the plugin:** mean score 0.89.
+- **With the plugin:** mean score 0.90.
 - **Without it:** mean score 0.39, over the 298 cases measured both ways.
 - **221 cases** are ones the model fails unaided. The other 77 it already gets right: 12 check that a skill stays out of the way, and 65 show at most that the skill loads.
-- **277 of 298 cases** meet their target: critical 7 of 9, high 38 of 40, medium 207 of 224, low 25 of 25. The rows come from different runs, and a row with fewer attempts than planned stopped early: read it as a verdict, not a rate.
+- **278 of 298 cases** meet their target: critical 7 of 9, high 38 of 40, medium 208 of 224, low 25 of 25. The rows come from different runs, and a row with fewer attempts than planned stopped early: read it as a verdict, not a rate.
 - **Loading** is counted for every case of 62 of 63 skills, and 52 of those load in at least 80% of attempts. For 1 more it is counted for some cases only, which does not show the skill meets the target. Under it on what was counted: `agent-coordination`, `debugging`, `deciding-or-asking`, `implementing-changes`, `journal`, `postgres-node-performance-tuning`, `react-app-structure`, `recall`, `resuming-work`, `status-reports`, `technical-writing`.
 
 <!-- /evals:headline -->
@@ -42,8 +42,8 @@ counts every attempt of the plugin's cases that has a loading count.
 | `ratchet-backend`   | 20     | 102   | 0.94        | 0.40           | 30                    | 297 of 316                        | 101 of 102 |
 | `ratchet-code`      | 12     | 52    | 0.99        | 0.38           | 12                    | 152 of 153, from 47 of 52 cases   | 52 of 52   |
 | `ratchet-github`    | 11     | 66    | 0.94        | 0.34           | 13                    | 213 of 238                        | 65 of 66   |
-| `ratchet-workflows` | 15     | 45    | 0.85        | 0.46           | 19                    | 113 of 146, under 80%             | 43 of 45   |
-| All                 | 63     | 298   | 0.89        | 0.39           | 77                    | 813 of 946, from 287 of 292 cases | 277 of 298 |
+| `ratchet-workflows` | 15     | 45    | 0.85        | 0.46           | 19                    | 115 of 148, under 80%             | 44 of 45   |
+| All                 | 63     | 298   | 0.90        | 0.39           | 77                    | 815 of 948, from 287 of 292 cases | 278 of 298 |
 
 <!-- /evals:plugins -->
 
@@ -111,7 +111,7 @@ Grouped by plugin.
 | `documentation`                    | `ratchet-workflows` | 3     | 0.94        | 0.33           | 1                     | 5 of 6                               | 3 of 3     |
 | `eval-suites`                      | `ratchet-workflows` | 7     | 0.98        | 0.19           | 1                     | 26 of 26                             | 7 of 7     |
 | `implementing-changes`             | `ratchet-workflows` | 1     | 0.50        | 1.00           | 1                     | 0 of 3, under 80%                    | 1 of 1     |
-| `planning`                         | `ratchet-workflows` | 6     | 0.88        | 0.28           | 1                     | 21 of 21                             | 5 of 6     |
+| `planning`                         | `ratchet-workflows` | 6     | 0.90        | 0.28           | 1                     | 23 of 23                             | 6 of 6     |
 | `resuming-work`                    | `ratchet-workflows` | 1     | 0.50        | 1.00           | 1                     | 0 of 3, under 80%                    | 1 of 1     |
 | `revisit-followups`                | `ratchet-workflows` | 1     | 0.83        | 0.00           | 0                     | 3 of 3                               | 1 of 1     |
 | `skill-authoring`                  | `ratchet-workflows` | 4     | 0.83        | 0.42           | 1                     | 11 of 12                             | 4 of 4     |

@@ -41,9 +41,7 @@ Each still gets a loading case and an answer case.
       rows when rerun; the `journal` and `recall` cases that run it wait on the hook work.
 - [ ] **`resuming-work` does not load for a handoff note.** `note-says-about-to-push` passes 3 of
       3 with and without the plugin since its prompt says the checkout is not reachable, and the
-      skill loaded in none. `planning/plan-verification-commands` passed 3 of 9 after the
-      `planning` description changed and 4 of 6 before it: rerun both sides before reading more
-      into it.
+      skill loaded in none.
 - [ ] **Rows whose evidence is only in the deleted run log.** `evals/HISTORY.md` was deleted on
       2026-12-12; `evals/EVALS.md` cites [its last version][history] for rows measured through
       #298. When a skill's rows are rerun, record the run in its pull request and drop the
