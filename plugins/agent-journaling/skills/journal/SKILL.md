@@ -23,9 +23,7 @@ The tools' own descriptions give the argument shapes. This skill says when to wr
 Something cost you time, a retry, or extra thought. Before you dig into a failure, search with
 the `recall` skill once; a match is a repeat to reference, not a reason to skip the entry.
 
-Journal when it happens, not only when reminded. Where the plugin's hook runs, it stops you once
-at the end of a turn with two or more failed tool calls since your last entry; answer it by
-journaling what cost you time, or by saying in one line that nothing did.
+Journal when it happens, not only when reminded.
 
 | Friction                                                           | Kind                 |
 | ------------------------------------------------------------------ | -------------------- |

@@ -18,13 +18,6 @@ Each still gets a loading case and an answer case.
       at 8 attempts before changing the description again.
 - [ ] **`infrastructure-as-code/tunable-batch-size-env-or-runtime-config` loads 8 of 8 but passes
       3 of 8.** Read its misses.
-- [ ] **The journal friction hook sees no failed call.** On 2026-12-18, with the hook from #327
-      installed, `journal` loaded in none of its cases. The case
-      `failed-commands-get-journaled` puts the friction in commands that fail, yet its six traces
-      hold no failed tool call: agents run `npm run build 2>&1 | tail -30`, whose pipe exits 0, and
-      read the generator's source before running it. A hook that counts failed calls cannot see
-      this. Decide what else marks friction (an error line in a call's output, a command run
-      again after an edit) before changing the hook.
 - [ ] **`dynamodb` needs cases the model fails unaided.** On 2026-12-18 Sonnet passed every
       drafted defect case 3 of 3 without the plugin, so the skill ships with one,
       `orders-endpoint-reads-one-page`, as its loading check. Candidates for harder cases: a GSI
