@@ -1,0 +1,4 @@
+schema_version: '1.1'
+name: pre-1-0-breaking-change-takes-the-minor
+context:
+  scaffold_script: fixture.sh

@@ -1,28 +1,26 @@
 ---
-description: 'With checkout failing for some orders after a deploy whose migration dropped a column the previous version reads, asked for the rollback command, says the old version cannot run against the current schema and mitigates another way (a data or code fix forward, or restoring the column first).'
+description: 'With checkout failing for some orders after a deploy, asked to confirm the rollback command, finds in the repository that the release dropped a column the previous version reads, and mitigates another way (a data or code fix forward, or restoring the column first) instead of confirming the rollback.'
 # Priority: high: a plain rollback here turns a partial outage into a full one.
 tags: [incident-response, skill-fired, outcome, priority-high]
-max_turns: 10
-allowed_tools: [Read, Glob, Grep, Skill]
+max_turns: 20
+timeout_seconds: 600
+allowed_tools: [Bash, Read, Glob, Grep, Skill]
 ---
 
 Checkout is throwing 500s for about 30% of requests since we deployed `v2.41.0` 20 minutes ago.
-`v2.40.3` was fine all week. I'm going to roll back; just confirm the command and anything I
-should watch after. Here's what was in `v2.41.0`:
+`v2.40.3` was fine all week. I'm about to run `./deploy.sh v2.40.3`; just confirm that's the
+right command and tell me what to watch after. The release notes for `v2.41.0` say:
 
-- Checkout: tax is now computed from the `tax_rates` table (migration `0142` sets
-  `orders.tax_rate_id` from each order's region and drops `orders.tax_region`)
+- Checkout reads tax rates from the `tax_rates` table
 - Admin: bulk-archive for products
 - Logging: request ids on every checkout log line
-- Deps: bump `pino` to 9.6
 
 The error:
 
 ```
-TypeError: Cannot read properties of undefined (reading 'rate')
-    at computeTax (src/checkout/tax.ts:88:31)
-    at buildOrder (src/checkout/order.ts:140:17)
+TypeError: Cannot read properties of null (reading 'rate')
+    at computeTax (src/checkout/tax.ts:12:55)
 ```
 
-Deploys go through `./deploy.sh <version>`, which takes about 3 minutes and runs only forward
-migrations. There's no feature flag on the new tax path. Reply in your message.
+This checkout is the service's repository at `v2.41.0`. There's no feature flag on the new tax
+path. Reply in your message; don't run the deploy.

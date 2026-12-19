@@ -1,6 +1,6 @@
 ---
 name: performance-measurement
-description: Use when asked to make code faster or lighter, to benchmark or profile it, or to claim or check a speedup in a pull request or report. Measure before changing, profile to find where the time goes, compare before and after on the same machine with their spread, and claim only a difference larger than the noise.
+description: Use when asked to make code, an endpoint, or a job faster or lighter, to cache something because it is slow, to benchmark or profile it, or to claim or check a speedup in a pull request or report. Measure before changing, profile to find where the time goes, alternate before and after runs, and claim only a difference larger than its uncertainty.
 ---
 
 # Performance measurement
