@@ -1,6 +1,6 @@
 ---
 name: journal
-description: Use when something cost you time or a retry - a red CI check, a test whose error hides the cause, setup that failed as documented, a sandbox, permission or tool error, a slow build, a correction, an ambiguous doc, a question you had to ask, an abandoned approach, review churn, lost context, or many tool calls. Journals it, and saves a learning once the cause is verified.
+description: Use when a build, generator, test, or command failed before it worked, or anything else cost you time - a red CI check, an error hiding its cause, failed setup, a sandbox, permission or tool error, a slow build, a correction, an ambiguous doc, a question you had to ask, an abandoned approach, review churn, lost context, many tool calls. Journals it; saves a learning once its cause is verified.
 ---
 
 # Journal friction

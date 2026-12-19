@@ -60,9 +60,10 @@ resource "terraform_data" "seed" { provisioner "local-exec" { command = "aws ssm
   environment and are fixed for the life of a deploy. Changing one is a deploy, so it is reviewed,
   recorded, and rolled back with the code.
 - A value that should change without a deploy lives in runtime configuration, not the
-  environment: tunables, caps, and windows, per
-  [bounded iteration](../bounded-iteration/SKILL.md) rule 8, and flag state. Reading it from the
-  environment makes each change a redeploy and a restart. A browser bundle reads its settings at
+  environment: tunables, caps, and windows, each read with a validated default and a hard maximum
+  per [bounded iteration](../bounded-iteration/SKILL.md) rule 8, and flag state. Reading it from
+  the environment makes each change a redeploy and a restart. Without the maximum, a typo in a
+  setting sends an unbounded batch. A browser bundle reads its settings at
   runtime too; see `ratchet-code:react-app-structure`.
 
 ## Deploy and recovery code
