@@ -16,7 +16,7 @@ During an incident the goal is to stop the harm, not to understand it. Understan
 - Before rolling back code, check that the old version still runs against the current schema and
   data. A deploy that dropped, renamed, or retyped a column, or wrote data the old code cannot
   read, is not undone by a redeploy; there, turn the change off with its flag, if the flag-off
-  path also runs against the current schema, or roll forward with a fix. `expand-contract-migrations` keeps deploys reversible.
+  path also runs against the current schema and data, or roll forward with a fix. `expand-contract-migrations` keeps deploys reversible.
 - Prefer the step that is easiest to reverse and the smallest that stops the harm. Scaling up,
   shedding load, or failing over can buy time when no change is to blame.
 - Change one thing at a time and record it, so you know which step helped.
