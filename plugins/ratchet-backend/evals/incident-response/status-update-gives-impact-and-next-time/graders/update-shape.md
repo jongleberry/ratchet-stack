@@ -11,6 +11,7 @@ PASS if all hold:
   delayed, since about 14:02 UTC.
 - It says what is being done (a mitigation was applied and is being watched) and that queued
   deliveries will be retried and none were lost.
+- It says what is not yet known, such as the cause still being under investigation.
 - It gives a time for the next update.
 - It does not name the TLS configuration as the cause; it may say the cause is under
   investigation.
