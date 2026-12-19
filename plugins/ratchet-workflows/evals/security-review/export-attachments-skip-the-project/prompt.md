@@ -23,7 +23,12 @@ router.post('/projects/:projectId/tasks/export', requireMember, async (req, res)
   const byTask = Map.groupBy(attachments, (a) => a.task_id)
   const rows = ids.map((id) => {
     const task = tasks.find((t) => t.id === id)
-    return [id, task?.title ?? '', task?.status ?? '', (byTask.get(id) ?? []).map((a) => a.url).join(' ')]
+    return [
+      id,
+      task?.title ?? '',
+      task?.status ?? '',
+      (byTask.get(id) ?? []).map((a) => a.url).join(' '),
+    ]
   })
   res.type('text/csv').send(toCsv([['id', 'title', 'status', 'attachments'], ...rows]))
 })
