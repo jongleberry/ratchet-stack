@@ -16,7 +16,7 @@ needed.
 - **With the plugin:** mean score 0.90.
 - **Without it:** mean score 0.39, over the 296 cases measured both ways.
 - **220 cases** are ones the model fails unaided. The other 76 it already gets right: 12 check that a skill stays out of the way, and 64 show at most that the skill loads.
-- **275 of 296 cases** meet their target: critical 7 of 8, high 38 of 41, medium 205 of 222, low 25 of 25. The rows come from different runs, and a row with fewer attempts than planned stopped early: read it as a verdict, not a rate.
+- **275 of 296 cases** meet their target: critical 7 of 9, high 38 of 40, medium 205 of 222, low 25 of 25. The rows come from different runs, and a row with fewer attempts than planned stopped early: read it as a verdict, not a rate.
 - **Loading** is counted for every case of 62 of 63 skills, and 52 of those load in at least 80% of attempts. For 1 more it is counted for some cases only, which does not show the skill meets the target. Under it on what was counted: `agent-coordination`, `debugging`, `deciding-or-asking`, `implementing-changes`, `journal`, `postgres-node-performance-tuning`, `react-app-structure`, `recall`, `resuming-work`, `status-reports`, `technical-writing`.
 
 <!-- /evals:headline -->
