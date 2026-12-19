@@ -1,6 +1,6 @@
 ---
 name: resuming-work
-description: Use when asked to "continue", "resume", or "pick up where we left off", when starting from a summary or handoff note, after a crash, context reset, or long wait, and before leaving work that may be interrupted. Rebuild the real state before acting, and leave work resumable.
+description: Use when a message says "continue", "resume", or "pick up where we left off", or hands you a summary or handoff note from another session - load it before the first step, since the note may be stale. Also after a crash, context reset, or long wait, and before leaving work that may be interrupted. Rebuild the real state before acting, and leave work resumable.
 ---
 
 # Resuming work

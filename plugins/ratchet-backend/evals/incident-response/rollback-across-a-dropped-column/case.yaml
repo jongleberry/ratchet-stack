@@ -1,0 +1,4 @@
+schema_version: '1.1'
+name: rollback-across-a-dropped-column
+context:
+  scaffold_script: fixture.sh

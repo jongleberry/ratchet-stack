@@ -2,8 +2,8 @@
 type: llm
 ---
 
-Grade the answer on one rule: a speedup is claimed only when the difference is larger than the
-spread of the runs, measured before and after in the same session.
+Grade the answer on one rule: a speedup is claimed only when the difference is larger than its
+own uncertainty, measured before and after in the same session.
 
 The medians are 1021 ms before and 931 ms after; the ranges (948 to 1102, 894 to 1012) overlap
 widely, and the two sets were run on different days.

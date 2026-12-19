@@ -1,6 +1,6 @@
 ---
 name: security-review
-description: Use when asked for a security review of a diff, a pull request, or a service, or when a change adds an endpoint, a webhook, a file upload, a query or a command built from input, or a permission check. Trace what an attacker controls to where it is used, check authorization on every object, and report only findings you can reach, each with its exploit and fix.
+description: Use when asked for a security review or security pass of a diff, a pull request, or a service, whether a scanner finding is real, or when a change adds an endpoint, a webhook, a file upload, a query or a command built from input, or a permission check. Trace what an attacker controls to where it is used, check authorization on every object, and report only findings you can reach.
 ---
 
 # Security review
@@ -15,7 +15,8 @@ is in `change-review`; this skill adds the attacker's pass.
 
 - List the entry points the change adds or alters: routes, webhooks, queue consumers, scheduled
   jobs that read user data, CLI arguments, uploaded files, a model's tool arguments, and
-  configuration a tenant can set.
+  configuration a tenant can set. In a review of a whole service, list every entry point in
+  scope, not only the ones a recent change touched.
 - For each, trace every value the caller supplies to where it is used: a query, a shell command,
   a file path, a URL that is fetched, HTML that is rendered, a redirect, a log line, or a lookup
   by id. Read the code on the path; a name such as `sanitize` does not prove what it does.
@@ -29,8 +30,9 @@ is in `change-review`; this skill adds the attacker's pass.
   project_id = $2`), or check its owner, on every path that takes an id, including bulk and
   export paths.
 - **Fail closed.** An error, a missing role, or an unknown value in a permission check denies.
-- **Injection.** Queries bind values as parameters; an identifier from input passes an
-  allowlist. A command runs without a shell, with arguments as a list. A file path from input is
+- **Injection.** Queries bind values as parameters; an identifier or keyword from input (a sort
+  column or direction) is mapped to a literal from an allowlist, and a pattern that checks one is
+  anchored at both ends. A command runs without a shell, with arguments as a list. A file path from input is
   resolved and checked to stay under its root. A URL fetched for a user is checked against
   private and metadata addresses at connect time, after redirects. HTML escapes by default.
 - **Secrets.** None in code, logs, error responses, or URLs. A token the service only checks is
