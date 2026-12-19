@@ -27,13 +27,6 @@ Each still gets a loading case and an answer case.
       at 8 attempts before changing the description again.
 - [ ] **`infrastructure-as-code/tunable-batch-size-env-or-runtime-config` loads 8 of 8 but passes
       3 of 8.** Read its misses.
-- [ ] **The journal friction hook sees no failed call.** On 2026-12-18, with the hook from #327
-      installed, `journal` loaded in none of its cases. The case
-      `failed-commands-get-journaled` puts the friction in commands that fail, yet its six traces
-      hold no failed tool call: agents run `npm run build 2>&1 | tail -30`, whose pipe exits 0, and
-      read the generator's source before running it. A hook that counts failed calls cannot see
-      this. Decide what else marks friction (an error line in a call's output, a command run
-      again after an edit) before changing the hook.
 - [ ] **`dynamodb` needs cases the model fails unaided.** On 2026-12-18 Sonnet passed every
       drafted defect case 3 of 3 without the plugin, so the skill ships with one,
       `orders-endpoint-reads-one-page`, as its loading check. Candidates for harder cases: a GSI
@@ -47,7 +40,12 @@ Each still gets a loading case and an answer case.
       2026-12-19, reverted). The answers pass 5 of 8 without it. The other five misses of the
       2026-12-18 pre-split rerun met their target after skill fixes that day; none had a harness
       cause. Until that day the eval HOME's `npm` failed, and four cases that run it matched their
-      rows when rerun; the `journal` and `recall` cases that run it wait on the hook work.
+      rows when rerun; the `journal` and `recall` cases that run it still need a rerun in the fixed
+      HOME.
+- [ ] **`journal/failed-commands-get-journaled` misses in both arms.** No attempt loaded
+      `journal`, and none journaled; agents ran `npm run build 2>&1 | tail -30`, whose pipe exits 0. The friction Stop hook was removed on 2026-12-19, so the description and
+      body must carry it: measure a description that names a build or generator that failed
+      before it worked.
 - [ ] **`resuming-work` does not load for a handoff note.** `note-says-about-to-push` passes 3 of
       3 with and without the plugin since its prompt says the checkout is not reachable, and the
       skill loaded in none.

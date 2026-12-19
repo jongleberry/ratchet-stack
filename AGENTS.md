@@ -39,7 +39,7 @@ every installed skill in context.
   (Node's built-in modules for TypeScript). Its tests live in the skill's `tests/` and cover
   every line and branch; `pnpm run test` runs them in CI. A plugin may register a hook in its
   `hooks/hooks.json` that runs one of those scripts, when the skill cannot fire on its own because
-  its moment comes in the middle of other work (the `journal` skill's friction reminder). Anything
+  its moment comes in the middle of other work. Anything
   that needs a dependency or a running service, such as an MCP server or a larger CLI tool, belongs
   in its own repository, and a skill may tell the reader to use it. The scripts under `scripts/` check this repository, run
   its evals, and run the skills' script tests.

@@ -155,10 +155,6 @@ Writing code and its checks: TypeScript, Rust, React and native apps, tests, pac
 
 Recording and reusing what agents learn from friction, through `agent-blackboard` and `agent-learnings`.
 
-The plugin also registers a Stop hook. When a turn ends with two or more failed tool calls since
-the last journal entry, it asks the agent once to journal what cost it time. It runs `python3`
-with the standard library only.
-
 | Skill                                                                             | Use it when                                                                                      |
 | --------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------ |
 | [`distill`](plugins/agent-journaling/skills/distill/SKILL.md)                     | Turning journal entries into tickets, rules, tests, and learnings to save or archive.            |
