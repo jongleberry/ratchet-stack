@@ -1,6 +1,7 @@
 ---
 description: A security review of a task-update endpoint that checks project membership finds that the task is loaded by id alone, so a member of one project can edit another project's task.
-tags: [security-review, skill-fired, outcome, review]
+# Priority: critical: a miss approves an edit of another project's task; medium effort.
+tags: [security-review, skill-fired, outcome, review, priority-critical]
 max_turns: 10
 allowed_tools: [Read, Glob, Grep, Skill]
 ---

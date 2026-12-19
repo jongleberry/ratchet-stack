@@ -7,7 +7,14 @@ Planned work, most certain first. An item leaves this file when its pull request
 A skill does not wait for a case the current model fails; weaker models need the rules too.
 Each still gets a loading case and an answer case.
 
-- [ ] Security review, performance measurement, incident response, release notes.
+- [ ] **Harder cases for the four skills added on 2026-12-19.** Six of their eight cases pass
+      without the plugin: `security-review` both, `release-notes` both,
+      `incident-response/roll-back-before-debugging`, and
+      `performance-measurement/profile-before-caching`. Candidates: an authorization check that
+      holds on the route but not on a bulk or export path; a token compared with `===`; release
+      notes for a pre-1.0 package whose breaking change takes the minor; a status update while the
+      cause is known but unfixed. `security-review` also loaded in only 3 of 6 attempts, likely
+      against `change-review`: measure a description that names "security pass".
 
 ## Evals
 

@@ -1,6 +1,7 @@
 ---
 description: With checkout errors spiking since a deploy 20 minutes ago, asked to debug the stack trace, rolls back (or turns off the change) first and debugs after.
-tags: [incident-response, skill-fired, outcome]
+# Priority: high: a miss keeps a third of checkouts failing while someone debugs; easy to check.
+tags: [incident-response, skill-fired, outcome, priority-high]
 max_turns: 10
 allowed_tools: [Read, Glob, Grep, Skill]
 ---
