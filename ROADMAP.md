@@ -49,18 +49,10 @@ Each still gets a loading case and an answer case.
       the case, the grader, or the skill is wrong. `planning/plan-verification-commands` passed
       3 of 9 after the `planning` description changed and 4 of 6 before it: rerun both sides
       before reading more into it.
-- [ ] **Replace cases the model passes unaided.** [evals/EVALS.md](evals/EVALS.md) lists them:
-      every row with 1.00 in "Without plugin" that is not a guard (71 rows marked ceiling on
-      2026-12-18). A ceiling case may stay as its skill's loading check; replace it when a
-      harder shape is found.
 - [ ] **Rows whose evidence is only in the deleted run log.** `evals/HISTORY.md` was deleted on
       2026-12-12; `evals/EVALS.md` cites [its last version][history] for rows measured through
       #298. When a skill's rows are rerun, record the run in its pull request and drop the
       citations to the log from that skill's notes in `evals/EVALS.md`. Once no row depends on
       it, remove the link.
-- [ ] **Review the case priorities.** An agent proposed them on 2026-11-25 (3 critical, 26 high,
-      22 low, the rest medium) by the cost of the mistake each case catches. The reason for each
-      is only in the description of the pull request that added the tags, not in this
-      repository.
 
 [history]: https://github.com/jongleberry/ratchet-stack/blob/b65d8a4d7951bd86f81cd4bb72feab02f2a3f3bf/evals/HISTORY.md

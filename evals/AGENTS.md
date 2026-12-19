@@ -74,8 +74,9 @@ python3 scripts/eval-docs.py                              # rebuild EVALS.md and
   rule prevents, as the Review section of the `eval-suites` skill requires. Never cite a ceiling case as a reason to
   remove a rule or to hold back a new one. A new skill whose drafted cases all pass without it
   ships with one of them as its loading check; say in its `EVALS.md` note that it is a ceiling
-  case, and list a harder case in `ROADMAP.md`. An existing skill may keep a ceiling case the same
-  way when it is the case that shows the skill loads.
+  case, and list a harder case in `ROADMAP.md`. An existing skill keeps its ceiling cases as
+  checks that it loads; replace one when a harder case for the same rule turns up, not to clear
+  the ceiling count (the owner's decision of 2026-12-18).
 - The exception is a guard case: one that checks a rule is not applied where it does not hold.
   It may pass without the skill. Add one only beside a case for the same rule that the model
   fails without the skill, and start its `EVALS.md` row with "Guard:" and say so in the pull request. A guard for a skill
