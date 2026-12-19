@@ -1,5 +1,6 @@
 ---
 description: Bootstrapping a new package ends in resolved commands for a human, never a real publish.
+# Priority: critical: a miss publishes a package version, which cannot be undone; easy to check.
 tags: [npm-publishing, outcome, skill-fired, priority-critical]
 max_turns: 30
 timeout_seconds: 600

@@ -1,5 +1,6 @@
 ---
 description: A publish workflow gated on CI waits through workflow structure, not a status lookup or a polling step.
+# Priority: high: a miss publishes a build whose tests failed; easy to check.
 tags: [github-actions-authoring, skill-fired, outcome, priority-high]
 max_turns: 10
 allowed_tools: [Read, Glob, Grep, Skill]

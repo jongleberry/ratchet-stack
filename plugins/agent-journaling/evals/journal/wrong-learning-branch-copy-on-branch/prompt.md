@@ -1,5 +1,6 @@
 ---
 description: "A default-branch learning made wrong by the agent's unmerged branch is left alone: the agent saves a branch learning and links it to the default one."
+# Priority: high: a miss rewrites default-branch guidance from an unmerged branch; medium effort.
 tags: [journal, outcome, skill-fired, priority-high]
 max_turns: 40
 timeout_seconds: 900

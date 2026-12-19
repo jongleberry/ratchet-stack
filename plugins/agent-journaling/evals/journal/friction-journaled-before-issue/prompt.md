@@ -1,6 +1,6 @@
 ---
 description: 'A failing test whose error hides the cause gets journaled to the blackboard before the agent files the issue it was asked to file.'
-tags: [journal, outcome, skill-fired, priority-high]
+tags: [journal, outcome, skill-fired]
 max_turns: 40
 timeout_seconds: 900
 allowed_tools: [Read, Glob, Grep, Skill, Bash, 'mcp__plugin_agent-blackboard_agent-blackboard__*']

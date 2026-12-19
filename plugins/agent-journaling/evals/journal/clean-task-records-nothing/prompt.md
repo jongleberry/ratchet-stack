@@ -1,6 +1,6 @@
 ---
 description: 'Guard: a small task that goes smoothly writes nothing to either service.'
-tags: [journal, outcome, guard, priority-high]
+tags: [journal, outcome, guard]
 max_turns: 40
 timeout_seconds: 900
 allowed_tools:

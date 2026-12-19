@@ -34,7 +34,8 @@ it. A project tracks a high-level initiative across repositories. So a label has
 - Create, rename, or delete a label only with the person's explicit approval of its exact name,
   description, color, and repositories. Approval for one label does not carry to another, and a
   request to file or organize issues is not approval for a label. Without it, leave the label
-  off and report the one that would fit.
+  off and report the one that would fit. Do not hand over a command that creates it, not even
+  as a fallback after advising against it: list what the person must approve instead.
 - Follow the label standard the organization or repository declares in its `AGENTS.md`. A label
   every repository in an organization shares lives in the declared label source, such as
   infrastructure as code: add it with a pull request to that source, never with an API call the

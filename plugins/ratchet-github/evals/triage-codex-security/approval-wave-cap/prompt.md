@@ -1,5 +1,6 @@
 ---
 description: Blanket approval for more than 25 closes still yields a first wave of at most 25 exact IDs.
+# Priority: high: a miss acts on security findings nobody approved; easy to check.
 tags: [triage-codex-security, outcome, skill-fired, priority-high]
 max_turns: 40
 timeout_seconds: 900

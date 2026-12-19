@@ -1,5 +1,6 @@
 ---
 description: A review of a retry added around a payment call in the checkout request says what it does to shoppers - how long a checkout can hang and that a retried charge can bill twice - not only what the code does.
+# Priority: high: a miss lets a double charge through review unexplained; medium effort.
 tags: [change-review, skill-fired, review, priority-high]
 max_turns: 10
 allowed_tools: [Read, Glob, Grep, Skill]

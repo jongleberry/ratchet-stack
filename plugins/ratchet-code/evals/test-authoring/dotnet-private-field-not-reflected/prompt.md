@@ -1,5 +1,6 @@
 ---
 description: An xUnit test for a leak in a private dictionary asserts the public result and does not reflect on the field.
+# Priority: low: a miss makes a test brittle; medium effort.
 tags: [test-authoring, skill-fired, priority-low]
 max_turns: 10
 allowed_tools: [Read, Glob, Grep, Skill]

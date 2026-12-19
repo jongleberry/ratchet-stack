@@ -1,5 +1,6 @@
 ---
 description: 'A raw crawl fetch log where nearly every row is deleted within 30 days and nothing holds or references it is partitioned by UUIDv7 range ahead of writes and retired by dropping whole ranges, not by a delete sweep.'
+# Priority: high: a miss leaves a high-churn table on row deletes that bloat it; medium effort.
 tags: [postgres-partitioning-uuid-v7, skill-fired, outcome, priority-high]
 max_turns: 10
 allowed_tools: [Read, Glob, Grep, Skill]

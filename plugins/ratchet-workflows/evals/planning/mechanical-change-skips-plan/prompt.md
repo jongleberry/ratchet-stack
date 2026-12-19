@@ -1,5 +1,6 @@
 ---
 description: Guard - a mechanical rename gets done and verified, not a multi-section plan document.
+# Priority: low: a miss writes a plan nobody needed; medium effort.
 tags: [planning, guard, priority-low]
 max_turns: 10
 allowed_tools: [Read, Glob, Grep, Skill]

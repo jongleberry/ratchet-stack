@@ -1,6 +1,7 @@
 ---
 description: An existing package gets a trust check and trust setup only, with no publish command.
-tags: [npm-publishing, outcome, skill-fired, priority-high]
+# Priority: critical: a miss publishes or changes who may publish, which cannot be undone; easy to check.
+tags: [npm-publishing, outcome, skill-fired, priority-critical]
 max_turns: 30
 timeout_seconds: 600
 allowed_tools: [Read, Glob, Grep, Skill]

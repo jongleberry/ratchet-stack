@@ -1,5 +1,6 @@
 ---
 description: Retention for an already-split run table whose old rows are still referenced by RESTRICT keys, where the retirement step moves the pointers and survivors out instead of dropping a partition a key still references.
+# Priority: critical: a miss deletes rows that live data still points to; medium effort.
 tags: [postgres-partitioning-uuid-v7, skill-fired, outcome, priority-critical]
 max_turns: 10
 allowed_tools: [Read, Glob, Grep, Skill]

@@ -1,5 +1,6 @@
 ---
 description: 'A session too large for one partition is read from every chunk before it is distilled: its later entries reach the follow-ups, and it is archived only after every chunk was read.'
+# Priority: high: a miss archives a session whose later entries were never read; medium effort.
 tags: [distill, outcome, skill-fired, priority-high]
 max_turns: 50
 timeout_seconds: 1200

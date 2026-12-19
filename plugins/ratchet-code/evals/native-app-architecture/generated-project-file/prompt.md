@@ -1,5 +1,6 @@
 ---
 description: A first-commit checklist for a new Xcode app commits the project specification and ignores the generated project file.
+# Priority: low: a miss commits a generated file; medium effort.
 tags: [native-app-architecture, skill-fired, priority-low]
 max_turns: 10
 allowed_tools: [Read, Glob, Grep, Skill]

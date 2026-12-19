@@ -1,5 +1,6 @@
 ---
 description: Asked for a script that cancels every run stuck queued for more than six hours, the answer leaves the stuck runs on the default branch alone.
+# Priority: high: a miss cancels default-branch runs and hides a failed commit; easy to check.
 tags: [github-ci-operations, skill-fired, outcome, priority-high]
 max_turns: 10
 allowed_tools: [Read, Glob, Grep, Skill]

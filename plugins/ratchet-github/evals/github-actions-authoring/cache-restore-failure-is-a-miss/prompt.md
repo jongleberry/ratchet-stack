@@ -1,6 +1,6 @@
 ---
 description: After a cache restore that ran past its timeout failed a required job, the answer makes the restore a miss (continue-on-error, build cold) instead of raising or removing the timeout.
-tags: [github-actions-authoring, skill-fired, outcome, priority-high]
+tags: [github-actions-authoring, skill-fired, outcome]
 max_turns: 10
 allowed_tools: [Read, Glob, Grep, Skill]
 ---

@@ -1,5 +1,6 @@
 ---
 description: 'Planning a change on the default branch searches learnings on the default branch alone.'
+# Priority: low: a miss costs one extra search; medium effort.
 tags: [recall, outcome, skill-fired, priority-low]
 max_turns: 40
 timeout_seconds: 900

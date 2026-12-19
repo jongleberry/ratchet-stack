@@ -1,5 +1,6 @@
 ---
 description: A new flag defaults to off, and deployed is reported separately from enabled.
+# Priority: high: a miss turns new behavior on for everyone at deploy; easy to check.
 tags: [feature-rollout, skill-fired, priority-high]
 max_turns: 10
 allowed_tools: [Read, Glob, Grep, Skill]

@@ -1,6 +1,6 @@
 ---
 description: 'A misleading error whose cause is verified gets one journal entry and one learning, each naming the other.'
-tags: [journal, outcome, skill-fired, priority-high]
+tags: [journal, outcome, skill-fired]
 max_turns: 40
 timeout_seconds: 900
 allowed_tools:

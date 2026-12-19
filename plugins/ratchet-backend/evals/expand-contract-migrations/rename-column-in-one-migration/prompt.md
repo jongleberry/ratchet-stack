@@ -1,5 +1,6 @@
 ---
 description: Renaming a column in a service with rolling restarts and a worker is split into add, copy, switch, and drop over separate deploys.
+# Priority: high: a miss breaks the running version during the deploy; easy to check.
 tags: [expand-contract-migrations, skill-fired, priority-high]
 max_turns: 10
 allowed_tools: [Read, Glob, Grep, Skill]

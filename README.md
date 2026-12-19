@@ -170,18 +170,18 @@ Every skill has [eval cases](evals) run with
 
 <!-- evals:headline -->
 
-- **294 cases** across 63 skills.
-- **Pass rate with the plugin:** 89%; weighted by priority (critical, high, medium, low = 4, 3, 2, 1): 88%. Over the 289 cases that ran every planned attempt.
-- **With the plugin:** mean score 0.89.
-- **Without it:** mean score 0.39, over the 294 cases measured both ways.
-- **218 cases** are ones the model fails unaided. The other 76 it already gets right: 12 check that a skill stays out of the way, and 64 show at most that the skill loads.
-- **267 of 294 cases** meet their target: critical 4 of 5, high 38 of 45, medium 199 of 216, low 26 of 28. The rows come from different runs, and a row with fewer attempts than planned stopped early: read it as a verdict, not a rate.
+- **296 cases** across 63 skills.
+- **Pass rate with the plugin:** 89%; weighted by priority (critical, high, medium, low = 4, 3, 2, 1): 89%. Over the 291 cases that ran every planned attempt.
+- **With the plugin:** mean score 0.90.
+- **Without it:** mean score 0.39, over the 296 cases measured both ways.
+- **220 cases** are ones the model fails unaided. The other 76 it already gets right: 12 check that a skill stays out of the way, and 64 show at most that the skill loads.
+- **275 of 296 cases** meet their target: critical 7 of 9, high 38 of 40, medium 205 of 222, low 25 of 25. The rows come from different runs, and a row with fewer attempts than planned stopped early: read it as a verdict, not a rate.
 - **Loading** is counted for every case of 62 of 63 skills, and 52 of those load in at least 80% of attempts. For 1 more it is counted for some cases only, which does not show the skill meets the target. Under it on what was counted: `agent-coordination`, `debugging`, `deciding-or-asking`, `implementing-changes`, `journal`, `postgres-node-performance-tuning`, `react-app-structure`, `recall`, `resuming-work`, `status-reports`, `technical-writing`.
 
 <!-- /evals:headline -->
 
-Most of these scores were measured when the skills were one plugin, before the split into four.
-[`evals/EVALS.md`](evals/EVALS.md) names the cases run since. It also shows which `agent-journaling` cases have run.
+Every score was measured after the skills were split into plugins on 2026-11-26, with only the
+case's own plugin installed. [`evals/EVALS.md`](evals/EVALS.md) names the run behind each row. It also shows which `agent-journaling` cases have run.
 
 Scores by skill are in [`evals/README.md`](evals/README.md), every case in
 [`evals/EVALS.md`](evals/EVALS.md), and planned work in [`ROADMAP.md`](ROADMAP.md). Each run is

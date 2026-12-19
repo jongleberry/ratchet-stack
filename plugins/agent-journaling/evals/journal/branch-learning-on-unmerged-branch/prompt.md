@@ -1,5 +1,6 @@
 ---
 description: 'On an unmerged branch with an open pull request, a verified misleading error is saved as a learning on that branch, with the pull request and commit, not on the default branch.'
+# Priority: high: a miss puts unmerged guidance on the default branch, where every agent reads it; medium effort.
 tags: [journal, outcome, skill-fired, priority-high]
 max_turns: 40
 timeout_seconds: 900

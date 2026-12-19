@@ -34,6 +34,12 @@ case "${TMPDIR:-/tmp}/" in
   export TMPDIR
   ;;
 esac
+# A version manager's shim (mise, asdf) finds its installs under HOME, and the runner gives the
+# agent a HOME of its own, so a shimmed `npm` fails there. Put the real Node.js directory ahead of
+# the shims, but behind evals/bin, so a `gh` beside node never shadows the stand-in.
+if node_bin="$(node -p 'process.execPath' 2>/dev/null)"; then
+  PATH="$(dirname "$node_bin"):$PATH"
+fi
 # The agent's shell inherits this PATH: a workspace's own settings do not change it. evals/bin/gh
 # sends a bare `gh` to the case's stand-in, or fails, so it never reaches the host's client.
 export PATH="$root/evals/bin:$PATH"

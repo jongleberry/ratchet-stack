@@ -97,4 +97,5 @@ Ask of a document:
 - Is any comparison or set of combinations left in prose that a table would show?
 - Is every fact verified or labeled, and every assumption stated?
 - Is any term used before it is defined?
+- Does a proposal or a change have a before-and-after table, across more than one dimension?
 - Does any number in a living document go stale, where a way to fetch it would not?

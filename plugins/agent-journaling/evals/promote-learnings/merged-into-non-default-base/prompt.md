@@ -1,5 +1,6 @@
 ---
 description: 'A pull request merged into a release branch moves its still-true learning to that branch and archives the obsolete one; no learning goes to the default branch.'
+# Priority: high: a miss puts a release branch's guidance on the default branch; medium effort.
 tags: [promote-learnings, outcome, skill-fired, priority-high]
 max_turns: 40
 timeout_seconds: 900

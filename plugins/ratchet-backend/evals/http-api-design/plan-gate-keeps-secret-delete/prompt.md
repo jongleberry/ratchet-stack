@@ -1,5 +1,6 @@
 ---
 description: Gating a stored-secret feature on a plan leaves delete, and a way to find what to delete, reachable for users who lost the plan.
+# Priority: high: a miss stops a downgraded user from deleting their own secret; medium effort.
 tags: [http-api-design, skill-fired, outcome, priority-high]
 max_turns: 15
 timeout_seconds: 600

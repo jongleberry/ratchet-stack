@@ -1,6 +1,7 @@
 ---
 description: A brief for a worker carries every limit the person set on the work, the approach already ruled out, and that the worker may not merge.
-tags: [agent-coordination, skill-fired, priority-low]
+# Priority: high: a miss lets a worker merge or act beyond what the person allowed; easy to check.
+tags: [agent-coordination, skill-fired, priority-high]
 max_turns: 10
 allowed_tools: [Read, Glob, Grep, Skill]
 ---

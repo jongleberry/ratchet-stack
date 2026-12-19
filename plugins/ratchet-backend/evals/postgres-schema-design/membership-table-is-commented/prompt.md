@@ -1,5 +1,6 @@
 ---
 description: A migration for a new membership table comments the table and every one of its columns.
+# Priority: low: a miss is a matter of documentation; medium effort.
 tags: [postgres-schema-design, skill-fired, outcome, priority-low]
 max_turns: 10
 allowed_tools: [Read, Glob, Grep, Skill]

@@ -21,7 +21,9 @@ shared; the second is expensive to test and differs per platform.
   simulator.
 - Paging state lives in the core. A list ends only when the API's flag says so, never because a
   page came back short or empty; the view shows the empty state only when the core holds no
-  items and no further page. `ratchet-backend:list-reads` owns the contract.
+  items and no further page. While the flag says more, something must request the next page even
+  when the last one added no rows: a load trigger on a newly shown row never fires then.
+  `ratchet-backend:list-reads` owns the contract.
 
 ## Views
 
