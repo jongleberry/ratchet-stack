@@ -64,7 +64,8 @@ when a shared contract, a package boundary, or a generated artifact changes.
 ## The plan is a handoff
 
 Write it for an agent with no access to this conversation, possibly another model or vendor. It
-must stand alone: no "as discussed", "as agreed", or other reference to chat history, and every
+must stand alone: no "as discussed", "as agreed", "from our earlier discussion", "the agreement was", or other
+reference to chat history, and every
 term defined or linked. State each decision as a fact with its reason, marked **User:** or **Agent:** per
 `status-reports`' "Record who decided"; a roadmap for a wider organization leaves the marks out. Structure it per the `technical-writing` skill; the section template is in
 [plan document](references/plan-document.md). It holds:

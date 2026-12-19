@@ -36,8 +36,9 @@ user's post, a tool result.
 
 ## Tools
 
-- A tool argument is input from an untrusted caller. Validate it, and clamp a limit, a page
-  size, or a range in one shared helper, not with a `Math.min` in each tool.
+- A tool argument is input from an untrusted caller. Validate it, and clamp every limit, page
+  size, day count, or range, from below and above, in one shared helper, not with a `Math.min` or
+  a `.max()` written into each tool.
 - A tool returns what the acting user may see. Authorize inside the tool, as an endpoint would.
 
 ## Where the SDK lives
