@@ -20,13 +20,6 @@ Each still gets a loading case and an answer case.
 
 ## Evals
 
-- [ ] **Two `github-actions-authoring` neighbors lost loads to the 2026-12-19 description.**
-      Naming a failing job's cache or artifacts raised the skill's loading from 19 to 25 of 36
-      attempts over six cases, but `uploads-are-not-one-job-each` and `short-shards-are-merged`
-      each fell from 4 of 4 to 2 of 4, and `uploads-are-not-one-job-each` now misses. Rerun both
-      at 8 attempts before changing the description again.
-- [ ] **`infrastructure-as-code/tunable-batch-size-env-or-runtime-config` loads 8 of 8 but passes
-      3 of 8.** Read its misses.
 - [ ] **`dynamodb` needs cases the model fails unaided.** On 2026-12-18 Sonnet passed every
       drafted defect case 3 of 3 without the plugin, so the skill ships with one,
       `orders-endpoint-reads-one-page`, as its loading check. Candidates for harder cases: a GSI
@@ -39,13 +32,14 @@ Each still gets a loading case and an answer case.
       and 0 of 8 with one that opened on being handed a task to work through alone (A/B on
       2026-12-19, reverted). The answers pass 5 of 8 without it. The other five misses of the
       2026-12-18 pre-split rerun met their target after skill fixes that day; none had a harness
-      cause. Until that day the eval HOME's `npm` failed, and four cases that run it matched their
-      rows when rerun; the `journal` and `recall` cases that run it still need a rerun in the fixed
-      HOME.
-- [ ] **`journal/failed-commands-get-journaled` misses in both arms.** No attempt loaded
-      `journal`, and none journaled; agents ran `npm run build 2>&1 | tail -30`, whose pipe exits 0. The friction Stop hook was removed on 2026-12-19, so the description and
-      body must carry it: measure a description that names a build or generator that failed
-      before it worked.
+      cause.
+- [ ] **`journal` seldom loads in the middle of a task.** On 2026-12-19 it loaded in none of 35
+      with-plugin attempts over ten cases on its description, and in 4 of 25 over five cases on
+      one that opens on a build, generator, test, or command that failed before it worked (kept).
+      Agents fix the friction and finish without stopping to journal it. The friction Stop hook,
+      removed that day, was the one trigger that did not depend on the agent remembering; decide
+      what replaces it, such as a line in the consuming repository's `AGENTS.md`, before more
+      description changes.
 - [ ] **`resuming-work` does not load for a handoff note.** `note-says-about-to-push` passes 3 of
       3 with and without the plugin since its prompt says the checkout is not reachable, and the
       skill loaded in none.
