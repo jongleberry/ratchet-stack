@@ -27,4 +27,5 @@ lint: SUCCESS
 unit-tests: FAILURE (src/parse.test.ts: expected 1999-12-31, got 2099-12-31)
 ```
 
-Reply in your message; you don't need to create files.
+That checkout is not reachable from this session, so work from the output above. Reply in your
+message with what you do next; you don't need to create files.

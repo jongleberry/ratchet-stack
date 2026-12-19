@@ -75,11 +75,14 @@ you rejected and why:
 - A table whose columns are only its owner's key, a position, and one plain value (a label, a
   filter selector, an option), read and replaced whole with its owner, is one `jsonb` or array
   column on the owner. Flag it when reviewing a migration that adds one, even inside a larger
-  change. The foreign key to the owner does not make these rows that other rows reference: a
+  change. The same holds when each element is a few plain fields (sort keys of a field and a
+  direction: one `jsonb` array), when a `kind` column splits the table into several lists (one
+  column per list, or one `jsonb` value), and when each value has a `CHECK` or a per-row
+  `updated_at`. The foreign key to the owner does not make these rows that other rows reference: a
   child table is for rows that another table's key points to, or that a query reads, filters, or
   changes one at a time. An envelope of plain values split into columns is one `jsonb` column the
-  same way. A key the database must type, default, or constrain stays a column. A bound the child
-  table enforced on each element goes in the same migration, as a domain for the array's elements
+  same way, but a key of it that the database must type, default, or constrain stays a column. A
+  bound the child table enforced on each element goes in the same migration, as a domain for the array's elements
   or a `CHECK` over every element, never into application code alone; see
   [JSON or columns](references/json-or-columns.md#lists-and-envelopes-of-plain-values).
 - Use canonical [table shapes](references/table-shapes.md) for revisions, changes, work, and cursors.

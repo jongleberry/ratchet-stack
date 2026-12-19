@@ -1,6 +1,6 @@
 ---
 name: github-actions-authoring
-description: Use when writing, editing, or reviewing a GitHub Actions workflow such as ci.yml, a composite action (action.yml) or a branch that changes one, or when asked to add or change a job, a step, a matrix, test shards, triggers, or a concurrency block. Design workflows that react to events instead of polling, and check triggers, concurrency, timeouts, runners, pins, and job size.
+description: Use when writing, editing, or reviewing a GitHub Actions workflow such as ci.yml or a composite action, when asked to add or change a job, step, matrix, shards, triggers, or concurrency, or when a job is slow or fails on a cache, an artifact, or a timeout. Design workflows that react to events instead of polling, and check triggers, concurrency, timeouts, runners, pins, and job size.
 ---
 
 # GitHub Actions authoring

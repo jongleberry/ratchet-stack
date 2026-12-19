@@ -11,12 +11,12 @@ needed.
 
 <!-- evals:headline -->
 
-- **296 cases** across 63 skills.
-- **Pass rate with the plugin:** 89%; weighted by priority (critical, high, medium, low = 4, 3, 2, 1): 89%. Over the 291 cases that ran every planned attempt.
+- **298 cases** across 63 skills.
+- **Pass rate with the plugin:** 90%; weighted by priority (critical, high, medium, low = 4, 3, 2, 1): 90%. Over the 293 cases that ran every planned attempt.
 - **With the plugin:** mean score 0.90.
-- **Without it:** mean score 0.39, over the 296 cases measured both ways.
-- **220 cases** are ones the model fails unaided. The other 76 it already gets right: 12 check that a skill stays out of the way, and 64 show at most that the skill loads.
-- **275 of 296 cases** meet their target: critical 7 of 9, high 38 of 40, medium 205 of 222, low 25 of 25. The rows come from different runs, and a row with fewer attempts than planned stopped early: read it as a verdict, not a rate.
+- **Without it:** mean score 0.39, over the 298 cases measured both ways.
+- **221 cases** are ones the model fails unaided. The other 77 it already gets right: 12 check that a skill stays out of the way, and 65 show at most that the skill loads.
+- **278 of 298 cases** meet their target: critical 7 of 9, high 38 of 40, medium 208 of 224, low 25 of 25. The rows come from different runs, and a row with fewer attempts than planned stopped early: read it as a verdict, not a rate.
 - **Loading** is counted for every case of 62 of 63 skills, and 52 of those load in at least 80% of attempts. For 1 more it is counted for some cases only, which does not show the skill meets the target. Under it on what was counted: `agent-coordination`, `debugging`, `deciding-or-asking`, `implementing-changes`, `journal`, `postgres-node-performance-tuning`, `react-app-structure`, `recall`, `resuming-work`, `status-reports`, `technical-writing`.
 
 <!-- /evals:headline -->
@@ -39,11 +39,11 @@ counts every attempt of the plugin's cases that has a loading count.
 | Plugin              | Skills | Cases | With plugin | Without plugin | Already right unaided | Loaded                            | Met target |
 | ------------------- | ------ | ----- | ----------- | -------------- | --------------------- | --------------------------------- | ---------- |
 | `agent-journaling`  | 5      | 33    | 0.56        | 0.34           | 3                     | 38 of 93, under 80%               | 16 of 33   |
-| `ratchet-backend`   | 20     | 100   | 0.94        | 0.41           | 30                    | 294 of 313                        | 99 of 100  |
-| `ratchet-code`      | 12     | 52    | 0.98        | 0.38           | 12                    | 143 of 146, from 47 of 52 cases   | 52 of 52   |
-| `ratchet-github`    | 11     | 66    | 0.95        | 0.34           | 13                    | 206 of 226                        | 66 of 66   |
-| `ratchet-workflows` | 15     | 45    | 0.85        | 0.45           | 18                    | 116 of 140                        | 42 of 45   |
-| All                 | 63     | 296   | 0.90        | 0.39           | 76                    | 797 of 918, from 285 of 290 cases | 275 of 296 |
+| `ratchet-backend`   | 20     | 102   | 0.94        | 0.40           | 30                    | 297 of 316                        | 101 of 102 |
+| `ratchet-code`      | 12     | 52    | 0.99        | 0.38           | 12                    | 152 of 153, from 47 of 52 cases   | 52 of 52   |
+| `ratchet-github`    | 11     | 66    | 0.94        | 0.34           | 13                    | 213 of 238                        | 65 of 66   |
+| `ratchet-workflows` | 15     | 45    | 0.85        | 0.46           | 19                    | 115 of 148, under 80%             | 44 of 45   |
+| All                 | 63     | 298   | 0.90        | 0.39           | 77                    | 815 of 948, from 287 of 292 cases | 278 of 298 |
 
 <!-- /evals:plugins -->
 
@@ -75,7 +75,7 @@ Grouped by plugin.
 | `postgres-locking`                 | `ratchet-backend`   | 13    | 0.94        | 0.46           | 6                     | 33 of 36                             | 13 of 13   |
 | `postgres-node-performance-tuning` | `ratchet-backend`   | 8     | 0.85        | 0.46           | 2                     | 18 of 24, under 80%                  | 8 of 8     |
 | `postgres-partitioning-uuid-v7`    | `ratchet-backend`   | 9     | 0.93        | 0.30           | 1                     | 25 of 27                             | 9 of 9     |
-| `postgres-schema-design`           | `ratchet-backend`   | 12    | 0.94        | 0.39           | 4                     | 36 of 39                             | 12 of 12   |
+| `postgres-schema-design`           | `ratchet-backend`   | 14    | 0.95        | 0.33           | 4                     | 39 of 42                             | 14 of 14   |
 | `rate-limiting`                    | `ratchet-backend`   | 2     | 1.00        | 0.67           | 1                     | 6 of 6                               | 2 of 2     |
 | `service-boundaries`               | `ratchet-backend`   | 3     | 1.00        | 0.78           | 2                     | 9 of 9                               | 3 of 3     |
 | `structured-logging`               | `ratchet-backend`   | 3     | 1.00        | 0.00           | 0                     | 9 of 9                               | 3 of 3     |
@@ -85,7 +85,7 @@ Grouped by plugin.
 | `native-app-architecture`          | `ratchet-code`      | 3     | 0.94        | 0.00           | 0                     | 9 of 9                               | 3 of 3     |
 | `npm-publishing`                   | `ratchet-code`      | 3     | 1.00        | 0.50           | 0                     | 9 of 9                               | 3 of 3     |
 | `package-json-checklist`           | `ratchet-code`      | 6     | 0.97        | 0.56           | 2                     | 23 of 23                             | 6 of 6     |
-| `playwright-authoring`             | `ratchet-code`      | 5     | 0.93        | 0.40           | 2                     | 13 of 15                             | 5 of 5     |
+| `playwright-authoring`             | `ratchet-code`      | 5     | 0.98        | 0.40           | 2                     | 22 of 22                             | 5 of 5     |
 | `react-app-structure`              | `ratchet-code`      | 6     | 0.97        | 0.47           | 2                     | 2 of 3, from 1 of 6 cases, under 80% | 6 of 6     |
 | `rust-authoring`                   | `ratchet-code`      | 1     | 1.00        | 0.00           | 0                     | 3 of 3                               | 1 of 1     |
 | `static-analysis-checklist`        | `ratchet-code`      | 3     | 1.00        | 0.50           | 1                     | 9 of 9                               | 3 of 3     |
@@ -94,7 +94,7 @@ Grouped by plugin.
 | `typescript-authoring`             | `ratchet-code`      | 4     | 1.00        | 0.25           | 1                     | 12 of 12                             | 4 of 4     |
 | `dependabot`                       | `ratchet-github`    | 4     | 1.00        | 0.50           | 1                     | 12 of 12                             | 4 of 4     |
 | `git-commit-checklist`             | `ratchet-github`    | 6     | 0.97        | 0.22           | 0                     | 17 of 18                             | 6 of 6     |
-| `github-actions-authoring`         | `ratchet-github`    | 18    | 0.91        | 0.32           | 4                     | 60 of 71                             | 18 of 18   |
+| `github-actions-authoring`         | `ratchet-github`    | 18    | 0.87        | 0.32           | 4                     | 67 of 83                             | 17 of 18   |
 | `github-ci-operations`             | `ratchet-github`    | 7     | 1.00        | 0.24           | 1                     | 21 of 21                             | 7 of 7     |
 | `github-issue`                     | `ratchet-github`    | 5     | 0.96        | 0.23           | 1                     | 14 of 15                             | 5 of 5     |
 | `github-repository-settings`       | `ratchet-github`    | 3     | 1.00        | 0.56           | 1                     | 9 of 9                               | 3 of 3     |
@@ -107,15 +107,15 @@ Grouped by plugin.
 | `agent-rules`                      | `ratchet-workflows` | 3     | 1.00        | 0.00           | 0                     | 9 of 9                               | 3 of 3     |
 | `change-review`                    | `ratchet-workflows` | 3     | 1.00        | 1.00           | 3                     | 9 of 9                               | 3 of 3     |
 | `debugging`                        | `ratchet-workflows` | 2     | 0.75        | 1.00           | 2                     | 3 of 6, under 80%                    | 2 of 2     |
-| `deciding-or-asking`               | `ratchet-workflows` | 1     | 0.17        | 0.00           | 0                     | 0 of 3, under 80%                    | 0 of 1     |
+| `deciding-or-asking`               | `ratchet-workflows` | 1     | 0.31        | 0.00           | 0                     | 0 of 8, under 80%                    | 0 of 1     |
 | `documentation`                    | `ratchet-workflows` | 3     | 0.94        | 0.33           | 1                     | 5 of 6                               | 3 of 3     |
 | `eval-suites`                      | `ratchet-workflows` | 7     | 0.98        | 0.19           | 1                     | 26 of 26                             | 7 of 7     |
 | `implementing-changes`             | `ratchet-workflows` | 1     | 0.50        | 1.00           | 1                     | 0 of 3, under 80%                    | 1 of 1     |
-| `planning`                         | `ratchet-workflows` | 6     | 0.88        | 0.28           | 1                     | 21 of 21                             | 5 of 6     |
-| `resuming-work`                    | `ratchet-workflows` | 1     | 0.33        | 0.67           | 0                     | 1 of 3, under 80%                    | 0 of 1     |
+| `planning`                         | `ratchet-workflows` | 6     | 0.90        | 0.28           | 1                     | 23 of 23                             | 6 of 6     |
+| `resuming-work`                    | `ratchet-workflows` | 1     | 0.50        | 1.00           | 1                     | 0 of 3, under 80%                    | 1 of 1     |
 | `revisit-followups`                | `ratchet-workflows` | 1     | 0.83        | 0.00           | 0                     | 3 of 3                               | 1 of 1     |
 | `skill-authoring`                  | `ratchet-workflows` | 4     | 0.83        | 0.42           | 1                     | 11 of 12                             | 4 of 4     |
-| `status-reports`                   | `ratchet-workflows` | 4     | 0.83        | 0.75           | 3                     | 8 of 12, under 80%                   | 4 of 4     |
+| `status-reports`                   | `ratchet-workflows` | 4     | 0.71        | 0.75           | 3                     | 6 of 13, under 80%                   | 4 of 4     |
 | `technical-writing`                | `ratchet-workflows` | 3     | 0.72        | 0.00           | 0                     | 6 of 9, under 80%                    | 3 of 3     |
 | `usage-aware-dispatch`             | `ratchet-workflows` | 4     | 1.00        | 0.75           | 3                     | 12 of 12                             | 4 of 4     |
 
