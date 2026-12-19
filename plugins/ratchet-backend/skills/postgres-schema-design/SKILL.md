@@ -72,11 +72,13 @@ you rejected and why:
 - Split differing shapes, share identical values, and keep history documents as JSON.
 - A field a query filters, joins, sorts, groups, or aggregates on is a typed column, not a JSON
   path with an expression index (also when reviewing a migration that adds one); see [JSON or columns](references/json-or-columns.md).
-- A list or envelope of plain values that names no other row and is read and replaced whole
-  (labels, filter selectors, display options) is one `jsonb` or array column on its owner, not a
-  child table or split columns, also when reviewing a migration that adds the table. A child
-  table is for rows that other rows reference, or that a query reads, filters, or changes one at a
-  time. A key the database must type, default, or constrain stays a column. A bound the child
+- A table whose columns are only its owner's key, a position, and one plain value (a label, a
+  filter selector, an option), read and replaced whole with its owner, is one `jsonb` or array
+  column on the owner. Flag it when reviewing a migration that adds one, even inside a larger
+  change. The foreign key to the owner does not make these rows that other rows reference: a
+  child table is for rows that another table's key points to, or that a query reads, filters, or
+  changes one at a time. An envelope of plain values split into columns is one `jsonb` column the
+  same way. A key the database must type, default, or constrain stays a column. A bound the child
   table enforced on each element goes in the same migration, as a domain for the array's elements
   or a `CHECK` over every element, never into application code alone; see
   [JSON or columns](references/json-or-columns.md#lists-and-envelopes-of-plain-values).
