@@ -13,8 +13,9 @@ Each still gets a loading case and an answer case.
       exported outside the project, a rollback across a dropped column, paired runs with a small
       real gain, and a pre-1.0 breaking change) pass 3 of 3 in both arms, including the two whose
       deciding fact is only in a repository the agent must read. Prompt-sized cases do not reach
-      Sonnet's limit; the next try is a larger repository where the defect is one of many files,
-      or a weaker agent model. `incident-response` loaded in 0 of 6 attempts on the rollback case,
+      Sonnet's limit, and neither did a twelve-file service with one unscoped delete
+      (`service-review-finds-the-unscoped-delete`, 5 of 6 without the plugin). The next try is a
+      weaker agent model, such as Haiku, on these same cases. `incident-response` loaded in 0 of 6 attempts on the rollback case,
       and a description naming a rollback or hotfix did not change that (0 of 3, reverted).
 
 ## Evals

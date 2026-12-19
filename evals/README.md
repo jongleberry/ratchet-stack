@@ -11,13 +11,13 @@ needed.
 
 <!-- evals:headline -->
 
-- **312 cases** across 67 skills.
-- **Pass rate with the plugin:** 91%; weighted by priority (critical, high, medium, low = 4, 3, 2, 1): 91%. Over the 307 cases that ran every planned attempt.
+- **313 cases** across 67 skills.
+- **Pass rate with the plugin:** 91%; weighted by priority (critical, high, medium, low = 4, 3, 2, 1): 91%. Over the 308 cases that ran every planned attempt.
 - **With the plugin:** mean score 0.90.
-- **Without it:** mean score 0.40, over the 312 cases measured both ways.
-- **224 cases** are ones the model fails unaided. The other 88 it already gets right: 13 check that a skill stays out of the way, and 75 show at most that the skill loads.
-- **294 of 312 cases** meet their target: critical 8 of 10, high 40 of 42, medium 221 of 235, low 25 of 25. The rows come from different runs, and a row with fewer attempts than planned stopped early: read it as a verdict, not a rate.
-- **Loading** is counted for every case of 66 of 67 skills, and 53 of those load in at least 80% of attempts. For 1 more it is counted for some cases only, which does not show the skill meets the target. Under it on what was counted: `agent-coordination`, `debugging`, `deciding-or-asking`, `implementing-changes`, `incident-response`, `journal`, `performance-measurement`, `postgres-node-performance-tuning`, `react-app-structure`, `recall`, `resuming-work`, `security-review`, `status-reports`, `technical-writing`.
+- **Without it:** mean score 0.41, over the 313 cases measured both ways.
+- **224 cases** are ones the model fails unaided. The other 89 it already gets right: 13 check that a skill stays out of the way, and 76 show at most that the skill loads.
+- **295 of 313 cases** meet their target: critical 8 of 10, high 40 of 42, medium 222 of 236, low 25 of 25. The rows come from different runs, and a row with fewer attempts than planned stopped early: read it as a verdict, not a rate.
+- **Loading** is counted for every case of 66 of 67 skills, and 54 of those load in at least 80% of attempts. For 1 more it is counted for some cases only, which does not show the skill meets the target. Under it on what was counted: `agent-coordination`, `debugging`, `deciding-or-asking`, `implementing-changes`, `incident-response`, `journal`, `performance-measurement`, `postgres-node-performance-tuning`, `react-app-structure`, `recall`, `resuming-work`, `status-reports`, `technical-writing`.
 
 <!-- /evals:headline -->
 
@@ -42,8 +42,8 @@ counts every attempt of the plugin's cases that has a loading count.
 | `ratchet-backend`   | 21     | 106   | 0.94        | 0.41           | 32                    | 309 of 331                         | 106 of 106 |
 | `ratchet-code`      | 13     | 55    | 0.98        | 0.39           | 14                    | 157 of 162, from 50 of 55 cases    | 55 of 55   |
 | `ratchet-github`    | 12     | 69    | 0.95        | 0.37           | 16                    | 232 of 255                         | 69 of 69   |
-| `ratchet-workflows` | 16     | 49    | 0.86        | 0.50           | 23                    | 126 of 165, under 80%              | 48 of 49   |
-| All                 | 67     | 312   | 0.90        | 0.40           | 88                    | 866 of 1016, from 301 of 306 cases | 294 of 312 |
+| `ratchet-workflows` | 16     | 50    | 0.86        | 0.51           | 24                    | 129 of 168, under 80%              | 49 of 50   |
+| All                 | 67     | 313   | 0.90        | 0.41           | 89                    | 869 of 1019, from 302 of 307 cases | 295 of 313 |
 
 <!-- /evals:plugins -->
 
@@ -117,7 +117,7 @@ Grouped by plugin.
 | `planning`                         | `ratchet-workflows` | 6     | 0.90        | 0.28           | 1                     | 23 of 23                             | 6 of 6     |
 | `resuming-work`                    | `ratchet-workflows` | 1     | 0.56        | 1.00           | 1                     | 2 of 8, under 80%                    | 1 of 1     |
 | `revisit-followups`                | `ratchet-workflows` | 1     | 0.83        | 0.00           | 0                     | 3 of 3                               | 1 of 1     |
-| `security-review`                  | `ratchet-workflows` | 4     | 0.88        | 1.00           | 4                     | 9 of 12, under 80%                   | 4 of 4     |
+| `security-review`                  | `ratchet-workflows` | 5     | 0.90        | 1.00           | 5                     | 12 of 15                             | 5 of 5     |
 | `skill-authoring`                  | `ratchet-workflows` | 4     | 0.83        | 0.42           | 1                     | 11 of 12                             | 4 of 4     |
 | `status-reports`                   | `ratchet-workflows` | 4     | 0.71        | 0.75           | 3                     | 6 of 13, under 80%                   | 4 of 4     |
 | `technical-writing`                | `ratchet-workflows` | 3     | 0.72        | 0.00           | 0                     | 6 of 9, under 80%                    | 3 of 3     |
