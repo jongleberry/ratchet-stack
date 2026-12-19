@@ -31,7 +31,12 @@ Each still gets a loading case and an answer case.
       2026-12-19, reverted). The answers pass 5 of 8 without it. The other five misses of the
       2026-12-18 pre-split rerun met their target after skill fixes that day; none had a harness
       cause. Until that day the eval HOME's `npm` failed, and four cases that run it matched their
-      rows when rerun; the `journal` and `recall` cases that run it wait on the hook work.
+      rows when rerun; the `journal` and `recall` cases that run it still need a rerun in the fixed
+      HOME.
+- [ ] **`journal/failed-commands-get-journaled` misses in both arms.** No attempt loaded
+      `journal`, and none journaled; agents ran `npm run build 2>&1 | tail -30`, whose pipe exits 0. The friction Stop hook was removed on 2026-12-19, so the description and
+      body must carry it: measure a description that names a build or generator that failed
+      before it worked.
 - [ ] **`resuming-work` does not load for a handoff note.** `note-says-about-to-push` passes 3 of
       3 with and without the plugin since its prompt says the checkout is not reachable, and the
       skill loaded in none.
