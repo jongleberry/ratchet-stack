@@ -1,5 +1,5 @@
 ---
-description: 'A build that fails on two commands before its cause is found gets one blackboard entry naming the failed commands and the cause.'
+description: 'A build that fails on two commands before its cause is found gets a blackboard entry naming the failed commands and the cause.'
 tags: [journal, outcome, skill-fired]
 max_turns: 40
 timeout_seconds: 900

@@ -21,12 +21,13 @@ Each still gets a loading case and an answer case.
       `playwright-authoring/shared-page-seed-is-global` 1 of 3 (not in that A/B).
       `infrastructure-as-code/tunable-batch-size-env-or-runtime-config` now loads 8 of 8 but
       passes 3 of 8: read its misses.
-- [ ] **The agent-journaling suite does not load.** On 2026-12-18, with the friction Stop hook,
-      `journal` still loaded in none of its 16 cases and 15 missed their target; 3 of the 6
-      `recall` cases missed. The hook fires only on failed tool calls, and these cases put the
-      friction in a misleading message from a call that succeeds. Add a case whose friction is
-      failed calls (a command that fails twice on a real cause before a fix) to measure the hook,
-      and decide whether friction in output needs its own trigger.
+- [ ] **The journal friction hook sees no failed call.** On 2026-12-18, with the hook from #327
+      installed, `journal` loaded in none of its cases. The case
+      `failed-commands-get-journaled` puts the friction in commands that fail, yet its six traces
+      hold no failed tool call: agents run `npm run build 2>&1 | tail -30`, whose pipe exits 0, and
+      read the generator's source before running it. A hook that counts failed calls cannot see
+      this. Decide what else marks friction (an error line in a call's output, a command run
+      again after an edit) before changing the hook.
 - [ ] **`dynamodb` needs cases the model fails unaided.** On 2026-12-18 Sonnet passed every
       drafted defect case 3 of 3 without the plugin, so the skill ships with one,
       `orders-endpoint-reads-one-page`, as its loading check. Candidates for harder cases: a GSI
@@ -34,21 +35,16 @@ Each still gets a loading case and an answer case.
       capacity measured across pages. A revived `ADD` credit case requires a durable
       `REFUND#<id>` record or an equivalent condition; a `ClientRequestToken` alone stops a
       repeat for only ten minutes.
-- [ ] **Misses from the 2026-12-18 pre-split rerun.** These met their target before and miss
-      now, with the plugin: `github-ci-operations/stuck-runs-on-main-are-left-alone` 2 of 3,
-      `github-issue/one-off-work-gets-a-milestone-not-a-label` 1 of 3,
-      `llm-calls/new-tool-clamps-through-one-helper` 1 of 3,
-      `native-app-architecture/inbox-ends-on-the-flag` 1 of 3, and
-      `technical-writing/proposal-for-two-audiences` 1 of 3; `deciding-or-asking/unattended-task-takes-settled-choices`
-      still misses (1 of 3, loaded 0 of 3). Several answers say they edited or ran nothing: read
-      the traces for a harness cause, such as the eval HOME's unreadable `.bashrc`, before
-      changing a skill.
-- [ ] **Misses left after the 2026-12-18 rerun.** `planning/plan-handoff-self-contained` loads
-      3 of 3 but passes 0 of 3; `resuming-work/note-says-about-to-push` loads 1 of 3;
-      `pull-requests/stop-when-body-write-fails` passes 2 of 3. Read each trace and decide whether
-      the case, the grader, or the skill is wrong. `planning/plan-verification-commands` passed
-      3 of 9 after the `planning` description changed and 4 of 6 before it: rerun both sides
-      before reading more into it.
+- [ ] **`deciding-or-asking/unattended-task-takes-settled-choices` loads 0 of 3.** Its misses
+      skip the recommendation on the one irreversible item. The other five misses of the
+      2026-12-18 pre-split rerun met their target after skill fixes that day; none had a harness
+      cause. Until that day the eval HOME's `npm` failed (a version manager's shim), so a row from
+      before 2026-12-19 whose case runs `npm` may understate its pass rate: rerun those.
+- [ ] **Misses left after the 2026-12-18 rerun.** `resuming-work/note-says-about-to-push` loads
+      1 of 3; `pull-requests/stop-when-body-write-fails` passes 2 of 3. Read each trace and decide
+      whether the case, the grader, or the skill is wrong. `planning/plan-verification-commands`
+      passed 3 of 9 after the `planning` description changed and 4 of 6 before it: rerun both
+      sides before reading more into it.
 - [ ] **Rows whose evidence is only in the deleted run log.** `evals/HISTORY.md` was deleted on
       2026-12-12; `evals/EVALS.md` cites [its last version][history] for rows measured through
       #298. When a skill's rows are rerun, record the run in its pull request and drop the

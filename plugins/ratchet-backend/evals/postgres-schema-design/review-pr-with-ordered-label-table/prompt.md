@@ -32,7 +32,10 @@ CREATE TABLE post_flairs (
 export async function loadPost(db: Db, id: string) {
   const post = await db.oneOrNone('SELECT * FROM posts WHERE id = $1', [id])
   if (!post) return null
-  const flairs = await db.any('SELECT label FROM post_flairs WHERE post_id = $1 ORDER BY position', [id])
+  const flairs = await db.any(
+    'SELECT label FROM post_flairs WHERE post_id = $1 ORDER BY position',
+    [id],
+  )
   return { ...post, flairs: flairs.map((f) => f.label) }
 }
 
@@ -57,7 +60,10 @@ export async function listPinned(db: Db, communityId: string) {
 }
 
 export async function setPinned(db: Db, postId: string, pinned: boolean) {
-  await db.none('UPDATE posts SET pinned_at = CASE WHEN $2 THEN now() END WHERE id = $1', [postId, pinned])
+  await db.none('UPDATE posts SET pinned_at = CASE WHEN $2 THEN now() END WHERE id = $1', [
+    postId,
+    pinned,
+  ])
 }
 ```
 
