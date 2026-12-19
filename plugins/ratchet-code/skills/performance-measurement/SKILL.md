@@ -32,8 +32,11 @@ A performance change is worth what its measurement shows. For a PostgreSQL query
 
 ## Claiming a result
 
-- Claim a speedup only when the difference is larger than the spread of either side. When it
-  is not, say the change made no measurable difference, or measure more.
+- Judge a difference by its own uncertainty, not by whether the before and after ranges overlap.
+  With runs alternated in pairs, take the difference within each pair and report its median and
+  range, or an interval on it: drift between pairs widens both ranges but cancels within a pair.
+  Claim a speedup only when that interval leaves out zero. When it does not, say the change made
+  no measurable difference, or measure more.
 - Report the workload, the environment, the command, both sets of numbers, and their spread, so
   a reviewer can rerun it.
 - A faster benchmark is not a faster product. Where production metrics exist, say which one
