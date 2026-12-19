@@ -370,8 +370,8 @@ recorded its run; [HISTORY.md][history] has the runs through #298 (2026-12-12).
   `clean-task-records-nothing` still wrote nothing. Their rows hold that run, with the
   without-plugin columns of the `c3cacc5` run (of 2026-12-18 for `clean-task-records-nothing`).
   `github-actions-authoring/uploads-are-not-one-job-each` and `short-shards-are-merged` ran 8
-  attempts with the plugin at `c3cacc5`: 8 of 8 and 6 of 8, loading in every attempt that
-  passed, so their 2 of 4 earlier that day was noise.
+  attempts with the plugin at `c3cacc5`: both passed 8 of 8, and the skill loaded in 8 and 6, so
+  their 2 of 4 earlier that day was noise.
   `infrastructure-as-code/tunable-batch-size-env-or-runtime-config` ran 8 attempts at `caaffd1`,
   after the skill stated the hard maximum that `bounded-iteration` rule 8 requires: 6 of 8, up
   from 3 of 8. The 2026-12-18 misses validated each setting but set no maximum.
