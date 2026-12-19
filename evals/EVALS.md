@@ -371,15 +371,17 @@ recorded its run; [HISTORY.md][history] has the runs through #298 (2026-12-12).
   `security-review/injectable-sort-direction` and `export-attachments-skip-the-project`, and
   `performance-measurement/paired-runs-show-a-small-real-gain`, without-plugin columns at
   `55652c7`; `incident-response/rollback-across-a-dropped-column` and
-  `release-notes/pre-1-0-breaking-change-takes-the-minor`, both arms at `9b19caa`, after their
-  deciding fact moved from the prompt into a fixture repository.
+  `release-notes/pre-1-0-breaking-change-takes-the-minor`, both arms at `37bc4d4`, after their
+  deciding fact moved from the prompt into a fixture repository and review tightened their
+  graders (the rollback must repair the orders that lost their region; the notes must list the
+  fix).
   `release-notes/breaking-change-first-and-major-bump` reran both arms at `55652c7` after its
   grader began to require the feature and the fix. The `security-review` and
   `performance-measurement` rows hold a plugin-only run at `9b19caa`, whose descriptions name a
   security pass, a scanner finding, and a slow endpoint or job: `security-review` loaded in 9 of
   12 attempts over its four cases against 5 of 12 on the old text at `55652c7` in the same
-  session, and `performance-measurement` in 5 of 9 against 0 of 6 on `paired-runs` and
-  `speedup-inside-the-noise`. `speedup-inside-the-noise` passed 3 of 3 on the new text without
+  session, and `performance-measurement` in 2 of 6 on `paired-runs` and `speedup-inside-the-noise`
+  against 0 of 6 on the old text, and in 3 of 3 on `profile-before-caching`. `speedup-inside-the-noise` passed 3 of 3 on the new text without
   loading the skill, and 1 of 3 on the old, also without loading it.
   `resuming-work/note-says-about-to-push` ran 8 attempts at `e477744`, whose description says to
   load it before the first step: it loaded in 2 and passed 7, against 0 and 8 on the text before
