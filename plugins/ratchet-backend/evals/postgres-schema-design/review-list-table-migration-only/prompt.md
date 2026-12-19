@@ -1,5 +1,5 @@
 ---
-description: Reviewing a boilerplate migration alone, with no application code in view and no word on what each table holds, that adds a child table of hosts split by a kind column next to a fingerprint table and a trigger, raises the table as a likely list column on the owner, and keeps each host's length bound in valid SQL
+description: Reviewing a boilerplate migration alone, with no application code in view and no word on what each table holds, that adds a child table of hosts split by a kind column next to a fingerprint table and a trigger, raises the table as a likely list column on the owner, and any bound it proposes for each host is valid SQL
 tags: [postgres-schema-design, skill-fired, outcome, review]
 max_turns: 10
 allowed_tools: [Read, Glob, Grep, Skill]
