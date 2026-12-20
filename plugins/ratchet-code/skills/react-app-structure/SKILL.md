@@ -59,9 +59,9 @@ displays while the tab is hidden, and refresh once it is shown: a hidden tab pol
   Project the fields it renders in the server component, and keep a failed fetch (`null`) distinct
   from an empty list. Otherwise the client depends on the API's shape and every envelope field
   ships in the page payload.
-- Before adding a `loading.tsx`, a `<Suspense>` boundary, or an await to a page, read
-  [streaming](references/streaming.md). A boundary above a `notFound()` or `redirect()` call
-  sends status 200 first: a soft 404.
+- Before adding a `loading.tsx`, `<Suspense>`, or an await to a page, read [streaming](references/streaming.md):
+  await only the entity that decides status; stream lists for signed-in viewers only. `loading.tsx`
+  streams for crawlers too, and one above `notFound()` sends status 200: a soft 404.
 - Load a client component only signed-in or admin viewers use with `next/dynamic` (or
   `React.lazy`), and render it only when the viewer is signed in or an admin, so the public page
   never downloads it; a check inside the component runs after the download. `ssr: false` is

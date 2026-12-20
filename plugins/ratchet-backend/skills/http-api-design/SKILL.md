@@ -1,6 +1,6 @@
 ---
 name: http-api-design
-description: Use when writing or reviewing an endpoint, route handler, service layer, or an edge or CDN worker in front of an API, gating a route or feature on a plan or permission, choosing identifiers in URLs, storing tokens or one-time codes, or setting cache headers. Shape an HTTP API around resources, thin route handlers, user-facing identifiers, and one owner each for secret storage and cache headers.
+description: Use when writing or reviewing an endpoint, route handler, service layer, or an edge or CDN worker in front of an API, gating a route or feature on a plan or permission, choosing identifiers in URLs, storing tokens or one-time codes, or caching a read or setting cache headers. Covers resources, thin handlers, user-facing identifiers, secret storage, and cached reads.
 ---
 
 # HTTP API design
@@ -98,6 +98,24 @@ Streams (server-sent events) and API keys: read
 A claim verified at the edge, such as a JWT checked in a CDN worker, decides only cache bypass or
 routing. It never grants access or a higher rate-limit tier. The edge may hold a stale or
 partial view of the user, so the origin authorizes every request on its own.
+
+## Reads on the request path
+
+- A read that does not depend on the viewer (an entity, a public list, a count) goes through the
+  shared cache, evicted on write. Where a cached getter for an entity exists, every route reads
+  through it, not straight from the database. `service-boundaries` owns eviction.
+- Read the viewer's state about it (liked, saved, can edit) separately and merge it into the
+  response. A shared entry that holds one viewer's state cannot be shared.
+- A list cached only by a time limit is served to logged-out viewers only. A signed-in viewer must
+  see their own writes at once.
+- The per-request authentication step does not query the database on the normal path. Cache the
+  positive result of the session check and the current-user read, and delete it on sign-out,
+  revocation, or a role change, so a revoked session ends at once.
+- A pull request that changes a request path states the database round trips per request before
+  and after. A removed cache or an added per-request read is a regression to call out.
+- Enforce it with a test, not review: call each read route twice, and assert that the second call
+  stays within a committed statement budget. Static analysis cannot tell a cached read from a
+  direct one.
 
 ## Cache headers
 
