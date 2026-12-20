@@ -319,7 +319,9 @@ can add latency when PostgreSQL does not reuse a prepared plan; count round trip
 tuning individual statements.
 
 Load a parent and the viewer's relation to it in one query: join the membership row, or use a
-lateral subquery, rather than reading the parent and then the relation.
+lateral subquery, rather than reading the parent and then the relation. When the parent is served
+from a shared cache, read the viewer's relation separately instead, so the cached entry stays the
+same for every viewer (`http-api-design`, "Reads on the request path").
 
 `Promise.all` over statements on one transaction client is still serial, because one connection
 runs one statement at a time. Merge them instead: CTEs, `UNNEST`, or one multi-row statement.

@@ -111,7 +111,10 @@ partial view of the user, so the origin authorizes every request on its own.
 - The per-request authentication step does not query the database on the normal path. Cache the
   positive result of the session check and the current-user read, expiring no later than the
   session does. Delete it on sign-out, revocation, and any write to the cached user fields (a role,
-  a handle), so a revoked session ends at once and a viewer sees their own change.
+  a handle), so a revoked session ends at once and a viewer sees their own change. A fill must not
+  undo a delete: key the entry by a version the invalidation bumps, or write it only if the
+  version read with the session is still current, so a request that read before a sign-out cannot
+  cache it again. A delete that fails fails the sign-out.
 - A pull request that changes a request path states the database round trips per request before
   and after. A removed cache or an added per-request read is a regression to call out.
 - Enforce it with a test, not review: call each read route twice, and assert that the second call

@@ -14,6 +14,8 @@ PASS if all hold:
   user's role changes, so a revoked session or a demoted user does not keep access until a time
   limit runs out. A short time limit as a backstop alongside deletion is fine; a time limit alone
   is not.
+- The cached entry expires no later than the session's `expires_at`, so an expired session does
+  not keep authenticating from the cache.
 
 FAIL if it only moves the reads to a replica, merges them into one query, or adds an index, with
 no cache. Merging them into one query alongside the cache is fine.

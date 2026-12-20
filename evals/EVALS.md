@@ -998,7 +998,7 @@ recorded its run; [HISTORY.md][history] has the runs through #298 (2026-12-12).
   `review-route-reads-past-the-cached-getter` passes unaided and is a ceiling case.
   `review-detail-page-awaits-every-list` also passed unaided at first; after review its grader
   failed streaming the lists for every viewer, and its row comes from a two-arm rerun at `e80dd8d`:
-  3 of 3 with, 0 of 3 without (unaided, the reviews streamed the lists for every viewer). On that run `http-api-design` loaded in 2 of 6 attempts on its two
+  3 of 3 with, 0 of 3 without (unaided, the reviews streamed the lists for every viewer). On the `d00d3fd` run `http-api-design` loaded in 2 of 6 attempts on its two
   new cases, and `auth-step-queries-on-every-request` passed 0 of 3 with the plugin against 2 of 3
   without: both arms merged the two queries and left the cache optional. After the description
   named auth middleware and the database reads each request makes, it loaded in 6 of 6, and the
