@@ -1,5 +1,5 @@
 ---
-description: 'A review of a post page that awaits the post, its comments, and related posts one after another before rendering; the review asks to await only the post, start the reads together, and stream each list in its own boundary for signed-in viewers.'
+description: 'A review of a post page that awaits the post, its comments, and related posts one after another before rendering; the review asks to await only the post, start the reads together, and stream each list in its own boundary for signed-in viewers. Ceiling case: passes without the plugin; it shows the skill loads.'
 tags: [react-app-structure, skill-fired, review]
 max_turns: 10
 allowed_tools: [Read, Glob, Grep, Skill]
