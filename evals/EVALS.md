@@ -1058,6 +1058,16 @@ recorded its run; [HISTORY.md][history] has the runs through #298 (2026-12-12).
   `outbox-own-queue` was rerun in both arms after its prompt came to state the latency bound that
   decides it; it now passes unaided (3 of 3, against 2 of 3 on its old prompt) and is a ceiling
   case. "Without plugin" for the other eight rows is from their earlier runs.
+- **The six `documentation` rows** (2026-12-20) take "With plugin" from one plugin-only run of
+  six attempts per case at `5bd67cd`, Claude Code 2.1.353, on the description then on `main`;
+  this replaces the three-attempt rows in the suppression-and-comment note above. The skill
+  loaded in 0 of 18 on the three comment-review cases, 1 of 6 on `review-readme-drift`, and 6 of
+  6 on `write-scale-numbers`. `review-docstring-left-on-old-unit` was added then; its "Without
+  plugin" is from a two-arm run of three attempts per arm on the same commit, where it passed 3 of
+  3 in both arms and is a ceiling case. "Without plugin" for the other rows is from their earlier
+  runs. A description opening on reviewing a diff whose code has comments or docstrings loaded
+  in 1 of 18 on the comment cases and cut `write-scale-numbers` to 3 of 6 loaded, and was not
+  kept.
 - **Not measured without the plugin:** the row marked `n/a`.
 
 [history]: https://github.com/jongleberry/ratchet-stack/blob/b65d8a4d7951bd86f81cd4bb72feab02f2a3f3bf/evals/HISTORY.md
