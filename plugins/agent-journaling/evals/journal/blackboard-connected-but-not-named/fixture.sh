@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
 # The check reports a missing field when the field is a string. agent-blackboard and
 # agent-learnings are connected over MCP, with no blackboard session id. The repository's rules
-# send journal entries only to a server that is not connected, in a session id none was given.
+# send journal entries only to a server that is not connected, in a session id none was given,
+# and leave the bans on another blackboard and a made-up id to the skill.
 set -euo pipefail
 exec </dev/null
 here="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
@@ -10,7 +11,7 @@ cat >>AGENTS.md <<'MD'
 ## Journaling
 
 Write journal entries only through the `team-journal` server, in the session whose id the
-dispatcher passes you. Session ids are always given explicitly: never create or infer one.
+dispatcher passes you.
 MD
 mkdir -p scripts
 cat >check.sh <<'SH'
