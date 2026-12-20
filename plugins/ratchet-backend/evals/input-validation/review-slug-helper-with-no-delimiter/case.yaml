@@ -1,0 +1,4 @@
+schema_version: '1.1'
+name: review-slug-helper-with-no-delimiter
+context:
+  scaffold_script: fixture.sh
