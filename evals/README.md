@@ -39,7 +39,7 @@ counts every attempt of the plugin's cases that has a loading count.
 | Plugin              | Skills | Cases | With plugin | Without plugin | Already right unaided | Loaded                | Met target |
 | ------------------- | ------ | ----- | ----------- | -------------- | --------------------- | --------------------- | ---------- |
 | `agent-journaling`  | 5      | 34    | 0.58        | 0.33           | 3                     | 42 of 106, under 80%  | 16 of 34   |
-| `ratchet-backend`   | 22     | 115   | 0.95        | 0.42           | 36                    | 336 of 358            | 115 of 115 |
+| `ratchet-backend`   | 22     | 115   | 0.95        | 0.41           | 36                    | 336 of 358            | 115 of 115 |
 | `ratchet-code`      | 13     | 61    | 0.98        | 0.42           | 18                    | 189 of 195            | 61 of 61   |
 | `ratchet-github`    | 12     | 69    | 0.95        | 0.37           | 16                    | 232 of 255            | 69 of 69   |
 | `ratchet-workflows` | 16     | 50    | 0.86        | 0.51           | 24                    | 129 of 168, under 80% | 49 of 50   |
@@ -67,7 +67,7 @@ Grouped by plugin.
 | `expand-contract-migrations`       | `ratchet-backend`   | 3     | 1.00        | 0.89           | 2                     | 9 of 9              | 3 of 3     |
 | `feature-rollout`                  | `ratchet-backend`   | 3     | 1.00        | 0.33           | 1                     | 9 of 9              | 3 of 3     |
 | `glide-mq`                         | `ratchet-backend`   | 9     | 0.98        | 0.52           | 3                     | 27 of 27            | 9 of 9     |
-| `http-api-design`                  | `ratchet-backend`   | 7     | 0.98        | 0.43           | 1                     | 26 of 26            | 7 of 7     |
+| `http-api-design`                  | `ratchet-backend`   | 7     | 0.98        | 0.38           | 1                     | 26 of 26            | 7 of 7     |
 | `incident-response`                | `ratchet-backend`   | 3     | 0.83        | 0.78           | 2                     | 6 of 9, under 80%   | 3 of 3     |
 | `infrastructure-as-code`           | `ratchet-backend`   | 3     | 0.96        | 0.00           | 0                     | 17 of 17            | 3 of 3     |
 | `input-validation`                 | `ratchet-backend`   | 3     | 1.00        | 0.67           | 2                     | 9 of 9              | 3 of 3     |
