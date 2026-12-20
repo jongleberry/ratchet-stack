@@ -39,11 +39,11 @@ counts every attempt of the plugin's cases that has a loading count.
 | Plugin              | Skills | Cases | With plugin | Without plugin | Already right unaided | Loaded                | Met target |
 | ------------------- | ------ | ----- | ----------- | -------------- | --------------------- | --------------------- | ---------- |
 | `agent-journaling`  | 5      | 33    | 0.59        | 0.33           | 3                     | 42 of 103, under 80%  | 16 of 33   |
-| `ratchet-backend`   | 22     | 113   | 0.94        | 0.41           | 35                    | 332 of 355            | 113 of 113 |
+| `ratchet-backend`   | 22     | 113   | 0.95        | 0.41           | 35                    | 330 of 352            | 113 of 113 |
 | `ratchet-code`      | 13     | 59    | 0.98        | 0.44           | 18                    | 183 of 189            | 59 of 59   |
 | `ratchet-github`    | 12     | 69    | 0.95        | 0.37           | 16                    | 232 of 255            | 69 of 69   |
 | `ratchet-workflows` | 16     | 50    | 0.86        | 0.51           | 24                    | 129 of 168, under 80% | 49 of 50   |
-| All                 | 68     | 324   | 0.90        | 0.41           | 96                    | 918 of 1070           | 306 of 324 |
+| All                 | 68     | 324   | 0.90        | 0.41           | 96                    | 916 of 1067           | 306 of 324 |
 
 <!-- /evals:plugins -->
 
@@ -70,7 +70,7 @@ Grouped by plugin.
 | `http-api-design`                  | `ratchet-backend`   | 5     | 1.00        | 0.27           | 0                     | 20 of 20            | 5 of 5     |
 | `incident-response`                | `ratchet-backend`   | 3     | 0.83        | 0.78           | 2                     | 6 of 9, under 80%   | 3 of 3     |
 | `infrastructure-as-code`           | `ratchet-backend`   | 3     | 0.96        | 0.00           | 0                     | 17 of 17            | 3 of 3     |
-| `input-validation`                 | `ratchet-backend`   | 3     | 0.94        | 0.67           | 2                     | 11 of 12            | 3 of 3     |
+| `input-validation`                 | `ratchet-backend`   | 3     | 1.00        | 0.67           | 2                     | 9 of 9              | 3 of 3     |
 | `list-reads`                       | `ratchet-backend`   | 5     | 0.90        | 0.60           | 2                     | 10 of 12            | 5 of 5     |
 | `llm-calls`                        | `ratchet-backend`   | 3     | 1.00        | 0.44           | 1                     | 9 of 9              | 3 of 3     |
 | `node-postgres-transactions`       | `ratchet-backend`   | 1     | 1.00        | 0.00           | 0                     | 3 of 3              | 1 of 1     |
