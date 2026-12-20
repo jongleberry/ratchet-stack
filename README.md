@@ -119,6 +119,7 @@ Backend design: PostgreSQL, migrations, lists and loops, queues, HTTP APIs, webh
 | [`http-api-design`](plugins/ratchet-backend/skills/http-api-design/SKILL.md)                                   | Shaping an HTTP API: resources, thin handlers, identifiers, secrets.                                             |
 | [`incident-response`](plugins/ratchet-backend/skills/incident-response/SKILL.md)                               | Responding to a production incident: mitigate first, timeline, status updates.                                   |
 | [`infrastructure-as-code`](plugins/ratchet-backend/skills/infrastructure-as-code/SKILL.md)                     | Writing OpenTofu, IAM policies, and deploy or recovery code that reads infrastructure.                           |
+| [`input-validation`](plugins/ratchet-backend/skills/input-validation/SKILL.md)                                 | Writing a request schema, form, or text helper: one owner for each limit, tests at the limit.                    |
 | [`list-reads`](plugins/ratchet-backend/skills/list-reads/SKILL.md)                                             | Writing a list endpoint, feed, or paginated query.                                                               |
 | [`llm-calls`](plugins/ratchet-backend/skills/llm-calls/SKILL.md)                                               | Calling a language model: one call per decision, untrusted content in prompts, tools.                            |
 | [`node-postgres-transactions`](plugins/ratchet-backend/skills/node-postgres-transactions/SKILL.md)             | Opening, joining, or ending a transaction through node-postgres, and probing whether one is open.                |
@@ -170,13 +171,13 @@ Every skill has [eval cases](evals) run with
 
 <!-- evals:headline -->
 
-- **321 cases** across 67 skills.
-- **Pass rate with the plugin:** 91%; weighted by priority (critical, high, medium, low = 4, 3, 2, 1): 91%. Over the 321 cases that ran every planned attempt.
+- **324 cases** across 68 skills.
+- **Pass rate with the plugin:** 91%; weighted by priority (critical, high, medium, low = 4, 3, 2, 1): 91%. Over the 324 cases that ran every planned attempt.
 - **With the plugin:** mean score 0.90.
-- **Without it:** mean score 0.41, over the 321 cases measured both ways.
-- **227 cases** are ones the model fails unaided. The other 94 it already gets right: 13 check that a skill stays out of the way, and 81 show at most that the skill loads.
-- **303 of 321 cases** meet their target: critical 8 of 10, high 41 of 43, medium 229 of 243, low 25 of 25. The rows come from different runs, and a row with fewer attempts than planned stopped early: read it as a verdict, not a rate.
-- **Loading** is counted for every case of 67 of 67 skills, and 55 of those load in at least 80% of attempts. For 0 more it is counted for some cases only, which does not show the skill meets the target. Under it on what was counted: `agent-coordination`, `debugging`, `deciding-or-asking`, `implementing-changes`, `incident-response`, `journal`, `performance-measurement`, `postgres-node-performance-tuning`, `recall`, `resuming-work`, `status-reports`, `technical-writing`.
+- **Without it:** mean score 0.41, over the 324 cases measured both ways.
+- **228 cases** are ones the model fails unaided. The other 96 it already gets right: 13 check that a skill stays out of the way, and 83 show at most that the skill loads.
+- **306 of 324 cases** meet their target: critical 8 of 10, high 41 of 43, medium 232 of 246, low 25 of 25. The rows come from different runs, and a row with fewer attempts than planned stopped early: read it as a verdict, not a rate.
+- **Loading** is counted for every case of 68 of 68 skills, and 56 of those load in at least 80% of attempts. For 0 more it is counted for some cases only, which does not show the skill meets the target. Under it on what was counted: `agent-coordination`, `debugging`, `deciding-or-asking`, `implementing-changes`, `incident-response`, `journal`, `performance-measurement`, `postgres-node-performance-tuning`, `recall`, `resuming-work`, `status-reports`, `technical-writing`.
 
 <!-- /evals:headline -->
 
