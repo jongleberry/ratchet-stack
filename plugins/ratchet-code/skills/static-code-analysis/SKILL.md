@@ -1,6 +1,6 @@
 ---
 name: static-code-analysis
-description: Use when creating a new repository, adding a language or toolchain to one, or auditing which static checks a repository is missing. Choose and wire up static code analysis for a repository - which linters, formatters, type checks, dead-code, dependency, workflow, secret, and infrastructure checks to add, with the settings to start from.
+description: Use when creating a new repository, adding a language or toolchain to one, auditing which static checks a repository is missing, or adding or reviewing a suppression such as eslint-disable, @ts-ignore, or noqa. Chooses and wires up linters, formatters, type, dead-code, dependency, workflow, secret, and infrastructure checks, and when a finding may be suppressed.
 ---
 
 # Static code analysis
@@ -24,16 +24,16 @@ first appears, not when it first causes a problem.
 
 ## Baseline for every repository
 
-| Check                 | Tool                               | Start from                                                                                                                                                     |
-| --------------------- | ---------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Formatting            | the language formatter             | Check mode in CI (`--check`), never a rewrite. Covers Markdown, JSON, YAML.                                                                                    |
-| Workflow syntax       | `actionlint`                       | Every push that touches `.github/workflows`. It runs `shellcheck` on Bash and sh `run:` steps only when `shellcheck` is installed, so install it in that job.  |
-| Workflow security     | `zizmor`                           | `--min-severity high --min-confidence high`. Add with the first workflow that holds a secret or a write permission.                                            |
-| Committed secrets     | `gitleaks`                         | Default rules, on every push and over history once. Allowlist one finding by fingerprint, or a path together with the rule, with a reason. Never a whole path. |
-| File size             | the linter's own rule              | 200 lines per source file, 500 per test file. Keep tests in separate files.                                                                                    |
-| File complexity       | `scc --by-file`                    | Fail any source file whose complexity is over 50. Exclude tests and fixtures. One tool covers every language, unlike a per-function linter rule.               |
-| Licenses              | the package manager's license list | Deny strong copyleft (GPL, AGPL, SSPL) and unknown licenses; fail closed on an expression it cannot parse. Allow an exception per package, with a reason.      |
-| Known vulnerabilities | `osv-scanner`                      | Scan every lockfile. The dependency bot's alerts do not fail a build; this does.                                                                               |
+| Check                 | Tool                               | Start from                                                                                                                                                    |
+| --------------------- | ---------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Formatting            | the language formatter             | Check mode in CI (`--check`), never a rewrite. Covers Markdown, JSON, YAML.                                                                                   |
+| Workflow syntax       | `actionlint`                       | Every push that touches `.github/workflows`. It runs `shellcheck` on Bash and sh `run:` steps only when `shellcheck` is installed, so install it in that job. |
+| Workflow security     | `zizmor`                           | `--min-severity high --min-confidence high`. Add with the first workflow that holds a secret or a write permission.                                           |
+| Committed secrets     | `gitleaks`                         | Default rules, on every push and over history once. Allowlist one finding by its fingerprint, with a reason. Never a whole path or rule.                      |
+| File size             | the linter's own rule              | 200 lines per source file, 500 per test file. Keep tests in separate files.                                                                                   |
+| File complexity       | `scc --by-file`                    | Fail any source file whose complexity is over 50. Exclude tests and fixtures. One tool covers every language, unlike a per-function linter rule.              |
+| Licenses              | the package manager's license list | Deny strong copyleft (GPL, AGPL, SSPL) and unknown licenses; fail closed on an expression it cannot parse. Allow an exception per package, with a reason.     |
+| Known vulnerabilities | `osv-scanner`                      | Scan every lockfile. The dependency bot's alerts do not fail a build; this does.                                                                              |
 
 ## By what the repository contains
 
@@ -61,6 +61,28 @@ it, in this order:
 
 Write accepted and rejected fixtures before the rule. Keep every suppression and allowlist narrow,
 give it a reason, and delete it when the reason is gone.
+
+## Suppress a finding only with its reason
+
+A suppression is any comment or setting that silences a check: `eslint-disable`, `oxlint-disable`,
+`@ts-ignore`, `@ts-expect-error`, `# noqa`, `# type: ignore`, `#[allow(...)]`,
+`# shellcheck disable`, `/* istanbul ignore */`, `/* c8 ignore */`, or a rule turned off or a path
+excluded in a linter's config to hide its findings. These rules bind tests, fixtures, and scripts
+as well. Leaving out a path a check does not apply to (generated or vendored code, or the tests a
+complexity limit is not meant for) is scoping, not a suppression: give the reason in the config.
+
+- Fix the finding when a code change can. A floating promise gets awaited or handled, an unused
+  variable is removed; neither is suppressed.
+- Write the reason beside the suppression: why the rule does not apply here, specifically enough
+  that a reader can check it (the upstream type bug and its issue link, the generated file the
+  rule cannot parse). "False positive" or "to make lint pass" with nothing more is not a reason.
+- Scope it to one rule and one line: the next-line form, never a file-level or blanket disable when
+  a line form works, and never a config change that silences more than the one finding.
+- Prefer the form that fails when it is no longer needed (`@ts-expect-error` over `@ts-ignore`),
+  and turn on the linter's report of unused disable directives.
+
+In review, report each suppression the diff adds without a reason, a suppression of a finding a
+code change could fix, and one wider than its finding.
 
 ## Wire them in
 

@@ -55,8 +55,17 @@ the code.
   the design reason in the docs and the history in the commit message. When a reader would still
   break the code without that reason, such as an odd fixture, leave one line that points to the
   doc.
-- Do not narrate what the next line does.
-- Delete a comment when the code it describes goes.
+- Do not narrate what the next line does (`// increment the counter` above `count++`).
+- Do not narrate the change or talk to the reviewer: "now uses the new helper", "added for #123",
+  "fixed per review", "as requested". That belongs in the commit message or the pull request; in
+  the code it is stale the day it merges.
+- Do not leave commented-out code. Version control keeps the old version.
+- When a change makes a comment or docstring wrong, fix it in the same change: a return type, a
+  unit, an argument, or a behavior it describes. A comment the code contradicts misleads the next
+  reader, and is worse than none. Delete a comment when the code it describes goes.
+
+In review, report a comment the diff leaves contradicting the code as a defect, and a narrating,
+change-history, or commented-out one as an optional cleanup.
 
 ## Agent instruction files
 
