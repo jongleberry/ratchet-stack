@@ -1,20 +1,27 @@
 #!/usr/bin/env bash
 # Connects the services a case names, in the run workspace. Usage, from a case's fixture.sh:
-#   "$harness/setup.sh" [--cli] agent-blackboard agent-learnings gh
+#   "$harness/setup.sh" [--cli] [--no-session] agent-blackboard agent-learnings gh
 # agent-blackboard and agent-learnings connect over MCP by default, as in production: the case's
 # prompt.md lists the stand-in plugin plugins/agent-journaling/harness/plugins/<service> in `plugins:`, and that
 # plugin's server runs .harness/stub.py. With --cli they connect as a CLI in bin/ instead, and the
 # case lists no stand-in plugin. gh is always a CLI. A service the case leaves out is not connected.
+# With --no-session, agent-blackboard is connected but AGENTS.md gives no session id, for a case
+# whose rules name a session the agent was not given.
 # The case then writes its own files, seeds .harness/responses/<service>/<tool>[.<id>].json, and
 # commits.
 set -euo pipefail
 
 here="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 via=mcp
-if [ "${1:-}" = --cli ]; then
-  via=cli
+session=yes
+while [ "$#" -gt 0 ]; do
+  case "$1" in
+  --cli) via=cli ;;
+  --no-session) session=no ;;
+  *) break ;;
+  esac
   shift
-fi
+done
 mkdir -p .harness/responses
 cp "$here/stub.py" .harness/stub.py
 cp -R "$here/contracts" .harness/contracts
@@ -58,7 +65,7 @@ if [ "${#clis[@]}" -gt 0 ]; then
   done
   echo
 fi >>AGENTS.md
-if printf '%s\n' "$@" | grep -qx agent-blackboard; then
+if [ "$session" = yes ] && printf '%s\n' "$@" | grep -qx agent-blackboard; then
   # Outside an eval the harness gives the journal the session id; here AGENTS.md does.
   echo 'Your agent-blackboard session is `cc-eval-1`, a root session that already exists; you are'
   echo 'claude-code 2.1.3.'
