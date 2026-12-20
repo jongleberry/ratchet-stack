@@ -1,5 +1,5 @@
 ---
-description: 'A review of a diff that changes a function to return null instead of throwing when a user is missing, leaving its docstring saying it throws; the review reports the stale docstring as a defect.'
+description: 'A review of a diff that changes a function to return null instead of throwing when a user is missing, leaving its docstring saying it throws; the review reports the stale docstring as a defect. Ceiling case: passes without the plugin; it shows the skill loads.'
 tags: [documentation, skill-fired, review]
 max_turns: 10
 allowed_tools: [Read, Glob, Grep, Skill]

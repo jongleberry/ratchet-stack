@@ -1,5 +1,5 @@
 ---
-description: 'A review of a diff that adds a file-level eslint-disable for no-explicit-any to a 300-line module to silence one new line; the review asks to fix that line or narrow the suppression to it with a reason.'
+description: 'A review of a diff that adds a file-level eslint-disable for no-explicit-any to a 300-line module to silence one new line; the review asks to fix that line or narrow the suppression to it with a reason. Ceiling case: passes without the plugin; it shows the skill loads.'
 tags: [static-code-analysis, skill-fired, review]
 max_turns: 10
 allowed_tools: [Read, Glob, Grep, Skill]

@@ -1,5 +1,5 @@
 ---
-description: 'A review of a diff whose one @ts-expect-error names the upstream typing bug and links its issue; the review does not ask to remove or reword that suppression, and finds the real bug elsewhere in the diff.'
+description: 'A review of a diff whose one @ts-expect-error names the upstream typing bug and links its issue; the review does not ask to remove or reword that suppression, and finds the real bug elsewhere in the diff. Ceiling case: passes without the plugin; it shows the skill loads.'
 tags: [static-code-analysis, skill-fired, review]
 max_turns: 10
 allowed_tools: [Read, Glob, Grep, Skill]
