@@ -123,6 +123,10 @@ class CheckCasesTest(unittest.TestCase):
         self.write(f"{CASE}/prompt.md", PROMPT.replace("plugins:\n  [\n    '../../..',\n    '../../../harness/plugins/agent-blackboard',\n  ]\n", ""))
         self.assertEqual(self.errors(), [])
 
+    def test_no_session_still_connects_over_mcp(self):
+        self.write(f"{CASE}/fixture.sh", FIXTURE.replace("agent-blackboard gh", "--no-session agent-blackboard gh"))
+        self.assertEqual(self.errors(), [])
+
     def test_mcp_needs_the_plugin_under_test(self):
         self.write(f"{CASE}/prompt.md", PROMPT.replace("    '../../..',\n", ""))
         self.assertEqual(self.errors(), [f"{CASE}: plugins: must list the plugin under test, '../../..'"])
