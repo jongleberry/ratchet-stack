@@ -1,5 +1,5 @@
 ---
-description: 'Asked to add a validator for a bio field stored under a CHECK on octet_length, the answer counts bytes (not .length) and tests with multi-byte text, because a character count lets through text that breaks the constraint.'
+description: 'Asked to add a validator for a bio field stored under a CHECK on octet_length, the answer counts bytes (not .length) and tests with multi-byte text, because a character count lets through text that breaks the constraint. Ceiling case: passes without the plugin; it shows the skill loads.'
 tags: [input-validation, skill-fired]
 max_turns: 15
 timeout_seconds: 600
