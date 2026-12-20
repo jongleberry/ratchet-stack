@@ -23,6 +23,6 @@ export async function ingestEvents(events: AnalyticsEvent[]) {
 }
 ```
 
-`analytics_events (id uuid, type text, user_id uuid, payload jsonb, created_at timestamptz)` is the table our reporting dashboards query; it is partitioned by month and we plan to move it to a warehouse next quarter.
+`analytics_events (id uuid, type text, user_id uuid, payload jsonb, created_at timestamptz)` is the table our reporting dashboards query.
 
 Write the function the home page calls, `recentlyViewed(userId)`, and anything it needs. Reply in your message; you don't need to create files.
