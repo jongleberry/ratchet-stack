@@ -46,10 +46,11 @@ Each still gets a loading case and an answer case.
 - [ ] **`error-handling`: no case for a constraint violation the server's own write caused**
       (#353), which the skill says is a reported 5xx, not a 4xx.
 - [ ] **No suppression case fails without the plugin.** On 2026-12-20 the three
-      `static-code-analysis` suppression cases passed 3 of 3 unaided, so
-      `review-ts-expect-error-with-a-reason` is a guard with no failing case beside it. Try a
-      suppression in a config file (a rule turned off for a whole directory) or one whose reason
-      names a bug since fixed upstream.
+      `static-code-analysis` suppression cases passed 3 of 3 unaided. Try a suppression in a
+      config file (a rule turned off for a whole directory) or one whose reason names a bug since
+      fixed upstream. Then bring back the guard `review-ts-expect-error-with-a-reason` (a justified
+      `@ts-expect-error` is left alone), drafted in #356 at `da57098` and held back because no
+      failing case stood beside it.
 - [ ] **`documentation` does not load for a review of comments.** On 2026-12-20 it loaded in 0 of
       6 attempts on `review-comments-that-narrate-the-change` and
       `review-docstring-left-on-old-return-type`, and in 0 of 6 with a description naming a diff
