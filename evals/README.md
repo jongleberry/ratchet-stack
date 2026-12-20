@@ -66,11 +66,11 @@ Grouped by plugin.
 | `event-handlers`                   | `ratchet-backend`   | 1     | 1.00        | 0.17           | 0                     | 3 of 3              | 1 of 1     |
 | `expand-contract-migrations`       | `ratchet-backend`   | 3     | 1.00        | 0.89           | 2                     | 9 of 9              | 3 of 3     |
 | `feature-rollout`                  | `ratchet-backend`   | 3     | 1.00        | 0.33           | 1                     | 9 of 9              | 3 of 3     |
-| `glide-mq`                         | `ratchet-backend`   | 9     | 0.98        | 0.52           | 3                     | 27 of 27            | 9 of 9     |
 | `http-api-design`                  | `ratchet-backend`   | 7     | 0.98        | 0.38           | 1                     | 26 of 26            | 7 of 7     |
 | `incident-response`                | `ratchet-backend`   | 3     | 0.83        | 0.78           | 2                     | 6 of 9, under 80%   | 3 of 3     |
 | `infrastructure-as-code`           | `ratchet-backend`   | 3     | 0.96        | 0.00           | 0                     | 17 of 17            | 3 of 3     |
 | `input-validation`                 | `ratchet-backend`   | 3     | 1.00        | 0.67           | 2                     | 9 of 9              | 3 of 3     |
+| `job-queues`                       | `ratchet-backend`   | 9     | 0.98        | 0.52           | 3                     | 27 of 27            | 9 of 9     |
 | `list-reads`                       | `ratchet-backend`   | 5     | 0.90        | 0.60           | 2                     | 10 of 12            | 5 of 5     |
 | `llm-calls`                        | `ratchet-backend`   | 3     | 1.00        | 0.44           | 1                     | 9 of 9              | 3 of 3     |
 | `node-postgres-transactions`       | `ratchet-backend`   | 1     | 1.00        | 0.00           | 0                     | 3 of 3              | 1 of 1     |

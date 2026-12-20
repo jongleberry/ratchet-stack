@@ -56,7 +56,7 @@ New compute, such as a Lambda, also ships with an alarm that a test checks; see
 [infrastructure-as-code](../infrastructure-as-code/SKILL.md).
 
 A rollout or backfill never depends on jobs retained in a queue; a queue is ephemeral and the
-rows hold the state (see [glide-mq](../glide-mq/SKILL.md)).
+rows hold the state (see [job-queues](../job-queues/SKILL.md)).
 
 ## Scope of a flag
 

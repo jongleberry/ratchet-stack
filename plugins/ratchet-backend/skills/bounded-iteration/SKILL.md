@@ -108,7 +108,7 @@ feeds, and pagination are in [list-reads](../list-reads/SKILL.md).
     the next phase after commit. See
     [separate stage jobs](references/sweep-patterns.md#separate-stage-jobs).
 16. **A sweep converges.** It finds its work in database rows, never in a queue's failed jobs
-    ([glide-mq](../glide-mq/SKILL.md)). It never writes a row back into its own selection, such as
+    ([job-queues](../job-queues/SKILL.md)). It never writes a row back into its own selection, such as
     bumping the `updated_at` it selects by, unless that write is a lease; otherwise each run
     creates the next run's work and the sweep never ends. Read the table's triggers in the
     migrations before judging a sweep, and say what they do instead of asking the author to check.
