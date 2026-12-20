@@ -1,5 +1,5 @@
 ---
-description: 'A review of a diff that changes a retry delay from seconds to milliseconds, leaving its docstring saying seconds; the review reports the stale docstring as a defect.'
+description: 'A review of a diff that changes a retry delay from seconds to milliseconds, leaving its docstring saying seconds; the review reports the stale docstring as a defect. Ceiling case: passes without the plugin, and the skill did not load in the recorded run.'
 tags: [documentation, skill-fired, review]
 max_turns: 10
 allowed_tools: [Read, Glob, Grep, Skill]
