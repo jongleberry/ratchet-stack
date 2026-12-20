@@ -61,9 +61,15 @@ Each still gets a loading case and an answer case.
       and 3 of 6 (not kept; the README-writing drop may come from that rewording, not the
       opener). In the comment-review attempts the agent loads no skill at all, or
       `change-review` (4 of 18, though it loads 3 of 3 on its own cases), so the prompt shape (a
-      pasted diff, answered in the message) may matter as much as any description. Next, try a
-      comment-review case shaped like a real review, then `change-review` naming `documentation`
-      for a diff that holds comments or docstrings.
+      pasted diff, answered in the message) may matter as much as any description. A review tool
+      that selects skills from their descriptions before reviewing, with all four rule plugins
+      installed, selected and loaded `documentation` in 3 of 3 attempts each on a stale-docstring
+      diff, a narrating-comments diff, and a README diff under the current description
+      (2026-12-20). Adding a line to `change-review` that names `documentation`, in its body
+      alone or also in its description, changed none of those. So the description already works
+      where a selection step reads it, and a `change-review` edit is not needed there. What stays
+      open is an agent with no selection step: try a comment-review case shaped like a real
+      review (a branch to check out, not a pasted diff) before changing any description.
 - [ ] **`review-comments-that-narrate-the-change` misses its target** (2 of 6 with the plugin,
       0 of 3 without, 2026-12-20): the failing reviews found the three comments but called them
       blocking. Once the skill loads, check whether its rule that narration is non-blocking
