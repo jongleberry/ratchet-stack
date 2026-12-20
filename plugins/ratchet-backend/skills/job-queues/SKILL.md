@@ -30,7 +30,7 @@ state.
    it is a dispatcher, it holds a database connection, or it relies on priority where lanes
    ignore it. Per-job attempts, backoff, timeouts, and a lane's rate limit need no more.
 3. **A queue of its own**, only when a lane cannot give the family what it needs:
-   - **A person waits on it**, including a client polling for its result (a login email, a
+   - **A person waits on it**, including a client waiting on its result (a login email, a
      report someone requested), **or it must start within a bound** a backlog would break, such
      as an event other services expect within seconds. A lane caps a family's share of the
      workers but reserves none: when every slot is busy with other work, the lane waits.
@@ -52,13 +52,13 @@ when a diff adds a queue.
 
 - **Never enqueue a job and wait for its result**, in a request handler or in another job. The
   caller holds a connection and a request slot for as long as the queue is backed up, and a
-  deploy or timeout loses the result. Return the job or resource id, write the outcome to a
-  row, and let the client poll that resource.
+  deploy or timeout loses the result. Return the job or resource id and write the outcome to a
+  row the client reads: by a push or on its next load, not by a poll by default.
 
   ```ts
   // Rejected: the request lives as long as the queue is slow.
   const report = await reports.addAndWait('build', { reportId })
-  // Accepted: 202 with an id; the client polls GET /reports/:id until status is final.
+  // Accepted: 202 with an id; GET /reports/:id serves the status the worker writes.
   await reports.add('build', { reportId }, { jobId: reportId })
   return reply.code(202).send({ id: reportId })
   ```
@@ -131,8 +131,9 @@ job count, and [lease patterns](references/lease-patterns.md) for a deferred job
   re-adding the active job's id or deduplication id is silently dropped. Count waiting, active,
   and delayed jobs in a backlog guard, because a retry or priority job sits delayed first.
 - Every `add`, scheduler, and flow node sets attempts, backoff, retention, and priority
-  explicitly. Throw the library's unrecoverable error for a failure a retry cannot fix. Honor an
-  external 429 `Retry-After` by deferring the job without spending an attempt.
+  explicitly. Throw the library's unrecoverable error for a failure a retry cannot fix. A job
+  name the worker has no processor for is not one: [moving a family](references/job-design.md#moving-a-family-between-queues).
+  Honor an external 429 `Retry-After` by deferring the job without spending an attempt.
 
 ## Code layout
 
@@ -143,8 +144,7 @@ job count, and [lease patterns](references/lease-patterns.md) for a deferred job
   reachable from a request, a script, or a test without a queue.
 
 Dispatchers and paged fan-out follow [bounded iteration](../bounded-iteration/SKILL.md). A lease
-for work that spans an external call replaces a PostgreSQL transaction or advisory lock held
-across it; see
+for work that spans an external call replaces a transaction or advisory lock held across it; see
 [performance patterns](../postgres-node-performance-tuning/references/performance-patterns.md).
 A consuming repository owns queue names, lane keys, caps and their configuration source, the
 lease helper, where a queue's reason is recorded, and enforcement configuration.

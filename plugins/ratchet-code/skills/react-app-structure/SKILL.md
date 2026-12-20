@@ -1,6 +1,6 @@
 ---
 name: react-app-structure
-description: Use when writing or reviewing React components, Next.js pages, layouts, route handlers, forms, navigation, server/client boundaries, data fetching, access checks, auth redirects, entity links, or browser configuration, including a review of a new page. Structure a React or Next.js app so its API calls, links, redirects, and configuration each have one traceable owner.
+description: Use when writing or reviewing React components, Next.js pages, layouts, route handlers, forms, navigation, server/client boundaries, data fetching, polling or auto-refresh, access checks, auth redirects, entity links, or browser configuration, including a review of a new page. Structure a React or Next.js app so its API calls, links, redirects, and configuration each have one traceable owner.
 ---
 
 # React app structure
@@ -43,10 +43,20 @@ useEffect(() => {
 }, [query])
 ```
 
-Polling and scope-switching hooks (a tab, filter, or workspace switch that refetches) follow the
-same rule: tag each request, ignore a response that is no longer current, and never start a
-refresh while one is in flight or while the user is saving. Pause polling for data the page only
-displays while the tab is hidden, and refresh once it is shown: a hidden tab polls for no reader.
+A scope-switching hook (a tab, filter, or workspace switch that refetches) follows the same rule:
+tag each request, ignore a stale response, and never refresh while one is in flight or a save is.
+
+## Freshness
+
+The browser makes a request because of a user action, a navigation, a server push, or the tab
+becoming visible, never because time passed: a 30-second poll is 120 requests an hour per idle tab.
+
+- No `setInterval` in browser code, and no timeout that fetches or reschedules itself. Asked to
+  refresh every N seconds, refetch when the tab becomes visible and on navigation, and use a
+  push stream for data that must change while the user watches.
+- A server-side change (config, flags) reaches a browser on its next load or navigation.
+- Read [freshness](references/freshness.md) before waiting on server work, syncing a setting
+  across tabs, drawing a clock or countdown, or adding a poll the repository allows.
 
 ## Server and client components
 
@@ -94,6 +104,11 @@ resource.
 
 - With React Compiler, do not add `useCallback`, `useMemo`, or `memo` only for referential
   stability. Keep a value that only event handlers read in `useRef`, so it never re-renders.
+- Do not compute a branch with an immediately invoked function inside JSX. Extract a component or
+  a helper: it has a name, can be tested, and keeps the render readable.
+- Serve an image URL a user supplied through an image proxy the app controls, never directly,
+  and give dates, numbers, and user-written text an explicit locale or `lang`. Read
+  [locale and user content](references/locale-and-user-content.md) before either.
 - A navigation destination is a link, including inside a dropdown menu; only an action is a
   button. A link opens in a new tab, shows its target, and is followed by crawlers.
 
@@ -123,28 +138,13 @@ Build the URL for an entity (a user, an order, a document) through one shared he
 Do not assemble it from string pieces at the call site. When the route changes, one helper
 changes, and no link is left behind.
 
+An in-app link targets the final URL. A redirect serves only typed, shared, or old URLs: a link
+to a route whose page redirects costs two navigations a click and can flash an empty page. When
+the final URL depends on server data, such as a default tab, the API returns it on the payload
+the list already loads, computed for the whole page at once, and the helper uses it.
+
 ## Configuration
 
 Load browser-side configuration at runtime, from the server response or a config endpoint. Do
 not bake it into the bundle at build time. One build can then be promoted through every
 environment, and a configuration change does not need a rebuild.
-
-## Locale and language
-
-- Format a date or number with an explicit locale and time zone, the ones the interface uses.
-  `toLocaleDateString()` with no locale uses the runtime's default, so the server render and the
-  browser disagree and hydration fails or the text flickers.
-- Text a user wrote, shown beside interface text in another language, carries its own `lang`.
-  When its language is unknown, set `lang=""` and `dir="auto"`; with no `lang` it inherits the
-  page's. Screen readers pick the voice and browsers pick hyphenation and direction from it.
-
-## User-supplied images
-
-Serve an image URL a user supplied through an image proxy the app controls. Rendering it directly
-sends each viewer's IP address and user agent to a host the uploader chose, lets that host change
-the content after review, and can mix insecure content into the page.
-
-## JSX
-
-Do not use an immediately invoked function inside JSX to compute a branch. Extract a component
-or a helper. The extracted piece has a name, can be tested, and keeps the render readable.
