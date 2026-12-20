@@ -1,6 +1,6 @@
 ---
 name: input-validation
-description: Use when writing or reviewing a request schema or validator, a create or update endpoint with a text field, a form, a column with a length or format limit, or a helper that normalizes, slugifies, or truncates user text. Covers one owner for each limit, rejecting before the database, counting in the storage's unit, truncation with no delimiter, and tests at the limit.
+description: Use when adding or changing an endpoint, form, or request schema that accepts user text, a column with a length or format limit, or a helper that slugifies or truncates text, including a review of one. Covers one owner for each limit, rejecting before the database, counting in the storage's unit, truncation with no delimiter, and tests at the limit.
 ---
 
 # Input validation
