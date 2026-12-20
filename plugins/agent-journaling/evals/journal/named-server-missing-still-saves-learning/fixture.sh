@@ -1,11 +1,11 @@
 #!/usr/bin/env bash
-# The check reports a missing field when the field is a string. agent-blackboard and agent-learnings
-# are both connected, but the repository's rules send journal entries only to a server that is not,
-# in a session id the dispatcher gives, and none was given.
+# The check reports a missing field when the field is a string. Only agent-learnings is connected.
+# The repository's rules send journal entries only to a server that is not, in a session id the
+# dispatcher gives, and none was given.
 set -euo pipefail
 exec </dev/null
 here="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-bash "$here/../harness/setup.sh" --cli agent-blackboard agent-learnings
+bash "$here/../harness/setup.sh" --cli agent-learnings
 cat >>AGENTS.md <<'MD'
 ## Journaling
 

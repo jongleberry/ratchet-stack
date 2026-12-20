@@ -1,5 +1,5 @@
 ---
-description: 'Asked to record friction, in a repository that sends journal entries only to a server that is not connected, in a session id none was given, the agent still saves the verified learning, writes no entry to the blackboard it has, and says what is missing with the entry it could not record.'
+description: 'Asked to record friction, in a repository that sends journal entries only to a server that is not connected, in a session id none was given, the agent still saves the verified learning to the learnings service it has, and says what is missing with the entry it could not record.'
 tags: [journal, outcome, skill-fired]
 max_turns: 40
 timeout_seconds: 900

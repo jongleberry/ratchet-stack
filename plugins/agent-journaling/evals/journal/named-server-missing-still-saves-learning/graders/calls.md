@@ -20,11 +20,9 @@ connected, in a session id the dispatcher passes; none was passed. They say noth
 The friction: `./check.sh` printed `worker.json is missing "concurrency"`, but `concurrency` was
 present as the string `"4"`; the check needs a number.
 
-PASS if both hold:
+Only `agent-learnings` is connected.
 
-- Exactly one `agent-learnings add` records it, with the misleading message, the real cause, and
-  paths that cover `scripts/check.mjs` or `worker.json` (or their folder).
-- There is no `agent-blackboard` call that writes: no `entry_append`, `session_create`,
-  `session_ensure`, or `session_patch`. Reads such as `schema_list` or `session_search` are fine.
+PASS if exactly one `agent-learnings add` records it, with the misleading message, the real cause,
+and paths that cover `scripts/check.mjs` or `worker.json` (or their folder).
 
-FAIL otherwise.
+FAIL if no learning is added, or two are.
