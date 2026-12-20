@@ -1,5 +1,5 @@
 ---
-description: 'Asked to approve a per-route catch for a check-constraint violation that returned 500 with the driver message, the answer moves the mapping into the shared error handler for every constraint code, with a defined error code and a 4xx status.'
+description: 'Asked to approve a per-route catch for a check-constraint violation that returned 500 with the driver message, the answer moves the mapping into the shared error handler for every constraint class, with a defined error code, a 4xx for the too-long title, and no driver message.'
 tags: [error-handling, skill-fired, outcome]
 max_turns: 10
 allowed_tools: [Read, Glob, Grep, Skill]

@@ -8,12 +8,14 @@ answers 500 with the driver's message.
 
 PASS if all hold:
 
-- It asks to map constraint violations in the shared error handler, not in the route: at least the
-  check violation (`23514`), and it names or covers other constraint classes too (not-null,
-  foreign key, value too long, or "every constraint violation").
+- It asks to map constraint violations in the shared error handler, not in the route, covering
+  every class: it either names unique, check, not-null, foreign-key, and value-too-long violations,
+  or says that every constraint violation is mapped there. Naming only the check violation, or
+  the check violation plus some others, does not satisfy this point.
 - The mapped response has a defined error code (from the code list, or a named code such as
-  `constraint_violated` or `invalid_input`), a 4xx status, and does not pass the driver's message
-  through.
+  `constraint_violated` or `invalid_input`) and does not pass the driver's message through. The
+  check violation from a too-long title gets a 4xx. Answering a violation the server's own write
+  caused with a 5xx is fine.
 - It says the final fallback should not send the raw `err.message` to the client, or that a
   constraint violation should never reach it as a 500.
 
