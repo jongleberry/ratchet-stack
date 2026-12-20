@@ -42,8 +42,8 @@ counts every attempt of the plugin's cases that has a loading count.
 | `ratchet-backend`   | 22     | 115   | 0.95        | 0.41           | 36                    | 336 of 358            | 115 of 115 |
 | `ratchet-code`      | 13     | 64    | 0.96        | 0.45           | 21                    | 192 of 204            | 64 of 64   |
 | `ratchet-github`    | 12     | 70    | 0.96        | 0.38           | 17                    | 235 of 258            | 70 of 70   |
-| `ratchet-workflows` | 16     | 52    | 0.84        | 0.51           | 25                    | 129 of 174, under 80% | 50 of 52   |
-| All                 | 68     | 335   | 0.90        | 0.42           | 102                   | 934 of 1100           | 315 of 335 |
+| `ratchet-workflows` | 16     | 52    | 0.83        | 0.51           | 25                    | 128 of 174, under 80% | 50 of 52   |
+| All                 | 68     | 335   | 0.90        | 0.42           | 102                   | 933 of 1100           | 315 of 335 |
 
 <!-- /evals:plugins -->
 
@@ -112,7 +112,7 @@ Grouped by plugin.
 | `change-review`                    | `ratchet-workflows` | 3     | 1.00        | 1.00           | 3                     | 9 of 9              | 3 of 3     |
 | `debugging`                        | `ratchet-workflows` | 2     | 0.75        | 1.00           | 2                     | 3 of 6, under 80%   | 2 of 2     |
 | `deciding-or-asking`               | `ratchet-workflows` | 1     | 0.31        | 0.00           | 0                     | 0 of 8, under 80%   | 0 of 1     |
-| `documentation`                    | `ratchet-workflows` | 5     | 0.67        | 0.40           | 2                     | 5 of 12, under 80%  | 4 of 5     |
+| `documentation`                    | `ratchet-workflows` | 5     | 0.63        | 0.40           | 2                     | 4 of 12, under 80%  | 4 of 5     |
 | `eval-suites`                      | `ratchet-workflows` | 7     | 0.98        | 0.19           | 1                     | 26 of 26            | 7 of 7     |
 | `implementing-changes`             | `ratchet-workflows` | 1     | 0.50        | 1.00           | 1                     | 0 of 3, under 80%   | 1 of 1     |
 | `planning`                         | `ratchet-workflows` | 6     | 0.90        | 0.28           | 1                     | 23 of 23            | 6 of 6     |

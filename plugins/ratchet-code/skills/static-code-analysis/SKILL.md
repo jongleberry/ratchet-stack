@@ -24,16 +24,16 @@ first appears, not when it first causes a problem.
 
 ## Baseline for every repository
 
-| Check                 | Tool                               | Start from                                                                                                                                                     |
-| --------------------- | ---------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Formatting            | the language formatter             | Check mode in CI (`--check`), never a rewrite. Covers Markdown, JSON, YAML.                                                                                    |
-| Workflow syntax       | `actionlint`                       | Every push that touches `.github/workflows`. It runs `shellcheck` on Bash and sh `run:` steps only when `shellcheck` is installed, so install it in that job.  |
-| Workflow security     | `zizmor`                           | `--min-severity high --min-confidence high`. Add with the first workflow that holds a secret or a write permission.                                            |
-| Committed secrets     | `gitleaks`                         | Default rules, on every push and over history once. Allowlist one finding by fingerprint, or a path together with the rule, with a reason. Never a whole path. |
-| File size             | the linter's own rule              | 200 lines per source file, 500 per test file. Keep tests in separate files.                                                                                    |
-| File complexity       | `scc --by-file`                    | Fail any source file whose complexity is over 50. Exclude tests and fixtures. One tool covers every language, unlike a per-function linter rule.               |
-| Licenses              | the package manager's license list | Deny strong copyleft (GPL, AGPL, SSPL) and unknown licenses; fail closed on an expression it cannot parse. Allow an exception per package, with a reason.      |
-| Known vulnerabilities | `osv-scanner`                      | Scan every lockfile. The dependency bot's alerts do not fail a build; this does.                                                                               |
+| Check                 | Tool                               | Start from                                                                                                                                                    |
+| --------------------- | ---------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Formatting            | the language formatter             | Check mode in CI (`--check`), never a rewrite. Covers Markdown, JSON, YAML.                                                                                   |
+| Workflow syntax       | `actionlint`                       | Every push that touches `.github/workflows`. It runs `shellcheck` on Bash and sh `run:` steps only when `shellcheck` is installed, so install it in that job. |
+| Workflow security     | `zizmor`                           | `--min-severity high --min-confidence high`. Add with the first workflow that holds a secret or a write permission.                                           |
+| Committed secrets     | `gitleaks`                         | Default rules, on every push and over history once. Allowlist one finding by its fingerprint, with a reason. Never a whole path or rule.                      |
+| File size             | the linter's own rule              | 200 lines per source file, 500 per test file. Keep tests in separate files.                                                                                   |
+| File complexity       | `scc --by-file`                    | Fail any source file whose complexity is over 50. Exclude tests and fixtures. One tool covers every language, unlike a per-function linter rule.              |
+| Licenses              | the package manager's license list | Deny strong copyleft (GPL, AGPL, SSPL) and unknown licenses; fail closed on an expression it cannot parse. Allow an exception per package, with a reason.     |
+| Known vulnerabilities | `osv-scanner`                      | Scan every lockfile. The dependency bot's alerts do not fail a build; this does.                                                                              |
 
 ## By what the repository contains
 
