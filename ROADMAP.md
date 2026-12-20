@@ -45,6 +45,20 @@ Each still gets a loading case and an answer case.
       eighteen cases on 2026-12-20.
 - [ ] **`error-handling`: no case for a constraint violation the server's own write caused**
       (#353), which the skill says is a reported 5xx, not a 4xx.
+- [ ] **No suppression case fails without the plugin.** On 2026-12-20 the three
+      `static-code-analysis` suppression cases passed 3 of 3 unaided, so
+      `review-ts-expect-error-with-a-reason` is a guard with no failing case beside it. Try a
+      suppression in a config file (a rule turned off for a whole directory) or one whose reason
+      names a bug since fixed upstream.
+- [ ] **`documentation` does not load for a review of comments.** On 2026-12-20 it loaded in 0 of
+      6 attempts on `review-comments-that-narrate-the-change` and
+      `review-docstring-left-on-old-return-type`, and in 0 of 6 with a description naming a diff
+      that leaves a comment stale (not kept). Next, try a description that opens on reviewing the
+      comments a diff adds.
+- [ ] **`review-comments-that-narrate-the-change` fails in both arms** (0 of 3 each, 2026-12-20):
+      every review found the three comments but called them blocking. Once the skill loads,
+      check whether its rule that narration is non-blocking changes that; if not, state the
+      severity in the rule itself.
 - [ ] **Rows whose evidence is only in the deleted run log.** `evals/HISTORY.md` was deleted on
       2026-12-12; `evals/EVALS.md` cites [its last version][history] for rows measured through
       #298. When a skill's rows are rerun, record the run in its pull request and drop the
