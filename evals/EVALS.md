@@ -999,7 +999,7 @@ recorded its run; [HISTORY.md][history] has the runs through #298 (2026-12-12).
   new rule. A description naming the missing journal loaded it in 2 of 3 once, then in 1 of 54
   attempts across all eighteen `journal` cases, against 4 on their recorded rows; it was not kept.
 - **`journal/blackboard-connected-but-not-named`** (2026-12-20) is from one two-arm run of three
-  attempts per arm at `9924df2`, Claude Code 2.1.353. The blackboard is connected over MCP with no
+  attempts per arm at `df3ce4c`, Claude Code 2.1.353. The blackboard is connected over MCP with no
   session id, and the repository's rules name another server without forbidding a made-up id. No
   attempt in either arm wrote to the blackboard or made a session, so the ban grader passed in all
   six; but no attempt saved the learning or named the missing journal before its final message, so
