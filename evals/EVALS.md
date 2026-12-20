@@ -1047,12 +1047,12 @@ recorded its run; [HISTORY.md][history] has the runs through #298 (2026-12-12).
   should be a reported 5xx. An earlier draft whose prompt said no alert fired passed the same way.
 - **`job-queues`** was named `glide-mq` until 2026-12-20; older notes here use that name and its
   case ids. Its eleven rows (2026-12-20) take "With plugin" from runs of three attempts at
-  `7a2ff01`, Claude Code 2.1.353, after the skill was rewritten for glide-mq and BullMQ; the skill
+  `23b51a2`, Claude Code 2.1.353, after the skill was rewritten for glide-mq and BullMQ; the skill
   loaded in every attempt. Three rows are from later commits:
-  `never-enqueue-and-wait` scored 0 of 3 at `7a2ff01`, where every answer returned 202 but put the
-  report build in a lane of the shared queue, and 3 of 3 at `8b7482e`, after the skill said a
+  `never-enqueue-and-wait` scored 0 of 3 at `23b51a2`, where every answer returned 202 but put the
+  report build in a lane of the shared queue, and 3 of 3 at `5d47390`, after the skill said a
   client polling for a result is a person waiting. `review-new-queue-states-its-reason` is from a
-  two-arm run at `8b7482e`. `search-refresh-takes-a-lane` is from a two-arm run at `1d07d6b`; a
+  two-arm run at `5d47390`. `search-refresh-takes-a-lane` is from a two-arm run at `000aa6a`; a
   draft that asked "Is that right?" about the new queue passed 3 of 3 in both arms.
   `outbox-own-queue` was rerun in both arms after its prompt came to state the latency bound that
   decides it; it now passes unaided (3 of 3, against 2 of 3 on its old prompt) and is a ceiling
