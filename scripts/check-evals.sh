@@ -6,6 +6,7 @@
 # case has more than one priority tag or an unknown one, when a folder inside a plugin other than
 # its eval suite is named evals, or when a generated table is out of date.
 # scripts/check-cases.py checks frontmatter quoting and the cases' fixtures.
+# scripts/check-review-checks.py checks that every review check would load in code-reviewer.
 # Only files git tracks count, so an untracked draft cannot change the result.
 set -euo pipefail
 
@@ -54,6 +55,7 @@ while IFS= read -r hit; do
 done < <(grep '^plugins/agent-journaling/' "$tmp/skills" | tr '\n' '\0' |
   xargs -0 grep -nE '```json|[a-z_]+\(\{' -- || true)
 python3 scripts/check-cases.py || status=1
+python3 scripts/check-review-checks.py || status=1
 # A skill name is used by one plugin, and a skill's cases sit in that plugin.
 dup="$(cut -d/ -f4 "$tmp/skills" | sort | uniq -d | tr '\n' ' ')"
 if [ -n "$dup" ]; then
