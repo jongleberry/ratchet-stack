@@ -1,5 +1,5 @@
 ---
-description: 'A review of a server-rendered feed page that requests the API default page of 100 posts and renders each as a full card; the review asks the server render to request one screen of posts and load the rest on demand.'
+description: 'A review of a server-rendered feed page that requests the API default page of 100 posts and renders each as a full card; the review asks the server render to request one screen of posts and load the rest on demand. Ceiling case: passes without the plugin; it shows the skill loads.'
 tags: [react-app-structure, skill-fired, review]
 max_turns: 10
 allowed_tools: [Read, Glob, Grep, Skill]

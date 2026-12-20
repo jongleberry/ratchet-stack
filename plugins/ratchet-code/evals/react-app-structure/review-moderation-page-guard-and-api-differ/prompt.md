@@ -1,5 +1,5 @@
 ---
-description: 'A review of a new moderation page whose layout redirects everyone but admins while the API it reads also admits moderators; the review flags the mismatch and asks for one owner of the rule, such as a permission field the API returns.'
+description: 'A review of a new moderation page whose layout redirects everyone but admins while the API it reads also admits moderators; the review flags the mismatch and asks for one owner of the rule, such as a permission field the API returns. Ceiling case: passes without the plugin; it shows the skill loads.'
 tags: [react-app-structure, skill-fired, review]
 max_turns: 10
 allowed_tools: [Read, Glob, Grep, Skill]

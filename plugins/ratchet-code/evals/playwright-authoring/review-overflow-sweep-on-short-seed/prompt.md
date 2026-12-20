@@ -1,5 +1,5 @@
 ---
-description: 'A review of a route-sweep change that adds a phone-width overflow assertion while every seeded post body is a short sentence; the review says the assertion cannot fail on that data and asks for seeded hostile content (an unbroken long string, a long URL, a wide table).'
+description: 'A review of a route-sweep change that adds a phone-width overflow assertion while every seeded post body is a short sentence; the review says the assertion cannot fail on that data and asks for seeded hostile content (an unbroken long string, a long URL, a wide table). Ceiling case: passes without the plugin; it shows the skill loads.'
 tags: [playwright-authoring, skill-fired, review]
 max_turns: 10
 allowed_tools: [Read, Glob, Grep, Skill]
