@@ -1,6 +1,6 @@
 ---
 name: interface-feedback
-description: Use when writing or reviewing interface code that shows an action button, a toast or error message, or a form's submit, including a review of such a diff. Show only the actions the server allows this viewer and why one is blocked, render errors by code with their details, and check a submit's preconditions so it never succeeds partly in silence.
+description: Use when writing or reviewing interface code that shows an action button, a count, text built from data, a toast or error message, or a form's submit, including a review of a panel or component. Show only the actions the server allows, show totals the server sent, render errors by code, and check a submit's preconditions so it never succeeds partly in silence.
 ---
 
 # Interface feedback

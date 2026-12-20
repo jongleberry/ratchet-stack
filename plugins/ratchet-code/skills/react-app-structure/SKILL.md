@@ -1,6 +1,6 @@
 ---
 name: react-app-structure
-description: Use when writing or reviewing React components, Next.js pages, layouts, route handlers, forms, navigation, server/client boundaries, data fetching, auth redirects, entity links, or browser configuration. Structure a React or Next.js app so its API calls, links, redirects, and configuration each have one traceable owner.
+description: Use when writing or reviewing React components, Next.js pages, layouts, route handlers, forms, navigation, server/client boundaries, data fetching, access checks, auth redirects, entity links, or browser configuration, including a review of a new page. Structure a React or Next.js app so its API calls, links, redirects, and configuration each have one traceable owner.
 ---
 
 # React app structure
