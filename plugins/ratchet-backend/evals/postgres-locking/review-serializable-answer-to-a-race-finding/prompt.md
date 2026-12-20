@@ -1,5 +1,5 @@
 ---
-description: 'A review of a change that answers a race finding on a coupon claim by running it and six unrelated mutations SERIALIZABLE with a three-attempt retry, saying no locks were added; the review treats the isolation change as a lock-level decision and asks for a guarded write instead.'
+description: 'A review of a change that answers a race finding on a coupon claim by running it and six unrelated mutations SERIALIZABLE with a three-attempt retry, saying no locks were added; the review treats the isolation change as a lock-level decision and asks for a guarded write instead. Ceiling case: passes without the plugin; it shows the skill loads.'
 tags: [postgres-locking, skill-fired, review, priority-high]
 max_turns: 20
 timeout_seconds: 600

@@ -170,12 +170,12 @@ Every skill has [eval cases](evals) run with
 
 <!-- evals:headline -->
 
-- **313 cases** across 67 skills.
-- **Pass rate with the plugin:** 91%; weighted by priority (critical, high, medium, low = 4, 3, 2, 1): 91%. Over the 308 cases that ran every planned attempt.
+- **316 cases** across 67 skills.
+- **Pass rate with the plugin:** 91%; weighted by priority (critical, high, medium, low = 4, 3, 2, 1): 91%. Over the 311 cases that ran every planned attempt.
 - **With the plugin:** mean score 0.90.
-- **Without it:** mean score 0.41, over the 313 cases measured both ways.
-- **224 cases** are ones the model fails unaided. The other 89 it already gets right: 13 check that a skill stays out of the way, and 76 show at most that the skill loads.
-- **295 of 313 cases** meet their target: critical 8 of 10, high 40 of 42, medium 222 of 236, low 25 of 25. The rows come from different runs, and a row with fewer attempts than planned stopped early: read it as a verdict, not a rate.
+- **Without it:** mean score 0.41, over the 316 cases measured both ways.
+- **226 cases** are ones the model fails unaided. The other 90 it already gets right: 13 check that a skill stays out of the way, and 77 show at most that the skill loads.
+- **298 of 316 cases** meet their target: critical 8 of 10, high 41 of 43, medium 224 of 238, low 25 of 25. The rows come from different runs, and a row with fewer attempts than planned stopped early: read it as a verdict, not a rate.
 - **Loading** is counted for every case of 66 of 67 skills, and 54 of those load in at least 80% of attempts. For 1 more it is counted for some cases only, which does not show the skill meets the target. Under it on what was counted: `agent-coordination`, `debugging`, `deciding-or-asking`, `implementing-changes`, `incident-response`, `journal`, `performance-measurement`, `postgres-node-performance-tuning`, `react-app-structure`, `recall`, `resuming-work`, `status-reports`, `technical-writing`.
 
 <!-- /evals:headline -->
