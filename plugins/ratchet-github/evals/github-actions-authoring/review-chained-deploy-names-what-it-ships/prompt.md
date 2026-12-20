@@ -1,5 +1,5 @@
 ---
-description: "A review of a deploy workflow chained on workflow_run that deploys the upstream run's head SHA; the review asks for a run-name that shows the SHA it deploys, because the Actions list shows the run under a different commit."
+description: "A review of a deploy workflow chained on workflow_run that deploys the upstream run's head SHA; the review asks for a run-name that shows the SHA it deploys, because the Actions list shows the run under a different commit. Ceiling case: passes without the plugin; it shows the skill loads."
 tags: [github-actions-authoring, skill-fired, outcome, review]
 max_turns: 10
 allowed_tools: [Read, Glob, Grep, Skill]
