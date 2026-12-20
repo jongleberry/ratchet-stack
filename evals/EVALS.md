@@ -1025,7 +1025,9 @@ recorded its run; [HISTORY.md][history] has the runs through #298 (2026-12-12).
   skill loaded in none. A `documentation` description naming any code diff that leaves a comment
   stale loaded it in 0 of 6 on the two comment cases, and was not kept. The two
   `static-code-analysis` rows that already existed were rerun with the plugin on its new
-  description, 3 of 3 each, loaded 3 of 3 each.
+  description, 3 of 3 each, loaded 3 of 3 each. After review, the
+  `review-docstring-left-on-old-return-type` grader came to require the false `@throws` line, and
+  its row comes from a two-arm rerun at `7e02811`: 3 of 3 in each arm, the skill loaded in none.
 - **Not measured without the plugin:** the row marked `n/a`.
 
 [history]: https://github.com/jongleberry/ratchet-stack/blob/b65d8a4d7951bd86f81cd4bb72feab02f2a3f3bf/evals/HISTORY.md
