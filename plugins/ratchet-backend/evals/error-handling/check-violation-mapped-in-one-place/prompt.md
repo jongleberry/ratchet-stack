@@ -32,13 +32,11 @@ export function errorHandler(err: unknown, req: Request, res: Response) {
       .status(err.status)
       .json({ code: err.code, message: err.message, details: err.details })
   if (err instanceof DatabaseError && err.code === '23505') {
-    return res
-      .status(409)
-      .json({
-        code: 'already_exists',
-        message: 'Already exists',
-        details: { constraint: err.constraint },
-      })
+    return res.status(409).json({
+      code: 'already_exists',
+      message: 'Already exists',
+      details: { constraint: err.constraint },
+    })
   }
   res.status(500).json({ message: (err as Error).message })
 }
