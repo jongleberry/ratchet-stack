@@ -14,7 +14,7 @@ A limiter protects something: a database, a paid provider, an account from guess
 customers from one noisy caller. Say which, then make each choice below from that.
 
 Limits on calls your own workers make to a provider belong to the queue
-([glide-mq](../glide-mq/SKILL.md), its `limiter`). Limits on events you send to customers are in
+([job-queues](../job-queues/SKILL.md), its queue-wide limiter). Limits on events you send to customers are in
 [webhooks](../webhooks/SKILL.md). The response shape and where a route handler stops are in
 [http-api-design](../http-api-design/SKILL.md). This skill is for limits on callers of your own API.
 
