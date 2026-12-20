@@ -118,7 +118,7 @@ await tx.query('SELECT 1 FROM playlists WHERE id = $1 FOR NO KEY UPDATE', [playl
 ## Adding a lock
 
 Adding a lock is the repository owner's decision, and so is making a transaction `SERIALIZABLE`,
-widening one to more statements, or retrying `40001`; everything below applies to those too.
+widening one, or retrying `40001`: all below applies, and its description states the abort rate.
 
 - A lock's pull request description says what users see without it ("one drag in five on a shared
   playlist fails", not an error code) and the wait it adds ("up to 200 ms"), the interleaving, and
