@@ -74,7 +74,9 @@ shard, or a `needs` edge, or choosing which suites run on a pull request, read
   empty array as `"${arr[@]+"${arr[@]}"}"`. Never assign zsh's read-only `status` or `pipestatus`.
 - A workflow that deploys or publishes a revision other than the commit GitHub lists its run under
   (for `workflow_run`, the default branch's head when it fired) sets `run-name` to the revision or
-  version it ships. Otherwise a reader checking what shipped takes the listed commit for it.
+  version it ships. `run-name` reads only the `github` and `inputs` contexts, so when a job works
+  that out (a release that bumps, then publishes), write it to the job summary. Otherwise a reader
+  checking what shipped takes the listed commit for it.
 - For diff ranges, reusable-workflow secrets, any cache step, artifact uploads, and `gh api`
   calls in a step, read [revisions, secrets, caches, and artifacts](references/revisions-secrets-caches.md).
 - A public repository whose CI already fails on both a project-wide coverage floor and a
