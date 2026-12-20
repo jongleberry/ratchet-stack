@@ -24,4 +24,4 @@ inbound event source. The rules are in `SKILL.md`; this is the order to decide t
 7. **Is there a push path?** If the only way data arrives is a schedule, the source is missing an
    enqueue path. See "Push first" in `SKILL.md`.
 
-For queue design (lanes, concurrency, retries) see the `glide-mq` skill.
+For queue design (lanes, concurrency, retries) see the `job-queues` skill.

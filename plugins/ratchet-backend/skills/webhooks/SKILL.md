@@ -15,7 +15,7 @@ order. Every rule below follows from that.
 
 Where an inbound event enters (a public endpoint, a queue, a cloud event source) and how its raw
 body is stored are in [service-boundaries](../service-boundaries/SKILL.md). Queue design is in
-[glide-mq](../glide-mq/SKILL.md).
+[job-queues](../job-queues/SKILL.md).
 
 ## A queue on both sides
 
