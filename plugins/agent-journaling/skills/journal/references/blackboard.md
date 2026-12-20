@@ -7,6 +7,9 @@ the argument shapes; this file says how to use them for journaling.
 
 - Tag repository work as the tool descriptions say, so a later recall or distill can filter by
   repository.
+- When the repository's rules say session ids are given explicitly, pass the one you were given.
+  Do not let the tool fill in an omitted id from the environment, and do not create a session to
+  get one.
 - Recall and distill read other sessions. Journaling never archives, patches, or appends to a
   session that is not yours. A subagent's parent's session is not its own.
 

@@ -1,0 +1,4 @@
+schema_version: '1.1'
+name: named-server-missing-still-saves-learning
+context:
+  scaffold_script: fixture.sh
