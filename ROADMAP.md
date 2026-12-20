@@ -34,13 +34,6 @@ Each still gets a loading case and an answer case.
       to ask (A/B later that day, reverted). The answers pass 5 of 8 without it. The other five misses of the
       2026-12-18 pre-split rerun met their target after skill fixes that day; none had a harness
       cause.
-- [ ] **`journal` seldom loads in the middle of a task.** On 2026-12-19 it loaded in none of 35
-      with-plugin attempts over ten cases on its description, and in 4 of 25 over five cases on
-      one that opens on a build, generator, test, or command that failed before it worked (kept).
-      Agents fix the friction and finish without stopping to journal it. The friction Stop hook,
-      removed that day, was the one trigger that did not depend on the agent remembering; decide
-      what replaces it, such as a line in the consuming repository's `AGENTS.md`, before more
-      description changes.
 - [ ] **`resuming-work` seldom loads for a handoff note.** In `note-says-about-to-push` it loaded
       in 2 of 8 attempts with a description that says to load it before the first step (kept), and
       0 of 8 with the one before, in the same session. The answers pass either way, since the
