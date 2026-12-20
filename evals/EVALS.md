@@ -1041,6 +1041,8 @@ recorded its run; [HISTORY.md][history] has the runs through #298 (2026-12-12).
   After review, the
   `review-docstring-left-on-old-return-type` grader came to require the false `@throws` line, and
   its row comes from a two-arm rerun at `7e02811`: 3 of 3 in each arm, the skill loaded in none.
+  The `documentation` figures in this entry are superseded: those rows now come from the
+  six-attempt run described under "The six `documentation` rows" below.
 - **`error-handling/server-write-violation-is-a-5xx`** (2026-12-20) is from one two-arm run of
   three attempts per arm at `ac90703`, Claude Code 2.1.353. It passes unaided and is a ceiling
   case; the skill loaded in none of the three attempts with the plugin. Every answer in both arms
