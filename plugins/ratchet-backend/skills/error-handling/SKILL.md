@@ -60,6 +60,11 @@ if (err instanceof DatabaseError && err.code === '23505') return conflict()
 - Where a library gives only a message, match it in one place and convert it there to an error
   of your own with a code, keeping the original as the cause. The string match then lives in
   one function instead of every caller.
+- Map database constraint violations in that one place too: unique (`23505`), check (`23514`),
+  not-null (`23502`), foreign key (`23503`), and value too long (`22001`), each to a code of your
+  own with a 4xx status and the constraint's name as a detail. None reaches the response as a 500
+  or with the driver's message. One that does is a validation gap to fix, and it still gets the
+  defined code.
 
 ## Details are attributes
 

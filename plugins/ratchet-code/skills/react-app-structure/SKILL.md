@@ -59,15 +59,9 @@ displays while the tab is hidden, and refresh once it is shown: a hidden tab pol
   Project the fields it renders in the server component, and keep a failed fetch (`null`) distinct
   from an empty list. Otherwise the client depends on the API's shape and every envelope field
   ships in the page payload.
-- Render logged-out pages fully on the server; they are what crawlers and first visits see.
-  Logged-in pages may stream secondary asides behind `Suspense`, but await the main content.
-  A `loading.tsx` or `<Suspense>` boundary above a `notFound()`, `redirect()`, `forbidden()`, or
-  `unauthorized()` call starts the stream first, so the status is already 200: a soft 404, or a
-  redirect done on the client. Add `loading.tsx` only to a segment whose descendants never call
-  these, or check the condition before every such boundary above it, including an ancestor
-  segment's `loading.tsx`: in the proxy (middleware), or in a layout above the highest one. A
-  layout sees only its own and its ancestors' params, so a check on a deeper `[slug]` goes in the
-  proxy, or the boundary moves below the layout that receives `slug`.
+- Before adding a `loading.tsx`, a `<Suspense>` boundary, or an await to a page, read
+  [streaming](references/streaming.md). A boundary above a `notFound()` or `redirect()` call
+  sends status 200 first: a soft 404.
 - Load a client component only signed-in or admin viewers use with `next/dynamic` (or
   `React.lazy`), and render it only when the viewer is signed in or an admin, so the public page
   never downloads it; a check inside the component runs after the download. `ssr: false` is
@@ -77,7 +71,9 @@ displays while the tab is hidden, and refresh once it is shown: a hidden tab pol
 
 A paginated list ends only when the API's flag says so. Do not stop, or show the empty state,
 because a page came back short or empty: keep a way to load more while the response reports a
-next page and a cursor. `ratchet-backend:list-reads` owns the contract.
+next page and a cursor. `ratchet-backend:list-reads` owns the contract. A page that renders a
+list on the server asks for one screen of it, not the API's default page size: a hundred full
+items rendered to HTML delay the first byte for rows nobody has scrolled to.
 
 A fetch wrapper that returns `null` maps only a 404 to `null`. Never catch everything into
 `null`; every other failure reaches the error boundary, so an outage does not look like a missing
@@ -116,6 +112,10 @@ The actions a page shows, how it renders an error, and a submit's checks: `inter
 Decide where signed-out users go in one place: the layout or the middleware that wraps the
 protected section. Do not repeat the check and redirect in each page. A page added later is then
 protected by where it sits, not by remembering to copy the check.
+
+A page's access check and the API it reads use the same rule from one owner: a permission field
+the API returns, or one shared function both call. A layout that redirects a role the API allows
+hides a page that works, and one that admits a role the API refuses shows a page that only errors.
 
 ## Links
 

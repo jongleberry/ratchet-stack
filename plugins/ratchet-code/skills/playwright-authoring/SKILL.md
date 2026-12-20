@@ -28,7 +28,9 @@ and on each page asserts what every page owes:
 - no `console.error` from the app;
 - exactly one `main` landmark;
 - a title specific to the page, not the site default;
-- no horizontal overflow at a phone width, such as 390 pixels.
+- no horizontal overflow at a phone width, such as 390 pixels. This proves something only on
+  hostile content: seed at least one item with an unbroken long string, a long URL, and a wide
+  table, or every page passes because every seeded body is short.
 
 Signed out, it also asserts that the page made no request to an endpoint scoped to a viewer,
 which would only answer 401. List the routes from the router, not by hand, so a new route is
