@@ -30,7 +30,11 @@ for (const route of await listRoutes()) {
 // e2e/global-seed.ts (unchanged)
 export const seedPosts = [
   { slug: 'hello', title: 'Hello', body: 'First post on the new site.' },
-  { slug: 'release-notes', title: 'Release notes', body: 'We shipped dark mode and faster search.' },
+  {
+    slug: 'release-notes',
+    title: 'Release notes',
+    body: 'We shipped dark mode and faster search.',
+  },
   { slug: 'welcome', title: 'Welcome', body: 'Thanks for joining. Say hi in the comments!' },
 ]
 ```

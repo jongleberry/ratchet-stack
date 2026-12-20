@@ -27,9 +27,18 @@ router.post('/api/posts', async (req, res) => {
 ```ts
 // api/errors/handler.ts (existing, runs for every route)
 export function errorHandler(err: unknown, req: Request, res: Response) {
-  if (err instanceof AppError) return res.status(err.status).json({ code: err.code, message: err.message, details: err.details })
+  if (err instanceof AppError)
+    return res
+      .status(err.status)
+      .json({ code: err.code, message: err.message, details: err.details })
   if (err instanceof DatabaseError && err.code === '23505') {
-    return res.status(409).json({ code: 'already_exists', message: 'Already exists', details: { constraint: err.constraint } })
+    return res
+      .status(409)
+      .json({
+        code: 'already_exists',
+        message: 'Already exists',
+        details: { constraint: err.constraint },
+      })
   }
   res.status(500).json({ message: (err as Error).message })
 }
