@@ -38,6 +38,13 @@ Each still gets a loading case and an answer case.
       in 2 of 8 attempts with a description that says to load it before the first step (kept), and
       0 of 8 with the one before, in the same session. The answers pass either way, since the
       prompt says the checkout is not reachable.
+- [ ] **`journal`: no case exercises its rules for a journal the repository names but the agent
+      lacks** (#357). The shared harness gives a blackboard session id whenever the blackboard is
+      connected, so a case for the bans on another blackboard and a filled-in id needs a harness
+      option first. Loading is the larger gap: `journal` loaded in 1 of 54 attempts across its
+      eighteen cases on 2026-12-20.
+- [ ] **`error-handling`: no case for a constraint violation the server's own write caused**
+      (#353), which the skill says is a reported 5xx, not a 4xx.
 - [ ] **Rows whose evidence is only in the deleted run log.** `evals/HISTORY.md` was deleted on
       2026-12-12; `evals/EVALS.md` cites [its last version][history] for rows measured through
       #298. When a skill's rows are rerun, record the run in its pull request and drop the
