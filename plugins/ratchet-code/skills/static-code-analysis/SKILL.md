@@ -67,7 +67,9 @@ give it a reason, and delete it when the reason is gone.
 A suppression is any comment or setting that silences a check: `eslint-disable`, `oxlint-disable`,
 `@ts-ignore`, `@ts-expect-error`, `# noqa`, `# type: ignore`, `#[allow(...)]`,
 `# shellcheck disable`, `/* istanbul ignore */`, `/* c8 ignore */`, or a rule turned off or a path
-excluded in a linter's config. These rules bind tests, fixtures, and scripts as well.
+excluded in a linter's config to hide its findings. These rules bind tests, fixtures, and scripts
+as well. Leaving out a path a check does not apply to (generated or vendored code, or the tests a
+complexity limit is not meant for) is scoping, not a suppression: give the reason in the config.
 
 - Fix the finding when a code change can. A floating promise gets awaited or handled, an unused
   variable is removed; neither is suppressed.
