@@ -1,6 +1,6 @@
 ---
 name: static-code-analysis
-description: Use when creating a new repository, adding a language or toolchain to one, or auditing which static checks a repository is missing. Choose and wire up static code analysis for a repository - which linters, formatters, type checks, dead-code, dependency, workflow, secret, and infrastructure checks to add, with the settings to start from.
+description: Use when creating a new repository, adding a language or toolchain to one, auditing which static checks a repository is missing, or adding or reviewing a suppression such as eslint-disable, @ts-ignore, or noqa. Chooses and wires up linters, formatters, type, dead-code, dependency, workflow, secret, and infrastructure checks, and when a finding may be suppressed.
 ---
 
 # Static code analysis
@@ -61,6 +61,26 @@ it, in this order:
 
 Write accepted and rejected fixtures before the rule. Keep every suppression and allowlist narrow,
 give it a reason, and delete it when the reason is gone.
+
+## Suppress a finding only with its reason
+
+A suppression is any comment or setting that silences a check: `eslint-disable`, `oxlint-disable`,
+`@ts-ignore`, `@ts-expect-error`, `# noqa`, `# type: ignore`, `#[allow(...)]`,
+`# shellcheck disable`, `/* istanbul ignore */`, `/* c8 ignore */`, or a rule turned off or a path
+excluded in a linter's config. These rules bind tests, fixtures, and scripts as well.
+
+- Fix the finding when a code change can. A floating promise gets awaited or handled, an unused
+  variable is removed; neither is suppressed.
+- Write the reason beside the suppression: why the rule does not apply here, specifically enough
+  that a reader can check it (the upstream type bug and its issue link, the generated file the
+  rule cannot parse). "False positive" or "to make lint pass" with nothing more is not a reason.
+- Scope it to one rule and one line: the next-line form, never a file-level or blanket disable when
+  a line form works, and never a config change that silences more than the one finding.
+- Prefer the form that fails when it is no longer needed (`@ts-expect-error` over `@ts-ignore`),
+  and turn on the linter's report of unused disable directives.
+
+In review, report each suppression the diff adds without a reason, a suppression of a finding a
+code change could fix, and one wider than its finding.
 
 ## Wire them in
 
