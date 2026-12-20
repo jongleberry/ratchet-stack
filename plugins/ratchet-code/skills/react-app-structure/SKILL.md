@@ -51,7 +51,7 @@ tag each request, ignore a stale response, and never refresh while one is in fli
 The browser makes a request because of a user action, a navigation, a server push, or the tab
 becoming visible, never because time passed: a 30-second poll is 120 requests an hour per idle tab.
 
-- No `setInterval` in browser code, and no timeout that fetches or reschedules itself. Asked to
+- No `setInterval` in browser code, and no timeout that fetches and reschedules itself. Asked to
   refresh every N seconds, refetch when the tab becomes visible and on navigation, and use a
   push stream for data that must change while the user watches.
 - A server-side change (config, flags) reaches a browser on its next load or navigation.

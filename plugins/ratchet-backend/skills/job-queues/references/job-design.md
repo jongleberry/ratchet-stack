@@ -104,7 +104,8 @@ are never processed. Move a family in three deploys:
 
 1. **Add the processor to the destination worker**, with no producer change.
 2. **Switch the producer** to the destination queue once every running worker has that processor.
-3. **Remove the source worker after the source queue has drained**: no waiting, delayed, or
+3. **Remove the source worker after the source queue has drained**, with step 2 fully deployed so
+   no old producer still adds to it: no waiting, delayed, or
    active job of the family, and its scheduler entries deleted, since a live scheduler keeps
    adding to the old queue. Then remove the queue.
 
