@@ -109,8 +109,9 @@ partial view of the user, so the origin authorizes every request on its own.
 - A list cached only by a time limit is served to logged-out viewers only. A signed-in viewer must
   see their own writes at once.
 - The per-request authentication step does not query the database on the normal path. Cache the
-  positive result of the session check and the current-user read, and delete it on sign-out,
-  revocation, or a role change, so a revoked session ends at once.
+  positive result of the session check and the current-user read, expiring no later than the
+  session does. Delete it on sign-out, revocation, and any write to the cached user fields (a role,
+  a handle), so a revoked session ends at once and a viewer sees their own change.
 - A pull request that changes a request path states the database round trips per request before
   and after. A removed cache or an added per-request read is a regression to call out.
 - Enforce it with a test, not review: call each read route twice, and assert that the second call
