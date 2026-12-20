@@ -60,12 +60,12 @@ if (err instanceof DatabaseError && err.code === '23505') return conflict()
 - Where a library gives only a message, match it in one place and convert it there to an error
   of your own with a code, keeping the original as the cause. The string match then lives in
   one function instead of every caller.
-- Map database constraint violations in that one place too: unique (`23505`), check (`23514`),
-  not-null (`23502`), foreign key (`23503`), and value too long (`22001`), each to a code of your
-  own with the constraint's name as a detail, never the driver's message. A violation the
-  caller's input caused (a duplicate name, a value too long) gets a 4xx; it is still a validation
-  gap to fix. One the server's own write caused, such as an insert that omits a column, is a bug:
-  a 5xx with its code, reported to the tracker like any other.
+- Map every class of database constraint violation in that one place, not only the one that just
+  failed: unique (`23505`), check (`23514`), not-null (`23502`), foreign key (`23503`), and value
+  too long (`22001`), each to a code of your own with the constraint's name as a detail, never the
+  driver's message. A violation the caller's input caused (a duplicate name, a value too long) gets
+  a 4xx; it is still a validation gap to fix. One the server's own write caused, such as an insert
+  that omits a column, is a bug: a 5xx with its code, reported to the tracker like any other.
 
 ## Details are attributes
 
