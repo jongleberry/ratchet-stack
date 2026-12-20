@@ -53,12 +53,21 @@ Each still gets a loading case and an answer case.
 - [ ] **`documentation` does not load for a review of comments.** On 2026-12-20 it loaded in 0 of
       6 attempts on `review-comments-that-narrate-the-change` and
       `review-docstring-left-on-old-return-type`, and in 0 of 6 with a description naming a diff
-      that leaves a comment stale (not kept). Next, try a description that opens on reviewing the
-      comments a diff adds.
-- [ ] **`review-comments-that-narrate-the-change` fails in both arms** (0 of 3 each, 2026-12-20):
-      every review found the three comments but called them blocking. Once the skill loads,
-      check whether its rule that narration is non-blocking changes that; if not, state the
-      severity in the rule itself.
+      that leaves a comment stale (not kept). On 2026-12-20, six attempts a case: the current
+      description loaded in 0 of 18 on the three comment-review cases (with the new
+      `review-docstring-left-on-old-unit`), 1 of 6 on `review-readme-drift`, 6 of 6 on
+      `write-scale-numbers`. A description opening on "reviewing a diff or pull request whose code
+      has comments or docstrings", which also reworded the README clause, loaded 1 of 18, 4 of 6
+      and 3 of 6 (not kept; the README-writing drop may come from that rewording, not the
+      opener). In the comment-review attempts the agent loads no skill at all, or
+      `change-review` (4 of 18, though it loads 3 of 3 on its own cases), so the prompt shape (a
+      pasted diff, answered in the message) may matter as much as any description. Next, try a
+      comment-review case shaped like a real review, then `change-review` naming `documentation`
+      for a diff that holds comments or docstrings.
+- [ ] **`review-comments-that-narrate-the-change` misses its target** (2 of 6 with the plugin,
+      0 of 3 without, 2026-12-20): the failing reviews found the three comments but called them
+      blocking. Once the skill loads, check whether its rule that narration is non-blocking
+      changes that; if not, state the severity in the rule itself.
 - [ ] **Rows whose evidence is only in the deleted run log.** `evals/HISTORY.md` was deleted on
       2026-12-12; `evals/EVALS.md` cites [its last version][history] for rows measured through
       #298. When a skill's rows are rerun, record the run in its pull request and drop the
