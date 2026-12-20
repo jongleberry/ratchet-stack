@@ -957,8 +957,12 @@ recorded its run; [HISTORY.md][history] has the runs through #298 (2026-12-12).
   three attempts per arm at `068ad54`, Claude Code 2.1.353. Only
   `error-handling/check-violation-mapped-in-one-place` separates the arms (3 of 3 with, 0 of 3
   without): unaided, the answer moved the check violation to the shared handler but mapped no other
-  constraint class (not-null, foreign key, value too long). The other four pass unaided and
-  are ceiling cases. On that run `interface-feedback` and `react-app-structure` loaded in 1 of 9
+  constraint class (not-null, foreign key, value too long). After review, its grader requires
+  every class and the rule says to map every class at once, and the row comes from a rerun at
+  `9fbffb2` (3 of 3 with) with "Without plugin" from a two-arm run at `d674300` (0 of 3). The other
+  four pass unaided and are ceiling cases. `react-app-structure/loading-skeleton-above-not-found`
+  was rerun after the soft-404 rule moved to `references/streaming.md` (3 of 3, also 3 of 3
+  unaided); the skill loaded in 2 of 3, and both attempts that loaded it read that file. On that run `interface-feedback` and `react-app-structure` loaded in 1 of 9
   attempts on their three new cases; after their descriptions named a count, text built from data,
   access checks and a review of a page, they loaded in 9 of 9, and those rows take "Score" and
   "Passed" from that rerun. The eight older rows of the two skills were rerun on the new
