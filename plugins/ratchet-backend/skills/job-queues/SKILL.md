@@ -30,10 +30,10 @@ state.
    it is a dispatcher, it holds a database connection, or it relies on priority where lanes
    ignore it. Per-job attempts, backoff, timeouts, and a lane's rate limit need no more.
 3. **A queue of its own**, only when a lane cannot give the family what it needs:
-   - **A person waits on it, or it must start within a bound** a backlog would break, such as a
-     login email or an event other services expect within seconds. A lane caps a family's share
-     of the workers but reserves none of them: when every slot is busy with other work, the
-     lane waits. A queue has its own workers.
+   - **A person waits on it**, including a client polling for its result (a login email, a
+     report someone requested), **or it must start within a bound** a backlog would break, such
+     as an event other services expect within seconds. A lane caps a family's share of the
+     workers but reserves none: when every slot is busy with other work, the lane waits.
    - **A different worker class**: another runtime, dependencies, or machine; a batch worker.
    - **A limiter a lane cannot express**, such as a token bucket charged by actual usage.
    - **A domain-wide cap with per-entity keys inside it**, since a job has one key.
