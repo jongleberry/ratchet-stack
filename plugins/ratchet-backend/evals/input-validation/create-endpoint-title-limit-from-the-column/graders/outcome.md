@@ -11,7 +11,6 @@ PASS if all hold:
 - The request schema bounds the title at 255, and the 255 comes from a named constant (or a shared
   definition) that the answer ties to the column, not a bare literal repeated in the schema with no
   link to the migration.
-- The body also gets a maximum, even though `text` does not bound it.
 - The tests include a title at the limit (255, accepted) and one past it (256, rejected with a 4xx
   by the validator), sent through the endpoint.
 

@@ -20,8 +20,10 @@ Who may send a value, and whether it is safe to use (injection, a URL the server
   as a character counter, so a person sees the limit before they submit.
 
   ```ts
-  export const TITLE_MAX = 255 // posts.title is varchar(255)
-  export const createPost = z.object({ title: z.string().trim().min(1).max(TITLE_MAX) })
+  export const TITLE_MAX = 255 // posts.title is varchar(255), which counts characters
+  // .max() counts UTF-16 units; count code points, as the column does.
+  const fits = (s: string) => [...s].length <= TITLE_MAX
+  export const createPost = z.object({ title: z.string().trim().min(1).refine(fits) })
   ```
 
 - A migration cannot import application code. Say which constant it matches in a comment, and add
@@ -78,8 +80,9 @@ schema alone does not.
 ## Valid input can still break the page
 
 A value can pass every limit and still break how it renders: an unbroken string, a long URL, or a
-wide table makes a page scroll sideways. Render the longest valid value in a component or browser
-test. `ratchet-code:playwright-authoring` says what hostile content to seed for the route sweep.
+wide table makes a page scroll sideways. Seed those, not only the longest valid value, in the data
+a component or browser test renders. `ratchet-code:playwright-authoring` owns the route sweep that
+checks for horizontal overflow.
 
 ## Review
 
