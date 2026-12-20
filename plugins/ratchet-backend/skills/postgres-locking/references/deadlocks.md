@@ -24,6 +24,10 @@ A lock orders every other writer of the same rows, not only the transaction it s
   the change. Include the locks triggers and foreign keys take.
 - A lock that looks redundant may be redundant only while another, stronger lock exists. Removing
   the stronger one later makes the first one load-bearing, and removing both reorders two writers.
+- A lock whose recorded reason names only another lock (a deadlock with it, an order behind it, a
+  wait on it) protects no data rule of its own. Find that other lock, usually one a trigger takes,
+  which this skill already forbids: remove it, and this lock has nothing left to order, so it goes
+  too. Do not keep the pair because the reason looks recorded.
 - For competing workers, a `SKIP LOCKED` claim and a later guarded write do different jobs. The
   claim keeps two workers off the same rows; the guard keeps a stale worker from writing. Removing
   the claim lets two workers do the same batch.
