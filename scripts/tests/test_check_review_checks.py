@@ -48,6 +48,23 @@ class ValueProblemTest(unittest.TestCase):
     def test_double_quoted_passes_with_escape(self):
         self.assertIsNone(mod.value_problem('"a \\"quoted\\" word: ok"'))
 
+    def test_quoted_empty_or_blank_fails(self):
+        for value in ('""', "''", '"  "', "' '"):
+            self.assertEqual(mod.value_problem(value), "is empty", value)
+
+    def test_double_quoted_invalid_escape_fails(self):
+        self.assertIn("escape", mod.value_problem('"a \\q b"'))
+
+    def test_double_quoted_allowed_escapes_pass(self):
+        self.assertIsNone(mod.value_problem('"tab\\t, unicode \\u00e9, slash \\/"'))
+
+    def test_plain_null_boolean_or_number_fails(self):
+        for value in ("null", "~", "true", "FALSE", "12", "-3.5e2", ".inf", ".nan", "0x1F"):
+            self.assertIn("not a string", mod.value_problem(value), value)
+
+    def test_plain_word_starting_like_a_keyword_passes(self):
+        self.assertIsNone(mod.value_problem("nullable columns change"))
+
     def test_double_quoted_unclosed_fails(self):
         self.assertIn("double-quoted", mod.value_problem('"open'))
 
@@ -78,6 +95,9 @@ class ProblemsTest(unittest.TestCase):
 
     def test_bad_when(self):
         self.assertTrue(any(p.startswith("when has") for p in mod.problems(PATH, doc(when="a: b"))))
+
+    def test_name_with_unmatched_quote_fails(self):
+        self.assertTrue(any("must match" in p for p in mod.problems(PATH, doc(name="'a-check"))))
 
     def test_bad_name(self):
         self.assertTrue(any("must match" in p for p in mod.problems(PATH, doc(name="A_check"))))

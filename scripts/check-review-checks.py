@@ -23,6 +23,15 @@ NAME = re.compile(r"[a-z][a-z0-9-]*")
 FRONTMATTER = re.compile(r"---\r?\n(.*?)\r?\n---\r?\n?(.*)", re.S)
 LINE = re.compile(r"([A-Za-z_][\w-]*):(?: (.*))?")
 INDICATORS = set("-?:,[]{}#&*!|>'\"%@`")
+# Plain scalars the YAML 1.2 core schema reads as null, a boolean, or a number, not a string.
+NOT_A_STRING = re.compile(
+    r"~|null|Null|NULL|true|True|TRUE|false|False|FALSE"
+    r"|[-+]?(?:[0-9]+|0o[0-7]+|0x[0-9a-fA-F]+)"
+    r"|[-+]?(?:\.[0-9]+|[0-9]+(?:\.[0-9]*)?)(?:[eE][-+]?[0-9]+)?"
+    r"|[-+]?\.(?:inf|Inf|INF)|\.(?:nan|NaN|NAN)"
+)
+# The escapes YAML allows in a double-quoted scalar.
+DOUBLE_QUOTED = re.compile(r'"(?:[^"\\]|\\(?:[0abtnvfre "/\\N_LP\t]|x[0-9a-fA-F]{2}|u[0-9a-fA-F]{4}|U[0-9a-fA-F]{8}))*"')
 
 
 def tracked(root):
@@ -43,11 +52,13 @@ def value_problem(value):
     if value[0] == "'":
         if not re.fullmatch(r"'(?:[^']|'')*'", value):
             return "is a single-quoted string that is not closed, or has an unescaped quote"
-        return None
+        return "is empty" if not value[1:-1].strip() else None
     if value[0] == '"':
-        if not re.fullmatch(r'"(?:[^"\\]|\\.)*"', value):
-            return "is a double-quoted string that is not closed, or has an unescaped quote"
-        return None
+        if not DOUBLE_QUOTED.fullmatch(value):
+            return "is a double-quoted string that is not closed, or has an unescaped quote or an escape YAML rejects"
+        return "is empty" if not value[1:-1].strip() else None
+    if NOT_A_STRING.fullmatch(value):
+        return "is read as null, a boolean, or a number, not a string; quote it"
     if value[0] in INDICATORS:
         return f"starts with {value[0]!r}; quote it"
     if ": " in value or value.endswith(":"):
@@ -86,7 +97,9 @@ def problems(path, text):
         if problem:
             out.append(f"when {problem}")
     if "name" in found:
-        name = found["name"].strip("'\"")
+        name = found["name"]
+        if len(name) >= 2 and name[0] == name[-1] and name[0] in "'\"":
+            name = name[1:-1]
         if not NAME.fullmatch(name):
             out.append(f"name {name!r} must match [a-z][a-z0-9-]*")
         elif name != Path(path).stem:
