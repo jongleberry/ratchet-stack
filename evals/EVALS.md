@@ -1030,7 +1030,7 @@ recorded its run; [HISTORY.md][history] has the runs through #298 (2026-12-12).
   `review-docstring-left-on-old-return-type` grader came to require the false `@throws` line, and
   its row comes from a two-arm rerun at `7e02811`: 3 of 3 in each arm, the skill loaded in none.
 - **`error-handling/server-write-violation-is-a-5xx`** (2026-12-20) is from one two-arm run of
-  three attempts per arm at `b3571eb`, Claude Code 2.1.353. It passes unaided and is a ceiling
+  three attempts per arm at `ac90703`, Claude Code 2.1.353. It passes unaided and is a ceiling
   case; the skill loaded in none of the three attempts with the plugin. Every answer in both arms
   took `org_id` from the session and said the not-null violation from the server's own insert
   should be a reported 5xx. An earlier draft whose prompt said no alert fired passed the same way.
