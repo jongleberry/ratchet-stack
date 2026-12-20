@@ -19,7 +19,7 @@ class EvalsFolderNameTest(unittest.TestCase):
         (self.root / "scripts").mkdir()
         shutil.copy(REPO / "scripts" / "check-evals.sh", self.root / "scripts")
         # The rest of the script's checks run too; stand-ins keep them quiet.
-        for name in ("check-cases.py", "eval-docs.py"):
+        for name in ("check-cases.py", "check-review-checks.py", "eval-docs.py"):
             (self.root / "scripts" / name).write_text("")
         (self.root / "evals").mkdir()
         # A skill with a skill-fired case listed in cases.csv passes every other check.
