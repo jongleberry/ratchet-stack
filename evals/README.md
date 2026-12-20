@@ -11,12 +11,12 @@ needed.
 
 <!-- evals:headline -->
 
-- **334 cases** across 68 skills.
-- **Pass rate with the plugin:** 91%; weighted by priority (critical, high, medium, low = 4, 3, 2, 1): 91%. Over the 334 cases that ran every planned attempt.
+- **335 cases** across 68 skills.
+- **Pass rate with the plugin:** 91%; weighted by priority (critical, high, medium, low = 4, 3, 2, 1): 91%. Over the 335 cases that ran every planned attempt.
 - **With the plugin:** mean score 0.90.
-- **Without it:** mean score 0.42, over the 334 cases measured both ways.
-- **233 cases** are ones the model fails unaided. The other 101 it already gets right: 13 check that a skill stays out of the way, and 88 show at most that the skill loads.
-- **314 of 334 cases** meet their target: critical 8 of 10, high 41 of 43, medium 240 of 256, low 25 of 25. The rows come from different runs, and a row with fewer attempts than planned stopped early: read it as a verdict, not a rate.
+- **Without it:** mean score 0.42, over the 335 cases measured both ways.
+- **233 cases** are ones the model fails unaided. The other 102 it already gets right: 13 check that a skill stays out of the way, and 89 show at most that the skill loads.
+- **315 of 335 cases** meet their target: critical 8 of 10, high 41 of 43, medium 241 of 257, low 25 of 25. The rows come from different runs, and a row with fewer attempts than planned stopped early: read it as a verdict, not a rate.
 - **Loading** is counted for every case of 68 of 68 skills, and 54 of those load in at least 80% of attempts. For 0 more it is counted for some cases only, which does not show the skill meets the target. Under it on what was counted: `agent-coordination`, `debugging`, `deciding-or-asking`, `documentation`, `implementing-changes`, `incident-response`, `journal`, `performance-measurement`, `postgres-node-performance-tuning`, `recall`, `resuming-work`, `static-code-analysis`, `status-reports`, `technical-writing`.
 
 <!-- /evals:headline -->
@@ -39,11 +39,11 @@ counts every attempt of the plugin's cases that has a loading count.
 | Plugin              | Skills | Cases | With plugin | Without plugin | Already right unaided | Loaded                | Met target |
 | ------------------- | ------ | ----- | ----------- | -------------- | --------------------- | --------------------- | ---------- |
 | `agent-journaling`  | 5      | 34    | 0.58        | 0.33           | 3                     | 42 of 106, under 80%  | 16 of 34   |
-| `ratchet-backend`   | 22     | 115   | 0.95        | 0.41           | 36                    | 336 of 358            | 115 of 115 |
+| `ratchet-backend`   | 22     | 116   | 0.94        | 0.42           | 37                    | 336 of 361            | 116 of 116 |
 | `ratchet-code`      | 13     | 63    | 0.97        | 0.44           | 20                    | 192 of 201            | 63 of 63   |
 | `ratchet-github`    | 12     | 70    | 0.96        | 0.38           | 17                    | 235 of 258            | 70 of 70   |
 | `ratchet-workflows` | 16     | 52    | 0.83        | 0.51           | 25                    | 128 of 174, under 80% | 50 of 52   |
-| All                 | 68     | 334   | 0.90        | 0.42           | 101                   | 933 of 1097           | 314 of 334 |
+| All                 | 68     | 335   | 0.90        | 0.42           | 102                   | 933 of 1100           | 315 of 335 |
 
 <!-- /evals:plugins -->
 
@@ -62,7 +62,7 @@ Grouped by plugin.
 | `skill-feedback`                   | `agent-journaling`  | 1     | 1.00        | 0.00           | 0                     | 3 of 3              | 1 of 1     |
 | `bounded-iteration`                | `ratchet-backend`   | 12    | 0.89        | 0.25           | 2                     | 33 of 36            | 12 of 12   |
 | `dynamodb`                         | `ratchet-backend`   | 1     | 1.00        | 1.00           | 1                     | 6 of 6              | 1 of 1     |
-| `error-handling`                   | `ratchet-backend`   | 4     | 1.00        | 0.25           | 1                     | 12 of 12            | 4 of 4     |
+| `error-handling`                   | `ratchet-backend`   | 5     | 0.90        | 0.40           | 2                     | 12 of 15            | 5 of 5     |
 | `event-handlers`                   | `ratchet-backend`   | 1     | 1.00        | 0.17           | 0                     | 3 of 3              | 1 of 1     |
 | `expand-contract-migrations`       | `ratchet-backend`   | 3     | 1.00        | 0.89           | 2                     | 9 of 9              | 3 of 3     |
 | `feature-rollout`                  | `ratchet-backend`   | 3     | 1.00        | 0.33           | 1                     | 9 of 9              | 3 of 3     |
