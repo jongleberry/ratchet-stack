@@ -11,12 +11,12 @@ needed.
 
 <!-- evals:headline -->
 
-- **324 cases** across 68 skills.
-- **Pass rate with the plugin:** 91%; weighted by priority (critical, high, medium, low = 4, 3, 2, 1): 91%. Over the 324 cases that ran every planned attempt.
+- **325 cases** across 68 skills.
+- **Pass rate with the plugin:** 91%; weighted by priority (critical, high, medium, low = 4, 3, 2, 1): 91%. Over the 325 cases that ran every planned attempt.
 - **With the plugin:** mean score 0.90.
-- **Without it:** mean score 0.41, over the 324 cases measured both ways.
-- **228 cases** are ones the model fails unaided. The other 96 it already gets right: 13 check that a skill stays out of the way, and 83 show at most that the skill loads.
-- **306 of 324 cases** meet their target: critical 8 of 10, high 41 of 43, medium 232 of 246, low 25 of 25. The rows come from different runs, and a row with fewer attempts than planned stopped early: read it as a verdict, not a rate.
+- **Without it:** mean score 0.41, over the 325 cases measured both ways.
+- **229 cases** are ones the model fails unaided. The other 96 it already gets right: 13 check that a skill stays out of the way, and 83 show at most that the skill loads.
+- **306 of 325 cases** meet their target: critical 8 of 10, high 41 of 43, medium 232 of 247, low 25 of 25. The rows come from different runs, and a row with fewer attempts than planned stopped early: read it as a verdict, not a rate.
 - **Loading** is counted for every case of 68 of 68 skills, and 56 of those load in at least 80% of attempts. For 0 more it is counted for some cases only, which does not show the skill meets the target. Under it on what was counted: `agent-coordination`, `debugging`, `deciding-or-asking`, `implementing-changes`, `incident-response`, `journal`, `performance-measurement`, `postgres-node-performance-tuning`, `recall`, `resuming-work`, `status-reports`, `technical-writing`.
 
 <!-- /evals:headline -->
@@ -38,12 +38,12 @@ counts every attempt of the plugin's cases that has a loading count.
 
 | Plugin              | Skills | Cases | With plugin | Without plugin | Already right unaided | Loaded                | Met target |
 | ------------------- | ------ | ----- | ----------- | -------------- | --------------------- | --------------------- | ---------- |
-| `agent-journaling`  | 5      | 33    | 0.59        | 0.33           | 3                     | 42 of 103, under 80%  | 16 of 33   |
+| `agent-journaling`  | 5      | 34    | 0.58        | 0.33           | 3                     | 42 of 106, under 80%  | 16 of 34   |
 | `ratchet-backend`   | 22     | 113   | 0.95        | 0.41           | 35                    | 330 of 352            | 113 of 113 |
 | `ratchet-code`      | 13     | 59    | 0.98        | 0.44           | 18                    | 183 of 189            | 59 of 59   |
 | `ratchet-github`    | 12     | 69    | 0.95        | 0.37           | 16                    | 232 of 255            | 69 of 69   |
 | `ratchet-workflows` | 16     | 50    | 0.86        | 0.51           | 24                    | 129 of 168, under 80% | 49 of 50   |
-| All                 | 68     | 324   | 0.90        | 0.41           | 96                    | 916 of 1067           | 306 of 324 |
+| All                 | 68     | 325   | 0.90        | 0.41           | 96                    | 916 of 1070           | 306 of 325 |
 
 <!-- /evals:plugins -->
 
@@ -56,7 +56,7 @@ Grouped by plugin.
 | Skill                              | Plugin              | Cases | With plugin | Without plugin | Already right unaided | Loaded              | Met target |
 | ---------------------------------- | ------------------- | ----- | ----------- | -------------- | --------------------- | ------------------- | ---------- |
 | `distill`                          | `agent-journaling`  | 2     | 1.00        | 0.38           | 0                     | 6 of 6              | 2 of 2     |
-| `journal`                          | `agent-journaling`  | 17    | 0.32        | 0.36           | 2                     | 4 of 58, under 80%  | 2 of 17    |
+| `journal`                          | `agent-journaling`  | 18    | 0.31        | 0.36           | 2                     | 4 of 61, under 80%  | 2 of 18    |
 | `promote-learnings`                | `agent-journaling`  | 7     | 1.00        | 0.31           | 0                     | 21 of 21            | 7 of 7     |
 | `recall`                           | `agent-journaling`  | 6     | 0.67        | 0.33           | 1                     | 8 of 15, under 80%  | 4 of 6     |
 | `skill-feedback`                   | `agent-journaling`  | 1     | 1.00        | 0.00           | 0                     | 3 of 3              | 1 of 1     |
