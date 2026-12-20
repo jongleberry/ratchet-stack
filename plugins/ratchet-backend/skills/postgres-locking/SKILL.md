@@ -82,10 +82,10 @@ or sits behind a transaction-mode pooler, and release it in a `finally`. Otherwi
 
 ## Record the reason
 
-Beside every lock, including an advisory one, a comment starting `lock-reason:` names the
-outcome the lock prevents and the writers it keeps apart. A test forces that interleaving and
-fails without the lock (see "Tests"). A lock with no recorded reason, often one copied along with
-shared code or a helper, is deleted, or its reason is found and recorded.
+Beside every lock, including an advisory one, a comment starting `lock-reason:` names the outcome
+the lock prevents and the writers it keeps apart. A test forces that interleaving and fails without
+the lock (see "Tests"). A lock with no reason, often copied with a helper, is deleted or its reason
+found. A reason that names only another lock is none ([lock order](references/deadlocks.md)).
 
 ```ts
 // lock-reason: concurrent drags fail with 409; moveTrack vs moveTrack, addTrack, removeTrack
@@ -108,9 +108,8 @@ await tx.query('SELECT 1 FROM playlists WHERE id = $1 FOR NO KEY UPDATE', [playl
   alone is shared by every other lock keyed on the same id; use the two-key form with a namespace
   for the operation.
 - `SKIP LOCKED` is only for competing workers that select rows they then write in the same
-  transaction. When the queue already runs the job single-flight (an ordering lane, a job id), it
-  is not needed. A sweep that deletes or updates the rows it found is not a claim: it locks
-  neither its candidates nor its cursor row ([bounded-iteration](../bounded-iteration/SKILL.md)).
+  transaction, not for a job the queue runs single-flight. A sweep that deletes or updates the
+  rows it found locks neither its candidates nor its cursor row ([bounded-iteration](../bounded-iteration/SKILL.md)).
 - Remove a lock by deleting it, not by swapping in another serializer.
 - Before adding, moving, or removing one, read [lock order and deadlocks](references/deadlocks.md):
   locks triggers and foreign keys take, what removing one does to other writers, why a lock-only
@@ -118,7 +117,8 @@ await tx.query('SELECT 1 FROM playlists WHERE id = $1 FOR NO KEY UPDATE', [playl
 
 ## Adding a lock
 
-Adding a lock is the repository owner's decision.
+Adding a lock is the repository owner's decision, and so is making a transaction `SERIALIZABLE`,
+widening one to more statements, or retrying `40001`; everything below applies to those too.
 
 - A lock's pull request description says what users see without it ("one drag in five on a shared
   playlist fails", not an error code) and the wait it adds ("up to 200 ms"), the interleaving, and
@@ -134,15 +134,15 @@ Adding a lock is the repository owner's decision.
   ordering group, a job id or dedupe key held while a run is active, a unique constraint, an
   existing lock; not one schedule, since a run that outlasts its interval overlaps the next. When
   something does, leave the guard out and say what. When a caller bypasses it (an enqueue without
-  the key, parallel workers with no group), the guard is justified, and the options below apply.
-- A reviewer's "race condition" finding, from a person or a bot, never by itself justifies a lock,
-  a wider lock, or a coordination column. First verify
-  it (`ratchet-workflows:change-review`): name the two writers, trace what each writes,
-  and show they can run at the same time. If the race cannot happen, reply with the reason. If you
-  cannot tell, reply that it is unverified. Change nothing in either case. Answer only a verified
-  race, in this order: a constraint; a conditional write; a guard inside the writing statement;
-  `SERIALIZABLE` with 409 when the outcome is unacceptable; otherwise "accepted: best effort", with
-  the worst case stated. Reply with that reasoning and resolve the thread.
+  the key, two jobs on different lanes), route every caller through one lane or key; only when
+  that cannot be done is the guard justified, and the options below apply.
+- A reviewer's "race condition" finding, from a person or a bot, never by itself justifies a lock, a
+  wider lock, or a coordination column. First verify it (`ratchet-workflows:change-review`): name
+  the two writers, trace what each writes, and show they can run at the same time. If it cannot
+  happen, reply why; if you cannot tell, say it is unverified; change nothing either way. Answer
+  only a verified race, in this order: a constraint; a conditional write; a guard inside the writing
+  statement; `SERIALIZABLE` with 409 when the outcome is unacceptable; otherwise "accepted: best
+  effort", with the worst case stated. Reply with that reasoning and resolve the thread.
 
 ## Tests
 
