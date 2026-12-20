@@ -1,6 +1,6 @@
 ---
 name: interface-feedback
-description: Use when writing or reviewing interface code that shows an action button, a toast or error message, or a form's submit, including a review of such a diff. Show only the actions the server allows this viewer and why one is blocked, render errors by code with their details, and check a submit's preconditions so it never succeeds partly in silence.
+description: Use when writing or reviewing interface code that shows an action button, a count, text built from data, a toast or error message, or a form's submit, including a review of a panel or component. Show only the actions the server allows, show totals the server sent, render errors by code, and check a submit's preconditions so it never succeeds partly in silence.
 ---
 
 # Interface feedback
@@ -48,6 +48,13 @@ function errorText(err: ApiError): string {
 }
 ```
 
+## Numbers and text say what is true
+
+- A count beside a paged list is the server's total, or is not shown. The number of rows loaded
+  is not a total: "30 queued" when 2,000 are queued tells the person there is nothing more to see.
+- Do not put an empty-string fallback into copy (`Watch on ${service ?? ''}`). Branch on the
+  missing value and render other text, or nothing; a sentence that ends in a gap reads as a bug.
+
 ## A submit does everything or says what it did not
 
 - Check what a submit needs before the person submits: a required profile field such as a
@@ -69,4 +76,4 @@ function errorText(err: ApiError): string {
 For each action in the diff, ask where its visibility comes from and what the viewer sees when
 it is blocked. For each error path, ask what the person reads for a rate limit, for invalid
 input, and for an outage, and whether those three differ. For each submit, ask what happens
-when one of its parts fails.
+when one of its parts fails. For each count, ask whether it is the server's total.
