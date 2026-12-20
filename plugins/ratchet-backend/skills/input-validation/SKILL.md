@@ -23,7 +23,16 @@ Who may send a value, and whether it is safe to use (injection, a URL the server
   export const TITLE_MAX = 255 // posts.title is varchar(255), which counts characters
   // .max() counts UTF-16 units; count code points, as the column does.
   const fits = (s: string) => [...s].length <= TITLE_MAX
-  export const createPost = z.object({ title: z.string().trim().min(1).refine(fits) })
+  export const createPost = z.object({
+    title: z
+      .string()
+      .trim()
+      .min(1)
+      .refine(fits, {
+        message: `at most ${TITLE_MAX} characters`,
+        params: { code: 'too_long', max: TITLE_MAX },
+      }),
+  })
   ```
 
 - A migration cannot import application code. Say which constant it matches in a comment, and add
@@ -36,8 +45,8 @@ Who may send a value, and whether it is safe to use (injection, a URL the server
 
 - Reject a value that breaks a limit in the request validator, with a 4xx and a code that names the
   field and the limit. The database's constraint catches what the validator missed.
-- A constraint violation that reaches the response means the validator has a gap: fix the
-  validator. How the violation is still mapped to a defined client error, never a 500 or the
+- A length or format limit the caller's input broke that reaches the database means the validator
+  has a gap: fix the validator. How each constraint violation is mapped to a response, without the
   driver's message, is `error-handling`.
 - Validate the value that is stored, after trimming, normalizing, or slugifying it, not the raw
   input. A title that is 256 characters before trimming can be fine; a slug that transliterates a
@@ -58,7 +67,9 @@ Who may send a value, and whether it is safe to use (injection, a URL the server
 
 - A helper that cuts text at a delimiter (the last `-`, space, or sentence end before the limit)
   handles the input with no delimiter: cut at the limit itself. Otherwise one long word is never
-  shortened and the insert fails.
+  shortened and the insert fails. Cut in the storage's unit without splitting a character: by code
+  points for `varchar(n)` (`[...s].slice(0, n).join('')`, not `s.slice(0, n)`), and for a byte
+  limit, whole code points while the UTF-8 length stays within it.
 - After truncating, check the result against the limit again: an added suffix (`…`, `-2` for a
   duplicate slug) can push it back over.
 - A helper that can return an empty string (a slug of only punctuation or emoji) needs a fallback

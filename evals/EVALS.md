@@ -970,14 +970,13 @@ recorded its run; [HISTORY.md][history] has the runs through #298 (2026-12-12).
   access checks and a review of a page, they loaded in 9 of 9, and those rows take "Score" and
   "Passed" from that rerun. The eight older rows of the two skills were rerun on the new
   descriptions, three attempts with the plugin; all passed, and loading matched their earlier rows.
-- **The three `input-validation` rows** (new skill, #338, 2026-12-20) are from one two-arm run of
-  three attempts per arm at `4908a06`, Claude Code 2.1.353.
-  `create-endpoint-title-limit-from-the-column` separates the arms (0 of 3 without the plugin). The skill loaded in
-  1 of 3 attempts on the first description, and every loaded attempt passed. Its row takes "Score"
-  and "Passed" from a six-attempt rerun on the description that opens on adding an endpoint, form,
-  or schema that accepts user text (loaded 5 of 6, passed 5). After review its grader dropped a
-  second rule (a maximum on the body), and the row now comes from a two-arm rerun at `faf6611`:
-  3 of 3 with, 0 of 3 without. Unaided, every answer bounded the title with a bare `.max(255)`
+- **The three `input-validation` rows** (new skill, #338, 2026-12-20): the slug and byte-limit rows
+  are from one two-arm run of three attempts per arm at `4908a06`, Claude Code 2.1.353, and the
+  `create-endpoint-title-limit-from-the-column` row is from a two-arm rerun at `faf6611`: 3 of 3
+  with, 0 of 3 without. Before it, on the first description the skill loaded in 1 of 3 attempts at
+  `4908a06`, and a six-attempt rerun on the description that opens on adding an endpoint, form, or
+  schema that accepts user text loaded it in 5 of 6; review then dropped a second rule (a maximum
+  on the body) from its grader. Unaided, every answer bounded the title with a bare `.max(255)`
   and did not tie it to the column. The slug and byte-limit cases pass unaided and are ceiling
   cases.
 - **Not measured without the plugin:** the row marked `n/a`.
