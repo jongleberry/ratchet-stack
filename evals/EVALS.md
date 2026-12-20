@@ -1004,10 +1004,7 @@ recorded its run; [HISTORY.md][history] has the runs through #298 (2026-12-12).
   named auth middleware and the database reads each request makes, it loaded in 6 of 6, and the
   `http-api-design` rows take "Score" and "Passed" from reruns on that text.
   `review-route-reads-past-the-cached-getter` was rerun on a 427-character draft that the final
-  description shortens elsewhere; `auth-step-queries-on-every-request` was rerun in both arms at `bca1668` after its grader came
-  to require that the cached entry expire with the session and the rule that a fill not undo a
-  sign-out (3 of 3 with, 1 of 3 without: unaided, the two that failed led with joining the two
-  reads into one query), and the older `http-api-design` rows on the final text. `plan-gate-keeps-secret-delete` passed 2 of 3 there, so
+  description shortens elsewhere; `auth-step-queries-on-every-request` was rerun in both arms at `bca1668` after its grader came to require that the cached entry expire with the session (3 of 3 with, 1 of 3 without: unaided, the two that failed led with joining the two reads into one query; the skill's rule that a fill not undo a sign-out is not graded), and the older `http-api-design` rows on the final text. `plan-gate-keeps-secret-delete` passed 2 of 3 there, so
   it was rerun with eight attempts (6 of 8).
 - **Not measured without the plugin:** the row marked `n/a`.
 
