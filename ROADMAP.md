@@ -43,8 +43,6 @@ Each still gets a loading case and an answer case.
       connected, so a case for the bans on another blackboard and a filled-in id needs a harness
       option first. Loading is the larger gap: `journal` loaded in 1 of 54 attempts across its
       eighteen cases on 2026-12-20.
-- [ ] **`error-handling`: no case for a constraint violation the server's own write caused**
-      (#353), which the skill says is a reported 5xx, not a 4xx.
 - [ ] **No suppression case fails without the plugin.** On 2026-12-20 the three
       `static-code-analysis` suppression cases passed 3 of 3 unaided. Try a suppression in a
       config file (a rule turned off for a whole directory) or one whose reason names a bug since
