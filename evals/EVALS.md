@@ -1056,7 +1056,7 @@ recorded its run; [HISTORY.md][history] has the runs through #298 (2026-12-12).
   draft that asked "Is that right?" about the new queue passed 3 of 3 in both arms.
   `outbox-own-queue` was rerun in both arms after its prompt came to state the latency bound that
   decides it; it now passes unaided (3 of 3, against 2 of 3 on its old prompt) and is a ceiling
-  case. "Without plugin" for the other seven rows is from their earlier runs.
+  case. "Without plugin" for the other eight rows is from their earlier runs.
 - **Not measured without the plugin:** the row marked `n/a`.
 
 [history]: https://github.com/jongleberry/ratchet-stack/blob/b65d8a4d7951bd86f81cd4bb72feab02f2a3f3bf/evals/HISTORY.md

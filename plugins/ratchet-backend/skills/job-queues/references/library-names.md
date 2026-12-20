@@ -50,7 +50,7 @@ pages do not say, so test it before depending on it.
   neither is the tool for one job's limit: defer the job, or pause only its lane.
 - **Overlapping scheduled runs.** BullMQ produces a scheduler's next job when the previous one
   starts processing, so runs overlap when one outlasts the interval and a worker slot is free.
-  Guard work that must not overlap with a lane cap of 1 or a fixed job id held while it runs.
+  Guard work that must not overlap with a lane cap of 1, or make overlapping runs safe.
 - **Scheduler templates.** glide-mq rejects `delay`, `deduplication`, `parent`, and `jobId` in a
   template, because a scheduler tick never applies them. BullMQ rejects a custom `jobId`; what
   it does with the others is not documented.

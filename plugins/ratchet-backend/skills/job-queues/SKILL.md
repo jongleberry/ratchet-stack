@@ -22,7 +22,7 @@ state.
 
 ## Choose the queue and the lane
 
-**Share one queue by default.** Place each job family at the first step that works:
+**Share one queue by default.** Place each job family at the first step that meets all its needs, including those in step 3:
 
 1. **An existing lane**, when a family already there uses the same resource and the same cap.
 2. **A new lane on the shared queue**, when the family needs its own cap or order: outsiders
@@ -80,9 +80,9 @@ when a diff adds a queue.
 
 ## Lanes, caps, and leases
 
-1. **Every job on a shared queue is in a lane.** A job with no lane competes for every worker
-   slot, so a flood of it starves other families. Give each lane a key prefixed with its
-   domain name and an explicit cap.
+1. **On a library with lanes, every job on a shared queue is in one.** A job with no lane competes
+   for every worker slot, so a flood of it starves other families. Give each lane a key prefixed
+   with its domain name and an explicit cap.
 2. **Never size lane caps to sum to the worker concurrency.** A lane cap holds across all
    workers and processes; worker concurrency bounds one process. Take caps from runtime
    configuration, and give batched families a low cap.
@@ -124,8 +124,8 @@ job count, and [lease patterns](references/lease-patterns.md) for a deferred job
   provider's idempotency key, derived from the job id, and is not retried without one. Do not
   build a local reservation, receipt ledger, or "may have been billed" state to deduplicate a
   call: that state needs its own recovery, and while it is ambiguous it blocks the work. Billing,
-  usage, telemetry, and analytics records are reporting; never read them at runtime to decide,
-  gate, or deduplicate work.
+  usage, telemetry, and analytics records are reporting. Write them per request, and never read
+  them at runtime to decide, gate, or deduplicate work.
 - **Choose a job id by entity and event**, per [bounded iteration](../bounded-iteration/SKILL.md),
   which owns why a stable id drops re-enqueues. **A continuation job gets a new identity**:
   re-adding the active job's id or deduplication id is silently dropped. Count waiting, active,
