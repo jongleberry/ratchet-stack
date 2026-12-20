@@ -40,6 +40,9 @@ to every call for the sake of a log line, and runs them even when the level is d
   shared mutable context. A rollback or a thrown error does not unbind what a transaction bound,
   so the next request logs the wrong tenant.
 
+The same holds for a metric or an analytics event, and for state or interface changes made only
+so something can be measured: [analytics-events](../analytics-events/SKILL.md) owns that rule.
+
 ## When the requested value is not at hand
 
 When asked to log a value the code does not already hold, such as a customer's email or name that

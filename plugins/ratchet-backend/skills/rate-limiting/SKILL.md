@@ -1,6 +1,6 @@
 ---
 name: rate-limiting
-description: Use when adding, writing, or reviewing a rate limit, a throttle on an endpoint, a login-attempt or signup limit, a limiter in Redis or Valkey, or the 429 responses it sends. Covers choosing the algorithm, the key, atomic check-and-charge, clusters, server time, failing open or closed, and Retry-After.
+description: Use when adding, writing, or reviewing a rate limit, a throttle on an endpoint, a login-attempt or signup limit, a limiter in Redis or Valkey, the 429 responses it sends, or a limit on an analytics beacon route. Covers choosing the algorithm, the key, atomic check-and-charge, clusters, server time, failing open or closed, and Retry-After.
 ---
 
 # Rate limiting
@@ -100,3 +100,21 @@ Decide per limiter and write the choice in the code, with the reason.
 - Count rejections per limit. A limit that never rejects is too loose, and one that rejects real
   traffic is too tight.
 - A client that retries a 429 must wait for `Retry-After` and add jitter; say so in the API docs.
+
+## An analytics beacon is never answered 429
+
+A beacon is a fire-and-forget event: a view, click, or impression sent with
+`navigator.sendBeacon` or a `keepalive` fetch. Its sender cannot read the response or retry, so a
+429 changes nothing there; it only puts an error in the console and the error tracker of a
+reader who did nothing wrong.
+
+- Answer a beacon 2xx, over its limit too.
+- Its limit is an abuse ceiling, set well above what a real session sends, such as a reader
+  stepping quickly through a long list. It never thins valid events: do not sample, and do not
+  cap a session at a rate a fast reader reaches. Above the ceiling, discard the event and count
+  the discard per limit, so a ceiling that real traffic reaches is seen and raised.
+- Give beacon routes a limit class of their own. Where routes take their limit from a table with
+  a default, fail a test when a beacon route has no class: a new one otherwise inherits the
+  default, often the strictest, and starts rejecting real readers.
+
+The events route and what it stores are in [analytics-events](../analytics-events/SKILL.md).

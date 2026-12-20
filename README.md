@@ -107,30 +107,31 @@ Git and GitHub work: commits, pull requests, issues, Actions, CI, Dependabot, an
 
 Backend design: PostgreSQL, migrations, lists and loops, queues, HTTP APIs, webhooks, errors, and logging.
 
-| Skill                                                                                                          | Use it when                                                                                                      |
-| -------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------- |
-| [`bounded-iteration`](plugins/ratchet-backend/skills/bounded-iteration/SKILL.md)                               | Writing a sweep, backfill, dispatcher, or export that must stay bounded.                                         |
-| [`dynamodb`](plugins/ratchet-backend/skills/dynamodb/SKILL.md)                                                 | DynamoDB keys from access patterns, bounded reads, conditional writes, and batch retries.                        |
-| [`error-handling`](plugins/ratchet-backend/skills/error-handling/SKILL.md)                                     | Throwing, matching, and reporting errors: codes, attributes, and a tracker.                                      |
-| [`event-handlers`](plugins/ratchet-backend/skills/event-handlers/SKILL.md)                                     | Code that acts on an event: no fixed delays, de-duplicating by current state, deferring without losing work.     |
-| [`expand-contract-migrations`](plugins/ratchet-backend/skills/expand-contract-migrations/SKILL.md)             | Renaming or dropping a column, table, or field without a deploy-time break.                                      |
-| [`feature-rollout`](plugins/ratchet-backend/skills/feature-rollout/SKILL.md)                                   | Adding a feature flag, or a table or service that needs an entry point.                                          |
-| [`http-api-design`](plugins/ratchet-backend/skills/http-api-design/SKILL.md)                                   | Shaping an HTTP API: resources, thin handlers, identifiers, secrets.                                             |
-| [`incident-response`](plugins/ratchet-backend/skills/incident-response/SKILL.md)                               | Responding to a production incident: mitigate first, timeline, status updates.                                   |
-| [`infrastructure-as-code`](plugins/ratchet-backend/skills/infrastructure-as-code/SKILL.md)                     | Writing OpenTofu, IAM policies, and deploy or recovery code that reads infrastructure.                           |
-| [`input-validation`](plugins/ratchet-backend/skills/input-validation/SKILL.md)                                 | Writing a request schema, form, or text helper: one owner for each limit, tests at the limit.                    |
-| [`job-queues`](plugins/ratchet-backend/skills/job-queues/SKILL.md)                                             | Designing job queues (glide-mq, BullMQ): when to add a queue, lanes, concurrency, rate limits, and leases.       |
-| [`list-reads`](plugins/ratchet-backend/skills/list-reads/SKILL.md)                                             | Writing a list endpoint, feed, or paginated query.                                                               |
-| [`llm-calls`](plugins/ratchet-backend/skills/llm-calls/SKILL.md)                                               | Calling a language model: one call per decision, untrusted content in prompts, tools.                            |
-| [`node-postgres-transactions`](plugins/ratchet-backend/skills/node-postgres-transactions/SKILL.md)             | Opening, joining, or ending a transaction through node-postgres, and probing whether one is open.                |
-| [`postgres-locking`](plugins/ratchet-backend/skills/postgres-locking/SKILL.md)                                 | When PostgreSQL code may take a lock, and what to use instead.                                                   |
-| [`postgres-node-performance-tuning`](plugins/ratchet-backend/skills/postgres-node-performance-tuning/SKILL.md) | Writing or tuning a query: shape, indexes, plans, round trips.                                                   |
-| [`postgres-partitioning-uuid-v7`](plugins/ratchet-backend/skills/postgres-partitioning-uuid-v7/SKILL.md)       | Partitioning and pruning a table keyed by UUIDv7.                                                                |
-| [`postgres-schema-design`](plugins/ratchet-backend/skills/postgres-schema-design/SKILL.md)                     | Designing tables, relations, history, and retention, simplest design first.                                      |
-| [`rate-limiting`](plugins/ratchet-backend/skills/rate-limiting/SKILL.md)                                       | Adding or reviewing a rate limit: algorithm, key, atomic windows on a cluster, failing open or closed, and 429s. |
-| [`service-boundaries`](plugins/ratchet-backend/skills/service-boundaries/SKILL.md)                             | Calling another service or a partner API, or handling a webhook.                                                 |
-| [`structured-logging`](plugins/ratchet-backend/skills/structured-logging/SKILL.md)                             | Writing log lines with a static message and structured fields.                                                   |
-| [`webhooks`](plugins/ratchet-backend/skills/webhooks/SKILL.md)                                                 | Receiving or sending webhooks: signatures, replay, duplicates, order, retries, and customer URLs.                |
+| Skill                                                                                                          | Use it when                                                                                                               |
+| -------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------- |
+| [`analytics-events`](plugins/ratchet-backend/skills/analytics-events/SKILL.md)                                 | Recording analytics events and metrics: telemetry that only observes, one batched events route, a feature's own copy.     |
+| [`bounded-iteration`](plugins/ratchet-backend/skills/bounded-iteration/SKILL.md)                               | Writing a sweep, backfill, dispatcher, or export that must stay bounded.                                                  |
+| [`dynamodb`](plugins/ratchet-backend/skills/dynamodb/SKILL.md)                                                 | DynamoDB keys from access patterns, bounded reads, conditional writes, and batch retries.                                 |
+| [`error-handling`](plugins/ratchet-backend/skills/error-handling/SKILL.md)                                     | Throwing, matching, and reporting errors: codes, attributes, and a tracker.                                               |
+| [`event-handlers`](plugins/ratchet-backend/skills/event-handlers/SKILL.md)                                     | Code that acts on an event: no fixed delays, de-duplicating by current state, deferring without losing work.              |
+| [`expand-contract-migrations`](plugins/ratchet-backend/skills/expand-contract-migrations/SKILL.md)             | Renaming or dropping a column, table, or field without a deploy-time break.                                               |
+| [`feature-rollout`](plugins/ratchet-backend/skills/feature-rollout/SKILL.md)                                   | Adding a feature flag, or a table or service that needs an entry point.                                                   |
+| [`http-api-design`](plugins/ratchet-backend/skills/http-api-design/SKILL.md)                                   | Shaping an HTTP API: resources, thin handlers, identifiers, secrets.                                                      |
+| [`incident-response`](plugins/ratchet-backend/skills/incident-response/SKILL.md)                               | Responding to a production incident: mitigate first, timeline, status updates.                                            |
+| [`infrastructure-as-code`](plugins/ratchet-backend/skills/infrastructure-as-code/SKILL.md)                     | Writing OpenTofu, IAM policies, and deploy or recovery code that reads infrastructure.                                    |
+| [`input-validation`](plugins/ratchet-backend/skills/input-validation/SKILL.md)                                 | Writing a request schema, form, or text helper: one owner for each limit, tests at the limit.                             |
+| [`job-queues`](plugins/ratchet-backend/skills/job-queues/SKILL.md)                                             | Designing job queues (glide-mq, BullMQ): when to add a queue, lanes, concurrency, rate limits, and leases.                |
+| [`list-reads`](plugins/ratchet-backend/skills/list-reads/SKILL.md)                                             | Writing a list endpoint, feed, or paginated query.                                                                        |
+| [`llm-calls`](plugins/ratchet-backend/skills/llm-calls/SKILL.md)                                               | Calling a language model: one call per decision, untrusted content in prompts, tools.                                     |
+| [`node-postgres-transactions`](plugins/ratchet-backend/skills/node-postgres-transactions/SKILL.md)             | Opening, joining, or ending a transaction through node-postgres, and probing whether one is open.                         |
+| [`postgres-locking`](plugins/ratchet-backend/skills/postgres-locking/SKILL.md)                                 | When PostgreSQL code may take a lock, and what to use instead.                                                            |
+| [`postgres-node-performance-tuning`](plugins/ratchet-backend/skills/postgres-node-performance-tuning/SKILL.md) | Writing or tuning a query: shape, indexes, plans, round trips.                                                            |
+| [`postgres-partitioning-uuid-v7`](plugins/ratchet-backend/skills/postgres-partitioning-uuid-v7/SKILL.md)       | Partitioning and pruning a table keyed by UUIDv7.                                                                         |
+| [`postgres-schema-design`](plugins/ratchet-backend/skills/postgres-schema-design/SKILL.md)                     | Designing tables, relations, history, and retention, simplest design first.                                               |
+| [`rate-limiting`](plugins/ratchet-backend/skills/rate-limiting/SKILL.md)                                       | Adding or reviewing a rate limit: algorithm, key, atomic windows on a cluster, failing open or closed, 429s, and beacons. |
+| [`service-boundaries`](plugins/ratchet-backend/skills/service-boundaries/SKILL.md)                             | Calling another service or a partner API, or handling a webhook.                                                          |
+| [`structured-logging`](plugins/ratchet-backend/skills/structured-logging/SKILL.md)                             | Writing log lines with a static message and structured fields.                                                            |
+| [`webhooks`](plugins/ratchet-backend/skills/webhooks/SKILL.md)                                                 | Receiving or sending webhooks: signatures, replay, duplicates, order, retries, and customer URLs.                         |
 
 ### ratchet-code
 
@@ -171,13 +172,13 @@ Every skill has [eval cases](evals) run with
 
 <!-- evals:headline -->
 
-- **339 cases** across 68 skills.
-- **Pass rate with the plugin:** 91%; weighted by priority (critical, high, medium, low = 4, 3, 2, 1): 91%. Over the 339 cases that ran every planned attempt.
-- **With the plugin:** mean score 0.89.
-- **Without it:** mean score 0.42, over the 339 cases measured both ways.
-- **235 cases** are ones the model fails unaided. The other 104 it already gets right: 13 check that a skill stays out of the way, and 91 show at most that the skill loads.
-- **318 of 339 cases** meet their target: critical 8 of 10, high 41 of 43, medium 244 of 261, low 25 of 25. The rows come from different runs, and a row with fewer attempts than planned stopped early: read it as a verdict, not a rate.
-- **Loading** is counted for every case of 68 of 68 skills, and 54 of those load in at least 80% of attempts. For 0 more it is counted for some cases only, which does not show the skill meets the target. Under it on what was counted: `agent-coordination`, `debugging`, `deciding-or-asking`, `documentation`, `implementing-changes`, `incident-response`, `journal`, `performance-measurement`, `postgres-node-performance-tuning`, `recall`, `resuming-work`, `static-code-analysis`, `status-reports`, `technical-writing`.
+- **345 cases** across 69 skills.
+- **Pass rate with the plugin:** 91%; weighted by priority (critical, high, medium, low = 4, 3, 2, 1): 91%. Over the 345 cases that ran every planned attempt.
+- **With the plugin:** mean score 0.90.
+- **Without it:** mean score 0.42, over the 345 cases measured both ways.
+- **238 cases** are ones the model fails unaided. The other 107 it already gets right: 13 check that a skill stays out of the way, and 94 show at most that the skill loads.
+- **324 of 345 cases** meet their target: critical 8 of 10, high 45 of 47, medium 246 of 263, low 25 of 25. The rows come from different runs, and a row with fewer attempts than planned stopped early: read it as a verdict, not a rate.
+- **Loading** is counted for every case of 69 of 69 skills, and 55 of those load in at least 80% of attempts. For 0 more it is counted for some cases only, which does not show the skill meets the target. Under it on what was counted: `agent-coordination`, `debugging`, `deciding-or-asking`, `documentation`, `implementing-changes`, `incident-response`, `journal`, `performance-measurement`, `postgres-node-performance-tuning`, `recall`, `resuming-work`, `static-code-analysis`, `status-reports`, `technical-writing`.
 
 <!-- /evals:headline -->
 

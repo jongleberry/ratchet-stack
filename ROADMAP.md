@@ -20,6 +20,15 @@ Each still gets a loading case and an answer case.
 
 ## Evals
 
+- [ ] **Three cases added on 2026-12-20 pass without the plugin** (3 of 3 in both arms):
+      `job-queues/review-family-moves-queues-in-one-change`,
+      `react-app-structure/review-card-links-to-redirecting-route`, and
+      `analytics-events/recently-viewed-keeps-its-own-store`. Each states the deciding fact in
+      its prompt (rolling restarts and no other enqueue; the redirecting page beside the card;
+      the events table named as the reporting table). The next try puts that fact in a fixture
+      the agent must read: the redirect in a route file away from the card, the queue move
+      split across a producer and a worker file with the deploy method in a README.
+
 - [ ] **`dynamodb` needs cases the model fails unaided.** On 2026-12-18 Sonnet passed every
       drafted defect case 3 of 3 without the plugin, so the skill ships with one,
       `orders-endpoint-reads-one-page`, as its loading check. Candidates for harder cases: a GSI

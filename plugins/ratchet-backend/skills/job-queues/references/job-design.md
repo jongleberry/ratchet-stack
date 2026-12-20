@@ -94,6 +94,32 @@ recomputed (a feed, a count, a cache) keeps none; the next sweep picks up what w
 - When merging queues, namespace job names, job ids, deduplication ids, scheduler ids, and lane keys
   by domain, and size the worker for the combined load.
 
+## Moving a family between queues
+
+During a rolling deploy, producers and workers of the old and the new version run at once. A
+change that both registers a family's processor on the destination queue and points the producer
+there lets a new producer enqueue a job that an old destination worker picks up, with no
+processor for its name. Jobs still waiting or delayed on the source queue when its worker goes
+are never processed. Move a family in three deploys:
+
+1. **Add the processor to the destination worker**, with no producer change.
+2. **Switch the producer** to the destination queue once every running worker has that processor.
+3. **Remove the source worker after the source queue has drained**, with step 2 fully deployed so
+   no old producer still adds to it: no waiting, delayed, or
+   active job of the family, and its scheduler entries deleted, since a live scheduler keeps
+   adding to the old queue. Then remove the queue.
+
+One change is acceptable only when both hold: a sweep re-enqueues the family's work from rows
+within a time its readers can wait out, and nobody waits on a single job. Say so in the pull
+request. Without the sweep a lost job is lost for good; in review, ask for the three steps.
+
+**A job name with no processor is retried, not failed for good and not completed.** A worker
+that gets one throws an ordinary error and logs the name, so the job backs off and a later
+attempt reaches a worker that has the processor. The unrecoverable error drops a job a newer
+worker could run, and returning normally completes it with the work undone. Give the family
+enough attempts and backoff to outlast a deploy. This narrows the window; it does not replace
+the order above, because attempts run out.
+
 ## Schedulers
 
 - Keep `delay`, `deduplication`, `parent`, and `jobId` out of a scheduler template: a scheduler
