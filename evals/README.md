@@ -14,8 +14,8 @@ needed.
 - **329 cases** across 68 skills.
 - **Pass rate with the plugin:** 91%; weighted by priority (critical, high, medium, low = 4, 3, 2, 1): 91%. Over the 329 cases that ran every planned attempt.
 - **With the plugin:** mean score 0.90.
-- **Without it:** mean score 0.42, over the 329 cases measured both ways.
-- **231 cases** are ones the model fails unaided. The other 98 it already gets right: 13 check that a skill stays out of the way, and 85 show at most that the skill loads.
+- **Without it:** mean score 0.41, over the 329 cases measured both ways.
+- **232 cases** are ones the model fails unaided. The other 97 it already gets right: 13 check that a skill stays out of the way, and 84 show at most that the skill loads.
 - **310 of 329 cases** meet their target: critical 8 of 10, high 41 of 43, medium 236 of 251, low 25 of 25. The rows come from different runs, and a row with fewer attempts than planned stopped early: read it as a verdict, not a rate.
 - **Loading** is counted for every case of 68 of 68 skills, and 56 of those load in at least 80% of attempts. For 0 more it is counted for some cases only, which does not show the skill meets the target. Under it on what was counted: `agent-coordination`, `debugging`, `deciding-or-asking`, `implementing-changes`, `incident-response`, `journal`, `performance-measurement`, `postgres-node-performance-tuning`, `recall`, `resuming-work`, `status-reports`, `technical-writing`.
 
@@ -40,10 +40,10 @@ counts every attempt of the plugin's cases that has a loading count.
 | ------------------- | ------ | ----- | ----------- | -------------- | --------------------- | --------------------- | ---------- |
 | `agent-journaling`  | 5      | 34    | 0.58        | 0.33           | 3                     | 42 of 106, under 80%  | 16 of 34   |
 | `ratchet-backend`   | 22     | 115   | 0.95        | 0.42           | 36                    | 336 of 358            | 115 of 115 |
-| `ratchet-code`      | 13     | 61    | 0.98        | 0.44           | 19                    | 189 of 195            | 61 of 61   |
+| `ratchet-code`      | 13     | 61    | 0.98        | 0.42           | 18                    | 189 of 195            | 61 of 61   |
 | `ratchet-github`    | 12     | 69    | 0.95        | 0.37           | 16                    | 232 of 255            | 69 of 69   |
 | `ratchet-workflows` | 16     | 50    | 0.86        | 0.51           | 24                    | 129 of 168, under 80% | 49 of 50   |
-| All                 | 68     | 329   | 0.90        | 0.42           | 98                    | 928 of 1082           | 310 of 329 |
+| All                 | 68     | 329   | 0.90        | 0.41           | 97                    | 928 of 1082           | 310 of 329 |
 
 <!-- /evals:plugins -->
 
@@ -89,7 +89,7 @@ Grouped by plugin.
 | `package-json-checklist`           | `ratchet-code`      | 6     | 0.97        | 0.56           | 2                     | 23 of 23            | 6 of 6     |
 | `performance-measurement`          | `ratchet-code`      | 3     | 0.78        | 0.67           | 2                     | 5 of 9, under 80%   | 3 of 3     |
 | `playwright-authoring`             | `ratchet-code`      | 6     | 0.98        | 0.50           | 3                     | 25 of 25            | 6 of 6     |
-| `react-app-structure`              | `ratchet-code`      | 10    | 0.97        | 0.58           | 5                     | 28 of 30            | 10 of 10   |
+| `react-app-structure`              | `ratchet-code`      | 10    | 0.97        | 0.48           | 4                     | 28 of 30            | 10 of 10   |
 | `rust-authoring`                   | `ratchet-code`      | 1     | 1.00        | 0.00           | 0                     | 3 of 3              | 1 of 1     |
 | `static-analysis-checklist`        | `ratchet-code`      | 3     | 1.00        | 0.50           | 1                     | 9 of 9              | 3 of 3     |
 | `static-code-analysis`             | `ratchet-code`      | 2     | 1.00        | 0.41           | 0                     | 6 of 6              | 2 of 2     |
