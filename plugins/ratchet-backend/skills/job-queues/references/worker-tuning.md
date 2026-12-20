@@ -8,8 +8,8 @@ in [library names](library-names.md).
    when one resource bounds the whole queue.
 5. **Never mix jobs with a priority and jobs without in one queue.** glide-mq runs ranked jobs
    first and starves the unranked ones; BullMQ runs unranked jobs first and starves the ranked
-   ones ([library names](library-names.md)). Pick one kind per queue. Priority orders only jobs
-   promoted together: a large batch already in the ready list delays every later job whatever
+   ones ([library names](library-names.md)). Pick one kind per queue. On glide-mq, priority orders
+   only jobs promoted together: a large batch already in the ready list delays every later job whatever
    its priority, so cap a batch's admission instead of relying on rank.
 6. **A rate-limit signal carries the provider's wait.** Pass the provider's `Retry-After` as
    the delay; a rate-limit error with no delay drops it. Build that error in one place. Know

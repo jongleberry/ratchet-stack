@@ -99,8 +99,9 @@ recomputed (a feed, a count, a cache) keeps none; the next sweep picks up what w
 - Keep `delay`, `deduplication`, `parent`, and `jobId` out of a scheduler template: a scheduler
   tick never applies them, and glide-mq rejects them (BullMQ rejects `jobId`). Put
   deduplication on the producer's own manual enqueue.
-- Schedule the real processor job. The scheduler skips overlapping runs, so a trampoline job
-  that enqueues the real one adds a hop and nothing else.
+- Schedule the real processor job; a trampoline job that enqueues the real one adds a hop and
+  nothing else. Know whether runs can overlap: BullMQ produces the next job when the previous one
+  starts ([library names](library-names.md)).
 - Keep every scheduler definition in one registry, with its id, repeat rule, and job template.
   Removing an entry must delete the live scheduler, or it keeps firing from the queue store.
 
