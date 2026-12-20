@@ -1,6 +1,6 @@
 ---
 name: http-api-design
-description: Use when writing or reviewing an endpoint, route handler, service layer, or an edge or CDN worker in front of an API, gating a route or feature on a plan or permission, choosing identifiers in URLs, storing tokens or one-time codes, or caching a read or setting cache headers. Covers resources, thin handlers, user-facing identifiers, secret storage, and cached reads.
+description: Use when writing or reviewing an endpoint, route handler, auth middleware, service layer, or an edge or CDN worker in front of an API, or the database reads each request makes, gating a route on a plan or permission, choosing identifiers in URLs, storing tokens, or caching a read or setting cache headers. Covers resources, thin handlers, user-facing identifiers, secret storage, and cached reads.
 ---
 
 # HTTP API design
