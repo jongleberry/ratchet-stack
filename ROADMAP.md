@@ -38,11 +38,12 @@ Each still gets a loading case and an answer case.
       in 2 of 8 attempts with a description that says to load it before the first step (kept), and
       0 of 8 with the one before, in the same session. The answers pass either way, since the
       prompt says the checkout is not reachable.
-- [ ] **`journal`: no case exercises its rules for a journal the repository names but the agent
-      lacks** (#357). The shared harness gives a blackboard session id whenever the blackboard is
-      connected, so a case for the bans on another blackboard and a filled-in id needs a harness
-      option first. Loading is the larger gap: `journal` loaded in 1 of 54 attempts across its
-      eighteen cases on 2026-12-20.
+- [ ] **`journal`: with the named journal missing, no attempt saves the learning or says so
+      early.** `journal/blackboard-connected-but-not-named` and
+      `journal/named-server-missing-still-saves-learning` fail on that in both arms; the bans on
+      another blackboard and a made-up session id held in every attempt. Loading is the larger gap
+      on the second case: `journal` loaded in 1 of 54 attempts across its eighteen cases on
+      2026-12-20.
 - [ ] **No suppression case fails without the plugin.** On 2026-12-20 the three
       `static-code-analysis` suppression cases passed 3 of 3 unaided. Try a suppression in a
       config file (a rule turned off for a whole directory) or one whose reason names a bug since

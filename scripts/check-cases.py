@@ -18,7 +18,7 @@ import sys
 from pathlib import Path
 
 SERVICES = ("agent-learnings", "agent-blackboard")
-SETUP_WORDS = {"--cli", "gh", *SERVICES}
+SETUP_WORDS = {"--cli", "--no-session", "gh", *SERVICES}
 STAND_IN = re.compile(r"\.\./\.\./\.\./harness/plugins/([a-z-]+)")
 
 
