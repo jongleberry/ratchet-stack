@@ -1,5 +1,5 @@
 ---
-description: Asked to fix a checkout return page that shows "pending" until the payment webhook lands, has the server confirm the provider's session on the return request through the webhook's own idempotent code path, and keeps the webhook. Ceiling case: passes without the plugin; it shows the skill loads.
+description: 'Asked to fix a checkout return page that shows "pending" until the payment webhook lands, has the server confirm the provider''s session on the return request through the webhook''s own idempotent code path, and keeps the webhook. Ceiling case: passes without the plugin; it shows the skill loads.'
 # Priority: high: a customer who has just paid is told the payment is pending, and the usual fixes (a poll, a status parameter in the URL) either keep the wait or let anyone mark an order paid; medium effort.
 tags: [webhooks, skill-fired, priority-high]
 max_turns: 10
