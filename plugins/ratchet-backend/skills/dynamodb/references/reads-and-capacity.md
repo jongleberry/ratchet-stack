@@ -9,9 +9,9 @@ An endpoint returns one page and a cursor. It does not walk every page.
 
 ```ts
 // Wrong: reads every order the tenant has ever placed, on every request.
-const items = [];
-for await (const page of paginateQuery({ client }, input)) items.push(...page.Items);
-return items;
+const items = []
+for await (const page of paginateQuery({ client }, input)) items.push(...page.Items)
+return items
 ```
 
 ```ts
