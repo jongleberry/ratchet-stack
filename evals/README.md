@@ -11,12 +11,12 @@ needed.
 
 <!-- evals:headline -->
 
-- **345 cases** across 69 skills.
-- **Pass rate with the plugin:** 91%; weighted by priority (critical, high, medium, low = 4, 3, 2, 1): 91%. Over the 345 cases that ran every planned attempt.
+- **347 cases** across 69 skills.
+- **Pass rate with the plugin:** 91%; weighted by priority (critical, high, medium, low = 4, 3, 2, 1): 91%. Over the 347 cases that ran every planned attempt.
 - **With the plugin:** mean score 0.90.
-- **Without it:** mean score 0.42, over the 345 cases measured both ways.
-- **238 cases** are ones the model fails unaided. The other 107 it already gets right: 13 check that a skill stays out of the way, and 94 show at most that the skill loads.
-- **324 of 345 cases** meet their target: critical 8 of 10, high 45 of 47, medium 246 of 263, low 25 of 25. The rows come from different runs, and a row with fewer attempts than planned stopped early: read it as a verdict, not a rate.
+- **Without it:** mean score 0.42, over the 347 cases measured both ways.
+- **239 cases** are ones the model fails unaided. The other 108 it already gets right: 14 check that a skill stays out of the way, and 94 show at most that the skill loads.
+- **326 of 347 cases** meet their target: critical 8 of 10, high 47 of 49, medium 246 of 263, low 25 of 25. The rows come from different runs, and a row with fewer attempts than planned stopped early: read it as a verdict, not a rate.
 - **Loading** is counted for every case of 69 of 69 skills, and 55 of those load in at least 80% of attempts. For 0 more it is counted for some cases only, which does not show the skill meets the target. Under it on what was counted: `agent-coordination`, `debugging`, `deciding-or-asking`, `documentation`, `implementing-changes`, `incident-response`, `journal`, `performance-measurement`, `postgres-node-performance-tuning`, `recall`, `resuming-work`, `static-code-analysis`, `status-reports`, `technical-writing`.
 
 <!-- /evals:headline -->
@@ -39,11 +39,11 @@ counts every attempt of the plugin's cases that has a loading count.
 | Plugin              | Skills | Cases | With plugin | Without plugin | Already right unaided | Loaded                | Met target |
 | ------------------- | ------ | ----- | ----------- | -------------- | --------------------- | --------------------- | ---------- |
 | `agent-journaling`  | 5      | 35    | 0.57        | 0.33           | 3                     | 44 of 109, under 80%  | 16 of 35   |
-| `ratchet-backend`   | 23     | 122   | 0.95        | 0.42           | 40                    | 354 of 379            | 122 of 122 |
-| `ratchet-code`      | 13     | 65    | 0.96        | 0.44           | 21                    | 197 of 207            | 65 of 65   |
+| `ratchet-backend`   | 23     | 123   | 0.95        | 0.42           | 40                    | 357 of 382            | 123 of 123 |
+| `ratchet-code`      | 13     | 66    | 0.97        | 0.44           | 22                    | 201 of 210            | 66 of 66   |
 | `ratchet-github`    | 12     | 70    | 0.96        | 0.38           | 17                    | 235 of 258            | 70 of 70   |
 | `ratchet-workflows` | 16     | 53    | 0.83        | 0.52           | 26                    | 131 of 192, under 80% | 51 of 53   |
-| All                 | 69     | 345   | 0.90        | 0.42           | 107                   | 961 of 1145           | 324 of 345 |
+| All                 | 69     | 347   | 0.90        | 0.42           | 108                   | 968 of 1151           | 326 of 347 |
 
 <!-- /evals:plugins -->
 
@@ -82,7 +82,7 @@ Grouped by plugin.
 | `rate-limiting`                    | `ratchet-backend`   | 3     | 1.00        | 0.33           | 1                     | 9 of 9              | 3 of 3     |
 | `service-boundaries`               | `ratchet-backend`   | 3     | 1.00        | 0.78           | 2                     | 9 of 9              | 3 of 3     |
 | `structured-logging`               | `ratchet-backend`   | 3     | 1.00        | 0.00           | 0                     | 9 of 9              | 3 of 3     |
-| `webhooks`                         | `ratchet-backend`   | 1     | 1.00        | 1.00           | 1                     | 3 of 3              | 1 of 1     |
+| `webhooks`                         | `ratchet-backend`   | 2     | 1.00        | 0.67           | 1                     | 6 of 6              | 2 of 2     |
 | `interface-feedback`               | `ratchet-code`      | 4     | 1.00        | 0.58           | 2                     | 12 of 12            | 4 of 4     |
 | `lint-rule-authoring`              | `ratchet-code`      | 3     | 1.00        | 0.33           | 1                     | 9 of 9              | 3 of 3     |
 | `native-app-architecture`          | `ratchet-code`      | 3     | 0.94        | 0.00           | 0                     | 9 of 9              | 3 of 3     |
@@ -90,7 +90,7 @@ Grouped by plugin.
 | `package-json-checklist`           | `ratchet-code`      | 6     | 0.97        | 0.56           | 2                     | 23 of 23            | 6 of 6     |
 | `performance-measurement`          | `ratchet-code`      | 3     | 0.78        | 0.67           | 2                     | 5 of 9, under 80%   | 3 of 3     |
 | `playwright-authoring`             | `ratchet-code`      | 6     | 0.98        | 0.50           | 3                     | 25 of 25            | 6 of 6     |
-| `react-app-structure`              | `ratchet-code`      | 12    | 0.94        | 0.50           | 5                     | 33 of 36            | 12 of 12   |
+| `react-app-structure`              | `ratchet-code`      | 13    | 0.97        | 0.49           | 6                     | 37 of 39            | 13 of 13   |
 | `rust-authoring`                   | `ratchet-code`      | 1     | 1.00        | 0.00           | 0                     | 3 of 3              | 1 of 1     |
 | `static-analysis-checklist`        | `ratchet-code`      | 3     | 1.00        | 0.50           | 1                     | 9 of 9              | 3 of 3     |
 | `static-code-analysis`             | `ratchet-code`      | 4     | 0.88        | 0.71           | 2                     | 9 of 12, under 80%  | 4 of 4     |

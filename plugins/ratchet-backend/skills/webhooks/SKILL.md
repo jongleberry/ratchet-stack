@@ -1,6 +1,6 @@
 ---
 name: webhooks
-description: Use when writing or reviewing a webhook receiver or sender - an endpoint a partner posts events to, or code that delivers events to customer URLs. Covers queues, raw payloads, and metrics on both sides, signatures over raw bytes, key rotation, replay windows, duplicate and out-of-order deliveries, retries, pausing and disabling endpoints, SSRF, and rate limits.
+description: Use when writing or reviewing a webhook receiver or sender - an endpoint a partner posts events to, code that delivers events to customer URLs, or the return page of a hosted checkout. Covers queues, raw payloads, and metrics on both sides, signatures over raw bytes, key rotation, replay windows, duplicate and out-of-order deliveries, retries, disabling endpoints, SSRF, and rate limits.
 ---
 
 # Webhooks
@@ -57,6 +57,10 @@ Read [`references/receiving.md`](references/receiving.md) for the reason and det
 - Return 2xx only once the event is enqueued; return 5xx when that fails.
 - Do not trust arrival order: compare the event's time or sequence, or fetch current state.
 - Choose 2xx, 4xx, or 5xx by what a retry would do.
+- When a provider redirects the user back from a hosted flow (a checkout, an identity check),
+  confirm its session with the provider on that request, through the code path the webhook
+  uses, so the page shows the result on first load: no poll and no "check again" control. The
+  webhook stays the source of truth for later changes.
 
 ## Sending checklist
 

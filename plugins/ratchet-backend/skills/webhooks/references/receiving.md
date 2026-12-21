@@ -32,3 +32,25 @@ The full rules behind the receiving checklist in [`SKILL.md`](../SKILL.md).
 - **Choose the status code by what a retry would do.** Return 2xx for an event type you do not
   handle, and for one you have already handled. Return 4xx only for a request that will never
   succeed, such as a bad signature. Return 5xx only for a failure a retry can fix.
+
+## A return from a hosted flow
+
+When a provider redirects the user back after a hosted step (a hosted checkout, an identity
+check), the webhook for that step may not have arrived. A page that waits for it shows "pending"
+to someone who has just paid, and then needs a poll or a "check again" control.
+
+- **Confirm the session on the return request.** Have the provider put its session id in the
+  return URL, and on that request the server fetches the session from the provider's API, once,
+  with its own credentials and a timeout.
+- **Trust only what the provider's API answers.** Anyone can type a return URL, so the id only
+  names what to look up: a `status=success` parameter proves nothing. Check that the session
+  belongs to the signed-in user and to the order or record being confirmed.
+- **Apply the answer through the code path the webhook worker uses**: one idempotent function
+  that both call, so whichever arrives first writes and the other changes nothing. The rules
+  above on duplicates and arrival order cover it.
+- **Show the result on first load**, with no poll and no "check again" control. When the
+  provider says the step is still in progress, or the call fails, show the pending state and let
+  the webhook finish it; do not fail the page.
+- **The webhook stays the source of truth** for every later change (a refund, a dispute, an
+  expiry) and for the user who closes the tab before returning. Confirming on return removes a
+  wait; it does not replace the receiver.
