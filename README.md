@@ -131,7 +131,7 @@ Backend design: PostgreSQL, migrations, lists and loops, queues, HTTP APIs, webh
 | [`rate-limiting`](plugins/ratchet-backend/skills/rate-limiting/SKILL.md)                                       | Adding or reviewing a rate limit: algorithm, key, atomic windows on a cluster, failing open or closed, 429s, and beacons. |
 | [`service-boundaries`](plugins/ratchet-backend/skills/service-boundaries/SKILL.md)                             | Calling another service or a partner API, or handling a webhook.                                                          |
 | [`structured-logging`](plugins/ratchet-backend/skills/structured-logging/SKILL.md)                             | Writing log lines with a static message and structured fields.                                                            |
-| [`webhooks`](plugins/ratchet-backend/skills/webhooks/SKILL.md)                                                 | Receiving or sending webhooks: signatures, replay, duplicates, order, retries, and customer URLs.                         |
+| [`webhooks`](plugins/ratchet-backend/skills/webhooks/SKILL.md)                                                 | Receiving or sending webhooks: signatures, replay, duplicates, order, retries, customer URLs, hosted-flow returns.        |
 
 ### ratchet-code
 
