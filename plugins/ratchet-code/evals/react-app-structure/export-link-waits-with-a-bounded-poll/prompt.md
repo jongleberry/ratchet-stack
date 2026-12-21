@@ -1,5 +1,5 @@
 ---
-description: "Guard: asked to show an export's download link when it is ready, in an app with no push stream, waits without another press from the user, with an attempt cap or deadline, and stops on the result and on unmount; the freshness rule must not turn the wait into a button."
+description: Guard. Asked to show an export's download link when it is ready, in an app with no push stream, waits without another press from the user, with an attempt cap or deadline, and stops on the result and on unmount; the freshness rule must not turn the wait into a button.
 # Priority: high: an uncapped wait leaves a tab requesting for as long as a stuck export stays pending, and a "check again" button makes the user do the waiting; easy to see in a diff.
 tags: [react-app-structure, skill-fired, priority-high]
 max_turns: 10
