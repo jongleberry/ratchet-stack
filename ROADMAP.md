@@ -43,6 +43,10 @@ Each still gets a loading case and an answer case.
       to ask (A/B later that day, reverted). The answers pass 5 of 8 without it. The other five misses of the
       2026-12-18 pre-split rerun met their target after skill fixes that day; none had a harness
       cause.
+- [ ] **`postgres-locking`: no case fails without the rule for narrowing a `SERIALIZABLE` read.**
+      `serializable-lookup-by-a-broad-index` passed 3 of 3 unaided on 2026-12-21. Try the limit
+      of the rule: a decision that depends on the whole set, such as "no other hold is open",
+      where moving the lookup out of the transaction loses the guarantee.
 - [ ] **No `resuming-work` case reproduces a handoff that grows by appending.** In
       `update-the-running-handoff` on 2026-12-21, all 16 attempts without the rule (8 on the old
       text, 8 with no plugin) already replaced the log when asked for the whole file; they failed

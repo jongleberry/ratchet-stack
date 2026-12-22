@@ -11,12 +11,12 @@ needed.
 
 <!-- evals:headline -->
 
-- **348 cases** across 69 skills.
-- **Pass rate with the plugin:** 91%; weighted by priority (critical, high, medium, low = 4, 3, 2, 1): 91%. Over the 348 cases that ran every planned attempt.
+- **349 cases** across 69 skills.
+- **Pass rate with the plugin:** 91%; weighted by priority (critical, high, medium, low = 4, 3, 2, 1): 91%. Over the 349 cases that ran every planned attempt.
 - **With the plugin:** mean score 0.90.
-- **Without it:** mean score 0.42, over the 348 cases measured both ways.
-- **240 cases** are ones the model fails unaided. The other 108 it already gets right: 14 check that a skill stays out of the way, and 94 show at most that the skill loads.
-- **327 of 348 cases** meet their target: critical 8 of 10, high 47 of 49, medium 247 of 264, low 25 of 25. The rows come from different runs, and a row with fewer attempts than planned stopped early: read it as a verdict, not a rate.
+- **Without it:** mean score 0.42, over the 349 cases measured both ways.
+- **240 cases** are ones the model fails unaided. The other 109 it already gets right: 14 check that a skill stays out of the way, and 95 show at most that the skill loads.
+- **328 of 349 cases** meet their target: critical 8 of 10, high 47 of 49, medium 248 of 265, low 25 of 25. The rows come from different runs, and a row with fewer attempts than planned stopped early: read it as a verdict, not a rate.
 - **Loading** is counted for every case of 69 of 69 skills, and 56 of those load in at least 80% of attempts. For 0 more it is counted for some cases only, which does not show the skill meets the target. Under it on what was counted: `agent-coordination`, `debugging`, `deciding-or-asking`, `documentation`, `implementing-changes`, `incident-response`, `journal`, `performance-measurement`, `postgres-node-performance-tuning`, `recall`, `static-code-analysis`, `status-reports`, `technical-writing`.
 
 <!-- /evals:headline -->
@@ -39,11 +39,11 @@ counts every attempt of the plugin's cases that has a loading count.
 | Plugin              | Skills | Cases | With plugin | Without plugin | Already right unaided | Loaded                | Met target |
 | ------------------- | ------ | ----- | ----------- | -------------- | --------------------- | --------------------- | ---------- |
 | `agent-journaling`  | 5      | 35    | 0.57        | 0.33           | 3                     | 44 of 109, under 80%  | 16 of 35   |
-| `ratchet-backend`   | 23     | 123   | 0.95        | 0.42           | 40                    | 357 of 382            | 123 of 123 |
+| `ratchet-backend`   | 23     | 124   | 0.95        | 0.43           | 41                    | 360 of 385            | 124 of 124 |
 | `ratchet-code`      | 13     | 66    | 0.97        | 0.44           | 22                    | 201 of 210            | 66 of 66   |
 | `ratchet-github`    | 12     | 70    | 0.96        | 0.38           | 17                    | 235 of 258            | 70 of 70   |
 | `ratchet-workflows` | 16     | 54    | 0.84        | 0.51           | 26                    | 145 of 200, under 80% | 52 of 54   |
-| All                 | 69     | 348   | 0.90        | 0.42           | 108                   | 982 of 1159           | 327 of 348 |
+| All                 | 69     | 349   | 0.90        | 0.42           | 109                   | 985 of 1162           | 328 of 349 |
 
 <!-- /evals:plugins -->
 
@@ -75,7 +75,7 @@ Grouped by plugin.
 | `list-reads`                       | `ratchet-backend`   | 5     | 0.90        | 0.60           | 2                     | 10 of 12            | 5 of 5     |
 | `llm-calls`                        | `ratchet-backend`   | 3     | 1.00        | 0.44           | 1                     | 9 of 9              | 3 of 3     |
 | `node-postgres-transactions`       | `ratchet-backend`   | 1     | 1.00        | 0.00           | 0                     | 3 of 3              | 1 of 1     |
-| `postgres-locking`                 | `ratchet-backend`   | 16    | 0.94        | 0.44           | 7                     | 42 of 45            | 16 of 16   |
+| `postgres-locking`                 | `ratchet-backend`   | 17    | 0.94        | 0.47           | 8                     | 45 of 48            | 17 of 17   |
 | `postgres-node-performance-tuning` | `ratchet-backend`   | 8     | 0.85        | 0.46           | 2                     | 18 of 24, under 80% | 8 of 8     |
 | `postgres-partitioning-uuid-v7`    | `ratchet-backend`   | 9     | 0.93        | 0.30           | 1                     | 25 of 27            | 9 of 9     |
 | `postgres-schema-design`           | `ratchet-backend`   | 15    | 0.96        | 0.31           | 4                     | 45 of 48            | 15 of 15   |

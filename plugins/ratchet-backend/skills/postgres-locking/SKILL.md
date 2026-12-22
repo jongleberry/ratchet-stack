@@ -28,11 +28,10 @@ needs; do not add one beside it.
   action and what the request read (action, actor, entity, previous row id), so a retry or a
   concurrent duplicate reuses the id and a different action does not, and dedupe where the effect is delivered, with a
   unique key and `ON CONFLICT DO NOTHING`. Serializing the writers is not the fix.
-- **A guard inside the writing statement needs no lock.**
-  `UPDATE ... WHERE id = $1 AND EXISTS (<guard>)` reads the guard and the target in one snapshot.
-  Do not lock the guarded row first, in a separate statement or in a CTE. A guard on another row
-  can still change the moment after; that is best effort, and only the reasons under "When a
-  lock is allowed" justify more.
+- **A guard inside the writing statement needs no lock.** `UPDATE ... WHERE id = $1 AND EXISTS
+  (<guard>)` reads the guard and the target in one snapshot. Do not lock the guarded row first, in a
+  separate statement or in a CTE. A guard on another row can still change the moment after; that is
+  best effort, and only the reasons under "When a lock is allowed" justify more.
 - **A conditional write needs no lock on the row it writes.** `UPDATE ... WHERE state = 'open'`
   and `INSERT ... ON CONFLICT` already decide atomically. Delete the `SELECT ... FOR UPDATE` that
   precedes one, and read the row count to learn who won. Do not lock a row to read its prior
@@ -45,7 +44,8 @@ needs; do not add one beside it.
   negative, one active row per parent) is closed by the narrowest of: a constraint, a conditional
   write, or, for a rare race across rows, a `SERIALIZABLE` transaction whose `40001` is returned
   as 409 with no retry. The guard's read and the write it decides run inside that transaction; a
-  read made before it protects nothing. A scheduled job leaves the work to its next run.
+  read made before it protects nothing. A scheduled job leaves the work to its next run. When one
+  fails with `40001` against unrelated writers, [narrow its reads](references/deadlocks.md#keep-a-serializable-transaction-narrow).
 - Do not add generation, revision, claim, fence, or counter columns to coordinate concurrent
   writers. Make the write idempotent or use the options above. Two exceptions: an exact quantity,
   and an optimistic version column on an entity people edit by hand, so a lost update returns 409. A lease token on leased work is not a coordination column.
@@ -112,8 +112,8 @@ await tx.query('SELECT 1 FROM playlists WHERE id = $1 FOR NO KEY UPDATE', [playl
   rows it found locks neither its candidates nor its cursor row ([bounded-iteration](../bounded-iteration/SKILL.md)).
 - Remove a lock by deleting it, not by swapping in another serializer.
 - Before adding, moving, or removing one, read [lock order and deadlocks](references/deadlocks.md):
-  locks triggers and foreign keys take, what removing one does to other writers, why a lock-only
-  statement does not refresh a waiting guard, and how wide a `SERIALIZABLE` transaction may be.
+  locks triggers and foreign keys take, what removing one does to other writers, and why a
+  lock-only statement does not refresh a waiting guard.
 
 ## Adding a lock
 
