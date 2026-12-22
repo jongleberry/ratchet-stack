@@ -69,7 +69,10 @@ loaded only when it is needed, and nowhere else.
   `deciding-or-asking`).
 - Do not keep a principle, or a repository or global rule, only in an agent's memory. Memory
   belongs to one agent on one machine; other agents, other people, and CI never see it. Write the
-  rule where it is shared, and keep memory for personal preferences and pointers.
+  rule where it is shared, and leave no copy in memory.
+- Keep memory for facts that expire, such as an outage or a freeze, and write the end into each one:
+  an absolute date, or the event that ends it. Mark a note that holds for one session with that
+  session's id, so other sessions ignore it. Delete a note once it has ended.
 
 ## Writing a rule
 
@@ -100,5 +103,5 @@ Ask of a change to agent rules:
 - Is any rule in a harness-specific file, or copied into two files?
 - Is every new docs page linked from where an agent will look, and is the link checked?
 - Does any rule hold a number that will drift (`documentation`)?
-- Was a decision from this work saved only to memory?
+- Was a decision from this work saved to memory, or a memory written with no end?
 - Is a new or changed skill reviewed with `skill-authoring`?

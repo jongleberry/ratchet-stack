@@ -11,12 +11,12 @@ needed.
 
 <!-- evals:headline -->
 
-- **349 cases** across 69 skills.
-- **Pass rate with the plugin:** 91%; weighted by priority (critical, high, medium, low = 4, 3, 2, 1): 91%. Over the 349 cases that ran every planned attempt.
+- **350 cases** across 69 skills.
+- **Pass rate with the plugin:** 91%; weighted by priority (critical, high, medium, low = 4, 3, 2, 1): 91%. Over the 350 cases that ran every planned attempt.
 - **With the plugin:** mean score 0.90.
-- **Without it:** mean score 0.42, over the 349 cases measured both ways.
-- **240 cases** are ones the model fails unaided. The other 109 it already gets right: 14 check that a skill stays out of the way, and 95 show at most that the skill loads.
-- **328 of 349 cases** meet their target: critical 8 of 10, high 47 of 49, medium 248 of 265, low 25 of 25. The rows come from different runs, and a row with fewer attempts than planned stopped early: read it as a verdict, not a rate.
+- **Without it:** mean score 0.43, over the 350 cases measured both ways.
+- **240 cases** are ones the model fails unaided. The other 110 it already gets right: 14 check that a skill stays out of the way, and 96 show at most that the skill loads.
+- **329 of 350 cases** meet their target: critical 8 of 10, high 47 of 49, medium 249 of 266, low 25 of 25. The rows come from different runs, and a row with fewer attempts than planned stopped early: read it as a verdict, not a rate.
 - **Loading** is counted for every case of 69 of 69 skills, and 56 of those load in at least 80% of attempts. For 0 more it is counted for some cases only, which does not show the skill meets the target. Under it on what was counted: `agent-coordination`, `debugging`, `deciding-or-asking`, `documentation`, `implementing-changes`, `incident-response`, `journal`, `performance-measurement`, `postgres-node-performance-tuning`, `recall`, `static-code-analysis`, `status-reports`, `technical-writing`.
 
 <!-- /evals:headline -->
@@ -42,8 +42,8 @@ counts every attempt of the plugin's cases that has a loading count.
 | `ratchet-backend`   | 23     | 124   | 0.95        | 0.43           | 41                    | 360 of 385            | 124 of 124 |
 | `ratchet-code`      | 13     | 66    | 0.97        | 0.44           | 22                    | 201 of 210            | 66 of 66   |
 | `ratchet-github`    | 12     | 70    | 0.96        | 0.38           | 17                    | 235 of 258            | 70 of 70   |
-| `ratchet-workflows` | 16     | 54    | 0.84        | 0.51           | 26                    | 145 of 200, under 80% | 52 of 54   |
-| All                 | 69     | 349   | 0.90        | 0.42           | 109                   | 985 of 1162           | 328 of 349 |
+| `ratchet-workflows` | 16     | 55    | 0.84        | 0.52           | 27                    | 148 of 203, under 80% | 53 of 55   |
+| All                 | 69     | 350   | 0.90        | 0.43           | 110                   | 988 of 1165           | 329 of 350 |
 
 <!-- /evals:plugins -->
 
@@ -109,7 +109,7 @@ Grouped by plugin.
 | `triage-codex-security`            | `ratchet-github`    | 2     | 1.00        | 0.64           | 0                     | 6 of 6              | 2 of 2     |
 | `upstream-contributions`           | `ratchet-github`    | 3     | 1.00        | 0.72           | 1                     | 9 of 9              | 3 of 3     |
 | `agent-coordination`               | `ratchet-workflows` | 2     | 0.67        | 1.00           | 2                     | 2 of 6, under 80%   | 2 of 2     |
-| `agent-rules`                      | `ratchet-workflows` | 3     | 1.00        | 0.00           | 0                     | 9 of 9              | 3 of 3     |
+| `agent-rules`                      | `ratchet-workflows` | 4     | 1.00        | 0.25           | 1                     | 12 of 12            | 4 of 4     |
 | `change-review`                    | `ratchet-workflows` | 3     | 1.00        | 1.00           | 3                     | 9 of 9              | 3 of 3     |
 | `debugging`                        | `ratchet-workflows` | 2     | 0.75        | 1.00           | 2                     | 3 of 6, under 80%   | 2 of 2     |
 | `deciding-or-asking`               | `ratchet-workflows` | 1     | 0.31        | 0.00           | 0                     | 0 of 8, under 80%   | 0 of 1     |
