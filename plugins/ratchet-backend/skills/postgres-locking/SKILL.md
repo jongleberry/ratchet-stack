@@ -28,11 +28,10 @@ needs; do not add one beside it.
   action and what the request read (action, actor, entity, previous row id), so a retry or a
   concurrent duplicate reuses the id and a different action does not, and dedupe where the effect is delivered, with a
   unique key and `ON CONFLICT DO NOTHING`. Serializing the writers is not the fix.
-- **A guard inside the writing statement needs no lock.**
-  `UPDATE ... WHERE id = $1 AND EXISTS (<guard>)` reads the guard and the target in one snapshot.
-  Do not lock the guarded row first, in a separate statement or in a CTE. A guard on another row
-  can still change the moment after; that is best effort, and only the reasons under "When a
-  lock is allowed" justify more.
+- **A guard inside the writing statement needs no lock.** `UPDATE ... WHERE id = $1 AND EXISTS
+  (<guard>)` reads the guard and the target in one snapshot. Do not lock the guarded row first, in a
+  separate statement or in a CTE. A guard on another row can still change the moment after; that is
+  best effort, and only the reasons under "When a lock is allowed" justify more.
 - **A conditional write needs no lock on the row it writes.** `UPDATE ... WHERE state = 'open'`
   and `INSERT ... ON CONFLICT` already decide atomically. Delete the `SELECT ... FOR UPDATE` that
   precedes one, and read the row count to learn who won. Do not lock a row to read its prior
