@@ -113,8 +113,8 @@ await tx.query('SELECT 1 FROM playlists WHERE id = $1 FOR NO KEY UPDATE', [playl
   rows it found locks neither its candidates nor its cursor row ([bounded-iteration](../bounded-iteration/SKILL.md)).
 - Remove a lock by deleting it, not by swapping in another serializer.
 - Before adding, moving, or removing one, read [lock order and deadlocks](references/deadlocks.md):
-  locks triggers and foreign keys take, what removing one does to other writers, why a lock-only
-  statement does not refresh a waiting guard, and how wide a `SERIALIZABLE` transaction may be.
+  locks triggers and foreign keys take, what removing one does to other writers, and why a
+  lock-only statement does not refresh a waiting guard.
 
 ## Adding a lock
 

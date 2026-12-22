@@ -1,5 +1,5 @@
 ---
-description: A `SERIALIZABLE` payout release fails with `40001` against unrelated inserts because it finds its row through a broader index; the fix finds the id first, re-reads by primary key and re-checks inside the transaction, and handles and tests a stale id.
+description: A `SERIALIZABLE` payout release fails with `40001` against unrelated inserts because it finds its row through a broader index; the fix finds the id first, re-reads by primary key and re-checks inside the transaction, and handles and tests a stale id. Ceiling case: passes without the plugin; it shows the skill loads.
 tags: [postgres-locking, skill-fired]
 max_turns: 10
 allowed_tools: [Read, Glob, Grep, Skill]
