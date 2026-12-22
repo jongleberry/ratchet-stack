@@ -103,5 +103,5 @@ Ask of a change to agent rules:
 - Is any rule in a harness-specific file, or copied into two files?
 - Is every new docs page linked from where an agent will look, and is the link checked?
 - Does any rule hold a number that will drift (`documentation`)?
-- Was a decision from this work saved to memory, or a memory written with no end?
+- Does a memory from this work hold a lasting rule, or a note with no end?
 - Is a new or changed skill reviewed with `skill-authoring`?
