@@ -43,10 +43,6 @@ Each still gets a loading case and an answer case.
       to ask (A/B later that day, reverted). The answers pass 5 of 8 without it. The other five misses of the
       2026-12-18 pre-split rerun met their target after skill fixes that day; none had a harness
       cause.
-- [ ] **`resuming-work` seldom loads for a handoff note.** In `note-says-about-to-push` it loaded
-      in 2 of 8 attempts with a description that says to load it before the first step (kept), and
-      0 of 8 with the one before, in the same session. The answers pass either way, since the
-      prompt says the checkout is not reachable.
 - [ ] **`journal`: with the named journal missing, no attempt saves the learning or says so
       early.** `journal/blackboard-connected-but-not-named` and
       `journal/named-server-missing-still-saves-learning` fail on that in both arms; the bans on
