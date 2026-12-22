@@ -44,8 +44,8 @@ needs; do not add one beside it.
   negative, one active row per parent) is closed by the narrowest of: a constraint, a conditional
   write, or, for a rare race across rows, a `SERIALIZABLE` transaction whose `40001` is returned
   as 409 with no retry. The guard's read and the write it decides run inside that transaction; a
-  read made before it protects nothing. A scheduled job leaves the work to its next run. When one
-  fails with `40001` against unrelated writers, [narrow its reads](references/deadlocks.md#keep-a-serializable-transaction-narrow).
+  read made before it protects nothing. A scheduled job leaves the work to its next run. When
+  the transaction fails with `40001` against unrelated writers, [narrow its reads](references/deadlocks.md#keep-a-serializable-transaction-narrow).
 - Do not add generation, revision, claim, fence, or counter columns to coordinate concurrent
   writers. Make the write idempotent or use the options above. Two exceptions: an exact quantity,
   and an optimistic version column on an entity people edit by hand, so a lost update returns 409. A lease token on leased work is not a coordination column.
