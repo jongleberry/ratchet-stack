@@ -389,6 +389,8 @@ recorded its run; [HISTORY.md][history] has the runs through #298 (2026-12-12).
   of 3 with the plugin and 2 of 3 without, because the grader and the rule rejected a 409 for a
   stale id; every answer they rejected was safe, so both now accept it. No attempt of that run
   opened `deadlocks.md`; after `SKILL.md` linked it beside its `SERIALIZABLE` rule, 3 of 3 did.
+  The `postgres-locking` rows were not re-measured after #379 reworded that link and said a
+  primary-key re-read can still conflict.
 - **`resuming-work`, 2026-12-21 (Pacific)**, Claude Code 2.1.354, eight attempts per arm at
   `388c740`, after eight plugin-only attempts on the text before it in the same session. It
   measured the rule for a handoff file kept over long work, and a description that names updating

@@ -71,6 +71,10 @@ have nothing to do with it.
   - Do this only when the decision is about the rows found. When it depends on the whole set (a
     count, "no other row matches", "every match"), a row added after the early read goes unseen,
     so keep the full lookup inside.
+  - Expect fewer `40001`s, not none. A B-tree lookup, by primary key too, tracks the index page it
+    lands on, so an insert on that page still conflicts. With sequential keys, such as an identity
+    column or UUIDv7, new rows go to the last page, so a recently inserted row is the likeliest to
+    collide. Keep the 409.
 - Do not wrap a delete that cascades across many tables in `SERIALIZABLE`. Larger tables and
   better statistics do not narrow it. Use a lock on the root row for that case, where one is
   allowed.
