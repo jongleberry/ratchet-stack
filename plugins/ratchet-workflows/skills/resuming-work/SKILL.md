@@ -1,6 +1,6 @@
 ---
 name: resuming-work
-description: Use when a message says "continue", "resume", or "pick up where we left off", or hands you a summary or handoff note from another session - load it before the first step, since the note may be stale. Also after a crash, context reset, or long wait, and before leaving work that may be interrupted. Rebuild the real state before acting, and leave work resumable.
+description: Use when a message says "continue", "resume", or "pick up where we left off", or hands you a summary or handoff note from another session - load it before the first step, since the note may be stale. Also after a crash, context reset, or long wait, before stopping work midway, and when updating a handoff file kept during long work. Rebuild the real state before acting, and leave work resumable.
 ---
 
 # Resuming work
@@ -51,6 +51,21 @@ Do this before work that may be interrupted, and whenever you stop:
 - Write the state where the next reader will look, such as the pull request or the issue: what is
   done, what is in flight, what is next, and what was ruled out with the reason. For the handoff
   note itself, use [status-reports](../status-reports/SKILL.md).
+
+## Keep a long-running handoff current
+
+A handoff file kept over days of work fills up when each check-in adds an entry. The next reader
+then pays for all of it and still has to work out which entries are true.
+
+- Rewrite the file to say what is true now. Do not append what happened.
+- Keep what is in flight, what is blocked and on what, open decisions, standing instructions, and
+  what was ruled out with the reason.
+- Remove an item when it finishes. If its history matters, check that it is on the issue or pull
+  request first.
+- Leave out what a command can tell the reader, such as commit hashes, queue positions, and check
+  status. Name the pull request or branch to look up instead.
+- When nothing the file records has changed, do not edit it. A "no change" entry is noise.
+- Keep it to about a page. When it grows past that, cut it before adding more.
 
 ## Clean up what was left
 
