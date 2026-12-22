@@ -65,7 +65,8 @@ have nothing to do with it.
   the candidate ids before the transaction, then re-read each by primary key inside it and
   re-check every condition the decision depends on. The early read is only a hint; the re-check is
   what protects the rule.
-  - When a candidate is gone or no longer matches, run the full lookup inside the transaction.
+  - When a candidate is gone or no longer matches, another row may match now. Run the full lookup
+    inside the transaction, or return 409 so the caller tries again; do not report "not found".
     Test that path: change the row between the two reads and assert the outcome.
   - Do this only when the decision is about the rows found. When it depends on the whole set (a
     count, "no other row matches", "every match"), a row added after the early read goes unseen,
