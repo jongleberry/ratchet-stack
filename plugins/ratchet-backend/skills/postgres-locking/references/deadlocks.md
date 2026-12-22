@@ -60,6 +60,16 @@ cascade over tables it scans. A wide transaction then fails with `40001` against
 have nothing to do with it.
 
 - Keep it to a few index-served reads and the write they decide.
+- A lookup served by a broader index than its condition tracks every row in that range, so an
+  unrelated insert there fails it. Match the index to the condition where you can. Otherwise find
+  the candidate ids before the transaction, then re-read each by primary key inside it and
+  re-check every condition the decision depends on. The early read is only a hint; the re-check is
+  what protects the rule.
+  - When a candidate is gone or no longer matches, run the full lookup inside the transaction.
+    Test that path: change the row between the two reads and assert the outcome.
+  - Do this only when the decision is about the rows found. When it depends on the whole set (a
+    count, "no other row matches", "every match"), a row added after the early read goes unseen,
+    so keep the full lookup inside.
 - Do not wrap a delete that cascades across many tables in `SERIALIZABLE`. Larger tables and
   better statistics do not narrow it. Use a lock on the root row for that case, where one is
   allowed.
