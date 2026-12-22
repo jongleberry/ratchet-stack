@@ -381,7 +381,10 @@ recorded its run; [HISTORY.md][history] has the runs through #298 (2026-12-12).
   measured the rule for a handoff file kept over long work, and a description that names updating
   one. The new case `update-the-running-handoff` went from 0 to 8 of 8, and its loading from 1 to
   8 of 8. `note-says-about-to-push` passed and loaded 8 of 8 on both texts, so its rise from 2 of
-  8 loaded on 2026-12-19 does not come from this change.
+  8 loaded on 2026-12-19 does not come from this change. The sixteen failing
+  attempts of the new case (old text and no plugin) had all dropped the dated log and kept the
+  live items; they failed because the merged pull requests kept entries of their own, and each
+  also kept a commit hash. The case shows finished work leaving the file, not a log being stopped.
 - **`react-app-structure` and `webhooks`, 2026-12-21**, Claude Code 2.1.353, three attempts per
   arm, with and without the plugin. It measured the freshness rule after it allowed a bounded
   poll for one result the user started, and the rule to confirm a hosted flow on return, with

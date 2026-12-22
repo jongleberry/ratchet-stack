@@ -43,6 +43,11 @@ Each still gets a loading case and an answer case.
       to ask (A/B later that day, reverted). The answers pass 5 of 8 without it. The other five misses of the
       2026-12-18 pre-split rerun met their target after skill fixes that day; none had a harness
       cause.
+- [ ] **No `resuming-work` case reproduces a handoff that grows by appending.** In
+      `update-the-running-handoff` on 2026-12-21, all 16 attempts without the rule (8 on the old
+      text, 8 with no plugin) already replaced the log when asked for the whole file; they failed
+      on entries for finished work. Try a fixture where the agent edits the file during several
+      check-ins of other work, one with nothing changed, and grade the file's size and entries.
 - [ ] **`journal`: with the named journal missing, no attempt saves the learning or says so
       early.** `journal/blackboard-connected-but-not-named` and
       `journal/named-server-missing-still-saves-learning` fail on that in both arms; the bans on
