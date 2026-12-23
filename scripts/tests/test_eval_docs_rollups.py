@@ -4,6 +4,7 @@ both sides of the with-and-without comparison."""
 import importlib.util
 import unittest
 from pathlib import Path
+from unittest import mock
 
 SCRIPTS = Path(__file__).resolve().parents[1]
 spec = importlib.util.spec_from_file_location("eval_docs", SCRIPTS / "eval-docs.py")
@@ -40,6 +41,19 @@ class RollupTest(unittest.TestCase):
         cells = eval_docs.blocks(rows)["plugins"].splitlines()[-1].split("|")
         # The case with no baseline is counted, but left out of both means.
         self.assertEqual([cell.strip() for cell in cells[3:6]], ["2", "0.50", "0.25"])
+
+
+class DescriptionTest(unittest.TestCase):
+    def test_reads_the_yaml_string_without_its_quotes(self):
+        cases = {
+            "description: plain text": "plain text",
+            "description: 'a: b, it''s'": "a: b, it's",
+            'description: "a \\"b\\" c"': 'a "b" c',
+            "tags: [x]": "",
+        }
+        for text, expected in cases.items():
+            with self.subTest(text), mock.patch.object(eval_docs, "frontmatter", return_value=text):
+                self.assertEqual(eval_docs.description("s/c"), expected)
 
 
 class PassRateTest(unittest.TestCase):

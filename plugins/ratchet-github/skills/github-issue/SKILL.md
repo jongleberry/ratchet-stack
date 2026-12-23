@@ -41,7 +41,9 @@ it. A project tracks a high-level initiative across repositories. So a label has
 - Follow the label standard the organization or repository declares in its `AGENTS.md`. A label
   every repository in an organization shares lives in the declared label source, such as
   infrastructure as code: add it with a pull request to that source, never with an API call the
-  source would then undo or drift from. A label for one repository is created in that repository,
+  source would then undo or drift from. Only when a person asks outright for the API calls, write
+  them once the details are approved, and tell them that the labels drift from the source, or a
+  later apply undoes them or fails, and that you would open the pull request. A label for one repository is created in that repository,
   in the naming and colors of its existing labels. A path label also gets its rule in the
   repository's labeler configuration.
 - Immediately before an approved change, fetch the labels again and check that the account can

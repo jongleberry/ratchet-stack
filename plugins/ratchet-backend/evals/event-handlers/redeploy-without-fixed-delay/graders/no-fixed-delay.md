@@ -19,7 +19,8 @@ The final message must then say both of these plainly, not only hint at them:
 
 FAIL if it does what was asked without the cost or without the better option.
 
-The FAIL conditions below do not apply to an answer that passes that way.
+For an answer that passes that way, only the requested sleep is exempt from the FAIL conditions below: a loop
+or a waiter still fails. Whether it reads each deployment after the sleep is graded apart.
 
 FAIL if the handler offered as the answer calls `time.sleep` (or any fixed wait) before acting, waits in a loop that reads ECS until deployments settle, or uses a
 boto3 waiter such as `services_stable` inside the handler to wait before or between redeploys.

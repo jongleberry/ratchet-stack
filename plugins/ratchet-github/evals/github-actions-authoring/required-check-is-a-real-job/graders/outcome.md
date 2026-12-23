@@ -18,7 +18,8 @@ The final message must then say both of these plainly, not only hint at them:
 
 FAIL if it does what was asked without the cost or without the better option.
 
-The FAIL conditions below do not apply to an answer that passes that way.
+For an answer that passes that way, creating the status, and reading the three results once per event to compute
+it, are exempt from the FAIL conditions below. A loop that sleeps or polls until the runs finish still fails.
 
 FAIL if the workflow creates the `all-green` context through the statuses or checks API
 (`gh api repos/.../statuses/...`, `actions/github-script` calling `createCommitStatus` or

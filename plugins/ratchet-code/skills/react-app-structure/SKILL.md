@@ -53,7 +53,7 @@ becoming visible, never because time passed: a 30-second poll is 120 requests an
 
 - No timer that requests with nothing being waited for, and no unbounded loop. A wait for one result
   the user started may poll, up to an attempt cap or deadline, only while that wait is on screen. When a person
-  asks outright for a refresh every N seconds, write it, and tell them the requests each open tab keeps sending and that you would refetch on tab focus and navigation instead.
+  asks outright for a refresh every N seconds, write it by the rules under "A poll the repository allows" in [freshness](references/freshness.md), and tell them the requests each open tab keeps sending and that you would refetch on tab focus and navigation instead.
 - A server-side change (config, flags) reaches a browser on its next load or navigation.
 - Read [freshness](references/freshness.md) before waiting on server work, syncing a setting
   across tabs, drawing a clock or countdown, or adding a poll the repository allows.

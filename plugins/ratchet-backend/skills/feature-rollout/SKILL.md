@@ -18,9 +18,10 @@ watched, and undone alone.
   behavior, and the flag exists only to turn the fix off if it misfires.
 - A missing or unreadable flag value resolves to the same default as an unset one. Do not let a
   flag-service outage turn a feature on.
-- When a person asks outright to ship the flag on, write it on, and tell them two things: the
-  deploy is then also the behavior change, and you would default it off and turn it on as a
-  separate step after the deploy.
+- When a person asks outright to ship the flag on, write the default and the fallback on,
+  and tell them what it costs (the deploy is then also the behavior change, and a flag-service
+  outage leaves the feature on) and that you would default it off and turn it on as a separate
+  step after the deploy.
 
 ## Deployed is not active
 

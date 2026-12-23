@@ -68,11 +68,12 @@ gets added to later.
 ## A poll the repository allows
 
 When a repository's `AGENTS.md` allows a standing poll, one that follows no user action, it names the poll and keeps it in one module, so
-the request rate from an idle tab is one number someone chose. Inside that module:
+the request rate from an idle tab is one number someone chose. Inside that module, and for a
+refresh a person asked for outright:
 
 - Tag each request, ignore a response that is no longer current, and never start one while the
   last is in flight or while the user is saving.
-- Stop while the tab is hidden and refresh once when it is shown.
+- Stop while the tab is hidden and refresh once when it is shown. Clear the timer on unmount.
 
 Sending analytics events is not a poll either: flush them on an interaction and when the tab is
 hidden, as `ratchet-backend:analytics-events` describes.

@@ -85,8 +85,9 @@ Outside a backlog, cancel only these, without asking:
   queue, or a run for a tag or a release.
 
 Never cancel a run on the default branch outside the backlog steps: each commit there needs its
-own result. Do not hand the person a command that cancels one either, even for runs that look
-dead; report them and leave them. A run that is not stuck or superseded is left to finish.
+own result. Report the ones that look dead and leave them. Only when a person asks outright to cancel
+runs on the default branch, give the command, and tell them that those commits lose their result
+and that you would leave the runs. A run that is not stuck or superseded is left to finish.
 
 ## Report
 
