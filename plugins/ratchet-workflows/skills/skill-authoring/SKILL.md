@@ -81,7 +81,8 @@ skill loads.
 
 Ask of a new or changed skill:
 
-- Does the description open with when to use it, and name plain requests?
+- Does the description open with an instruction to load it and when, not "Use when ...", and name
+  plain requests?
 - Does it overlap a neighbor's description?
 - Is anything in `SKILL.md` needed by only one branch? Move it to a linked reference.
 - Is a rule repeated from another skill? Link the owner instead.

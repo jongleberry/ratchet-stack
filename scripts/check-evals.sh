@@ -2,7 +2,7 @@
 # Fails when a skill has no eval case that asserts the skill fired: a `tool_used` grader on the
 # Skill tool that names the skill and does not allow zero calls. Also fails when a SKILL.md is
 # longer than 150 lines; detail belongs in the skill's references/. Also fails when a
-# description does not open with the instruction to load the skill, or is 400 characters or more. Also fails when the cases in
+# description does not open with the instruction to load the skill, or is 400 characters or more, or is not on one line. Also fails when the cases in
 # evals/cases.csv differ from the case directories (plugins/<plugin>/evals/<skill>/<case>), when a
 # case has more than one priority tag or an unknown one, when a folder inside a plugin other than
 # its eval suite is named evals, or when a generated table is out of date.
@@ -37,7 +37,13 @@ while IFS= read -r skill_md; do
     status=1
   fi
   # AGENTS.md: a small model skips a skill whose description does not tell it to load the skill.
-  description="$(sed -n "s/^description: *//p" "$skill_md" | head -n 1 |
+  # Only the frontmatter counts, and the value stays on one line so that its length can be read.
+  frontmatter="$(awk 'NR == 1 && /^---[ \t]*$/ { on = 1; next } on && /^---[ \t]*$/ { exit } on' "$skill_md")"
+  if awk '/^[^ \t]/ { on = /^description:/; next } on && NF { wrapped = 1 } END { exit !wrapped }' <<<"$frontmatter"; then
+    echo "::error::$name's description must be on one line." >&2
+    status=1
+  fi
+  description="$(sed -n "s/^description: *//p" <<<"$frontmatter" | head -n 1 |
     sed "s/^'\(.*\)'\$/\1/; s/^\"\(.*\)\"\$/\1/")"
   if [[ "$description" != "You must load this "* ]] || [ "${#description}" -ge 400 ]; then
     echo "::error::$name's description must open with \"You must load this\" and stay under 400 characters." >&2
