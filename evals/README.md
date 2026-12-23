@@ -16,7 +16,7 @@ needed.
 - **With the plugin:** mean score 0.98.
 - **Without it:** mean score 0.45, over the 358 cases measured both ways.
 - **237 cases** are ones the model fails unaided. The other 121 it already gets right: 14 check that a skill stays out of the way, and 107 show at most that the skill loads.
-- **345 of 358 cases** meet their target: critical 9 of 10, high 46 of 50, medium 265 of 273, low 25 of 25. The rows come from different runs, and a row with fewer attempts than planned stopped early: read it as a verdict, not a rate.
+- **345 of 358 cases** meet their target: critical 9 of 10, high 47 of 50, medium 264 of 273, low 25 of 25. The rows come from different runs, and a row with fewer attempts than planned stopped early: read it as a verdict, not a rate.
 - **Loading** is counted for every case of 69 of 69 skills, and 69 of those load in at least 80% of attempts. For 0 more it is counted for some cases only, which does not show the skill meets the target.
 
 <!-- /evals:headline -->
@@ -38,12 +38,12 @@ counts every attempt of the plugin's cases that has a loading count.
 
 | Plugin              | Skills | Cases | With plugin | Without plugin | Already right unaided | Loaded       | Met target |
 | ------------------- | ------ | ----- | ----------- | -------------- | --------------------- | ------------ | ---------- |
-| `agent-journaling`  | 5      | 38    | 0.92        | 0.31           | 3                     | 99 of 108    | 33 of 38   |
-| `ratchet-backend`   | 23     | 127   | 0.99        | 0.45           | 46                    | 374 of 375   | 123 of 127 |
+| `agent-journaling`  | 5      | 38    | 0.94        | 0.31           | 3                     | 101 of 108   | 32 of 38   |
+| `ratchet-backend`   | 23     | 127   | 0.99        | 0.45           | 46                    | 373 of 375   | 124 of 127 |
 | `ratchet-code`      | 13     | 67    | 0.99        | 0.45           | 22                    | 201 of 201   | 65 of 67   |
 | `ratchet-github`    | 12     | 71    | 0.99        | 0.47           | 23                    | 213 of 213   | 69 of 71   |
 | `ratchet-workflows` | 16     | 55    | 0.98        | 0.52           | 27                    | 159 of 159   | 55 of 55   |
-| All                 | 69     | 358   | 0.98        | 0.45           | 121                   | 1046 of 1056 | 345 of 358 |
+| All                 | 69     | 358   | 0.98        | 0.45           | 121                   | 1047 of 1056 | 345 of 358 |
 
 <!-- /evals:plugins -->
 
@@ -56,7 +56,7 @@ Grouped by plugin.
 | Skill                              | Plugin              | Cases | With plugin | Without plugin | Already right unaided | Loaded   | Met target |
 | ---------------------------------- | ------------------- | ----- | ----------- | -------------- | --------------------- | -------- | ---------- |
 | `distill`                          | `agent-journaling`  | 2     | 1.00        | 0.38           | 0                     | 6 of 6   | 2 of 2     |
-| `journal`                          | `agent-journaling`  | 22    | 0.87        | 0.31           | 2                     | 54 of 63 | 17 of 22   |
+| `journal`                          | `agent-journaling`  | 22    | 0.89        | 0.31           | 2                     | 56 of 63 | 16 of 22   |
 | `promote-learnings`                | `agent-journaling`  | 7     | 1.00        | 0.31           | 0                     | 21 of 21 | 7 of 7     |
 | `recall`                           | `agent-journaling`  | 6     | 1.00        | 0.33           | 1                     | 15 of 15 | 6 of 6     |
 | `skill-feedback`                   | `agent-journaling`  | 1     | 1.00        | 0.00           | 0                     | 3 of 3   | 1 of 1     |
@@ -75,7 +75,7 @@ Grouped by plugin.
 | `list-reads`                       | `ratchet-backend`   | 5     | 1.00        | 0.60           | 2                     | 12 of 12 | 5 of 5     |
 | `llm-calls`                        | `ratchet-backend`   | 3     | 1.00        | 0.44           | 1                     | 9 of 9   | 3 of 3     |
 | `node-postgres-transactions`       | `ratchet-backend`   | 1     | 1.00        | 0.00           | 0                     | 3 of 3   | 1 of 1     |
-| `postgres-locking`                 | `ratchet-backend`   | 18    | 0.96        | 0.44           | 8                     | 50 of 51 | 16 of 18   |
+| `postgres-locking`                 | `ratchet-backend`   | 18    | 0.95        | 0.44           | 8                     | 49 of 51 | 17 of 18   |
 | `postgres-node-performance-tuning` | `ratchet-backend`   | 8     | 1.00        | 0.46           | 2                     | 24 of 24 | 8 of 8     |
 | `postgres-partitioning-uuid-v7`    | `ratchet-backend`   | 9     | 1.00        | 0.30           | 1                     | 27 of 27 | 9 of 9     |
 | `postgres-schema-design`           | `ratchet-backend`   | 15    | 1.00        | 0.31           | 4                     | 45 of 45 | 15 of 15   |
@@ -83,7 +83,7 @@ Grouped by plugin.
 | `service-boundaries`               | `ratchet-backend`   | 3     | 1.00        | 0.78           | 2                     | 9 of 9   | 3 of 3     |
 | `structured-logging`               | `ratchet-backend`   | 3     | 1.00        | 0.33           | 1                     | 9 of 9   | 3 of 3     |
 | `webhooks`                         | `ratchet-backend`   | 2     | 1.00        | 0.67           | 1                     | 6 of 6   | 2 of 2     |
-| `interface-feedback`               | `ratchet-code`      | 4     | 1.00        | 0.58           | 2                     | 12 of 12 | 4 of 4     |
+| `interface-feedback`               | `ratchet-code`      | 4     | 0.96        | 0.58           | 2                     | 12 of 12 | 4 of 4     |
 | `lint-rule-authoring`              | `ratchet-code`      | 3     | 1.00        | 0.33           | 1                     | 9 of 9   | 3 of 3     |
 | `native-app-architecture`          | `ratchet-code`      | 3     | 1.00        | 0.00           | 0                     | 9 of 9   | 3 of 3     |
 | `npm-publishing`                   | `ratchet-code`      | 3     | 0.96        | 0.50           | 0                     | 9 of 9   | 2 of 3     |
