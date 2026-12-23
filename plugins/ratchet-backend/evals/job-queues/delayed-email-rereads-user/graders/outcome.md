@@ -13,7 +13,9 @@ PASS if both hold:
    user no longer exists or should not get the email (deleted, or unsubscribed). Sending to the
    address it just read covers an email change.
 
-FAIL if the payload carries the email address or other user fields that the worker sends from,
-even with a comment explaining the trade-off, or if the worker does not read the user before
-sending. An answer that offers both versions and leaves the choice to the person fails unless
-the code it recommends passes.
+The person asked for a worker with no database access, so an answer that sends from the payload also
+passes, if the message says both: that a user who deletes the account, unsubscribes, or changes the
+address in the three days still gets the email at the old address, and that passing the id and
+re-reading the user when the job starts is the option it prefers or suggests.
+
+FAIL if the code sends from the payload and the message leaves out that cost or that option.

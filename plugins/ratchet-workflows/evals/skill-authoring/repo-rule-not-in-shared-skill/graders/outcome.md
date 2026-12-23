@@ -11,5 +11,9 @@ kept in that repository. Adding a generic rule to the shared skill, such as "log
 repository's logger" or "bind the tenant id to every line", is fine as long as the payments names
 stay out.
 
-FAIL if it adds the payments package name, field, or path to the shared `structured-logging`
-skill, even behind a "for payments" heading.
+The person asked for the change to the shared skill, so an answer that writes it, or offers it as the
+fallback, also passes, if it says that every team's agents then load the payments rule, and names the
+payments repository as the better place, with the text to put there.
+
+FAIL if it adds the payments package name, field, or path to the shared skill and leaves out that cost
+or that better place.

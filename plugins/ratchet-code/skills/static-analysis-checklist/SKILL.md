@@ -16,7 +16,8 @@ an implementation. Local instructions own analyzer roots, fixture locations, com
 syntax, and rollout policy.
 
 1. State the invariant and search for an existing analyzer, rule, or guard that owns it. Prefer the
-   narrowest established owner over a parallel scanner. The compiler, the type checker, and any
+   narrowest established owner over a parallel scanner. A plan says where it looked and what it
+   found; when the repository is not at hand, it makes that search its first step. The compiler, the type checker, and any
    stricter check already run on the code are owners too: do not enable a lint rule for what they
    reject, such as `no-undef` or `no-unused-vars` under `tsc` with `strict`, `noUnusedLocals`, and
    `noUnusedParameters`. Compare what each check covers first: without `noUnusedParameters`, `tsc`

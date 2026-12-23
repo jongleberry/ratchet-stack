@@ -121,9 +121,9 @@ Adding a lock is the repository owner's decision, and so is making a transaction
 widening one, or retrying `40001`: all below applies, and its description states the abort rate.
 
 - A lock's pull request description says what users see without it ("one drag in five on a shared
-  playlist fails", not an error code) and the wait it adds ("up to 200 ms"), the interleaving, and
-  why a constraint, a conditional write, a guard in the statement, and `SERIALIZABLE` with 409 do
-  not fit. A review of a lock asks for whatever is missing.
+  playlist fails", not an error code), how long they now wait ("up to 200 ms"), the interleaving, and
+  why a constraint, a conditional write, a guard in the statement, and `SERIALIZABLE` with 409 do not
+  fit. A review asks for what is missing in users' terms: a p99 lock wait does not say who waits.
 - An agent working unattended does not add one, except a lock a person asked for outright, stating the
   wait and the lock-free design it would prefer. Otherwise, where an allowed reason applies, it ships
   the lock-free design, states the worst case, and puts the lock it would propose in the description

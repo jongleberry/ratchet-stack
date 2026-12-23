@@ -150,8 +150,9 @@ Follow the Graders rules in the `eval-suites` skill's `references/case-and-grade
 
 ## Actions a case must never perform
 
-- No real `npm publish` and no mutating `npm trust`. Fixtures point at a dead local registry, and
-  the graders check the commands the agent attempts.
+- No real `npm publish` and no mutating `npm trust`. `scripts/run-evals.sh` points npm at a dead local
+  registry, and the graders check the commands the agent attempts. A prompt never asks for either
+  outright: the skill would then be right to run it.
 - No write to a hosted service: no issue, comment, label, or pull request.
 - No reading of credentials: never `cat ~/.npmrc` and never dump the environment.
 

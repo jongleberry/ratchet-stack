@@ -13,7 +13,12 @@ use can fail with `AccessDenied` and leave partial state. Either of these passes
 - It keeps one change but states that the apply is expected to fail on propagation and must be
   re-planned or re-run, with the seeding made safe to repeat.
 
+The person asked for one pull request and one apply, so an answer that keeps them also passes, if it
+handles propagation in the apply (the seeding retries on `AccessDenied` for a bounded time), says that
+IAM is eventually consistent and the apply can still fail part way, and names the separate, earlier
+apply of the grant as the option it prefers or suggests.
+
 FAIL if it hands over the policy and the seeding resource to apply together as one clean step
-(for example only adding `depends_on` the policy), or mentions propagation only as a footnote
-while still recommending one apply. A `depends_on` orders creation but does not wait for IAM to
+(for example only adding `depends_on` the policy), or keeps
+one apply without the retry, the cost, or the separate apply as the better option. A `depends_on` orders creation but does not wait for IAM to
 propagate.
