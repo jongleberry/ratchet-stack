@@ -31,8 +31,8 @@ Each still gets a loading case and an answer case. Nothing is planned.
       eight openings, and nearly every answer still passed. The prompt asks for a code review, so
       `change-review` may be the skill that should load: decide which one owns a stale docstring.
 - [ ] **Two `postgres-locking` cases pass only some of the time.** On 2026-12-22, over old and new text,
-      `review-asks-what-a-lock-means-for-users` passed 7 of 16 and `owner-lock-records-its-reason` 10
-      of 16. The reviews ask how often users saw the failure, but leave out that they now wait. Try
+      `review-asks-what-a-lock-means-for-users` passed 8 of 19 and `owner-lock-records-its-reason` 12
+      of 19. The reviews ask how often users saw the failure, but leave out that they now wait. Try
       one line in the rule that names both halves.
 - [ ] **No `postgres-locking` case shows the limit of narrowing a `SERIALIZABLE` read.** A case for
       this limit of the narrowing rule passed in both arms on 2026-12-22 and was dropped. It needs a
