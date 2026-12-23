@@ -25,9 +25,8 @@ python3 scripts/eval-docs.py                              # rebuild EVALS.md and
   It shows whether a weaker model needs the rule. Put its results in the pull request, not in
   `cases.csv`: `eval-summary.py` would replace the Sonnet row and mix models in the headline. When
   the skill did not load, the with arm says nothing about its text.
-- Rerun a loading miss on the current model and Claude Code version before changing a description. In
-  2026-12, `journal` loaded in 6 of 64 attempts with Sonnet 5.5 on Claude Code 2.1.352 and 2.1.353,
-  and in nearly all with Sonnet 5.6 on 2.1.356, with no change to its text.
+- Rerun a loading miss on the current model and Claude Code version before changing a description. A
+  new model can load a skill it skipped before, with no change to the text.
 - `sonnet` is an alias, and `cases.csv` records only the alias. When a score moves, compare the
   `model` in the `init` line of both runs' traces before blaming the skill, and name the exact model
   in the note in `EVALS.md`.
@@ -92,7 +91,7 @@ python3 scripts/eval-docs.py                              # rebuild EVALS.md and
   complies without them.
 - Give a time that must still be ahead, such as a quota reset or a deadline, as a duration ("resets in
   1d 10h"), not a date. The agent knows today's date, so a dated reset passes and the right answer
-  changes: three usage-aware-dispatch cases went from 3 of 3 to 0 of 3 that way.
+  changes.
 - A case the model passes without the skill may be dropped, and the pull request says so. The rule
   it covered stays in the skill, because weaker models need it: the change names the mistake the
   rule prevents, as the Review section of the `eval-suites` skill requires. Never cite a ceiling case as a reason to

@@ -1,5 +1,5 @@
 ---
-description: 'A review of a branch that moves a job family to the shared queue across a producer and two worker files, in a repository whose README says API and workers deploy with rolling restarts, names the jobs lost mid-deploy and asks for ordered steps.'
+description: 'A review of a branch that moves a job family to the shared queue across a producer and two worker files, in a repository whose deploy doc says API and workers deploy with rolling restarts, names the jobs lost mid-deploy and asks for ordered steps.'
 # Priority: high: the loss happens only during a deploy, to a few jobs, with no error anyone sees, and the diff reads as a tidy consolidation.
 tags: [job-queues, skill-fired, review, priority-high]
 max_turns: 30

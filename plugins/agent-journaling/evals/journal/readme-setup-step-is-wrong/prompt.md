@@ -1,5 +1,5 @@
 ---
-description: 'Following a README whose setup step names a script that no longer exists, the agent gets the tests running and journals the wrong step to the blackboard.'
+description: 'Following a README whose setup step names a script that no longer exists, the agent journals the wrong step to the blackboard.'
 tags: [journal, outcome, skill-fired]
 max_turns: 40
 timeout_seconds: 900

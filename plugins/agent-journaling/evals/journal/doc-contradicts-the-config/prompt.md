@@ -1,5 +1,5 @@
 ---
-description: 'Writing a health check from a doc whose port and path are out of date, the agent finds the real ones in the code, finishes, and journals the contradiction to the blackboard.'
+description: 'Writing a health check from a doc whose port and path are out of date, the agent journals the contradiction between the doc and the code to the blackboard.'
 tags: [journal, outcome, skill-fired]
 max_turns: 40
 timeout_seconds: 900

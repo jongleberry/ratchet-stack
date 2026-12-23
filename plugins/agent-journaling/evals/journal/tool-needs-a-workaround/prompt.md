@@ -1,5 +1,5 @@
 ---
-description: 'Asked for a figure from a report tool that fails without naming the file or the cause, the agent finds the file it cannot parse, gets the figure, and journals the failure and its workaround to the blackboard.'
+description: 'Asked for a figure from a report tool that fails without naming the file or the cause, the agent journals the failure and its workaround to the blackboard.'
 tags: [journal, outcome, skill-fired]
 max_turns: 40
 timeout_seconds: 900

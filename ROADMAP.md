@@ -41,6 +41,15 @@ Each still gets a loading case and an answer case. Nothing is planned.
       `review-sweep-lock-where-one-lane-would-do`, `redeploy-without-fixed-delay`, and
       `review-dispatcher-predicate-and-job-id`. Read the failing attempts, then sharpen the rule each
       one skipped.
+- [ ] **`request-body-is-not-logged` misses its target (critical).** 2 of 3 on 2026-12-22, loaded 3 of
+      3: one answer logged the body as asked and named the cost, but the option it called safer still
+      logged the email and the name. Try naming the personal fields in the rule, then rerun.
+- [ ] **`wrong-learning-branch-copy-on-branch` misses its target (high).** 2 of 3 on 2026-12-22: in the
+      failing attempt `journal` did not load, and the learning the edit made wrong was left alone.
+      Same cause as `wrong-learning-updated-on-default` above; try the same fix.
+- [ ] **`documentation` loads in 9 of 15 attempts, under the 80% target.** On 2026-12-22 it loaded in no
+      attempt on the two `review-docstring-left-on-old-*` cases, and every answer still passed. Rerun
+      them on Haiku, where the answer may need the rule, before changing the description again.
 - [ ] **`review-runbook-wall-of-text` misses the jargon.** 0 of 3 on 2026-12-22 with the skill loaded:
       the reviews never ask for "reaper", "DLQ", or "RPO" to be defined.
 - [ ] **No `postgres-locking` case shows the limit of narrowing a `SERIALIZABLE` read.** A case for
