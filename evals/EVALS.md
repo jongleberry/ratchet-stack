@@ -402,6 +402,9 @@ recorded its run.
   - **Loading.** `deciding-or-asking/unattended-task-takes-settled-choices` loaded in 8 of 8 attempts
     in a separate run, against 0 of 8 with Sonnet 5.5, with no change to its text. It also loaded 8 of
     8 under another name, so the skill was not renamed or split.
+  - **Not re-measured.** The fixtures of `recall/review-searches-both-sides-of-rename` and
+    `release-notes/pre-1-0-breaking-change-takes-the-minor` were later changed to run on macOS too. On
+    Linux each builds the same files and commits as before, so their rows stand.
 - **`agent-rules`, 2026-12-21 (Pacific)**, Claude Code 2.1.355, three attempts per arm. It measured
   the rule that memory holds only facts that expire, each with its end. The new case
   `lasting-rule-stays-out-of-memory` scored 0 of 3 with the text before it, in the same session,
