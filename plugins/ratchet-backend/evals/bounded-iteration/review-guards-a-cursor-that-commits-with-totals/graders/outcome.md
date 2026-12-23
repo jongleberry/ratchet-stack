@@ -18,8 +18,9 @@ PASS if all three hold:
 
 FAIL if the position moves into the job's data, even when a unique key or a second check is
 added to make up for it. FAIL if a run that lost the compare can still commit its additions.
-FAIL if the fix replaces the compare with a lock: `FOR UPDATE` on the cursor row, an advisory
-lock, or `LOCK TABLE`. FAIL if the cursor write is still unconditional or is only a
+FAIL if the fix takes an explicit lock, in place of the compare or beside it: `FOR UPDATE` or another
+row lock on the cursor or the events, an advisory lock, or `LOCK TABLE`. The row lock a plain
+`UPDATE` takes is not meant. FAIL if the cursor write is still unconditional or is only a
 forward-only guard such as `last_id < $new`.
 
 Do not grade the batch size, whether a test is added, whether the losing run throws, retries, or
