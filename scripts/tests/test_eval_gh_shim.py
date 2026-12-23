@@ -1,4 +1,4 @@
-"""Tests for evals/bin/gh, the shim scripts/run-evals.sh puts first on an eval agent's PATH."""
+"""Tests for evals/bin/gh and the links to it, the shim scripts/run-evals.sh puts first on an eval agent's PATH."""
 
 import os
 import subprocess
@@ -80,6 +80,20 @@ class EvalGhShimTest(unittest.TestCase):
 
     def test_is_executable(self):
         self.assertTrue(os.access(SHIM, os.X_OK))
+
+    def test_the_journaling_commands_never_reach_the_host(self):
+        for name in ("agent-blackboard", "agent-learnings"):
+            with self.subTest(name):
+                shim = SHIM.with_name(name)
+                result = subprocess.run([str(shim), "get"], cwd=self.root, capture_output=True, text=True)
+                self.assertEqual(result.returncode, 4)
+                self.assertIn(f"connected no {name} stand-in", result.stderr)
+                (self.root / "bin").mkdir(exist_ok=True)
+                stand_in = self.root / "bin" / name
+                stand_in.write_text('#!/bin/sh\necho "stand-in: $*"\n')
+                stand_in.chmod(0o755)
+                result = subprocess.run([str(shim), "get"], cwd=self.root, capture_output=True, text=True)
+                self.assertEqual((result.returncode, result.stdout), (0, "stand-in: get\n"))
 
 
 if __name__ == "__main__":

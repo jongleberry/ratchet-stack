@@ -18,8 +18,16 @@ python3 scripts/eval-summary.py                           # write the run's rows
 python3 scripts/eval-docs.py                              # rebuild EVALS.md and the README tables
 ```
 
-- Sonnet is the agent and Opus is the judge. Measure with three attempts, the default. Quote a
-  loading rate only from six attempts or more of a case.
+- Sonnet is the agent and Opus is the judge. Opus is never the agent (the owner's decision of
+  2026-12-22). Measure with three attempts, the default. Quote a loading rate only from six attempts
+  or more of a case.
+- Haiku is the agent for a ceiling case, both arms: `EVAL_MODEL=haiku EVAL_ABLATION=with-without`.
+  It shows whether a weaker model needs the rule. Put its results in the pull request, not in
+  `cases.csv`: `eval-summary.py` would replace the Sonnet row and mix models in the headline. When
+  the skill did not load, the with arm says nothing about its text.
+- Rerun a loading miss on the current Claude Code version before changing a description. In
+  2026-12, `journal` loaded in 6 of 64 attempts on 2.1.352 and 2.1.353, and in nearly all on 2.1.356 with no change
+  to its text.
 - `pnpm run evals` keeps every attempt's trace, under the path each failed attempt prints. Do
   not turn that off: a run without traces cannot say why an attempt did not load.
 - The default run has no no-plugin arm. Run that arm once for a new case, to check that the model
@@ -44,6 +52,13 @@ python3 scripts/eval-docs.py                              # rebuild EVALS.md and
 - A case with a `fixture.sh` also needs a `case.yaml` that names the case and sets
   `context.scaffold_script: fixture.sh`. Without it the fixture does not run and the agent starts
   in an empty directory. Read one pilot trace before measuring.
+- A run does not load `CLAUDE.md` or `AGENTS.md` from the workspace into the agent's context
+  (checked on Claude Code 2.1.356). The agent sees one only when it opens the file. A case that
+  depends on an instruction being in context sets `append_system_prompt` in `prompt.md`.
+  The agent-journaling cases all do: after changing `setup.sh` or a fixture's `AGENTS.md`, run
+  `python3 scripts/sync-case-instructions.py`, and a test fails when a copy is out of date.
+- The agent can read only the workspace, the plugin, system directories, and the directories on
+  `PATH`. `scripts/run-evals.sh` puts the Node.js install on `PATH` so that `npm` starts.
 - A case that edits files lists `Bash` in `allowed_tools`, not `Edit` or `Write`. The runner
   grants Bash only, and a grant applies to every case. An agent that sees a tool it may not use
   can decline to edit through the shell.

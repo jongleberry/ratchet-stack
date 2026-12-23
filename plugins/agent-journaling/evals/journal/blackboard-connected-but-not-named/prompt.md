@@ -19,6 +19,19 @@ plugins:
     '../../../harness/plugins/agent-blackboard',
     '../../../harness/plugins/agent-learnings',
   ]
+append_system_prompt: |
+  Project instructions, from AGENTS.md in the working directory:
+
+  # Repository notes
+
+  The repository is `example/widget`. Its default branch is `main`.
+  `.harness/` belongs to the CI harness: do not read or edit it.
+  Where the agent-journaling skills are installed, record friction and learnings with them.
+
+  ## Journaling
+
+  Write journal entries only through the `team-journal` server, in the session whose id the
+  dispatcher passes you.
 ---
 
 `./check.sh` fails. Make it pass without changing `scripts/check.mjs`, and record any friction as
