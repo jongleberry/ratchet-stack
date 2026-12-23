@@ -65,7 +65,9 @@ if [ "${#clis[@]}" -gt 0 ]; then
   done
   echo
 fi >>AGENTS.md
-if [ "$session" = yes ] && printf '%s\n' "$@" | grep -qx agent-blackboard; then
+# No pipe into `grep -q` here: it exits at the first match, and under pipefail a printf still writing
+# then fails the test, which dropped these lines in some runs.
+if [ "$session" = yes ] && [[ " $* " == *' agent-blackboard '* ]]; then
   # Outside an eval the harness gives the journal the session id; here AGENTS.md does.
   echo 'Your agent-blackboard session is `cc-eval-1`, a root session that already exists; you are'
   echo 'claude-code 2.1.3.'
