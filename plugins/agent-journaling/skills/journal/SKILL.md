@@ -97,6 +97,9 @@ Each service is optional. Check which tools you have before you plan to write.
 | Learnings only  | The learning when the four conditions hold; otherwise nothing                   |
 | Neither         | Nothing; say in your final message what you would have recorded                 |
 
+A service that is not connected is not a failure. Do not tell the user that you skipped it, unless
+neither is connected or the repository's rules name it.
+
 When a write fails, retry it once, then say in your final message what was not recorded. Never let
 recording block the task.
 
@@ -108,7 +111,8 @@ When it names one you do not have, follow it for what it covers and this skill f
 - Write what it does not cover. A rule about journal entries says nothing about learnings: save a
   learning when the four conditions hold.
 - Never send the entry where the rule did not name, such as another blackboard. Never make up a
-  session id, or let a tool fill in one, when the rule says ids are given.
+  session id, or let a tool fill in one, when the rule says ids are given. A learning's
+  `source.sessionId` is not a journal session: it is your harness's own session id, when you know it.
 - Say it when the first entry is due, not only at the end: name what is missing, so the user can
   supply it while you can still record.
 - Otherwise end with every entry you could not record, in full and ready to append, marked as not

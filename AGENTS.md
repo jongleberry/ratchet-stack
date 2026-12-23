@@ -58,7 +58,7 @@ An agent pays for every line of a skill it loads, so load detail only when the t
   use it ("Use when writing or reviewing ..."), then say what the skill covers. Name the plain
   requests that should trigger it, such as a review of a diff, as well as the topic. Keep it under
   400 characters. An agent loads a skill far more often when its description opens with the
-  trigger; see [`evals/HISTORY.md`][history], 2026-11-21.
+  trigger.
 - `SKILL.md` holds what every use of the skill needs: the decisions, the defaults, and the reasons.
   Keep it to 150 lines. `pnpm run evals:check` enforces that.
 - Put anything only one branch of the work needs in the skill's `references/<topic>.md`: long
@@ -76,6 +76,9 @@ An agent pays for every line of a skill it loads, so load detail only when the t
   these defaults."
 - Write each rule as what to do, with the reason when it is not obvious. A reader who knows the
   reason can handle the case the rule did not foresee.
+- A skill is advisory, always. When a person asks outright for something a rule advises against, the
+  agent does it, states the cost, and names the option the rule prefers. Do not write a rule that
+  tells the agent to refuse the person or to swap in another answer.
 - A rule is for production code unless it says otherwise. When a rule also binds tests,
   fixtures, or scripts, say so in the rule. When a reviewer would likely apply a runtime rule to
   test code by mistake, say near the top of the skill what tests may do.
@@ -97,8 +100,7 @@ Every skill has eval cases under `plugins/<plugin>/evals/<skill>/`. The rules ar
 `evals/cases.csv` in the same pull request, records the run (or says that none was made) in the
 pull request description, and runs `scripts/eval-docs.py` to rebuild the tables in
 `evals/EVALS.md`, `evals/README.md`, and `README.md` from the CSV. Next steps a run finds go in
-`ROADMAP.md`. Runs through #298 (2026-12-12) were logged in `evals/HISTORY.md`, deleted that day;
-[its last version][history] stays readable, and the citations to it link there.
+`ROADMAP.md`.
 
 ## Checks
 
@@ -126,5 +128,3 @@ source.
 
 - Do not add a workflow that auto-merges Dependabot pull requests; a person merges each one.
   Auto-merge on other pull requests is fine.
-
-[history]: https://github.com/jongleberry/ratchet-stack/blob/b65d8a4d7951bd86f81cd4bb72feab02f2a3f3bf/evals/HISTORY.md

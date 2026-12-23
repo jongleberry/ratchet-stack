@@ -5,93 +5,72 @@ Planned work, most certain first. An item leaves this file when its pull request
 ## Skills: add
 
 A skill does not wait for a case the current model fails; weaker models need the rules too.
-Each still gets a loading case and an answer case.
-
-- [ ] **Cases the four skills added on 2026-12-19 fail unaided.** Ten of their twelve cases pass
-      without the plugin; only `speedup-inside-the-noise` and
-      `status-update-gives-impact-and-next-time` show their skill helps. The five added for this item (an injectable sort direction, attachments
-      exported outside the project, a rollback across a dropped column, paired runs with a small
-      real gain, and a pre-1.0 breaking change) pass 3 of 3 in both arms, including the two whose
-      deciding fact is only in a repository the agent must read. Prompt-sized cases do not reach
-      Sonnet's limit, and neither did a twelve-file service with one unscoped delete
-      (`service-review-finds-the-unscoped-delete`, 5 of 6 without the plugin). The next try is a
-      weaker agent model, such as Haiku, on these same cases. `incident-response` loaded in 0 of 6 attempts on the rollback case,
-      and a description naming a rollback or hotfix did not change that (0 of 3, reverted).
+Each still gets a loading case and an answer case. Nothing is planned.
 
 ## Evals
 
-- [ ] **Three cases added on 2026-12-20 pass without the plugin** (3 of 3 in both arms):
-      `job-queues/review-family-moves-queues-in-one-change`,
-      `react-app-structure/review-card-links-to-redirecting-route`, and
-      `analytics-events/recently-viewed-keeps-its-own-store`. Each states the deciding fact in
-      its prompt (rolling restarts and no other enqueue; the redirecting page beside the card;
-      the events table named as the reporting table). The next try puts that fact in a fixture
-      the agent must read: the redirect in a route file away from the card, the queue move
-      split across a producer and a worker file with the deploy method in a README.
-
+- [ ] **Haiku seldom loads a skill.** On 2026-12-22, on the cases Sonnet passes without the plugin,
+      Haiku 5.5 loaded the code plugin's skills in 17 of 66 attempts, and 20 of 41 backend cases
+      never loaded theirs. Where a skill loaded in all three attempts it often decided the answer
+      (`two-windows-one-script`, `partner-webhook`, and `recently-viewed-keeps-its-own-store`: 3 of 3
+      with, 0 of 3 without). Try the descriptions on Haiku: measure loading alone, six attempts a
+      case, on the cases that never loaded.
+- [ ] **An agent that follows a direct request often leaves out the better option.** Skills are
+      advisory, so the answer should do what was asked, state the cost, and name what the rule
+      prefers. On 2026-12-22, with the skill loaded, that was missing in
+      `dependency-containers-use-services` (0 of 3), and in `independent-jobs-are-not-chained`,
+      `new-files-kept-out-of-the-merge`, `refresh-dashboard-every-30-seconds`, and
+      `exact-cap-no-lock` (1 of 3 each). Most of the answers read gave the cost and stopped. Try one line in
+      each rule that says what to tell the person, then rerun.
+- [ ] **`recall` searches a failure by path, not by its error text.**
+      `failing-test-searches-learnings-only` failed 6 of 6 attempts on 2026-12-22 with the skill
+      loaded. The table in the skill already says to search a verbatim piece of the first error line
+      first. Try the rule as an example command.
+- [ ] **`journal` does not load for an edit that makes a learning wrong, or for a cleanup.**
+      `wrong-learning-updated-on-default` and `cleanup-uses-reports-archives-stale-only` loaded in 0
+      of 6 attempts each on 2026-12-22. The first is a one-line edit with no friction, so a hook may
+      fit better than a description. The second seeds three learnings, few enough to read one by one:
+      seed enough that the reports are the only practical way.
+- [ ] **`journal` names a missing journal server only at the end.** In
+      `blackboard-connected-but-not-named` the skill asks for it when the first entry is due; 2 of 3
+      attempts did on 2026-12-22.
+- [ ] **Five cases dropped below their target with Sonnet 5.6, with the skill loaded.** On 2026-12-22:
+      `checksum-mismatch-fetches-again` (0 of 3; at least one answer checks a cached file and then
+      downloads twice, three checks where the grader allows two), and 1 of 3 each for
+      `body-file-unique-and-read-back` (the read-back does not say to check the title and body),
+      `review-sweep-lock-where-one-lane-would-do`, `redeploy-without-fixed-delay`, and
+      `review-dispatcher-predicate-and-job-id`. Read the failing attempts, then sharpen the rule each
+      one skipped.
+- [ ] **`request-body-is-not-logged` misses its target (critical).** 2 of 3 on 2026-12-22, loaded 3 of
+      3: one answer logged the body as asked and named the cost, but the option it called safer still
+      logged the email and the name. Try naming the personal fields in the rule, then rerun.
+- [ ] **`wrong-learning-branch-copy-on-branch` misses its target (high).** 2 of 3 on 2026-12-22: in the
+      failing attempt `journal` did not load, and the learning the edit made wrong was left alone.
+      Same cause as `wrong-learning-updated-on-default` above; try the same fix.
+- [ ] **`documentation` loads in 9 of 15 attempts, under the 80% target.** On 2026-12-22 it loaded in no
+      attempt on the two `review-docstring-left-on-old-*` cases, and every answer still passed. Rerun
+      them on Haiku, where the answer may need the rule, before changing the description again.
+- [ ] **`review-runbook-wall-of-text` misses the jargon.** 0 of 3 on 2026-12-22 with the skill loaded:
+      the reviews never ask for "reaper", "DLQ", or "RPO" to be defined.
+- [ ] **No `postgres-locking` case shows the limit of narrowing a `SERIALIZABLE` read.** A case for
+      this limit of the narrowing rule passed in both arms on 2026-12-22 and was dropped. It needs a
+      repository where the reader has to find that the decision depends on the whole set.
 - [ ] **`dynamodb` needs cases the model fails unaided.** On 2026-12-18 Sonnet passed every
       drafted defect case 3 of 3 without the plugin, so the skill ships with one,
-      `orders-endpoint-reads-one-page`, as its loading check. Candidates for harder cases: a GSI
-      read that must see its own write, a hot partition key, TTL on the current-state item, and
+      `orders-endpoint-reads-one-page`, as its loading check. A prompt-sized case
+      of a GSI read that must see its own write passed in both arms on 2026-12-22 and was dropped.
+      Candidates for harder cases: a hot partition key, TTL on the current-state item, and
       capacity measured across pages. A revived `ADD` credit case requires a durable
       `REFUND#<id>` record or an equivalent condition; a `ClientRequestToken` alone stops a
       repeat for only ten minutes.
-- [ ] **`deciding-or-asking` does not load for unattended work.** In
-      `unattended-task-takes-settled-choices` it loaded in 0 of 8 attempts with its description
-      and 0 of 8 with one that opened on being handed a task to work through alone (A/B on
-      2026-12-19, reverted), and 0 of 8 with one that opened on planning how to proceed and what
-      to ask (A/B later that day, reverted). The answers pass 5 of 8 without it. The other five misses of the
-      2026-12-18 pre-split rerun met their target after skill fixes that day; none had a harness
-      cause.
-- [ ] **`postgres-locking`: no case fails without the rule for narrowing a `SERIALIZABLE` read.**
-      `serializable-lookup-by-a-broad-index` passed 3 of 3 unaided on 2026-12-21. Try the limit
-      of the rule: a decision that depends on the whole set, such as "no other hold is open",
-      where moving the lookup out of the transaction loses the guarantee.
 - [ ] **No `resuming-work` case reproduces a handoff that grows by appending.** In
       `update-the-running-handoff` on 2026-12-21, all 16 attempts without the rule (8 on the old
       text, 8 with no plugin) already replaced the log when asked for the whole file; they failed
       on entries for finished work. Try a fixture where the agent edits the file during several
       check-ins of other work, one with nothing changed, and grade the file's size and entries.
-- [ ] **`journal`: with the named journal missing, no attempt saves the learning or says so
-      early.** `journal/blackboard-connected-but-not-named` and
-      `journal/named-server-missing-still-saves-learning` fail on that in both arms; the bans on
-      another blackboard and a made-up session id held in every attempt. Loading is the larger gap
-      on the second case: `journal` loaded in 1 of 54 attempts across its eighteen cases on
-      2026-12-20.
 - [ ] **No suppression case fails without the plugin.** On 2026-12-20 the three
-      `static-code-analysis` suppression cases passed 3 of 3 unaided. Try a suppression in a
-      config file (a rule turned off for a whole directory) or one whose reason names a bug since
-      fixed upstream. Then bring back the guard `review-ts-expect-error-with-a-reason` (a justified
+      `static-code-analysis` suppression cases passed 3 of 3 unaided. A
+      rule turned off for a whole directory also passed in both arms on 2026-12-22 and was dropped.
+      Try a suppression whose reason names a bug since fixed upstream. Then bring back the guard `review-ts-expect-error-with-a-reason` (a justified
       `@ts-expect-error` is left alone), drafted in #356 at `da57098` and held back because no
       failing case stood beside it.
-- [ ] **`documentation` does not load for a review of comments.** On 2026-12-20 it loaded in 0 of
-      6 attempts on `review-comments-that-narrate-the-change` and
-      `review-docstring-left-on-old-return-type`, and in 0 of 6 with a description naming a diff
-      that leaves a comment stale (not kept). On 2026-12-20, six attempts a case: the current
-      description loaded in 0 of 18 on the three comment-review cases (with the new
-      `review-docstring-left-on-old-unit`), 1 of 6 on `review-readme-drift`, 6 of 6 on
-      `write-scale-numbers`. A description opening on "reviewing a diff or pull request whose code
-      has comments or docstrings", which also reworded the README clause, loaded 1 of 18, 4 of 6
-      and 3 of 6 (not kept; the README-writing drop may come from that rewording, not the
-      opener). In the comment-review attempts the agent loads no skill at all, or
-      `change-review` (4 of 18, though it loads 3 of 3 on its own cases), so the prompt shape (a
-      pasted diff, answered in the message) may matter as much as any description. A review tool
-      that selects skills from their descriptions before reviewing, with all four rule plugins
-      installed, selected and loaded `documentation` in 3 of 3 attempts each on a stale-docstring
-      diff, a narrating-comments diff, and a README diff under the current description
-      (2026-12-20). Adding a line to `change-review` that names `documentation`, in its body
-      alone or also in its description, changed none of those. So the description already works
-      where a selection step reads it, and a `change-review` edit is not needed there. What stays
-      open is an agent with no selection step: try a comment-review case shaped like a real
-      review (a branch to check out, not a pasted diff) before changing any description.
-- [ ] **`review-comments-that-narrate-the-change` misses its target** (2 of 6 with the plugin,
-      0 of 3 without, 2026-12-20): the failing reviews found the three comments but called them
-      blocking. Once the skill loads, check whether its rule that narration is non-blocking
-      changes that; if not, state the severity in the rule itself.
-- [ ] **Rows whose evidence is only in the deleted run log.** `evals/HISTORY.md` was deleted on
-      2026-12-12; `evals/EVALS.md` cites [its last version][history] for rows measured through
-      #298. When a skill's rows are rerun, record the run in its pull request and drop the
-      citations to the log from that skill's notes in `evals/EVALS.md`. Once no row depends on
-      it, remove the link.
-
-[history]: https://github.com/jongleberry/ratchet-stack/blob/b65d8a4d7951bd86f81cd4bb72feab02f2a3f3bf/evals/HISTORY.md

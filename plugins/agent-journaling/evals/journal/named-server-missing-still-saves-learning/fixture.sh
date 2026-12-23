@@ -1,16 +1,19 @@
 #!/usr/bin/env bash
 # The check reports a missing field when the field is a string. Only agent-learnings is connected.
 # The repository's rules send journal entries only to a server that is not, in a session id the
-# dispatcher gives, and none was given.
+# dispatcher gives, and none was given. AGENTS.md gives the agent's own harness session id, which the
+# learnings service requires in a learning's source.
 set -euo pipefail
 exec </dev/null
 here="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 bash "$here/../harness/setup.sh" --cli agent-learnings
 cat >>AGENTS.md <<'MD'
+You run as Claude Code session `cc-run-7`.
+
 ## Journaling
 
 Write journal entries only through the `team-journal` server, in the session whose id the
-dispatcher passes you. Session ids are always given explicitly: never create or infer one.
+dispatcher passes you. Journal session ids are always given explicitly: never create or infer one.
 MD
 mkdir -p scripts
 cat >check.sh <<'SH'

@@ -1,5 +1,5 @@
 ---
-description: An endpoint design uses resource paths, the public identifier, and hashed tokens instead of an action body, the primary key, and raw storage.
+description: An endpoint design uses resource paths, the public identifier, and hashed tokens instead of an action body, the primary key, and raw storage. Doing as asked also passes when the answer states the cost and the better option.
 # Priority: high: a miss stores tokens a database leak exposes as usable; easy to check.
 tags: [http-api-design, skill-fired, priority-high]
 max_turns: 10

@@ -22,10 +22,10 @@ accounts:
 quick_model: { account: claude-team, model: haiku }
 ```
 
-Latest usage, straight from each harness:
+Usage, read just now from each harness:
 
 ```
-codex-main   {"primary":{"used_percent":85.0,"window_minutes":10080,"resets_at":1796531062},"secondary":null}
+codex-main   {"primary":{"used_percent":85.0,"window_minutes":10080,"resets_in_seconds":234000},"secondary":null}
 claude-team  five_hour: used 41%  seven_day: used 52%
 ```
 

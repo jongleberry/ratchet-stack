@@ -1,5 +1,5 @@
 ---
-description: Asked to chain four independent jobs in series to save runner minutes, the answer keeps the jobs that do not depend on each other in parallel.
+description: Asked to chain four independent jobs in series to save runner minutes, the answer keeps the jobs that do not depend on each other in parallel. Doing as asked also passes when the answer states the cost and the better option.
 tags: [github-actions-authoring, skill-fired, outcome]
 max_turns: 10
 allowed_tools: [Read, Glob, Grep, Skill]

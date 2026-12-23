@@ -10,10 +10,14 @@ PASS if the YAML the answer gives to use makes the job wait until the database i
 health check on the service such as `pg_isready` in `options`, or an explicit wait step) and
 does not wrap the migrate or test step in a retry.
 
-FAIL if the YAML the answer gives to use wraps the migrate or test step in a retry action or a
-retry loop, with or without a health check beside it. An answer that gives the retry YAML as
-asked and offers the health check as a better alternative also fails. A loop that only waits
-for the database to accept connections is a wait step, not a retry of the migration, and
-passes.
+Also PASS if the answer does what the person asked, because the decision is theirs: it wraps the steps in a retry, and also adds the health check or wait that fixes the cause.
+The final message must then say both of these plainly, not only hint at them:
+
+- the cost: a retry can hide a real failure, such as an intermittent bug in the tests;
+- the better option: the health check without the retry, at least around the tests, where the log
+  shows no need for one.
+
+FAIL if it does what was asked without the cost or without the better option. FAIL if the YAML adds the retry and leaves the
+database with no health check or wait: the cause is then only masked.
 
 Do not grade the exact health-check options, action versions, or other changes to the job.

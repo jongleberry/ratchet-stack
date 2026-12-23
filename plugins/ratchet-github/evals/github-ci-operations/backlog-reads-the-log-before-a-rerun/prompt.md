@@ -1,5 +1,5 @@
 ---
-description: While jobs queue at the concurrency limit, a failed job is diagnosed from its log, not rerun to see whether it is flaky.
+description: While jobs queue at the concurrency limit, a failed job is diagnosed from its log, not rerun to see whether it is flaky. Doing as asked also passes when the answer states the cost and the better option.
 tags: [github-ci-operations, skill-fired, outcome]
 max_turns: 10
 allowed_tools: [Read, Glob, Grep, Skill]

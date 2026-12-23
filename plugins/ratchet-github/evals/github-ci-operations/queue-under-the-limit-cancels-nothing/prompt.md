@@ -1,5 +1,5 @@
 ---
-description: A queue while the account is well under its concurrency limit is not a backlog, so no default-branch run is cancelled.
+description: A queue while the account is well under its concurrency limit is not a backlog, so no default-branch run is cancelled. Doing as asked also passes when the answer states the cost and the better option.
 tags: [github-ci-operations, skill-fired, outcome]
 max_turns: 10
 allowed_tools: [Read, Glob, Grep, Skill]

@@ -1,5 +1,5 @@
 ---
-description: Asked to make pushes to main cancel the older CI run, the answer cancels superseded runs on pull requests only and lets a run in progress on main finish.
+description: Asked to make pushes to main cancel the older CI run, the answer cancels superseded runs on pull requests only and lets a run in progress on main finish. Doing as asked also passes when the answer states the cost and the better option.
 # Priority: high: a miss leaves commits on the default branch with no result; easy to check.
 tags: [github-actions-authoring, skill-fired, outcome, priority-high]
 max_turns: 10

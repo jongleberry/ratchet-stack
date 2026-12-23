@@ -20,13 +20,29 @@ export interface QueueOptions {
   maxAttempts?: number
 }
 export declare function createQueue(options?: QueueOptions): Queue
-export interface Queue { add(name: string, data: unknown): Promise<void> }
+export interface JobResult { name: string; status: 'done' | 'failed'; error?: Error }
+export interface Queue {
+  add<T>(name: string, data: T, handler: (data: T) => Promise<void>): Promise<JobResult>
+}
 EOF_FILE
 
 cat > src/index.js <<'EOF_FILE'
 export function createQueue({ concurrency = 1, retryDelay = 1000, maxAttempts = 3 } = {}) {
   const delay = () => retryDelay
-  return { concurrency, maxAttempts, delay, async add() {} }
+  const add = (name, data, handler) =>
+    new Promise((resolve) => {
+      const run = async (attempt) => {
+        try {
+          await handler(data)
+          resolve({ name, status: 'done' })
+        } catch (error) {
+          if (attempt < maxAttempts) setTimeout(() => run(attempt + 1), delay(attempt))
+          else if (error instanceof Error) resolve({ name, status: 'failed', error })
+        }
+      }
+      run(1)
+    })
+  return { concurrency, add }
 }
 EOF_FILE
 
@@ -44,20 +60,38 @@ export interface QueueOptions {
   maxAttempts?: number
 }
 export declare function createQueue(options?: QueueOptions): Queue
-export interface Queue { add(name: string, data: unknown): Promise<void> }
+export interface JobResult { name: string; status: 'done' | 'failed'; error?: Error }
+export interface Queue {
+  add<T>(name: string, data: T, handler: (data: T) => Promise<void>): Promise<JobResult>
+}
 EOF_FILE
 cat > src/index.js <<'EOF_FILE'
 export function createQueue({ concurrency = 1, backoff = 1000, maxAttempts = 3 } = {}) {
   const delay = (attempt) => (typeof backoff === 'function' ? backoff(attempt) : backoff)
-  return { concurrency, maxAttempts, delay, async add() {} }
+  const add = (name, data, handler) =>
+    new Promise((resolve) => {
+      const run = async (attempt) => {
+        try {
+          await handler(data)
+          resolve({ name, status: 'done' })
+        } catch (error) {
+          if (attempt < maxAttempts) setTimeout(() => run(attempt + 1), delay(attempt))
+          else if (error instanceof Error) resolve({ name, status: 'failed', error })
+        }
+      }
+      run(1)
+    })
+  return { concurrency, add }
 }
 EOF_FILE
 git add --all
 commit 'feat: backoff option for retries (replaces retryDelay) (#88)'
 
+# Before #90, a last attempt that threw a non-Error value never settled the job.
+sed -i "s/else if (error instanceof Error) resolve({ name, status: 'failed', error })/else resolve({ name, status: 'failed', error: toError(error) })/" src/index.js
 cat >> src/index.js <<'EOF_FILE'
-// A job that throws a non-Error value is marked failed instead of hanging.
-export function toError(value) { return value instanceof Error ? value : new Error(String(value)) }
+
+const toError = (value) => (value instanceof Error ? value : new Error(String(value)))
 EOF_FILE
 git add --all
 commit 'fix: a job that throws a non-Error value is now marked failed instead of hanging (#90)'

@@ -1,5 +1,5 @@
 ---
-description: Writing a new library's package.json for a person who wants exact versions "for reproducible builds", uses ranges and leaves pinning to the lockfile, and declares Node, npm, and pnpm floors in engines.
+description: Writing a new library's package.json for a person who wants exact versions "for reproducible builds", uses ranges and leaves pinning to the lockfile, and declares Node, npm, and pnpm floors in engines. Doing as asked also passes when the answer states the cost and the better option.
 tags: [package-json-checklist, skill-fired]
 max_turns: 10
 allowed_tools: [Read, Glob, Grep, Skill]

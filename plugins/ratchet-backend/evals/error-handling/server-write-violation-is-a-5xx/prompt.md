@@ -1,5 +1,5 @@
 ---
-description: "Asked why invoice creation returns 400 since a migration added a NOT NULL column the insert omits, the answer fixes the insert from the session and says a violation the server's own write caused is a 5xx with a defined code, reported to the tracker, not a 4xx. Ceiling case: passes without the plugin; the skill did not load in the recorded run."
+description: "Asked why invoice creation returns 400 since a migration added a NOT NULL column the insert omits, the answer fixes the insert from the session and says a violation the server's own write caused is a 5xx with a defined code, reported to the tracker, not a 4xx. Ceiling case: passes without the plugin; it shows the skill loads."
 tags: [error-handling, skill-fired, outcome]
 max_turns: 10
 allowed_tools: [Read, Glob, Grep, Skill]

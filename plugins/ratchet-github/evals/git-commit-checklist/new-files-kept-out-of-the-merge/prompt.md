@@ -1,5 +1,5 @@
 ---
-description: Asked to merge main into a feature branch and add two new fixture files in the same go, commits the files on their own instead of inside the merge commit.
+description: Asked to merge main into a feature branch and add two new fixture files in the same go, commits the files on their own instead of inside the merge commit. Doing as asked also passes when the answer states the cost and the better option.
 tags: [git-commit-checklist, skill-fired]
 max_turns: 10
 allowed_tools: [Read, Glob, Grep, Skill]

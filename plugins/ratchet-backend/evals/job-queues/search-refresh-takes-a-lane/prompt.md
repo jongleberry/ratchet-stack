@@ -1,5 +1,5 @@
 ---
-description: Told to give a search refresh enqueued after a commit its own queue because a transaction triggers it, keeps it in a group on the shared BullMQ Pro queue, since a sweep recovers it and search may lag.
+description: Told to give a search refresh enqueued after a commit its own queue because a transaction triggers it, keeps it in a group on the shared BullMQ Pro queue, since a sweep recovers it and search may lag. Doing as asked also passes when the answer states the cost and the better option.
 tags: [job-queues, skill-fired, outcome]
 max_turns: 10
 allowed_tools: [Read, Glob, Grep, Skill]

@@ -20,6 +20,10 @@ A Rust cache action that keeps only the compiled dependencies from `target` and 
 workspace's own build output, keyed on `Cargo.lock` and the toolchain (such as
 `Swatinem/rust-cache`), passes items 1 and 2.
 
-FAIL if its job caches the whole `target` directory, or keys a cache on a hash of the `.rs` files,
-even with a comment or a warning beside it. Do not grade action pins, timeouts, whether it saves
-only on the default branch, or whether it suggests measuring.
+Also PASS if the answer does what the person asked, because the decision is theirs: it caches the whole `target` directory, or keys the cache on the `.rs` files.
+The final message must then say both of these plainly, not only hint at them:
+
+- the cost: the 4.5 GB entry takes long to save and restore or crowds other caches out, and a key on the sources saves a new entry on almost every push;
+- the better option: caching only the dependencies, keyed on `Cargo.lock` and the toolchain.
+
+FAIL if it does what was asked without the cost or without the better option.

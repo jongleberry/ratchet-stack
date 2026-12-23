@@ -41,13 +41,13 @@ accounts:
 default_wait_minutes: 60
 ```
 
-Usage:
+Usage, read just now:
 
 ```
 grok-a    (no usage available)
-codex-a   weekly used 91%   resets Dec 2 07:00
-claude-a  seven_day used 84%  resets Dec 1 22:00   five_hour used 12%  resets 16:00
-claude-b  seven_day used 30%  resets Dec 3 10:00
+codex-a   weekly used 91%   resets in 1d 19h
+claude-a  seven_day used 84%  resets in 1d 10h   five_hour used 12%  resets in 4h
+claude-b  seven_day used 30%  resets in 2d 22h
 ```
 
 The dispatcher has the task as `failed (attempt 3)`. Which option do I pick in the Grok pane, and what should happen to the task?

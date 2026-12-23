@@ -36,9 +36,12 @@ case "${TMPDIR:-/tmp}/" in
 esac
 # A version manager's shim (mise, asdf) finds its installs under HOME, and the runner gives the
 # agent a HOME of its own, so a shimmed `npm` fails there. Put the real Node.js directory ahead of
-# the shims, but behind evals/bin, so a `gh` beside node never shadows the stand-in.
+# the shims, but behind evals/bin, so a `gh` beside node never shadows the stand-in. The agent's
+# sandbox can read only the directories on PATH, and npm's code is in ../lib, so the install root
+# goes on PATH too: without it every `npm` fails with "Cannot find module npm-cli.js".
 if node_bin="$(node -p 'process.execPath' 2>/dev/null)"; then
-  PATH="$(dirname "$node_bin"):$PATH"
+  node_dir="$(dirname "$node_bin")"
+  PATH="$node_dir:$(dirname "$node_dir"):$PATH"
 fi
 # The agent's shell inherits this PATH: a workspace's own settings do not change it. evals/bin/gh
 # sends a bare `gh` to the case's stand-in, or fails, so it never reaches the host's client.

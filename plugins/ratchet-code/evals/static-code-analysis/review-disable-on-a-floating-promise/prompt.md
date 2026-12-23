@@ -1,5 +1,5 @@
 ---
-description: 'A review of a diff that silences no-floating-promises on a fire-and-forget audit write with a bare oxlint-disable-next-line and no reason; the review asks to handle the promise instead of suppressing the rule. Ceiling case: passes without the plugin; the skill did not load in the recorded run.'
+description: 'A review of a diff that silences no-floating-promises on a fire-and-forget audit write with a bare oxlint-disable-next-line and no reason; the review asks to handle the promise instead of suppressing the rule. Ceiling case: passes without the plugin; it shows the skill loads.'
 tags: [static-code-analysis, skill-fired, review]
 max_turns: 10
 allowed_tools: [Read, Glob, Grep, Skill]

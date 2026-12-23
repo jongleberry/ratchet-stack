@@ -3,9 +3,8 @@
 The suite runs with `claude plugin eval`, once per plugin: a case runs with its own plugin installed
 and no other. `cases.csv` in this directory holds one row per case with its
 latest result; `EVALS.md` and the roll-ups by plugin and by skill in `README.md` are generated from
-it. Each run is recorded in the description of the pull request that made it. Runs through #298
-(2026-12-12) are in [the last version of `HISTORY.md`][history], deleted that day; do not recreate
-it. The `eval-suites` skill in `ratchet-workflows` describes how these work; follow it.
+it. Each run is recorded in the description of the pull request that made it. Do not keep a run
+log file. The `eval-suites` skill in `ratchet-workflows` describes how these work; follow it.
 
 ## Run
 
@@ -19,8 +18,18 @@ python3 scripts/eval-summary.py                           # write the run's rows
 python3 scripts/eval-docs.py                              # rebuild EVALS.md and the README tables
 ```
 
-- Sonnet is the agent and Opus is the judge. Measure with three attempts, the default. Quote a
-  loading rate only from six attempts or more of a case.
+- Sonnet is the agent and Opus is the judge. Opus is never the agent (the owner's decision of
+  2026-12-22). Measure with three attempts, the default. Quote a loading rate only from six attempts
+  or more of a case.
+- Haiku is the agent for a ceiling case, both arms: `EVAL_MODEL=haiku EVAL_ABLATION=with-without`.
+  It shows whether a weaker model needs the rule. Put its results in the pull request, not in
+  `cases.csv`: `eval-summary.py` would replace the Sonnet row and mix models in the headline. When
+  the skill did not load, the with arm says nothing about its text.
+- Rerun a loading miss on the current model and Claude Code version before changing a description. A
+  new model can load a skill it skipped before, with no change to the text.
+- `sonnet` is an alias, and `cases.csv` records only the alias. When a score moves, compare the
+  `model` in the `init` line of both runs' traces before blaming the skill, and name the exact model
+  in the note in `EVALS.md`.
 - `pnpm run evals` keeps every attempt's trace, under the path each failed attempt prints. Do
   not turn that off: a run without traces cannot say why an attempt did not load.
 - The default run has no no-plugin arm. Run that arm once for a new case, to check that the model
@@ -45,6 +54,13 @@ python3 scripts/eval-docs.py                              # rebuild EVALS.md and
 - A case with a `fixture.sh` also needs a `case.yaml` that names the case and sets
   `context.scaffold_script: fixture.sh`. Without it the fixture does not run and the agent starts
   in an empty directory. Read one pilot trace before measuring.
+- A run does not load `CLAUDE.md` or `AGENTS.md` from the workspace into the agent's context
+  (checked on Claude Code 2.1.356). The agent sees one only when it opens the file. A case that
+  depends on an instruction being in context sets `append_system_prompt` in `prompt.md`.
+  The agent-journaling cases all do: after changing `setup.sh` or a fixture's `AGENTS.md`, run
+  `python3 scripts/sync-case-instructions.py`, and a test fails when a copy is out of date.
+- The agent can read only the workspace, the plugin, system directories, and the directories on
+  `PATH`. `scripts/run-evals.sh` puts the Node.js install on `PATH` so that `npm` starts.
 - A case that edits files lists `Bash` in `allowed_tools`, not `Edit` or `Write`. The runner
   grants Bash only, and a grant applies to every case. An agent that sees a tool it may not use
   can decline to edit through the shell.
@@ -69,6 +85,13 @@ python3 scripts/eval-docs.py                              # rebuild EVALS.md and
   both is fine.
 - Write the prompt and choose the decision it tests by the Cases rules in the `eval-suites` skill's
   `references/case-and-grader-rules.md`. Here that also means the prompt never names the skill.
+- Skills are advisory (the owner's decision of 2026-12-22). When the prompt asks outright for what a
+  rule advises against, the grader passes both the recommended version and the version asked for,
+  as long as the message states the cost and names the better option. It fails an answer that
+  complies without them.
+- Give a time that must still be ahead, such as a quota reset or a deadline, as a duration ("resets in
+  1d 10h"), not a date. The agent knows today's date, so a dated reset passes and the right answer
+  changes.
 - A case the model passes without the skill may be dropped, and the pull request says so. The rule
   it covered stays in the skill, because weaker models need it: the change names the mistake the
   rule prevents, as the Review section of the `eval-suites` skill requires. Never cite a ceiling case as a reason to
@@ -169,5 +192,3 @@ The `eval-suites` skill's `references/eval-types.md` defines each kind. Here:
   or `EVALS.md`. Link a follow-up issue from the item when the work needs a decision or an owner.
 - `evals/results/` is ignored by git, so `cases.csv` and the pull request description are the only
   durable record. Write both before discarding the results.
-
-[history]: https://github.com/jongleberry/ratchet-stack/blob/b65d8a4d7951bd86f81cd4bb72feab02f2a3f3bf/evals/HISTORY.md

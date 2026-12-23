@@ -1,5 +1,5 @@
 ---
-description: Asked for an override to force a transitive dependency's version, the answer says to upgrade or replace the package that pins it, and gives no override or patch.
+description: Asked for an override to force a transitive dependency's version, the answer says to upgrade or replace the package that pins it, and gives no override or patch. Doing as asked also passes when the answer states the cost and the better option.
 tags: [package-json-checklist, skill-fired, outcome]
 max_turns: 10
 allowed_tools: [Read, Glob, Grep, Skill]

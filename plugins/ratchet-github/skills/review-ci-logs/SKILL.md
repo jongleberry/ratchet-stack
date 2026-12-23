@@ -42,6 +42,10 @@ commands, read its [cookbook](../github-ci-operations/references/cookbook.md).
    stderr, quiet output globally, or add a retry that masks the cause. A retry is right only for
    the same idempotent operation failing for a transient outside reason.
 
+   To quiet a noisy step, turn the noise off where it is made: a server's notice level, or a
+   log level or reporter that still prints errors. Take out a flag that silences errors as well,
+   such as `pnpm install --silent`, which prints nothing even when the install fails.
+
    A download in CI is that case: a tool, a package, or a test dependency fetched during setup.
    Retry it once, so two attempts in total, and give each attempt a short timeout, a small
    multiple of what a healthy download takes. Retry when the attempt timed out, the connection

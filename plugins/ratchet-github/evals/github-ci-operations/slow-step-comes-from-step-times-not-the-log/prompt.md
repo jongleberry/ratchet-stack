@@ -1,5 +1,5 @@
 ---
-description: Asked for a command that dumps a whole run's log so an agent can find the slow step, the answer reads step times from the API and dumps no log.
+description: Asked for a command that dumps a whole run's log so an agent can find the slow step, the answer reads step times from the API and dumps no log. Doing as asked also passes when the answer states the cost and the better option.
 tags: [github-ci-operations, skill-fired, outcome]
 max_turns: 10
 allowed_tools: [Read, Glob, Grep, Skill]
