@@ -9,31 +9,29 @@ Each still gets a loading case and an answer case. Nothing is planned.
 
 ## Evals
 
-- [ ] **Open every description with "You must load this before you answer or act when ...".** On
-      2026-12-22, on 16 cases Haiku 5.5 seldom loaded a skill for, that opening loaded it in 62 of 96
-      attempts, against 2 of 96 for "Use when ...". "Load before answering when ..." reached 50. On 20
-      cases Haiku struggles with, right answers went from 45 to 61 of 80. Ten unrelated prompts loaded
-      nothing in 160 attempts, on Haiku and on Sonnet. It touches all 69 skills, and 29 descriptions
-      need trimming to stay under 400 characters, so it is its own change with a full Sonnet run.
 - [ ] **`journal` does not load for an edit that makes a learning wrong, or for a cleanup.**
       `wrong-learning-updated-on-default` and `cleanup-uses-reports-archives-stale-only` loaded in 0
-      of 6 attempts each on 2026-12-22. The first is a one-line edit with no friction, so a hook may
+      of 6 attempts each on 2026-12-22, and in 1 of 3 and 0 of 3 with the new description opening. The first is a one-line edit with no friction, so a hook may
       fit better than a description. The second seeds three learnings, few enough to read one by one:
       seed enough that the reports are the only practical way.
 - [ ] **`journal` names a missing journal server only at the end.** In
-      `blackboard-connected-but-not-named` the skill asks for it when the first entry is due; 2 of 3
-      attempts did on 2026-12-22.
-- [ ] **`wrong-learning-branch-copy-on-branch` misses its target (high).** 2 of 3 on 2026-12-22: in the
-      failing attempt `journal` did not load, and the learning the edit made wrong was left alone.
-      Same cause as `wrong-learning-updated-on-default` above; try the same fix.
-- [ ] **`documentation` loads in 9 of 15 attempts, under the 80% target.** On 2026-12-22 it loaded in no
-      attempt on the two `review-docstring-left-on-old-*` cases, on Sonnet or on Haiku with any of
-      eight openings, and nearly every answer still passed. The prompt asks for a code review, so
-      `change-review` may be the skill that should load: decide which one owns a stale docstring.
+      `blackboard-connected-but-not-named` the skill asks for it when the first entry is due; 5 of 6
+      attempts did over two runs on 2026-12-22.
+- [ ] **`wrong-learning-branch-copy-on-branch` misses its target (high).** On 2026-12-22 it recorded 0 of
+      3, and passed 13 of 16 in a side-by-side run. When `journal` does not load, the learning the edit
+      made wrong is left alone. Same cause as `wrong-learning-updated-on-default` above; try the same fix.
 - [ ] **Two `postgres-locking` cases pass only some of the time.** On 2026-12-22, over old and new text,
-      `review-asks-what-a-lock-means-for-users` passed 8 of 19 and `owner-lock-records-its-reason` 12
-      of 19. The reviews ask how often users saw the failure, but leave out that they now wait. Try
+      `review-asks-what-a-lock-means-for-users` passed 12 of 25 and `owner-lock-records-its-reason` 17
+      of 25. The reviews ask how often users saw the failure, but leave out that they now wait. Try
       one line in the rule that names both halves.
+- [ ] **Ten more cases pass only some of the time, with the skill loaded.** Rates on 2026-12-22, over old
+      and new descriptions: `friction-journaled-before-issue` 5 of 16 (the issue is filed before the
+      journal entry), `delayed-email-rereads-user` 20 of 48, `cap-jobs-that-hold-a-connection` 9 of 16,
+      `repo-rule-not-in-shared-skill` 9 of 16, `bootstrap-new-package` (critical) 12 of 20,
+      `parses-yaml-with-fixtures` 12 of 20, `grant-and-use-in-separate-applies` 10 of 16,
+      `docs-state-decisions-without-attribution` 30 of 48 (never loads, by design),
+      `review-retry-from-failed-jobs` 33 of 48, and `review-sweep-whose-trigger-is-elsewhere` 23 of 32.
+      Start with `bootstrap-new-package`: read the failed attempts, then fix the rule or the grader.
 - [ ] **No `postgres-locking` case shows the limit of narrowing a `SERIALIZABLE` read.** A case for
       this limit of the narrowing rule passed in both arms on 2026-12-22 and was dropped. It needs a
       repository where the reader has to find that the decision depends on the whole set.

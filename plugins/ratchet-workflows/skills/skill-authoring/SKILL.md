@@ -19,7 +19,6 @@ skill loads.
   writing or reviewing ..."), then say what the skill covers. "Use when ..." reads as optional: a
   small model that thinks it knows the answer skips the skill. Say "before you answer", because a
   review or a question may involve no action.
-  An agent loads a skill far more often when the trigger comes first.
 - Name the plain requests that should trigger it, such as "review a diff", as well as the topic.
   People do not ask in the skill's own words.
 - Keep it short: set a character limit and enforce it with a check (for example, under 400

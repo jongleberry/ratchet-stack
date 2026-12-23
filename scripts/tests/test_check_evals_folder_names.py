@@ -1,4 +1,5 @@
-"""Tests for the rule in scripts/check-evals.sh that only a plugin's eval suite is named evals."""
+"""Tests for two rules in scripts/check-evals.sh: only a plugin's eval suite is named evals, and a
+skill's description opens with the instruction to load it and stays under 400 characters."""
 
 import shutil
 import subprocess
@@ -8,6 +9,7 @@ from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[2]
 MESSAGE = "is a folder named evals inside a plugin"
+OPENING = "You must load this before you answer or act when "
 FIRED = "---\ntype: tool_used\ntool: Skill\ninput_match: '\"skill\"\\s*:\\s*\"(?:[\\w-]+:)?{name}\"'\n---\n"
 
 
@@ -28,7 +30,7 @@ class EvalsFolderNameTest(unittest.TestCase):
         subprocess.run(["git", "init", "-q"], cwd=self.root, check=True)
 
     def add_skill(self, name):
-        self.write(f"plugins/demo/skills/{name}/SKILL.md", f"---\nname: {name}\n---\n")
+        self.write(f"plugins/demo/skills/{name}/SKILL.md", f"---\nname: {name}\ndescription: {OPENING}testing.\n---\n")
         self.write(f"plugins/demo/evals/{name}/fires/prompt.md", "Do the task.\n")
         self.write(f"plugins/demo/evals/{name}/fires/graders/skill-fired.md", FIRED.format(name=name))
 
@@ -75,6 +77,20 @@ class EvalsFolderNameTest(unittest.TestCase):
     def test_ignores_a_file_named_evals(self):
         self.write("plugins/demo/skills/demo/references/evals", "not a folder\n")
         self.assertEqual(self.run_check(), (0, []))
+
+    def test_checks_the_description_opening_and_length(self):
+        longest = OPENING + "x" * (399 - len(OPENING))
+        for text, status in {
+            longest: 0,
+            f"'{longest}'": 0,
+            f'"{longest}"': 0,
+            longest + "x": 1,
+            f"'{longest}x'": 1,
+            "Use when testing.": 1,
+        }.items():
+            with self.subTest(text[:40], length=len(text)):
+                self.write("plugins/demo/skills/demo/SKILL.md", f"---\nname: demo\ndescription: {text}\n---\n")
+                self.assertEqual(self.run_check(), (status, []))
 
 
 if __name__ == "__main__":

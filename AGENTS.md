@@ -57,7 +57,7 @@ An agent pays for every line of a skill it loads, so load detail only when the t
 - The `description` in the frontmatter is the only part always in context. Open it with "You must load
   this before you answer or act when writing or reviewing ...", then say what the skill covers. Name the plain
   requests that should trigger it, such as a review of a diff, as well as the topic. Keep it under
-  400 characters. A small model answers without loading a skill whose description opens with "Use when".
+  400 characters. A small model answers without loading a skill whose description opens with "Use when". `pnpm run evals:check` enforces the opening and the length.
 - `SKILL.md` holds what every use of the skill needs: the decisions, the defaults, and the reasons.
   Keep it to 150 lines. `pnpm run evals:check` enforces that.
 - Put anything only one branch of the work needs in the skill's `references/<topic>.md`: long

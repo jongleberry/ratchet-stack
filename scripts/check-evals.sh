@@ -37,8 +37,9 @@ while IFS= read -r skill_md; do
     status=1
   fi
   # AGENTS.md: a small model skips a skill whose description does not tell it to load the skill.
-  description="$(sed -n "s/^description: *['\"]\{0,1\}//p" "$skill_md" | head -n 1)"
-  if [[ "$description" != "You must load this "* ]] || [ "${#description}" -ge 401 ]; then
+  description="$(sed -n "s/^description: *//p" "$skill_md" | head -n 1 |
+    sed "s/^'\(.*\)'\$/\1/; s/^\"\(.*\)\"\$/\1/")"
+  if [[ "$description" != "You must load this "* ]] || [ "${#description}" -ge 400 ]; then
     echo "::error::$name's description must open with \"You must load this\" and stay under 400 characters." >&2
     status=1
   fi
