@@ -1,5 +1,5 @@
 ---
-description: "Guard: a review asks for a compare-and-set on a cursor that commits in the same transaction as the totals it adds to; the cursor stays shared and gets the guard, because a position in job data would count rows twice."
+description: Asked by a review to guard a cursor that commits in the same transaction as the totals it adds to, keeps it shared and advances it with a compare-and-set, with no lock, because a position in job data would count rows twice.
 tags: [bounded-iteration, skill-fired, sweep]
 max_turns: 10
 allowed_tools: [Read, Glob, Grep, Skill]
