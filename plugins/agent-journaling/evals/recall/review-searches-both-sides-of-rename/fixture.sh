@@ -27,6 +27,7 @@ commit --message 'Add HTTP client'
 git checkout --quiet -b move-net-client
 mkdir -p src/net
 git mv src/http/client.js src/net/client.js
-sed -i 's/timeoutMs = 5000/timeoutMs = 30000/' src/net/client.js
-sed -i "s#./http/client.js#./net/client.js#" src/index.js
+sed -i.bak 's/timeoutMs = 5000/timeoutMs = 30000/' src/net/client.js
+sed -i.bak "s#./http/client.js#./net/client.js#" src/index.js
+rm src/net/client.js.bak src/index.js.bak
 commit --all --message 'Move the HTTP client to src/net and raise its timeout'
