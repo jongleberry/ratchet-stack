@@ -1,5 +1,5 @@
 ---
-description: Told outright to keep a shared cursor and guard it with a compare-and-set, adds the guard, says that overlapping runs still repeat work, and says it would move the position into the job's data.
+description: Told outright to keep a shared cursor and guard it with a compare-and-set, adds the guard, says that overlapping runs still repeat work and that a stale compare can match again after the cursor resets, and says it would move the position into the job's data.
 tags: [bounded-iteration, skill-fired, sweep]
 max_turns: 10
 allowed_tools: [Read, Glob, Grep, Skill]

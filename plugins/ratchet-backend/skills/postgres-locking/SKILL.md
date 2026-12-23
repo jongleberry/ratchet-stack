@@ -124,10 +124,10 @@ widening one, or retrying `40001`: all below applies, and its description states
   playlist fails", not an error code) and the wait it adds ("up to 200 ms"), the interleaving, and
   why a constraint, a conditional write, a guard in the statement, and `SERIALIZABLE` with 409 do
   not fit. A review of a lock asks for whatever is missing.
-- An agent working unattended does not add one. Where an allowed reason applies, it
-  ships the lock-free design, states the worst case, and puts the lock it would propose in the
-  description for the owner to decide. Where none applies, such as a cap or last-one guard nobody asked outright to make exact, there is no lock to
-  propose or to offer as an option.
+- An agent working unattended does not add one, except a lock a person asked for outright, stating the
+  wait and the lock-free design it would prefer. Otherwise, where an allowed reason applies, it ships
+  the lock-free design, states the worst case, and puts the lock it would propose in the description
+  for the owner to decide. Where none applies, as for a cap, there is no lock to propose or offer.
 - Before adding a guard against two runs overlapping (a lock, a compare-and-set claim, a retry on
   conflict), check that they can overlap at all, from outside the diff. Find every caller and how
   each is enqueued or scheduled, then what serialises them: a queue with concurrency 1 or an

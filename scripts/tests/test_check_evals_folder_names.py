@@ -92,6 +92,18 @@ class EvalsFolderNameTest(unittest.TestCase):
                 self.write("plugins/demo/skills/demo/SKILL.md", f"---\nname: demo\ndescription: {text}\n---\n")
                 self.assertEqual(self.run_check(), (status, []))
 
+    def test_reads_the_description_from_one_frontmatter_line(self):
+        good = f"description: {OPENING}testing.\n"
+        for name, text, status in (
+            ("wrapped", f"---\nname: demo\n{good}  and more\n---\n", 1),
+            ("wrapped after a blank line", f"---\n{good}\n  and more\nname: demo\n---\n", 1),
+            ("only in the body", f"---\nname: demo\n---\n{good}", 1),
+            ("another key is nested", f"---\n{good}metadata:\n  type: x\n---\n\n  indented body\n", 0),
+        ):
+            with self.subTest(name):
+                self.write("plugins/demo/skills/demo/SKILL.md", text)
+                self.assertEqual(self.run_check(), (status, []))
+
 
 if __name__ == "__main__":
     unittest.main()

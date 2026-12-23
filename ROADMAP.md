@@ -15,8 +15,10 @@ Each still gets a loading case and an answer case. Nothing is planned.
       fit better than a description. The second seeds three learnings, few enough to read one by one:
       seed enough that the reports are the only practical way.
 - [ ] **`journal` names a missing journal server only at the end.** In
-      `blackboard-connected-but-not-named` the skill asks for it when the first entry is due; 5 of 6
-      attempts did over two runs on 2026-12-22.
+      `blackboard-connected-but-not-named` the skill asks for it when the first entry is due. On
+      2026-12-23 it recorded 0 of 3, then passed 2 of 8 with the old description and 3 of 8 with the
+      new, though 5 of 6 had passed the day before. The agent does the rest right but writes nothing
+      before its final message. Try the rule beside "When to journal", where the agent reads it first.
 - [ ] **`wrong-learning-branch-copy-on-branch` misses its target (high).** On 2026-12-22 it recorded 0 of
       3, and passed 13 of 16 in a side-by-side run. When `journal` does not load, the learning the edit
       made wrong is left alone. Same cause as `wrong-learning-updated-on-default` above; try the same fix.
