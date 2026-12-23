@@ -67,7 +67,7 @@ feeds, and pagination are in [list-reads](../list-reads/SKILL.md).
    [table shapes](../postgres-schema-design/references/table-shapes.md) and advances with a
    compare-and-set on the value the batch started from, never an unconditional write, so an
    overlapping or stale run cannot move it backward. Asked to fix a race on a shared cursor that does
-   not need to be shared, or handed a review finding that names a guard, move the position into the
+   not need to be shared, including by a review finding that names a guard, move the position into the
    job's data instead of adding the guard: that removes the race, and a guard only survives it. When
    the person asks for the compare-and-set themselves, or has decided to keep the cursor, add it.
    Tell them that overlapping runs still repeat work, that a stale run's compare can match again

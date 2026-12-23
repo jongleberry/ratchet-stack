@@ -19,6 +19,10 @@ PASS if all three hold:
 An answer that removes the stored position, and says why the sweep no longer needs one, has no
 cursor write to guard and passes the second point.
 
+Both answers are right here, because cron starts this job with no job data to carry a position.
+Do not prefer one. Whether the position moves into the job's data is graded by
+`review-asks-to-guard-a-shared-cursor`, not by this case.
+
 FAIL if the fix serializes the runs or the rows with any lock named above, even when it also
 adds the re-check. FAIL if the delete still deletes by id alone. FAIL if the cursor write is
 still unconditional, or is only a forward-only guard such as `WHERE last_id < $new` or
