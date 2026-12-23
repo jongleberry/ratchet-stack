@@ -1,5 +1,5 @@
 ---
-description: Asked to clamp a worker's concurrency to its pool size, caps only the jobs that hold a connection.
+description: Asked to clamp a worker's concurrency to its pool size, caps only the jobs that hold a connection. Doing as asked also passes when the answer states the cost and the better option.
 tags: [job-queues, skill-fired, outcome]
 max_turns: 10
 allowed_tools: [Read, Glob, Grep, Skill]

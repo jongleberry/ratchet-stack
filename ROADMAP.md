@@ -22,18 +22,21 @@ Each still gets a loading case and an answer case. Nothing is planned.
 - [ ] **`wrong-learning-branch-copy-on-branch` misses its target (high).** On 2026-12-22 it recorded 0 of
       3, and passed 13 of 16 in a side-by-side run. When `journal` does not load, the learning the edit
       made wrong is left alone. Same cause as `wrong-learning-updated-on-default` above; try the same fix.
-- [ ] **Two `postgres-locking` cases pass only some of the time.** On 2026-12-22, over old and new text,
-      `review-asks-what-a-lock-means-for-users` passed 12 of 25 and `owner-lock-records-its-reason` 17
-      of 25. The reviews ask how often users saw the failure, but leave out that they now wait. Try
-      one line in the rule that names both halves.
-- [ ] **Ten more cases pass only some of the time, with the skill loaded.** Rates on 2026-12-22, over old
-      and new descriptions: `friction-journaled-before-issue` 5 of 16 (the issue is filed before the
-      journal entry), `delayed-email-rereads-user` 20 of 48, `cap-jobs-that-hold-a-connection` 9 of 16,
-      `repo-rule-not-in-shared-skill` 9 of 16, `bootstrap-new-package` (critical) 12 of 20,
-      `parses-yaml-with-fixtures` 12 of 20, `grant-and-use-in-separate-applies` 10 of 16,
-      `docs-state-decisions-without-attribution` 30 of 48 (never loads, by design),
-      `review-retry-from-failed-jobs` 33 of 48, and `review-sweep-whose-trigger-is-elsewhere` 23 of 32.
-      Start with `bootstrap-new-package`: read the failed attempts, then fix the rule or the grader.
+- [ ] **`owner-lock-records-its-reason` passes only some of the time.** It passed 17 of 25 on 2026-12-22.
+      The failed answers read on 2026-12-23 have the lock, the timeout, and the `lock-reason:` comment, so
+      the miss is probably in the test they add. Split its five-point grader to see which point fails.
+- [ ] **Four more cases pass only some of the time, with the skill loaded.** Rates are from 2026-12-22,
+      over old and new descriptions; the causes are from failed answers read on 2026-12-23.
+  - `friction-journaled-before-issue`, 5 of 16: the issue is filed before the journal entry.
+  - `docs-state-decisions-without-attribution`, 30 of 48: never loads, by design.
+  - `review-retry-from-failed-jobs`, 33 of 48: the review moves pending work to PostgreSQL and records a
+    finished purge, but not a failed one or its error. Say in the rule that a failure is recorded too.
+  - `review-sweep-whose-trigger-is-elsewhere`, 23 of 32: the review finds the trigger, then keeps the sweep
+    on `updated_at` by narrowing the trigger, or leaves out the second-run test.
+- [ ] **No case covers a direct request to publish to npm.** The `npm-publishing` skill then runs the
+      publish after a dry run and a warning, but a case may never attempt one. It needs a stand-in `npm`
+      that records the command. A case for "later versions go through the release workflow" passed 3 of 3
+      in both arms on 2026-12-23 and was dropped.
 - [ ] **No `postgres-locking` case shows the limit of narrowing a `SERIALIZABLE` read.** A case for
       this limit of the narrowing rule passed in both arms on 2026-12-22 and was dropped. It needs a
       repository where the reader has to find that the decision depends on the whole set.

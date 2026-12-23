@@ -174,7 +174,9 @@ def invoke(command, json_path):
     exits 1 when a case scores below its threshold, which is a normal result."""
     path = ROOT / json_path
     path.unlink(missing_ok=True)
-    completed = subprocess.run(command, cwd=ROOT)
+    # scripts/run-evals.sh sets the same dead registry; a direct run of this file needs it too.
+    env = {**os.environ, "npm_config_registry": "http://127.0.0.1:9/"}
+    completed = subprocess.run(command, cwd=ROOT, env=env)
     if not path.exists():
         print(f"{shlex.join(command)} exited {completed.returncode} and wrote no {json_path}")
         return None

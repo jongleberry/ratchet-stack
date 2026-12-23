@@ -46,6 +46,12 @@ fi
 # The agent's shell inherits this PATH: a workspace's own settings do not change it. evals/bin/gh
 # sends a bare `gh` to the case's stand-in, or fails, so it never reaches the host's client.
 export PATH="$root/evals/bin:$PATH"
+# A mistaken `npm publish` must not reach npm. The setting is here and not in a fixture's .npmrc,
+# because an agent that finds a dead registry in the repository writes its answer about that. A
+# fixture whose agent runs npm sets `fetch-retries=0` in its .npmrc: the runner does not pass that
+# setting on from here, and with retries a refused lookup hangs for over a minute. The agent then
+# answers a late notice about it, and the graders read that reply instead of the answer.
+export npm_config_registry=http://127.0.0.1:9/
 status=0
 for plugin in plugins/*/; do
   plugin="${plugin%/}"

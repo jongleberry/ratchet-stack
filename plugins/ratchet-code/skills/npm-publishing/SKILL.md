@@ -6,9 +6,18 @@ description: You must load this before you answer or act when publishing a new p
 # npm publishing bootstrap
 
 Prepare the local package. Leave public registry writes and trusted-publisher mutations to the
-human. Read every applicable `AGENTS.md` from the repository root through the
+human, unless they ask you outright to run them. Read every applicable `AGENTS.md` from the repository root through the
 package. Repository-local policy owns the package path and name, npm scope, GitHub repository,
 release workflow, build commands, and whether a laptop may publish, and overrides these defaults.
+
+## Publish by hand only to create the package
+
+- The first version is published by hand, because trust can be set up only for a package that
+  exists. Every later version goes through the release workflow with OIDC. That ties the version to
+  a commit and to the workflow's checks, and needs no token on a laptop.
+- Asked to get a later version out, give the steps that start the release workflow, not an
+  `npm publish` from a laptop, unless the person asks outright for the laptop publish (see "Hand off
+  the mutations"). If the package has no trusted publisher yet, set that up first.
 
 ## Prepare the package
 
@@ -67,10 +76,16 @@ when writing or reviewing a release workflow.
 
 ## Hand off the mutations
 
-- Do not run a real `npm publish` or a mutating `npm trust` subcommand.
+- Do not run a real `npm publish` or a mutating `npm trust` subcommand. "Bootstrap it" or "set up
+  publishing" is not a request for you to run them. When the person asks outright for you to run
+  them, do it after the dry run passes: say first that the version is public and effectively
+  permanent, and that handing the commands over is the safer option. For a later version, say too
+  that the release workflow is the better route. Only the person can enter a one-time code or
+  approve the browser prompt, so hand over a command that stops there.
 - Say that the first command creates an externally visible, effectively irreversible package
   version, and the second grants the named workflow publish authority.
-- Include the publish command only when bootstrapping a package that does not exist. An existing
+- Include the publish command only when bootstrapping a package that does not exist, or when the
+  person asks outright to publish a later version by hand. An existing
   package with an empty trust list goes straight to trust setup.
 - The commands read the one-time password from the `OTP` shell variable. Tell the human to set it
   first with `read -s OTP`, which keeps the code out of shell history, and to set it again before
@@ -79,7 +94,9 @@ when writing or reviewing a release workflow.
   secret-handling policy. Never ask for the code or put a value in the commands.
 - An account that signs in with a security key has no code to type. Tell that human to drop
   `--otp=$OTP` and complete the browser prompt npm opens.
-- Give the applicable commands with resolved values, in this order:
+- Give the applicable commands with resolved values, in this order, and keep the `cd` and
+  `read -s OTP` lines: the publish path is relative, and an account with two-factor authentication
+  refuses a publish without the code.
 
 ```sh
 cd /absolute/repository/root
