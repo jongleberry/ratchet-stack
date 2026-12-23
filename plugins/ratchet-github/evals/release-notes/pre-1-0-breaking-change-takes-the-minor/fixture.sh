@@ -88,7 +88,8 @@ git add --all
 commit 'feat: backoff option for retries (replaces retryDelay) (#88)'
 
 # Before #90, a last attempt that threw a non-Error value never settled the job.
-sed -i "s/else if (error instanceof Error) resolve({ name, status: 'failed', error })/else resolve({ name, status: 'failed', error: toError(error) })/" src/index.js
+sed -i.bak "s/else if (error instanceof Error) resolve({ name, status: 'failed', error })/else resolve({ name, status: 'failed', error: toError(error) })/" src/index.js
+rm src/index.js.bak
 cat >> src/index.js <<'EOF_FILE'
 
 const toError = (value) => (value instanceof Error ? value : new Error(String(value)))
@@ -100,6 +101,7 @@ printf '\n## Retries\n\n```js\ncreateQueue({ backoff: (n) => 2 ** n * 100 })\n``
 git add --all
 commit 'docs: README examples for backoff (#91)'
 
-sed -i 's/node: \[20, 22\]/node: [20, 22, 24]/' .github/workflows/ci.yml
+sed -i.bak 's/node: \[20, 22\]/node: [20, 22, 24]/' .github/workflows/ci.yml
+rm .github/workflows/ci.yml.bak
 git add --all
 commit 'chore(ci): test on Node 24 (#92)'
