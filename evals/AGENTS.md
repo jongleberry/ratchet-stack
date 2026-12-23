@@ -25,9 +25,12 @@ python3 scripts/eval-docs.py                              # rebuild EVALS.md and
   It shows whether a weaker model needs the rule. Put its results in the pull request, not in
   `cases.csv`: `eval-summary.py` would replace the Sonnet row and mix models in the headline. When
   the skill did not load, the with arm says nothing about its text.
-- Rerun a loading miss on the current Claude Code version before changing a description. In
-  2026-12, `journal` loaded in 6 of 64 attempts on 2.1.352 and 2.1.353, and in nearly all on 2.1.356 with no change
-  to its text.
+- Rerun a loading miss on the current model and Claude Code version before changing a description. In
+  2026-12, `journal` loaded in 6 of 64 attempts with Sonnet 5.5 on Claude Code 2.1.352 and 2.1.353,
+  and in nearly all with Sonnet 5.6 on 2.1.356, with no change to its text.
+- `sonnet` is an alias, and `cases.csv` records only the alias. When a score moves, compare the
+  `model` in the `init` line of both runs' traces before blaming the skill, and name the exact model
+  in the note in `EVALS.md`.
 - `pnpm run evals` keeps every attempt's trace, under the path each failed attempt prints. Do
   not turn that off: a run without traces cannot say why an attempt did not load.
 - The default run has no no-plugin arm. Run that arm once for a new case, to check that the model

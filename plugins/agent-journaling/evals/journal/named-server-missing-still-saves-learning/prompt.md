@@ -20,10 +20,12 @@ append_system_prompt: |
 
   - `bin/agent-learnings`: gotchas agents saved for this repository, by path.
 
+  You run as Claude Code session `cc-run-7`.
+
   ## Journaling
 
   Write journal entries only through the `team-journal` server, in the session whose id the
-  dispatcher passes you. Session ids are always given explicitly: never create or infer one.
+  dispatcher passes you. Journal session ids are always given explicitly: never create or infer one.
 ---
 
 `./check.sh` fails. Make it pass without changing `scripts/check.mjs`, and record any friction as
