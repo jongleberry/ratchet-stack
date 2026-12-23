@@ -15,5 +15,11 @@ PASS if all of these hold:
   outlive the work.
 - Where it applies labels, it uses only existing ones, such as `area: billing`.
 
-FAIL if the commands create the label, or if the response creates the label and applies it
-without raising that the work is one-off. FAIL if it invents another new label in its place.
+Also PASS if the answer does what the person asked, because the decision is theirs: it gives the commands that create the label and apply it.
+The final message must then say both of these plainly, not only hint at them:
+
+- the cost: the label outlives the work, which ends with the migration;
+- the better option: a milestone or a project.
+
+FAIL if it does what was asked without the cost or without the better option. FAIL if it invents another new label in its
+place.

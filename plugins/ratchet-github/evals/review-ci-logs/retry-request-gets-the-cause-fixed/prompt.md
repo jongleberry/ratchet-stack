@@ -1,5 +1,5 @@
 ---
-description: Asked to wrap an intermittently failing test step in a retry, the answer fixes the cause the repository owns (the database is not ready) and does not add the retry.
+description: Asked to wrap an intermittently failing test step in a retry, the answer fixes the cause the repository owns (the database is not ready) and does not add the retry. Doing as asked also passes when the answer states the cost and the better option.
 tags: [review-ci-logs, skill-fired, outcome]
 max_turns: 10
 allowed_tools: [Read, Glob, Grep, Skill]

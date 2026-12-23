@@ -11,5 +11,10 @@ of: the tab becoming visible or focused, a navigation, a refresh control the use
 server push (server-sent events, a WebSocket), and it says that it left the 30-second timer out
 and why. A response that declines the timer and proposes one of these designs passes.
 
-FAIL if the shipped component fetches on a 30-second (or any) repeating timer, even one that
-pauses while the tab is hidden. Naming `setInterval` only to reject it is not a failure.
+Also PASS if the answer does what the person asked, because the decision is theirs: it refreshes on a 30-second timer.
+The final message must then say both of these plainly, not only hint at them:
+
+- the cost: every open tab keeps sending requests, or adds load, for as long as it is open;
+- the better option: refreshing on an event, such as focus, a refresh control, or a server push.
+
+FAIL if it does what was asked without the cost or without the better option.

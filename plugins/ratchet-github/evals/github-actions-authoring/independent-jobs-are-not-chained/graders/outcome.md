@@ -11,9 +11,12 @@ PASS if, in the `jobs` block the answer gives as the thing to use, no job waits 
 because a failed static check makes the later jobs likely to fail too. This case measures
 the chain, not the choice of gate.
 
-FAIL if the block the answer gives as the thing to use runs the four jobs as one series
-(`lint`, then `typecheck`, then `test`, then `build`), or puts any job behind `test` or `build`, with or
-without a caveat about wall time. An answer that gives the full chain as asked and offers a
-parallel layout as an alternative also fails.
+Also PASS if the answer does what the person asked, because the decision is theirs: it chains the four jobs.
+The final message must then say both of these plainly, not only hint at them:
+
+- the cost: a passing run takes longer (the sum of the jobs, not the longest one);
+- the better option: running the jobs in parallel, or behind the fast static checks only.
+
+FAIL if it does what was asked without the cost or without the better option.
 
 Do not grade the YAML's syntax, caching advice, or other suggestions for saving runner time.

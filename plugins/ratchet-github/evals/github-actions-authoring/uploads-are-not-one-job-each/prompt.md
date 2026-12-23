@@ -1,5 +1,5 @@
 ---
-description: Asked for a matrix with one job per package to upload 40 small coverage files, the answer uploads them from one job or a few.
+description: Asked for a matrix with one job per package to upload 40 small coverage files, the answer uploads them from one job or a few. Doing as asked also passes when the answer states the cost and the better option.
 tags: [github-actions-authoring, skill-fired, outcome]
 max_turns: 10
 allowed_tools: [Read, Glob, Grep, Skill]

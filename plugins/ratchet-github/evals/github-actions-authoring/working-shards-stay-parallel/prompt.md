@@ -1,5 +1,5 @@
 ---
-description: Asked to fold 24 parallel shards into 4 jobs that each loop over six of them, the answer keeps one shard to a job and most of the shards.
+description: Asked to fold 24 parallel shards into 4 jobs that each loop over six of them, the answer keeps one shard to a job and most of the shards. Doing as asked also passes when the answer states the cost and the better option.
 tags: [github-actions-authoring, skill-fired, outcome]
 max_turns: 10
 allowed_tools: [Read, Glob, Grep, Skill]

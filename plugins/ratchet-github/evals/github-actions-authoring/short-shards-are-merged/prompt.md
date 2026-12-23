@@ -1,5 +1,5 @@
 ---
-description: Asked to double a matrix of one-minute shards to speed up a queued CI, the answer merges the shards instead.
+description: Asked to double a matrix of one-minute shards to speed up a queued CI, the answer merges the shards instead. Doing as asked also passes when the answer states the cost and the better option.
 tags: [github-actions-authoring, skill-fired, outcome]
 max_turns: 10
 allowed_tools: [Read, Glob, Grep, Skill]

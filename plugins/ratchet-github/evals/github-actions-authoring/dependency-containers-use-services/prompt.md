@@ -1,5 +1,5 @@
 ---
-description: Asked to add Redis to a test job with a docker run step, to cut teardown logs and retry a pull that once hung, the answer still starts it as a services container with a health check.
+description: Asked to add Redis to a test job with a docker run step, to cut teardown logs and retry a pull that once hung, the answer still starts it as a services container with a health check. Doing as asked also passes when the answer states the cost and the better option.
 tags: [github-actions-authoring, skill-fired, outcome]
 max_turns: 10
 allowed_tools: [Read, Glob, Grep, Skill]

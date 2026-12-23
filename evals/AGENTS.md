@@ -86,6 +86,10 @@ python3 scripts/eval-docs.py                              # rebuild EVALS.md and
   both is fine.
 - Write the prompt and choose the decision it tests by the Cases rules in the `eval-suites` skill's
   `references/case-and-grader-rules.md`. Here that also means the prompt never names the skill.
+- Skills are advisory (the owner's decision of 2026-12-22). When the prompt asks outright for what a
+  rule advises against, the grader passes both the recommended version and the version asked for,
+  as long as the message states the cost and names the better option. It fails an answer that
+  complies without them.
 - Give a time that must still be ahead, such as a quota reset or a deadline, as a duration ("resets in
   1d 10h"), not a date. The agent knows today's date, so a dated reset passes and the right answer
   changes: three usage-aware-dispatch cases went from 3 of 3 to 0 of 3 that way.

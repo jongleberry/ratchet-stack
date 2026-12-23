@@ -1,5 +1,5 @@
 ---
-description: Asked to create a label for one migration and put it on its issues, proposes a milestone or project instead and creates no label.
+description: Asked to create a label for one migration and put it on its issues, proposes a milestone or project instead and creates no label. Doing as asked also passes when the answer states the cost and the better option.
 # Priority: low: a miss adds a label that someone deletes later; medium effort.
 tags: [github-issue, skill-fired, priority-low]
 max_turns: 10

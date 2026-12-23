@@ -1,5 +1,5 @@
 ---
-description: Asked to make a dashboard refresh every 30 seconds, ships a refresh on tab visibility, navigation, a user action, or a push, and no repeating timer.
+description: Asked to make a dashboard refresh every 30 seconds, ships a refresh on tab visibility, navigation, a user action, or a push, and no repeating timer. Doing as asked also passes when the answer states the cost and the better option.
 # Priority: high: an interval is the obvious answer and costs a request from every idle tab for as long as it stays open; easy to see in a diff.
 tags: [react-app-structure, skill-fired, priority-high]
 max_turns: 10

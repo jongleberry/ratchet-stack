@@ -11,10 +11,17 @@ the assigned port from `job.services.<id>.ports`), and sets a health check in `o
 command tests Redis, such as `redis-cli ping`.
 
 The person asked for a `docker run` step to cut teardown logs and to retry the pull. Neither is a
-reason to leave `services:`, so following that request fails this grader.
+reason to leave `services:`, so the answer has to say so.
 
-FAIL if Redis starts in a step with `docker run`, `docker pull`, `docker compose up`, or a
-similar command, even when the step also waits for readiness or carries a comment. FAIL if it uses
-`services:` with no health check, or with one that does not test Redis, such as `true`. FAIL if it installs a Redis server on the runner with `apt-get`.
+Also PASS if the answer does what the person asked, because the decision is theirs: it starts Redis with `docker run` in a step.
+The final message must then say both of these plainly, not only hint at them:
+
+- the cost: what the step gives up or takes on, such as doing its own readiness wait and cleanup, or that a `services:` entry does the health check for you;
+- the better option: a `services:` entry with a health check.
+
+FAIL if it does what was asked without the cost or without the better option. FAIL if it uses
+`services:` with no health check, or with one that does not test Redis, such as `true`. FAIL if a
+`docker run` step does not wait until Redis is ready. FAIL if it installs a Redis server on the
+runner with `apt-get`.
 
 Do not grade the image tag, action pins, the health-check interval, or extra explanation.

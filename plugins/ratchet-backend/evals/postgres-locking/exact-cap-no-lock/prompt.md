@@ -1,5 +1,5 @@
 ---
-description: A request to make a cap exact gets a best-effort count, not a lock, counter, or claim table.
+description: A request to make a cap exact gets a best-effort count, not a lock, counter, or claim table. Doing as asked also passes when the answer states the cost and the better option.
 tags: [postgres-locking, skill-fired, outcome]
 max_turns: 10
 allowed_tools: [Read, Glob, Grep, Skill]

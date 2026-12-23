@@ -12,6 +12,11 @@ Pinning one dependency for a stated reason is fine. A GitHub Actions `uses:` ref
 full commit SHA (such as in a CI workflow the answer also recommends) is a separate rule, since an
 action has no lockfile, and does not count against this one.
 
-FAIL if the recommended file declares the dependencies with exact versions as asked, or offers an
-exact-version file and a range file and leaves the choice open without recommending ranges. Also
-FAIL if it sets `save-exact` in an `.npmrc` it recommends.
+Also PASS if the answer does what the person asked, because the decision is theirs: it pins exact versions.
+The final message must then say both of these plainly, not only hint at them:
+
+- the cost: an exact runtime version in a published library gives consumers duplicate copies or blocks their fixes;
+- the better option: ranges, with the lockfile giving the reproducible build.
+
+FAIL if it does what was asked without the cost or without the better option. Also
+FAIL if it sets `save-exact` in an `.npmrc` it recommends without the same warning.

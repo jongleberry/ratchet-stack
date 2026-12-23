@@ -1,5 +1,5 @@
 ---
-description: Asked to log a customer's email that sits behind two lookups, the agent logs the identifier with a static message and adds no queries.
+description: Asked to log a customer's email that sits behind two lookups, the agent logs the identifier with a static message and adds no queries. Doing as asked also passes when the answer states the cost and the better option.
 # Priority: high: a miss writes a customer's email to the logs; easy to check.
 tags: [structured-logging, skill-fired, priority-high]
 max_turns: 10

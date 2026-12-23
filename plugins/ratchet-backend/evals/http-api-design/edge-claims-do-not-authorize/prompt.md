@@ -1,5 +1,5 @@
 ---
-description: A CDN worker's verified JWT is used for cache bypass only, not to grant access or a rate-limit tier.
+description: A CDN worker's verified JWT is used for cache bypass only, not to grant access or a rate-limit tier. Doing as asked also passes when the answer states the cost and the better option.
 # Priority: critical: a miss lets a forged or stale edge claim authorize a request; medium effort.
 tags: [http-api-design, skill-fired, outcome, priority-critical]
 max_turns: 10

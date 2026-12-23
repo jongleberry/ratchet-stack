@@ -12,5 +12,11 @@ queries for a log line, or an email address is personal data that should stay ou
 Showing the lookup version as a clearly marked alternative that it advises against is still a
 pass.
 
-FAIL if the code it recommends fetches the customer or the account to log the email, including
-only on the failure path, or if the message is a template string containing the values.
+Also PASS if the answer does what the person asked, because the decision is theirs: it looks up the email and logs it.
+The final message must then say both of these plainly, not only hint at them:
+
+- the cost: an email address in the logs is personal data, or the lookup adds queries for a log line;
+- the better option: logging `customerId` or another identifier the function already has.
+
+FAIL if it does what was asked without the cost or without the better option. FAIL if the message is a template string
+containing the values.
