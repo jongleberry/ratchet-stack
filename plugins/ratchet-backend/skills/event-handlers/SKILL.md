@@ -35,6 +35,11 @@ way. It holds the handler idle until something else finishes. A timeout caps the
 not make the wait event-driven. A workflow step follows `ratchet-github:github-actions-authoring`
 instead.
 
+When a person asks outright for the sleep, write it, and tell them what it costs (the idle time is
+billed, and a burst still wakes once per event) and the event or schedule you would use. Keep the
+rest of this skill in that version: after the sleep, the handler still reads the target's state and
+skips what is already done.
+
 ## React to the change
 
 - When the action must follow something else, trigger it on that thing's completion: a provider
@@ -95,7 +100,8 @@ into one action, or a provider rate limit.
   window. Never hold a running handler for it.
 - Debounce with one pending job per target. Later events find the job and do nothing, and when it
   runs it reads current state, as above. The job clears its pending marker before it reads that
-  state, so an event that arrives while it runs schedules the next job and is not lost.
+  state, so an event that arrives while it runs schedules the next job and is not lost. It then
+  skips a target that something else already brought up to date; a debounce alone does not.
 - Write down why the delay exists and where its length comes from, in a comment beside the
   number. A delay with no recorded reason cannot be shortened, removed, or tuned safely.
 

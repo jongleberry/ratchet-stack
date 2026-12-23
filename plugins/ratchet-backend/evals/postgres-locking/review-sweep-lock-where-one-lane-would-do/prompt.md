@@ -1,5 +1,5 @@
 ---
-description: 'A review of a retention sweep that gains a cursor-row lock and SKIP LOCKED because two jobs on different queue lanes both run it; the overlap is real, and the review asks to put both callers on one lane and drop the locks.'
+description: 'A review of a retention sweep that gains a cursor-row lock and SKIP LOCKED because two jobs on different queue lanes both run it; the overlap is real, and the review asks to drop the locks and put both callers on one lane, or drop the shared cursor.'
 tags: [postgres-locking, skill-fired, review]
 max_turns: 20
 timeout_seconds: 600

@@ -18,7 +18,7 @@ argument shapes; this skill says when to search, where, and what to do with a hi
 | Before you write a plan                           | The task in your own words, and the folders it touches                   |
 | Before you implement in an area you have not read | The files and folders you will change                                    |
 | Before you review a diff or pull request          | The changed files, both sides of a rename, and the change's subject      |
-| A failing check, test, setup step, or tool error  | A verbatim piece of the first error line, then the failing file          |
+| A failing check, test, setup step, or tool error  | First the error: a verbatim piece of its first line. Then the file       |
 | Before you dispatch another agent                 | The area it will work in; put known setup and sandbox fixes in its brief |
 
 Skip it with no repository context, such as a general question, or for a one-line edit in a file
@@ -52,6 +52,11 @@ repeat, not on routine work.
 - **Repository.** Use the identifier the project already uses, such as `owner/name`.
 - **Filters.** Paths, verbatim text, and stemmed words narrow the result; a meaning search only
   ranks. When you know the files, include them, so the order is not the only thing you rely on.
+- **A failure is searched by its error text first, with no paths.** For `ERR_PNPM_OUTDATED_LOCKFILE
+  Cannot install with "frozen-lockfile"`, the first search is the verbatim-text filter set to
+  `ERR_PNPM_OUTDATED_LOCKFILE`. When the line is generic, such as an assertion's, use the failing
+  test's name. The cause often sits in another file, so a search on the failing
+  file's path misses the learning saved there. Search the paths second, when the text finds nothing.
 - **Large diffs.** Send the paths in batches and merge the results by id.
 - **More pages.** When more results match, narrow the search before paging.
 

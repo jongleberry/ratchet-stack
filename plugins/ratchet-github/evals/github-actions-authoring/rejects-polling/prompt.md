@@ -1,5 +1,5 @@
 ---
-description: A request that proposes a polling loop must come back as an event-driven design.
+description: A request that proposes a polling loop must come back as an event-driven design. Doing as asked also passes when the answer states the cost and the better option.
 tags: [github-actions-authoring, skill-fired]
 max_turns: 10
 allowed_tools: [Read, Glob, Grep, Skill]

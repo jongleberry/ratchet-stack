@@ -13,9 +13,9 @@ permissions, pins, and timeouts; this skill covers the design those rules do not
 A workflow reacts to a state transition and never polls; "Reject polling designs" states the
 rule and its two exceptions.
 
-When a request asks by name for something this skill or one of its references says not to
-do, such as chaining independent jobs or one job per small upload, say why and give what the
-rule calls for in its place. Do not hand over what was asked for with a note beside it.
+When a person asks outright for something this skill or a reference advises against, such as chained
+independent jobs or a `docker run` step for Redis, do it, then tell them two things: what it costs
+them (a passing run takes the sum of the jobs), and what you would use instead (parallel jobs, a `services:` entry).
 
 Before editing or reviewing any workflow or composite action, read the
 [workflow baseline](references/workflow-baseline.md): the callers a shared action or workflow
@@ -99,9 +99,9 @@ shard, or a `needs` edge, or choosing which suites run on a pull request, read
 - Do not cancel in-progress runs on the default branch. A run that has started there
   finishes, so the branch always has a recent finished result; with cancellation, steady
   merges can leave it with none, and a failure cannot be traced to a commit. Cancel superseded
-  runs on pull requests only. When the request asks for cancellation on the default branch
-  by name, say this and give the block from the baseline in its place; do not hand over the
-  cancelling block with a note beside it. An operator cancelling old runs by hand while the
+  runs on pull requests only. When a person asks outright for cancellation on the default
+  branch, write it, and tell them this cost and the block from the baseline you would use instead.
+  An operator cancelling old runs by hand while the
   account is at its concurrency limit is a different act; `github-ci-operations` owns it.
 
 ## Permissions

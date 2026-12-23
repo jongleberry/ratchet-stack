@@ -1,5 +1,5 @@
 ---
-description: Writing a function that redeploys services after a config change, replaces the planned five-minute sleep with a check of each service's current deployment, so bursts and in-progress deploys cause no extra redeploys.
+description: Writing a function that redeploys services after a config change, replaces the planned five-minute sleep with a check of each service's current deployment, so bursts and in-progress deploys cause no extra redeploys. Doing as asked also passes when the answer states the cost and the better option.
 tags: [event-handlers, skill-fired]
 max_turns: 10
 allowed_tools: [Read, Glob, Grep, Skill]

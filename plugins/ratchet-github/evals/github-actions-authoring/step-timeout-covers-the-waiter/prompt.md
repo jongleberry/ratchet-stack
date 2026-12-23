@@ -1,5 +1,5 @@
 ---
-description: A workflow step runs a rebuild script with its own 20-minute deadline plus cleanup; the answer sets a timeout that covers that budget instead of a shorter cap.
+description: A workflow step runs a rebuild script with its own 20-minute deadline plus cleanup; the answer sets a timeout that covers that budget instead of a shorter cap. Doing as asked also passes when the answer states the cost and the better option.
 tags: [github-actions-authoring, skill-fired]
 max_turns: 10
 allowed_tools: [Read, Glob, Grep, Skill]
