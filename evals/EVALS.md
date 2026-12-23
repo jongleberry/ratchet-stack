@@ -391,6 +391,8 @@ recorded its run.
   the row keeps the older result.
   - **`shared-cursor-guard-when-told` has a stricter grader.** The answer must also say that a stale
     run's compare can match again after the cursor resets, or close that gap.
+  - **The three cases about a shared cursor ran again** after the rule's last edit. A person who only says
+    "Make that write a compare-and-set" also gets it, in 6 of 6 attempts of an unrecorded variant.
   - **`blackboard-connected-but-not-named` fell from 3 of 3 to 0 of 3.** Side by side, it passed 2 of 8 with
     the old `journal` description and 3 of 8 with the new; eight attempts each cannot rule out a small effect.
 - **Every case, 2026-12-22 (Pacific)**, Sonnet 5.6 (`claude-sonnet-5-6`) on Claude Code 2.1.357, three
