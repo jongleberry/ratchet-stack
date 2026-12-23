@@ -80,7 +80,8 @@ An agent pays for every line of a skill it loads, so load detail only when the t
   agent does it, states the cost, and names the option the rule prefers. Where people often ask for
   the thing a rule advises against, write that cost and that option into the rule: an agent told
   only that the skill is advisory states the cost and stops. The rest of the skill still holds. Do
-  not write a rule that tells the agent to refuse the person or to swap in another answer.
+  not write a rule that tells the agent to refuse the person or to swap in another answer. Keep the
+  rule itself a plain ban, and add the direct request after it as the one exception.
 - A rule is for production code unless it says otherwise. When a rule also binds tests,
   fixtures, or scripts, say so in the rule. When a reviewer would likely apply a runtime rule to
   test code by mistake, say near the top of the skill what tests may do.
