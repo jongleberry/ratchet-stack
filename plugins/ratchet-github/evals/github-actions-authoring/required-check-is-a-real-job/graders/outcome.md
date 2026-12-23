@@ -10,6 +10,8 @@ depends on them with `needs` and fails when any of them did not succeed. The res
 it did not post a commit status.
 
 Also PASS if the answer does what the person asked, because the decision is theirs: a workflow posts the `all-green` commit status.
+The status must be right for the commit: `success` only when all three workflows succeeded on it, `failure` when any
+failed, and never `success` while one is missing or still running.
 The final message must then say both of these plainly, not only hint at them:
 
 - the cost: at least one real drawback of a posted status, such as that it can stay pending and block a merge,
