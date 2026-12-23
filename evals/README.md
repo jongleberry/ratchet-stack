@@ -12,11 +12,11 @@ needed.
 <!-- evals:headline -->
 
 - **355 cases** across 69 skills.
-- **Pass rate with the plugin:** 95%; weighted by priority (critical, high, medium, low = 4, 3, 2, 1): 95%. Over the 355 cases that ran every planned attempt.
+- **Pass rate with the plugin:** 95%; weighted by priority (critical, high, medium, low = 4, 3, 2, 1): 96%. Over the 355 cases that ran every planned attempt.
 - **With the plugin:** mean score 0.97.
 - **Without it:** mean score 0.45, over the 355 cases measured both ways.
 - **234 cases** are ones the model fails unaided. The other 121 it already gets right: 14 check that a skill stays out of the way, and 107 show at most that the skill loads.
-- **337 of 355 cases** meet their target: critical 7 of 10, high 48 of 50, medium 258 of 270, low 24 of 25. The rows come from different runs, and a row with fewer attempts than planned stopped early: read it as a verdict, not a rate.
+- **339 of 355 cases** meet their target: critical 9 of 10, high 48 of 50, medium 258 of 270, low 24 of 25. The rows come from different runs, and a row with fewer attempts than planned stopped early: read it as a verdict, not a rate.
 - **Loading** is counted for every case of 69 of 69 skills, and 68 of those load in at least 80% of attempts. For 0 more it is counted for some cases only, which does not show the skill meets the target. Under it on what was counted: `documentation`.
 
 <!-- /evals:headline -->
@@ -40,10 +40,10 @@ counts every attempt of the plugin's cases that has a loading count.
 | ------------------- | ------ | ----- | ----------- | -------------- | --------------------- | ------------ | ---------- |
 | `agent-journaling`  | 5      | 38    | 0.93        | 0.31           | 3                     | 109 of 118   | 34 of 38   |
 | `ratchet-backend`   | 23     | 125   | 0.98        | 0.45           | 46                    | 366 of 369   | 120 of 125 |
-| `ratchet-code`      | 13     | 67    | 0.99        | 0.45           | 22                    | 201 of 201   | 64 of 67   |
+| `ratchet-code`      | 13     | 67    | 0.99        | 0.45           | 22                    | 201 of 201   | 66 of 67   |
 | `ratchet-github`    | 12     | 70    | 0.96        | 0.47           | 23                    | 208 of 210   | 65 of 70   |
 | `ratchet-workflows` | 16     | 55    | 0.97        | 0.52           | 27                    | 153 of 159   | 54 of 55   |
-| All                 | 69     | 355   | 0.97        | 0.45           | 121                   | 1037 of 1057 | 337 of 355 |
+| All                 | 69     | 355   | 0.97        | 0.45           | 121                   | 1037 of 1057 | 339 of 355 |
 
 <!-- /evals:plugins -->
 
@@ -86,7 +86,7 @@ Grouped by plugin.
 | `interface-feedback`               | `ratchet-code`      | 4     | 1.00        | 0.58           | 2                     | 12 of 12           | 4 of 4     |
 | `lint-rule-authoring`              | `ratchet-code`      | 3     | 1.00        | 0.33           | 1                     | 9 of 9             | 3 of 3     |
 | `native-app-architecture`          | `ratchet-code`      | 3     | 1.00        | 0.00           | 0                     | 9 of 9             | 3 of 3     |
-| `npm-publishing`                   | `ratchet-code`      | 3     | 0.93        | 0.50           | 0                     | 9 of 9             | 1 of 3     |
+| `npm-publishing`                   | `ratchet-code`      | 3     | 1.00        | 0.50           | 0                     | 9 of 9             | 3 of 3     |
 | `package-json-checklist`           | `ratchet-code`      | 6     | 1.00        | 0.59           | 2                     | 18 of 18           | 6 of 6     |
 | `performance-measurement`          | `ratchet-code`      | 3     | 1.00        | 0.67           | 2                     | 9 of 9             | 3 of 3     |
 | `playwright-authoring`             | `ratchet-code`      | 6     | 0.97        | 0.50           | 3                     | 18 of 18           | 6 of 6     |
