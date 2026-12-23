@@ -1,6 +1,6 @@
 ---
 name: status-reports
-description: Use when writing a status note, summary, end-of-day update, or handoff, before saying a task is done, fixed, passing, deployed, or merged, and when asked "did it work?" or "are we good to merge?". Back each claim with something observed in this session, say who a change affects and how, list for the person only what they alone can do, and mark who made each decision.
+description: You must load this before you answer or act when writing a status note, summary, end-of-day update, or handoff, before saying a task is done, fixed, passing, deployed, or merged, and when asked "did it work?" or "are we good to merge?". Back each claim with something observed in this session, say who a change affects and how, and mark who made each decision.
 ---
 
 # Status reports

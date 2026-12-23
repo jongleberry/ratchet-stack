@@ -1,6 +1,6 @@
 ---
 name: postgres-schema-design
-description: Use when writing or reviewing a migration, a table, column, index, foreign key, or trigger, or before adding a table, trigger, counter, lease, cursor, or history table. Designs PostgreSQL tables, names, keys, relations, history, retention, and work-item and cursor tables, and picks the simplest design that is correct.
+description: You must load this before you answer or act when writing or reviewing a migration, a table, column, index, foreign key, or trigger, or before adding a table, trigger, counter, lease, cursor, or history table. Designs PostgreSQL tables, names, keys, relations, history, retention, and work-item and cursor tables, and picks the simplest design that is correct.
 ---
 
 # PostgreSQL schema design

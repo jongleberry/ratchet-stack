@@ -1,6 +1,6 @@
 ---
 name: planning
-description: Use when asked to plan, scope, or design a change before implementing it, including a small change users will notice (a limit, a timeout, an email), or when starting a non-trivial feature, migration, or refactor across areas. Covers outcome, options, impact tracing, verification commands, and a plan another agent can run. Not for a change no one outside the code notices.
+description: You must load this before you answer or act when asked to plan, scope, or design a change before implementing it, including a small change users will notice (a limit, a timeout, an email), or when starting a non-trivial feature, migration, or refactor across areas. Covers outcome, options, impact tracing, and a plan another agent can run. Not for a change no one outside the code notices.
 ---
 
 # Planning

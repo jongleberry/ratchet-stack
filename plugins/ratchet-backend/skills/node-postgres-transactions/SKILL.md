@@ -1,6 +1,6 @@
 ---
 name: node-postgres-transactions
-description: Use when writing or reviewing Node.js code that opens, joins, commits, or rolls back a PostgreSQL transaction through node-postgres (pg), checks out or releases a pool client, takes a client from a caller, or reads getTransactionStatus(). Covers one transaction helper, borrowed clients, and how to learn whether a transaction is open.
+description: You must load this before you answer or act when writing or reviewing Node.js code that opens, joins, commits, or rolls back a PostgreSQL transaction through node-postgres (pg), checks out or releases a pool client, takes a client from a caller, or reads getTransactionStatus(). Covers one transaction helper, borrowed clients, and how to learn whether a transaction is open.
 ---
 
 # node-postgres transactions

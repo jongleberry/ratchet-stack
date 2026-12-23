@@ -1,6 +1,6 @@
 ---
 name: review-ci-logs
-description: Use when a CI run fails or flakes, when asked why a job or check failed or handed a failing log, when asked to make CI green or quieter, or to make a CI script or setup step survive an intermittent failure, add a retry, or silence output. Diagnose a CI failure or noisy CI output from the logs, find the first cause the repository owns, and fix it without hiding diagnostics.
+description: You must load this before you answer or act when a CI run fails or flakes, when asked why a job or check failed or handed a failing log, when asked to make CI green or quieter, or to make a CI script or setup step survive an intermittent failure, add a retry, or silence output. Find the first cause the repository owns, and fix it without hiding diagnostics.
 ---
 
 # Review CI logs

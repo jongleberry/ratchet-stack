@@ -1,6 +1,6 @@
 ---
 name: deciding-or-asking
-description: Use when about to ask the person a question, wait for approval, or list options for them, when working unattended or while the person is away, and when unsure whether to go ahead with an upgrade, a deletion, a release, or anything not explicitly asked for. Take the choices that policy or evidence settles, and ask only about what cannot be undone, with one recommendation.
+description: You must load this before you answer or act when about to ask the person a question, wait for approval, or list options for them, when working unattended or while the person is away, and when unsure whether to go ahead with an upgrade, a deletion, a release, or anything not explicitly asked for. Take the choices that policy or evidence settles, and ask only about what cannot be undone.
 ---
 
 # Decide, then report

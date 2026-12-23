@@ -1,6 +1,6 @@
 ---
 name: implementing-changes
-description: Use when asked to fix a bug, build a feature, change behavior, or remove code in a repository, and before saying that change is ready to hand off. Find why the code exists before changing it, finish the real path, change the contract and docs with the behavior, and map each acceptance criterion to evidence. To find the cause of a failure first, use debugging.
+description: You must load this before you answer or act when asked to fix a bug, build a feature, change behavior, or remove code in a repository, and before saying that change is ready to hand off. Find why the code exists before changing it, finish the real path, change the contract and docs with the behavior, and map each criterion to evidence. To find the cause of a failure first, use debugging.
 ---
 
 # Implementing a change

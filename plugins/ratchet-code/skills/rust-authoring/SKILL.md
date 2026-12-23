@@ -1,6 +1,6 @@
 ---
 name: rust-authoring
-description: Use when writing or reviewing Rust code or tests, including a Node.js addon built on N-API, adding a cache, or running cargo build, test, or coverage jobs, especially from several agents or worktrees at once. Lay out Rust tests and caches, and run heavy cargo builds without exhausting a shared machine.
+description: You must load this before you answer or act when writing or reviewing Rust code or tests, including a Node.js addon built on N-API, adding a cache, or running cargo build, test, or coverage jobs, especially from several agents or worktrees at once. Lay out Rust tests and caches, and run heavy cargo builds without exhausting a shared machine.
 ---
 
 # Rust authoring

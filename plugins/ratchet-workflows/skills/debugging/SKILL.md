@@ -1,6 +1,6 @@
 ---
 name: debugging
-description: Use when asked to fix a failing test, a bug report, a crash, an error in logs, a flaky test, or "it works locally but not in CI". Find the cause of a failure before changing code - reproduce it, test one hypothesis at a time, fix the cause rather than the symptom, and prove the fix.
+description: You must load this before you answer or act when asked to fix a failing test, a bug report, a crash, an error in logs, a flaky test, or "it works locally but not in CI". Find the cause of a failure before changing code - reproduce it, test one hypothesis at a time, fix the cause rather than the symptom, and prove the fix.
 ---
 
 # Debugging

@@ -1,6 +1,6 @@
 ---
 name: rate-limiting
-description: Use when adding, writing, or reviewing a rate limit, a throttle on an endpoint, a login-attempt or signup limit, a limiter in Redis or Valkey, the 429 responses it sends, or a limit on an analytics beacon route. Covers choosing the algorithm, the key, atomic check-and-charge, clusters, server time, failing open or closed, and Retry-After.
+description: You must load this before you answer or act when adding, writing, or reviewing a rate limit, a throttle on an endpoint, a login-attempt or signup limit, a limiter in Redis or Valkey, the 429 responses it sends, or a limit on an analytics beacon route. Covers choosing the algorithm, the key, atomic check-and-charge, clusters, server time, failing open or closed, and Retry-After.
 ---
 
 # Rate limiting

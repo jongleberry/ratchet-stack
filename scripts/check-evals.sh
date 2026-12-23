@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
 # Fails when a skill has no eval case that asserts the skill fired: a `tool_used` grader on the
 # Skill tool that names the skill and does not allow zero calls. Also fails when a SKILL.md is
-# longer than 150 lines; detail belongs in the skill's references/. Also fails when the cases in
+# longer than 150 lines; detail belongs in the skill's references/. Also fails when a
+# description does not open with the instruction to load the skill, or is 400 characters or more. Also fails when the cases in
 # evals/cases.csv differ from the case directories (plugins/<plugin>/evals/<skill>/<case>), when a
 # case has more than one priority tag or an unknown one, when a folder inside a plugin other than
 # its eval suite is named evals, or when a generated table is out of date.
@@ -33,6 +34,12 @@ while IFS= read -r skill_md; do
   lines="$(wc -l <"$skill_md")"
   if [ "$lines" -gt 150 ]; then
     echo "::error::$name/SKILL.md has $lines lines; the limit is 150. Move detail to references/." >&2
+    status=1
+  fi
+  # AGENTS.md: a small model skips a skill whose description does not tell it to load the skill.
+  description="$(sed -n "s/^description: *['\"]\{0,1\}//p" "$skill_md" | head -n 1)"
+  if [[ "$description" != "You must load this "* ]] || [ "${#description}" -ge 401 ]; then
+    echo "::error::$name's description must open with \"You must load this\" and stay under 400 characters." >&2
     status=1
   fi
   found=0

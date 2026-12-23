@@ -1,6 +1,6 @@
 ---
 name: analytics-events
-description: Use when writing or reviewing code that records an analytics event, a metric, or a view, click, or impression count - the handler that emits it, the client that sends it, the route that ingests it, or a feature that reads events, such as a recently viewed list. Covers telemetry that only observes (no query, request, or state added for it), one batched events route, and a feature's own copy.
+description: You must load this before you answer or act when writing or reviewing code that records an analytics event, a metric, or a view, click, or impression count - the handler that emits it, the client that sends it, the route that ingests it, or a feature that reads events, such as a recently viewed list. Covers telemetry that only observes and one batched events route.
 ---
 
 # Analytics events

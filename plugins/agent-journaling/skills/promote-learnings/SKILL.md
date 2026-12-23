@@ -1,6 +1,6 @@
 ---
 name: promote-learnings
-description: Use after a pull request merges or closes, when sweeping recently merged or closed pull requests, or when asked to promote or clean up branch learnings. Promotes each learning saved on the branch to the default branch, folds it into the learning it amends, or archives it, and never leaves a duplicate.
+description: You must load this after a pull request merges or closes, when sweeping recently merged or closed pull requests, or when asked to promote or clean up branch learnings. Promotes each learning saved on the branch to the default branch, folds it into the learning it amends, or archives it, and never leaves a duplicate.
 ---
 
 # Promote branch learnings

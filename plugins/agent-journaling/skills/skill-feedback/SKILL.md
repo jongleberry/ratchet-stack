@@ -1,6 +1,6 @@
 ---
 name: skill-feedback
-description: Use when asked what in the agent instructions needs fixing, or to turn journal entries into changes to a skill, AGENTS.md, rule file, or doc agents follow. Names the exact file that is wrong or conflicting, drafts change requests (eval case first, then the rule), applies a promotion threshold and recurrence check, and keeps private details out of public repositories.
+description: You must load this before you answer or act when asked what in the agent instructions needs fixing, or to turn journal entries into changes to a skill, AGENTS.md, rule file, or doc agents follow. Names the exact file that is wrong or conflicting, drafts change requests (eval case first, then the rule), checks recurrence, and keeps private details out of public repositories.
 ---
 
 # Turn journal friction into instruction changes

@@ -1,6 +1,6 @@
 ---
 name: upstream-contributions
-description: Use when opening a pull request or an issue in a repository you do not own - an open-source project, an upstream, or any repository reached through a fork - or when asked to "send this upstream". Read the project's contribution rules first and stop when they say to, fill in its templates, and open and watch a pull request in the fork alongside the upstream one.
+description: You must load this before you answer or act when opening a pull request or an issue in a repository you do not own - an open-source project, an upstream, or any repository reached through a fork - or when asked to "send this upstream". Read the project's contribution rules first and stop when they say to, fill in its templates, and open one in the fork alongside the upstream one.
 ---
 
 # Contributing to a repository you do not own

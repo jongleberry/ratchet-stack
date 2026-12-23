@@ -1,6 +1,6 @@
 ---
 name: github-repository-settings
-description: Use when creating or hardening a public open-source repository, limiting pull requests to collaborators, deciding when fork pull requests may run Actions, or auditing or cleaning up labels, milestones, and projects. Restricts who can open pull requests and run CI, with the REST calls to read, set, and roll back each setting, and audits issue taxonomy for sprawl and drift.
+description: You must load this before you answer or act when creating or hardening a public open-source repository, limiting pull requests to collaborators, deciding when fork pull requests may run Actions, or auditing or cleaning up labels, milestones, and projects. Restricts who can open pull requests and run CI, with the REST calls for each setting, and audits issue taxonomy for sprawl and drift.
 ---
 
 # GitHub repository settings

@@ -1,6 +1,6 @@
 ---
 name: distill
-description: Use when distilling agent-blackboard journals into follow-ups, sweeping finished sessions by time window or repository, or turning journal entries into tickets, rules, tests, or learnings. Exports and partitions a snapshot, has small models read it, groups entries by root cause, proposes learnings to save or archive, archives sessions only when asked, and cleans up.
+description: You must load this before you answer or act when distilling agent-blackboard journals into follow-ups, sweeping finished sessions by time window or repository, or turning journal entries into tickets, rules, tests, or learnings. Exports and partitions a snapshot, has small models read it, groups entries by root cause, proposes learnings to save or archive and archives sessions only when asked.
 ---
 
 # Distill
