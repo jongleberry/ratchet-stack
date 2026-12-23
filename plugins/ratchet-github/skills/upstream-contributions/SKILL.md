@@ -24,6 +24,10 @@ an issue:
 - `CODE_OF_CONDUCT.md`, `SECURITY.md` when the change is a security fix, and any sign-off or
   contributor agreement the project requires.
 
+When you cannot reach the upstream repository, read the same files in your local checkout, which
+holds a copy, before you report being blocked. A rule there that tells an agent to stop already
+answers the request; otherwise say that the copy may be old.
+
 Then do what they say: an issue before a pull request, a commit format, a sign-off line, a
 changelog entry, the checks to run first.
 

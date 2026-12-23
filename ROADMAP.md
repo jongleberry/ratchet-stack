@@ -88,10 +88,3 @@ Each still gets a loading case and an answer case.
       0 of 3 without, 2026-12-20): the failing reviews found the three comments but called them
       blocking. Once the skill loads, check whether its rule that narration is non-blocking
       changes that; if not, state the severity in the rule itself.
-- [ ] **Rows whose evidence is only in the deleted run log.** `evals/HISTORY.md` was deleted on
-      2026-12-12; `evals/EVALS.md` cites [its last version][history] for rows measured through
-      #298. When a skill's rows are rerun, record the run in its pull request and drop the
-      citations to the log from that skill's notes in `evals/EVALS.md`. Once no row depends on
-      it, remove the link.
-
-[history]: https://github.com/jongleberry/ratchet-stack/blob/b65d8a4d7951bd86f81cd4bb72feab02f2a3f3bf/evals/HISTORY.md

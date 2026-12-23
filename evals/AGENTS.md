@@ -3,9 +3,8 @@
 The suite runs with `claude plugin eval`, once per plugin: a case runs with its own plugin installed
 and no other. `cases.csv` in this directory holds one row per case with its
 latest result; `EVALS.md` and the roll-ups by plugin and by skill in `README.md` are generated from
-it. Each run is recorded in the description of the pull request that made it. Runs through #298
-(2026-12-12) are in [the last version of `HISTORY.md`][history], deleted that day; do not recreate
-it. The `eval-suites` skill in `ratchet-workflows` describes how these work; follow it.
+it. Each run is recorded in the description of the pull request that made it. Do not keep a run
+log file. The `eval-suites` skill in `ratchet-workflows` describes how these work; follow it.
 
 ## Run
 
@@ -169,5 +168,3 @@ The `eval-suites` skill's `references/eval-types.md` defines each kind. Here:
   or `EVALS.md`. Link a follow-up issue from the item when the work needs a decision or an owner.
 - `evals/results/` is ignored by git, so `cases.csv` and the pull request description are the only
   durable record. Write both before discarding the results.
-
-[history]: https://github.com/jongleberry/ratchet-stack/blob/b65d8a4d7951bd86f81cd4bb72feab02f2a3f3bf/evals/HISTORY.md

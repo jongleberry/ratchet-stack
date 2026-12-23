@@ -187,11 +187,8 @@ case's own plugin installed. [`evals/EVALS.md`](evals/EVALS.md) names the run be
 
 Scores by skill are in [`evals/README.md`](evals/README.md), every case in
 [`evals/EVALS.md`](evals/EVALS.md), and planned work in [`ROADMAP.md`](ROADMAP.md). Each run is
-recorded in the description of the pull request that made it; runs through #298 (2026-12-12) are in
-the last version of [`evals/HISTORY.md`][history], deleted that day.
+recorded in the description of the pull request that made it.
 
 ## License
 
 [MIT](LICENSE)
-
-[history]: https://github.com/jongleberry/ratchet-stack/blob/b65d8a4d7951bd86f81cd4bb72feab02f2a3f3bf/evals/HISTORY.md
