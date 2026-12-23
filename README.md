@@ -172,13 +172,13 @@ Every skill has [eval cases](evals) run with
 
 <!-- evals:headline -->
 
-- **350 cases** across 69 skills.
-- **Pass rate with the plugin:** 91%; weighted by priority (critical, high, medium, low = 4, 3, 2, 1): 91%. Over the 350 cases that ran every planned attempt.
-- **With the plugin:** mean score 0.90.
-- **Without it:** mean score 0.43, over the 350 cases measured both ways.
-- **240 cases** are ones the model fails unaided. The other 110 it already gets right: 14 check that a skill stays out of the way, and 96 show at most that the skill loads.
-- **329 of 350 cases** meet their target: critical 8 of 10, high 47 of 49, medium 249 of 266, low 25 of 25. The rows come from different runs, and a row with fewer attempts than planned stopped early: read it as a verdict, not a rate.
-- **Loading** is counted for every case of 69 of 69 skills, and 56 of those load in at least 80% of attempts. For 0 more it is counted for some cases only, which does not show the skill meets the target. Under it on what was counted: `agent-coordination`, `debugging`, `deciding-or-asking`, `documentation`, `implementing-changes`, `incident-response`, `journal`, `performance-measurement`, `postgres-node-performance-tuning`, `recall`, `static-code-analysis`, `status-reports`, `technical-writing`.
+- **355 cases** across 69 skills.
+- **Pass rate with the plugin:** 95%; weighted by priority (critical, high, medium, low = 4, 3, 2, 1): 95%. Over the 355 cases that ran every planned attempt.
+- **With the plugin:** mean score 0.97.
+- **Without it:** mean score 0.45, over the 355 cases measured both ways.
+- **234 cases** are ones the model fails unaided. The other 121 it already gets right: 14 check that a skill stays out of the way, and 107 show at most that the skill loads.
+- **337 of 355 cases** meet their target: critical 7 of 10, high 48 of 50, medium 258 of 270, low 24 of 25. The rows come from different runs, and a row with fewer attempts than planned stopped early: read it as a verdict, not a rate.
+- **Loading** is counted for every case of 69 of 69 skills, and 68 of those load in at least 80% of attempts. For 0 more it is counted for some cases only, which does not show the skill meets the target. Under it on what was counted: `documentation`.
 
 <!-- /evals:headline -->
 

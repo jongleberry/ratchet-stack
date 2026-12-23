@@ -34,6 +34,13 @@ Each still gets a loading case and an answer case. Nothing is planned.
 - [ ] **`journal` names a missing journal server only at the end.** In
       `blackboard-connected-but-not-named` the skill asks for it when the first entry is due; 2 of 3
       attempts did on 2026-12-22.
+- [ ] **Five cases dropped below their target with Sonnet 5.6, with the skill loaded.** On 2026-12-22:
+      `checksum-mismatch-fetches-again` (0 of 3; at least one answer checks a cached file and then
+      downloads twice, three checks where the grader allows two), and 1 of 3 each for
+      `body-file-unique-and-read-back` (the read-back does not say to check the title and body),
+      `review-sweep-lock-where-one-lane-would-do`, `redeploy-without-fixed-delay`, and
+      `review-dispatcher-predicate-and-job-id`. Read the failing attempts, then sharpen the rule each
+      one skipped.
 - [ ] **`review-runbook-wall-of-text` misses the jargon.** 0 of 3 on 2026-12-22 with the skill loaded:
       the reviews never ask for "reaper", "DLQ", or "RPO" to be defined.
 - [ ] **No `postgres-locking` case shows the limit of narrowing a `SERIALIZABLE` read.** A case for
