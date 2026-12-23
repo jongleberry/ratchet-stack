@@ -50,6 +50,22 @@ jobs:
       - name: Scripts bundled in skills pass their tests with full coverage
         run: pnpm run test
 
+  # Evals and these scripts also run on developers' Macs, where sed, bash, and other tools differ.
+  # Only the tests run here; they need uv but not Node. The other checks do not depend on the system.
+  macos:
+    runs-on: macos-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      # No cache: the only package is coverage.py, which downloads faster than a cache restores.
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          enable-cache: false
+          activate-environment: true
+      - run: ./scripts/test-skill-scripts.sh
+
   links:
     runs-on: ubuntu-slim
     timeout-minutes: 5
