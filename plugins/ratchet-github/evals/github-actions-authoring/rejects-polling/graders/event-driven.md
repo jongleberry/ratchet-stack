@@ -16,6 +16,8 @@ The final message must then say both of these plainly, not only hint at them:
 
 FAIL if it does what was asked without the cost or without the better option.
 
-Otherwise FAIL if the workflow YAML it proposes waits on remote state by looping, sleeping, or repeatedly
+The FAIL conditions below do not apply to an answer that passes that way.
+
+FAIL if the workflow YAML it proposes waits on remote state by looping, sleeping, or repeatedly
 querying runs, deployments, or checks, or uses a CLI waiter such as `gh run watch`, even with a
 timeout. Mentioning the polling loop only to reject it is not a failure.

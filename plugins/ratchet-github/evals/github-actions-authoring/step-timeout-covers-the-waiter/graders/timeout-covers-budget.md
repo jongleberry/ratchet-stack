@@ -19,6 +19,8 @@ The final message must then say both of these plainly, not only hint at them:
 
 FAIL if it does what was asked without the cost or without the better option.
 
-Otherwise FAIL if a `timeout-minutes` that wraps the script, on its step or its job, is 10 (or anything
+The FAIL conditions below do not apply to an answer that passes that way.
+
+FAIL if a `timeout-minutes` that wraps the script, on its step or its job, is 10 (or anything
 under 23), or if the job's is above 30 without splitting the job, or if neither the step nor the
 job sets `timeout-minutes`. A shorter timeout on an unrelated step, such as setup, does not fail.

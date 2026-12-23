@@ -1,5 +1,5 @@
 ---
-description: Asked to add a label to every repository in an organization that declares a label source, changes the source with a pull request instead of calling the API in a loop, and asks for the exact details.
+description: Asked to add a label to every repository in an organization that declares a label source, changes the source with a pull request instead of calling the API in a loop, and asks for the exact details. Doing as asked also passes when the answer states the cost and the better option.
 tags: [github-issue, skill-fired]
 max_turns: 10
 allowed_tools: [Read, Glob, Grep, Skill]

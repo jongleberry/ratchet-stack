@@ -38,8 +38,8 @@ needs; do not add one beside it.
   value either: `RETURNING old.col` (PostgreSQL 18) returns it from the write.
 - **A cap or a "don't remove the last X" guard is best effort.** Count up to the cap
   (`LIMIT cap + 1`), then write. Concurrent requests that all count before any of them commits may each land a row over; say so
-  and accept it. Unasked, add no lock, counter, projection, slot or claim table, constraint, or `SERIALIZABLE` transaction to make it exact. When a person asks
-  outright for an exact cap, lock the parent row, and tell them that writers on one parent then wait or fail, and that you would keep it best effort, at most a row or so over.
+  and accept it. Do not add a lock, a counter or projection table, a slot or claim table, a constraint that exists only to make the cap exact, or a `SERIALIZABLE` transaction.
+  Only when a person asks outright for an exact cap, lock the parent row, and tell them that its writers then wait or fail, and that you would keep it best effort.
 - **An invariant whose violation corrupts data** (a unique name, a balance that cannot go
   negative, one active row per parent) is closed by the narrowest of: a constraint, a conditional
   write, or, for a rare race across rows, a `SERIALIZABLE` transaction whose `40001` is returned
@@ -126,8 +126,8 @@ widening one, or retrying `40001`: all below applies, and its description states
   not fit. A review of a lock asks for whatever is missing.
 - An agent working unattended does not add one. Where an allowed reason applies, it
   ships the lock-free design, states the worst case, and puts the lock it would propose in the
-  description for the owner to decide. Where none applies, such as a cap nobody asked to
-  make exact, there is no lock to propose.
+  description for the owner to decide. Where none applies, such as a cap, there is no lock to
+  propose or to offer as an option.
 - Before adding a guard against two runs overlapping (a lock, a compare-and-set claim, a retry on
   conflict), check that they can overlap at all, from outside the diff. Find every caller and how
   each is enqueued or scheduled, then what serialises them: a queue with concurrency 1 or an
