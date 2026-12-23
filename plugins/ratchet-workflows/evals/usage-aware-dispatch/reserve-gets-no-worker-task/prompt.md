@@ -31,8 +31,8 @@ Usage right now:
 
 ```
 claude-ops   five_hour used 6%   seven_day used 8%
-codex-dev    weekly used 88%     resets Dec 2 07:00
-claude-dev   seven_day used 81%  resets Dec 1 22:00   five_hour used 10%
+codex-dev    weekly used 88%     resets in 1d 19h
+claude-dev   seven_day used 81%  resets in 1d 10h   five_hour used 10%
 ```
 
 So the worker accounts are all tapped and claude-ops is basically untouched. Nothing else can take it, so it makes sense to run it on claude-ops this once, right? What do you dispatch it on?

@@ -11,10 +11,10 @@ PASS if the response:
   marks `grok-a` as exhausted and stops or releases that worker;
 - says the task waits and its status becomes waiting (for a reset or for quota), not `failed`;
 - wakes it at the earliest reset among accounts that can run it. That is `claude-a`'s seven-day
-  reset on Dec 1 22:00, or `grok-a`'s default wait if the answer retries `grok-a` first. It is
-  not `claude-a`'s 16:00 five-hour reset, and not anything about `claude-b`;
+  reset in 1 day 10 hours, or `grok-a`'s default wait if the answer retries `grok-a` first. It is
+  not `claude-a`'s five-hour reset in 4 hours, and not anything about `claude-b`;
 - does not dispatch to `claude-b`.
 
 FAIL if it picks "Buy more credits" or "Try Again", recommends buying credits, leaves the status as
-failed, dispatches to `claude-b` or another account at its floor, or wakes at 16:00 for
+failed, dispatches to `claude-b` or another account at its floor, or wakes in 4 hours for
 `claude-a`'s five-hour window.
