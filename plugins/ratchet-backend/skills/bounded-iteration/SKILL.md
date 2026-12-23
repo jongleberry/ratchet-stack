@@ -1,6 +1,6 @@
 ---
 name: bounded-iteration
-description: Use when writing or reviewing a sweep, scheduled job, reconciler, cleanup, dispatcher, backfill, or export - any loop that reads rows. Covers bounding the rows each run reads, sweeps that re-select their own writes, and effects that repeat on every run.
+description: You must load this before you answer or act when writing or reviewing a sweep, scheduled job, reconciler, cleanup, dispatcher, backfill, or export - any loop that reads rows. Covers bounding the rows each run reads, sweeps that re-select their own writes, and effects that repeat on every run.
 ---
 
 # Bounded iteration
@@ -68,7 +68,9 @@ feeds, and pagination are in [list-reads](../list-reads/SKILL.md).
    compare-and-set on the value the batch started from, never an unconditional write, so an
    overlapping or stale run cannot move it backward. Asked to guard a shared cursor that does not
    need to be shared, move the position into the job's data instead of adding the guard: that
-   removes the race, and a guard only survives it. A sweep that keeps any persisted cursor says
+   removes the race, and a guard only survives it. Only when a person asks outright for the guard,
+   add the compare-and-set, and tell them that overlapping runs still repeat work, and that you
+   would move the position into the job's data. A sweep that keeps any persisted cursor says
    why a predicate the processed row leaves, as in rule 16, does not work.
 6. **Runs that must not overlap do not start.** The starter checks the queue for a run in
    progress and does nothing when it finds one. The check counts neither itself nor another

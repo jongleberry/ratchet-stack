@@ -1,6 +1,6 @@
 ---
 name: security-review
-description: Use when asked for a security review or security pass of a diff, a pull request, or a service, whether a scanner finding is real, or when a change adds an endpoint, a webhook, a file upload, a query or a command built from input, or a permission check. Trace what an attacker controls to where it is used, check authorization on every object, and report only findings you can reach.
+description: You must load this before you answer or act when asked for a security review of a diff, a pull request, or a service, whether a scanner finding is real, or when a change adds an endpoint, a webhook, a file upload, a query or a command built from input, or a permission check. Trace what an attacker controls, check authorization on every object, and report only findings you can reach.
 ---
 
 # Security review

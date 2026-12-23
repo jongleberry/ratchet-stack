@@ -1,6 +1,6 @@
 ---
 name: revisit-followups
-description: Use when asked to sweep for follow-ups, unfinished checklists, or dropped work over a recent period. Find deferred work that was promised in merged pull requests, closed issues, and instruction files, check that it is still needed, and draft issues for it.
+description: You must load this before you answer or act when asked to sweep for follow-ups, unfinished checklists, or dropped work over a recent period. Find deferred work that was promised in merged pull requests, closed issues, and instruction files, check that it is still needed, and draft issues for it.
 ---
 
 # Revisit follow-ups

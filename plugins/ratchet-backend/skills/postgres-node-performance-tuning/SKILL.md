@@ -1,6 +1,6 @@
 ---
 name: postgres-node-performance-tuning
-description: Use when writing or reviewing a SQL query or data-access function, adding a query with a new filter or sort, reading a query plan, fixing a slow query, or changing a view or materialized view. Write, measure, and improve PostgreSQL queries in Node.js services - query shape, indexes, EXPLAIN plans, round trips, transactions, and pooling.
+description: You must load this before you answer or act when writing or reviewing a SQL query or data-access function, adding a query with a new filter or sort, reading a query plan, fixing a slow query, or changing a view or materialized view. Write, measure, and improve PostgreSQL queries in Node.js services - query shape, indexes, EXPLAIN plans, round trips, transactions, and pooling.
 ---
 
 # PostgreSQL and Node.js performance

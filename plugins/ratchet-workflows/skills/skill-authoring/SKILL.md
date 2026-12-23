@@ -1,6 +1,6 @@
 ---
 name: skill-authoring
-description: Use when writing, splitting, or reviewing a skill or a plugin of skills, including its description, references, and eval cases. Covers how a description triggers loading, what stays in SKILL.md, what moves to references, and when to split a skill.
+description: You must load this before you answer or act when writing, splitting, or reviewing a skill or a plugin of skills, including its description, references, and eval cases. Covers how a description triggers loading, what stays in SKILL.md, what moves to references, and when to split a skill.
 ---
 
 # Skill authoring
@@ -15,8 +15,10 @@ where a rule belongs at all (`AGENTS.md`, a skill, docs, a check), use the `agen
 The description is the only part of a skill that is always in context, and it decides whether the
 skill loads.
 
-- Open with when to use it ("Use when writing or reviewing ..."), then say what the skill covers.
-  An agent loads a skill far more often when the trigger comes first.
+- Open with an instruction to load it and when ("You must load this before you answer or act when
+  writing or reviewing ..."), then say what the skill covers. "Use when ..." reads as optional: a
+  small model that thinks it knows the answer skips the skill. Say "before you answer", because a
+  review or a question may involve no action.
 - Name the plain requests that should trigger it, such as "review a diff", as well as the topic.
   People do not ask in the skill's own words.
 - Keep it short: set a character limit and enforce it with a check (for example, under 400

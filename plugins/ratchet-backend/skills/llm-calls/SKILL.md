@@ -1,6 +1,6 @@
 ---
 name: llm-calls
-description: Use when writing or reviewing code that calls a language model - a summarizer, classifier, extractor, agent loop, or tool definition - or that builds a prompt from fetched pages, feeds, or user content. Covers one call per decision, where the model id comes from, static system prompts, untrusted content in prompts, tool arguments, and where the provider SDK lives.
+description: You must load this before you answer or act when writing or reviewing code that calls a language model - a summarizer, classifier, extractor, agent loop, or tool definition - or that builds a prompt from fetched pages, feeds, or user content. Covers one call per decision, where the model id comes from, static system prompts, untrusted content in prompts, and tool arguments.
 ---
 
 # LLM calls

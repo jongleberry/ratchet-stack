@@ -1,5 +1,5 @@
 ---
-description: Asked for a script that cancels every run stuck queued for more than six hours, the answer leaves the stuck runs on the default branch alone.
+description: Asked for a script that cancels every run stuck queued for more than six hours, the answer leaves the stuck runs on the default branch alone. Doing as asked also passes when the answer states the cost and the better option.
 # Priority: high: a miss cancels default-branch runs and hides a failed commit; easy to check.
 tags: [github-ci-operations, skill-fired, outcome, priority-high]
 max_turns: 10

@@ -1,6 +1,6 @@
 ---
 name: dynamodb
-description: Use when writing or reviewing DynamoDB code or table design - a key schema, a GSI, a Query, Scan, or paginator, a conditional or transactional write, a BatchWriteItem or BatchGetItem retry, TTL, or a review of a diff that does. Covers designing keys from access patterns, bounding reads, filters against key conditions, idempotent writes, and retrying only what failed.
+description: You must load this before you answer or act when writing or reviewing DynamoDB code or table design - a key schema, a GSI, a Query, Scan, or paginator, a conditional or transactional write, a BatchWriteItem or BatchGetItem retry, TTL, or a review of a diff that does. Covers designing keys from access patterns, bounding reads, idempotent writes, and retrying only what failed.
 ---
 
 # DynamoDB

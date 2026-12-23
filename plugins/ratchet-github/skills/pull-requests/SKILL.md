@@ -1,6 +1,6 @@
 ---
 name: pull-requests
-description: Use when deciding what to do with review comments, when saying a pull request is ready or can be merged, when opening, stacking, closing, or merging one, when bringing a branch up to date or taking work from another branch, or when posting a body with gh. States what a finished pull request looks like, how to answer review, scope, stack, and when a merge needs approval.
+description: You must load this before you answer or act when deciding what to do with review comments, when saying a pull request is ready or can be merged, when opening, stacking, closing, or merging one, when bringing a branch up to date or taking work from another branch, or when posting a body with gh. States when one is finished, how to answer review, scope, stack, and when a merge needs approval.
 ---
 
 # Pull requests

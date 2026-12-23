@@ -1,6 +1,6 @@
 ---
 name: usage-aware-dispatch
-description: Use when dispatching agent work across several subscription accounts or harnesses, choosing which account or model runs a task, or handling a worker that hit a usage limit. Covers accounts as config, a spending order and floors, quick tasks on a small model, reading remaining usage before dispatch, and waiting for a reset instead of failing.
+description: You must load this before you answer or act when dispatching agent work across several subscription accounts or harnesses, choosing which account or model runs a task, or handling a worker that hit a usage limit. Covers accounts as config, a spending order and floors, quick tasks on a small model, reading remaining usage before dispatch, and waiting for a reset instead of failing.
 ---
 
 # Usage-aware dispatch

@@ -1,6 +1,6 @@
 ---
 name: webhooks
-description: Use when writing or reviewing a webhook receiver or sender - an endpoint a partner posts events to, code that delivers events to customer URLs, or the return page of a hosted checkout. Covers queues, raw payloads, and metrics on both sides, signatures over raw bytes, key rotation, replay windows, duplicate and out-of-order deliveries, retries, disabling endpoints, SSRF, and rate limits.
+description: You must load this before you answer or act when writing or reviewing a webhook receiver or sender - an endpoint a partner posts events to, code that delivers events to customer URLs, or the return page of a hosted checkout. Covers queues, raw payloads, and metrics on both sides, signatures over raw bytes, replay windows, duplicate and out-of-order deliveries, retries, and SSRF.
 ---
 
 # Webhooks

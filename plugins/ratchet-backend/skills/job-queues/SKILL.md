@@ -1,6 +1,6 @@
 ---
 name: job-queues
-description: Use when writing or reviewing a job queue producer, worker, dispatcher, scheduler, or flow (glide-mq, BullMQ), adding a queue, choosing which queue or lane a job belongs in, deciding what a job payload carries, or handling a request that waits on a job's result. Covers queues, lanes, concurrency, rate limits, and replay safety.
+description: You must load this before you answer or act when writing or reviewing a job queue producer, worker, dispatcher, scheduler, or flow (glide-mq, BullMQ), adding a queue, choosing which queue or lane a job belongs in, deciding what a job payload carries, or handling a request that waits on a job's result. Covers queues, lanes, concurrency, rate limits, and replay safety.
 ---
 
 # Job queues

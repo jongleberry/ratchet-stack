@@ -1,6 +1,6 @@
 ---
 name: expand-contract-migrations
-description: Use when renaming or dropping a column or table, changing a column type, making a column NOT NULL, renaming an API or event field, splitting or merging tables, or changing a config shape that running code reads. Change a shape in separate deploys so old and new code never disagree.
+description: You must load this before you answer or act when renaming or dropping a column or table, changing a column type, making a column NOT NULL, renaming an API or event field, splitting or merging tables, or changing a config shape that running code reads. Change a shape in separate deploys so old and new code never disagree.
 ---
 
 # Expand and contract migrations

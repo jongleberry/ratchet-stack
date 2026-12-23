@@ -1,6 +1,6 @@
 ---
 name: structured-logging
-description: Use when adding, changing, or reviewing a log statement or logger call, or when asked to log a value such as a request body, an error, or a customer's details. Write log lines with a static message and structured fields, keep secrets and personal data out of them, and load their context without extra queries.
+description: You must load this before you answer or act when adding, changing, or reviewing a log statement or logger call, or when asked to log a value such as a request body, an error, or a customer's details. Write log lines with a static message and structured fields, keep secrets and personal data out of them, and load their context without extra queries.
 ---
 
 # Structured logging

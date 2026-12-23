@@ -1,6 +1,6 @@
 ---
 name: triage-codex-security
-description: Use when clearing or reviewing a Codex Security finding queue; leave repository issue management to the consumer. Triage Codex Security findings for one repository into evidence-backed, explicitly approved outcomes.
+description: You must load this before you answer or act when clearing or reviewing a Codex Security finding queue; leave repository issue management to the consumer. Triage Codex Security findings for one repository into evidence-backed, explicitly approved outcomes.
 ---
 
 # Codex Security triage

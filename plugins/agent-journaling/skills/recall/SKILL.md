@@ -1,6 +1,6 @@
 ---
 name: recall
-description: Use before you write a plan, review a diff or PR, or edit an area you have not read, and before you debug a failing check, test, setup step, or tool error. Searches the learnings other agents saved for those files and that error, falls back to earlier journals when no learnings service is connected, and checks each hit against the code.
+description: You must load this before you write a plan, review a diff or PR, or edit an area you have not read, and before you debug a failing check, test, setup step, or tool error. Searches the learnings other agents saved for those files and that error, falls back to earlier journals when no learnings service is connected, and checks each hit against the code.
 ---
 
 # Recall what earlier agents learned

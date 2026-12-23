@@ -1,6 +1,6 @@
 ---
 name: list-reads
-description: Use whenever a task writes or reviews a query, function, or endpoint that returns a list - a feed, timeline, inbox, search results, or any paginated read - including a review of a feed or list query before merge, and its cursors and page size. Covers keyset pagination, one walk over the listed entity with filters in the query, bounding rows scanned, ranked lists, and how a page signals the end.
+description: You must load this before you answer or act whenever a task writes or reviews a query, function, or endpoint that returns a list - a feed, timeline, inbox, search results, or any paginated read - including a review of a feed or list query before merge, and its cursors and page size. Covers keyset pagination, filters in the query, bounding rows scanned, ranked lists, and the last page.
 ---
 
 # List reads

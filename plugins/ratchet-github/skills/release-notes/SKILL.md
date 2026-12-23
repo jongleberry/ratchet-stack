@@ -1,6 +1,6 @@
 ---
 name: release-notes
-description: Use when writing or reviewing release notes, a changelog entry, or a GitHub release, or when choosing the version number for a release. Build the notes from what merged between the tags, checked against the diff, for the people who use the release, with breaking changes and how to migrate first, internal-only changes left out, and the version bump the changes require.
+description: You must load this before you answer or act when writing or reviewing release notes, a changelog entry, or a GitHub release, or when choosing the version number for a release. Build the notes from what merged between the tags, checked against the diff, for the people who use the release, with breaking changes and how to migrate first and the version bump the changes require.
 ---
 
 # Release notes

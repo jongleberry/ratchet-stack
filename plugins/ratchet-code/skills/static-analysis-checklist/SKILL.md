@@ -1,6 +1,6 @@
 ---
 name: static-analysis-checklist
-description: Use when adding, changing, or reviewing a CI guard, policy check, or script that fails a build when it finds a pattern in code, configuration, or workflows, or when wiring a lint rule into a repository. Place, wire up, and validate one static-analysis invariant. For the code inside a lint rule, use lint-rule-authoring.
+description: You must load this before you answer or act when adding, changing, or reviewing a CI guard, policy check, or script that fails a build when it finds a pattern in code, configuration, or workflows, or when wiring a lint rule into a repository. Place, wire up, and validate one static-analysis invariant. For the code inside a lint rule, use lint-rule-authoring.
 ---
 
 # Static analysis checklist

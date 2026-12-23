@@ -1,6 +1,6 @@
 ---
 name: incident-response
-description: Use when production is broken or degraded, errors or latency spike after a deploy, an alert fires, or you are asked to write an incident status update or timeline. Stop the harm first with the most reversible step, keep one timeline, send updates that say the impact and the next update time, and leave root cause and the postmortem for after.
+description: You must load this before you answer or act when production is broken or degraded, errors or latency spike after a deploy, an alert fires, or you are asked to write an incident status update or timeline. Stop the harm first with the most reversible step, keep one timeline, send updates that say the impact and the next update time, and leave root cause and the postmortem for after.
 ---
 
 # Incident response

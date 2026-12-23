@@ -1,6 +1,6 @@
 ---
 name: change-review
-description: Use when asked to review a diff, a change, a pull request, or a file, or when handed a finding from a reviewer, a bot, or a note to act on. Verify each finding before reporting or fixing it, review the whole change, check a proposed fix against the rules that own its area, and say what each finding does to the people affected.
+description: You must load this before you answer or act when asked to review a diff, a change, a pull request, or a file, or when handed a finding from a reviewer, a bot, or a note to act on. Verify each finding before reporting or fixing it, review the whole change, check a proposed fix against the rules that own its area, and say what each finding does to the people affected.
 ---
 
 # Reviewing a change

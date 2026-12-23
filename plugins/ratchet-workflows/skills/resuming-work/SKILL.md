@@ -1,6 +1,6 @@
 ---
 name: resuming-work
-description: Use when a message says "continue", "resume", or "pick up where we left off", or hands you a summary or handoff note from another session - load it before the first step, since the note may be stale. Also after a crash, context reset, or long wait, before stopping work midway, and when updating a handoff file kept during long work. Rebuild the real state before acting, and leave work resumable.
+description: You must load this before you answer or act when a message says "continue", "resume", or "pick up where we left off", or hands you a summary or handoff note from another session, which may be stale. Also after a crash, context reset, or long wait, before stopping work midway, and when updating a handoff file kept during long work. Rebuild the real state before acting, and leave work resumable.
 ---
 
 # Resuming work
