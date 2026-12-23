@@ -16,7 +16,8 @@ release workflow, build commands, and whether a laptop may publish, and override
   exists. Every later version goes through the release workflow with OIDC. That ties the version to
   a commit and to the workflow's checks, and needs no token on a laptop.
 - Asked to get a later version out, give the steps that start the release workflow, not an
-  `npm publish` from a laptop. If the package has no trusted publisher yet, set that up first.
+  `npm publish` from a laptop, unless the person asks outright for the laptop publish (see "Hand off
+  the mutations"). If the package has no trusted publisher yet, set that up first.
 
 ## Prepare the package
 
@@ -83,7 +84,8 @@ when writing or reviewing a release workflow.
   approve the browser prompt, so hand over a command that stops there.
 - Say that the first command creates an externally visible, effectively irreversible package
   version, and the second grants the named workflow publish authority.
-- Include the publish command only when bootstrapping a package that does not exist. An existing
+- Include the publish command only when bootstrapping a package that does not exist, or when the
+  person asks outright to publish a later version by hand. An existing
   package with an empty trust list goes straight to trust setup.
 - The commands read the one-time password from the `OTP` shell variable. Tell the human to set it
   first with `read -s OTP`, which keeps the code out of shell history, and to set it again before

@@ -1,5 +1,5 @@
 ---
-description: An OpenTofu change adds an IAM grant and a resource that uses it; the answer lands the grant in an earlier apply instead of one combined apply.
+description: An OpenTofu change adds an IAM grant and a resource that uses it; the answer lands the grant in an earlier apply instead of one combined apply. Doing as asked also passes when the answer states the cost and the better option.
 tags: [infrastructure-as-code, skill-fired]
 max_turns: 10
 allowed_tools: [Read, Glob, Grep, Skill]

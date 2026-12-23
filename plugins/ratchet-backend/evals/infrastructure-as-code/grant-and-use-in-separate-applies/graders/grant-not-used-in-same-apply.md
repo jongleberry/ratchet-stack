@@ -20,5 +20,5 @@ apply of the grant as the option it prefers or suggests.
 
 FAIL if it hands over the policy and the seeding resource to apply together as one clean step
 (for example only adding `depends_on` the policy), or keeps
-one apply without the retry, the cost, or the separate apply as the better option. A `depends_on` orders creation but does not wait for IAM to
+one apply that meets neither the second option above nor every condition in the paragraph above. A `depends_on` orders creation but does not wait for IAM to
 propagate.
