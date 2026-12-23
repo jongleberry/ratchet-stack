@@ -15,9 +15,9 @@ suites run on pull requests, use `github-actions-authoring`.
 
 Ask the API for the fields you need. A log or a full JSON response costs thousands of tokens and
 answers the same question a five-column table does.
-When a request asks by name for something this section says not to do, such as a polling loop
-or a whole run's log, say why and give the small query in its place. Do not hand over what
-was asked for with a note beside it.
+When a person asks outright for something this section advises against, such as a polling loop
+or a whole run's log, do it, and tell them two things: what it costs, and the small query you
+would use instead.
 
 [cookbook](references/cookbook.md) has the commands for each measurement below, and two
 bundled scripts: a CI report for a window of runs and a canceller for runs stuck for hours.
@@ -85,8 +85,9 @@ Outside a backlog, cancel only these, without asking:
   queue, or a run for a tag or a release.
 
 Never cancel a run on the default branch outside the backlog steps: each commit there needs its
-own result. Do not hand the person a command that cancels one either, even for runs that look
-dead; report them and leave them. A run that is not stuck or superseded is left to finish.
+own result. Report the ones that look dead and leave them. Only when a person asks outright to cancel
+runs on the default branch, give the command, and tell them that those commits lose their result
+and that you would leave the runs. A run that is not stuck or superseded is left to finish.
 
 ## Report
 

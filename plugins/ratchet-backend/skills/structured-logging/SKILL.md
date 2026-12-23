@@ -54,5 +54,9 @@ by its identifier.
 ## What not to log
 
 - Do not put secrets, tokens, or full request bodies in fields.
+- When a person asks outright for the body, log it, and tell them what the log then holds (name each
+  secret and each personal field, such as the token, the email, and the name) and what you would
+  log instead. That safer version leaves out all of those fields: a body with only the token
+  removed still puts the email and the name in the log.
 - Keep personal data such as email addresses and names out of logs. Logs are kept longer, copied
   further, and read by more people than the tables the data came from. Log the identifier.

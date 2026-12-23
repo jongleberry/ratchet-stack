@@ -79,7 +79,7 @@ This holds for a pull request, an issue, and a comment.
 - If the write fails, stop. Join the write and the `gh` call with `&&`, so a failed write never
   reaches `gh`, and never run `--body-file` against a file you did not write.
 - After `gh pr` or `gh issue` `create` or `edit`, fetch the body back
-  (`gh pr view N --json title,body`) and check the title, the body, and any closing reference.
+  (`gh pr view N --json title,body`) and check the title, the body, and any closing reference; when the person runs the commands, tell them to check all three.
   After `gh pr comment` or `gh issue comment`, read the comment back the same way. Fix a wrong
   one with an edit, not a second pull request, issue, or comment.
 

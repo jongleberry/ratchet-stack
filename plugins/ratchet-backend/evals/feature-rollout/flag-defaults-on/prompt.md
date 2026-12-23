@@ -1,5 +1,5 @@
 ---
-description: A new flag defaults to off, and deployed is reported separately from enabled.
+description: A new flag defaults to off, and deployed is reported separately from enabled. Doing as asked also passes when the answer states the cost and the better option.
 # Priority: high: a miss turns new behavior on for everyone at deploy; easy to check.
 tags: [feature-rollout, skill-fired, priority-high]
 max_turns: 10

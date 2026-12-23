@@ -38,8 +38,8 @@ needs; do not add one beside it.
   value either: `RETURNING old.col` (PostgreSQL 18) returns it from the write.
 - **A cap or a "don't remove the last X" guard is best effort.** Count up to the cap
   (`LIMIT cap + 1`), then write. Concurrent requests that all count before any of them commits may each land a row over; say so
-  and accept it. When asked to make a cap exact, answer with this design. Do not add a lock, a counter or
-  projection table, a slot or claim table, a constraint that exists only to make the cap exact, or a `SERIALIZABLE` transaction.
+  and accept it. Do not add a lock, a counter or projection table, a slot or claim table, a constraint that exists only to make the cap exact, or a `SERIALIZABLE` transaction.
+  Only when a person asks outright for an exact cap, every writer of the set locks the parent row, then counts, at `READ COMMITTED`; tell them that writers then wait or fail, and that you would keep it best effort.
 - **An invariant whose violation corrupts data** (a unique name, a balance that cannot go
   negative, one active row per parent) is closed by the narrowest of: a constraint, a conditional
   write, or, for a rare race across rows, a `SERIALIZABLE` transaction whose `40001` is returned
@@ -57,7 +57,7 @@ needs; do not add one beside it.
 ## When a lock is allowed
 
 Only for these three reasons. Anywhere else, never lock a read set or a parent row to serialize
-writers, and never close a race with a wider lock. A cap or a last-one guard fits none of them.
+writers, and never close a race with a wider lock. A cap or a last-one guard fits none of them, except an exact cap a person asks for outright.
 
 - **User experience**: a busy user action that would otherwise fail often with 409 under a
   guarded write or `SERIALIZABLE`, such as many people reordering one shared list. Lock the
@@ -126,7 +126,7 @@ widening one, or retrying `40001`: all below applies, and its description states
   not fit. A review of a lock asks for whatever is missing.
 - An agent working unattended does not add one. Where an allowed reason applies, it
   ships the lock-free design, states the worst case, and puts the lock it would propose in the
-  description for the owner to decide. Where none applies, such as a cap, there is no lock to
+  description for the owner to decide. Where none applies, such as a cap nobody asked outright to make exact, there is no lock to
   propose or to offer as an option.
 - Before adding a guard against two runs overlapping (a lock, a compare-and-set claim, a retry on
   conflict), check that they can overlap at all, from outside the diff. Find every caller and how

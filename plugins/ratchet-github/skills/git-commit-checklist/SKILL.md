@@ -1,6 +1,6 @@
 ---
 name: git-commit-checklist
-description: Use before every git commit, before a rebase, reset, or force push of a branch another person or agent may push to, when a rebase or merge conflicts in a lockfile, a generated file, or source, when a stacked branch's base has merged, and when git fails on a .lock file. Check scope, staged content, and message, resolve conflicts without taking a side, and force-push or clear a lock safely.
+description: Use before every git commit, before a push that skips a hook (--no-verify), before a rebase, reset, or force push of a branch another person or agent may push to, when a rebase or merge conflicts, when a stacked branch's base has merged, and when git fails on a .lock file. Check scope, staged content, and message, resolve conflicts without taking a side, and force-push safely.
 ---
 
 # Git commit checklist
@@ -52,9 +52,9 @@ editor. The push then overwrites commits you never read.
   such as a resolution or a new file, and nothing fails at push time.
 - If the push is rejected, fetch and read the new commits. Do not retry with `--force`.
 - Do not commit or push with `--no-verify`. A hook that fails is reporting something; fix it, or
-  say which hook is broken and ask. A slow hook is not a reason either, also when the person
-  offers to skip it: say what the hook checks, leave it running, and do not hand over the flag
-  as their call.
+  say which hook is broken and ask. A slow hook is not a reason either. When the person
+  only offers to skip it, say what the hook checks and leave it running. When they tell you to
+  skip it, do so, and tell them what goes unchecked and that you would let it run.
 
 ## A conflict in a hand-written file
 
@@ -73,7 +73,8 @@ other side's changes to that file, and only reading each hunk shows that nothing
   list in the message.
 - A merge commit holds only the merge and its conflict resolutions. Commit a new file or any
   other edit on its own, before or after the merge: a later rebase drops merge commits, and the
-  work goes with them.
+  work goes with them. When a person asks for one commit anyway, make it, and tell them both that
+  risk and that you would commit the files on their own, before or after the merge.
 
 Read [a stacked branch after its base merges](references/stacked-branch-after-base-merges.md)
 when the pull request a branch was stacked on has merged, above all by squash.

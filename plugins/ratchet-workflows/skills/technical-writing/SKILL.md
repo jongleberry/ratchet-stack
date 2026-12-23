@@ -90,6 +90,11 @@ Do not build to a conclusion. Put it first and support it after.
 
 ## Review
 
+A review of a document that uses undefined terms carries one finding titled "Undefined terms". It lists every acronym
+and internal name the text uses without saying what it is, such as `CDC` or a nickname for a service,
+and asks the author to define each at first use. A new on-call engineer does not know them, and a
+rewrite that quietly spells one out does not tell the author.
+
 Ask of a document:
 
 - Can a reader who stops after the summary act on it?

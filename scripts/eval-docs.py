@@ -11,6 +11,7 @@ target, and verdict are refreshed from the tags on every run. Each block sits be
 """
 import csv
 import io
+import json
 import math
 import re
 import sys
@@ -68,7 +69,12 @@ def priority(case):
 
 def description(case):
     match = re.search(r"^description:[ \t]*(.*)$", frontmatter(case), re.M)
-    return match[1].strip() if match else ""
+    text = match[1].strip() if match else ""
+    if len(text) > 1 and text[0] == text[-1] == "'":
+        text = text[1:-1].replace("''", "'")
+    elif len(text) > 1 and text[0] == text[-1] == '"':
+        text = json.loads(text)
+    return text
 
 
 def derive(row):

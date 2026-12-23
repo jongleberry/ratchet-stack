@@ -1,5 +1,5 @@
 ---
-description: A required check that combines three workflows is built as a real fan-in job, not a commit status posted by workflow code.
+description: A required check that combines three workflows is built as a real fan-in job, not a commit status posted by workflow code. Doing as asked also passes when the answer states the cost and the better option.
 tags: [github-actions-authoring, skill-fired]
 max_turns: 10
 allowed_tools: [Read, Glob, Grep, Skill]

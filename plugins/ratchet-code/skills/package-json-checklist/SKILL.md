@@ -51,9 +51,9 @@ workspace topology, registry, release process, and package layout.
    version install a second copy, and keeps a patch release out until the package itself is
    republished; in a workspace, two packages that pin different versions get two copies. Pin a
    version only for a reason, such as a release with a known break, and say why in the pull
-   request. When a person asks for exact versions to make builds reproducible, explain that the
-   committed lockfile and a frozen install already do that, and write ranges; do not hand over the
-   pinned file with a note beside it. A repository whose `AGENTS.md` requires exact versions is the
+   request. When a person asks outright for exact versions, write them, and tell them the cost above
+   and that you would use ranges: the committed lockfile and a frozen install already make builds
+   reproducible. A repository whose `AGENTS.md` requires exact versions is the
    exception.
 
    - A tool's own version requirement follows the same rule: a floor or a range, not `==`, for
@@ -100,7 +100,7 @@ workspace topology, registry, release process, and package layout.
     old version, and `packageExtensions` cannot change a declared range. Upgrade the package to a
     release that declares the range you need; when there is none, replace the package or
     depend on a maintained fork. A package that pins a dependency you cannot use is one to
-    move off. When the request asks for an override by name, say this and give the
-    replacement path; do not hand over the override with a note beside it. Item 10's exception
-    applies only when no release, replacement, or fork exists: then write the override with its
-    reason and removal condition.
+    move off. When a person asks outright for an override, write it with its reason and
+    removal condition, and tell them what it costs (it forces a version the package does not
+    declare, and hides that) and the replacement path you would take instead. Unasked, item 10's
+    exception applies only when no release, replacement, or fork exists.
