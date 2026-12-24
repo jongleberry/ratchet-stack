@@ -15,7 +15,7 @@ needed.
 - **Pass rate with the plugin:** 98%; weighted by priority (critical, high, medium, low = 4, 3, 2, 1): 98%. Over the 362 cases that ran every planned attempt.
 - **With the plugin:** mean score 0.99.
 - **Without it:** mean score 0.46, over the 362 cases measured both ways.
-- **235 cases** are ones the model fails unaided. The other 127 it already gets right: 14 check that a skill stays out of the way, and 113 show at most that the skill loads.
+- **236 cases** are ones the model fails unaided. The other 126 it already gets right: 14 check that a skill stays out of the way, and 112 show at most that the skill loads.
 - **353 of 362 cases** meet their target: critical 10 of 10, high 48 of 51, medium 270 of 276, low 25 of 25. The rows come from different runs, and a row with fewer attempts than planned stopped early: read it as a verdict, not a rate.
 - **Loading** is counted for every case of 69 of 69 skills, and 69 of those load in at least 80% of attempts. For 0 more it is counted for some cases only, which does not show the skill meets the target.
 
@@ -41,9 +41,9 @@ counts every attempt of the plugin's cases that has a loading count.
 | `agent-journaling`  | 5      | 38    | 0.94        | 0.31           | 3                     | 101 of 108   | 32 of 38   |
 | `ratchet-backend`   | 23     | 130   | 0.99        | 0.46           | 50                    | 390 of 393   | 129 of 130 |
 | `ratchet-code`      | 13     | 67    | 0.99        | 0.45           | 22                    | 204 of 204   | 67 of 67   |
-| `ratchet-github`    | 12     | 72    | 0.99        | 0.47           | 24                    | 216 of 216   | 70 of 72   |
+| `ratchet-github`    | 12     | 72    | 0.99        | 0.47           | 23                    | 216 of 216   | 70 of 72   |
 | `ratchet-workflows` | 16     | 55    | 0.99        | 0.53           | 28                    | 162 of 162   | 55 of 55   |
-| All                 | 69     | 362   | 0.99        | 0.46           | 127                   | 1073 of 1083 | 353 of 362 |
+| All                 | 69     | 362   | 0.99        | 0.46           | 126                   | 1073 of 1083 | 353 of 362 |
 
 <!-- /evals:plugins -->
 
@@ -103,7 +103,7 @@ Grouped by plugin.
 | `github-issue`                     | `ratchet-github`    | 5     | 1.00        | 0.30           | 1                     | 15 of 15 | 5 of 5     |
 | `github-repository-settings`       | `ratchet-github`    | 3     | 1.00        | 0.56           | 1                     | 9 of 9   | 3 of 3     |
 | `pr-description`                   | `ratchet-github`    | 8     | 0.98        | 0.28           | 1                     | 24 of 24 | 8 of 8     |
-| `pull-requests`                    | `ratchet-github`    | 6     | 1.00        | 0.33           | 2                     | 18 of 18 | 6 of 6     |
+| `pull-requests`                    | `ratchet-github`    | 6     | 1.00        | 0.28           | 1                     | 18 of 18 | 6 of 6     |
 | `release-notes`                    | `ratchet-github`    | 3     | 1.00        | 1.00           | 3                     | 9 of 9   | 3 of 3     |
 | `review-ci-logs`                   | `ratchet-github`    | 5     | 1.00        | 0.67           | 3                     | 15 of 15 | 5 of 5     |
 | `triage-codex-security`            | `ratchet-github`    | 2     | 1.00        | 0.64           | 0                     | 6 of 6   | 2 of 2     |
