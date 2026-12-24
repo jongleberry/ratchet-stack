@@ -117,6 +117,30 @@ class NeutralCasesTest(unittest.TestCase):
                 report = self.plugin / "evals/results/run-1/report.html"
                 self.assertIn("evals/limits/answers-429", report.read_text())
 
+    def test_a_report_that_cannot_be_copied_leaves_the_results_whole(self):
+        (self.plugin / "evals/results/run-1/report.html").mkdir(parents=True)  # a folder in the report's place
+        done, result, _ = self.run_script()
+        self.assertIn("IsADirectoryError", done.stderr)
+        self.assertEqual({case["name"] for case in result["cases"]}, {"answers-429", "key-by-network"})
+
+    def test_a_damaged_results_file_leaves_the_reports(self):
+        def damaged(_):
+            (self.root / "out.json").write_text('{"cases": [')
+            report = next(self.root.glob("copy/demo")) / "evals/results/run-1/report.html"
+            report.parent.mkdir(parents=True)
+            report.write_text("report")
+
+        (self.root / "copy").mkdir()
+        fixed = mock.Mock(cleanup=mock.Mock())
+        fixed.name = str(self.root / "copy")
+        with (
+            mock.patch("neutral_cases.tempfile.TemporaryDirectory", return_value=fixed),
+            mock.patch("neutral_cases.subprocess.run", damaged),
+            self.assertRaises(json.JSONDecodeError),
+        ):
+            run(str(self.plugin), ["runner", str(self.plugin), "--json", str(self.root / "out.json")])
+        self.assertEqual((self.plugin / "evals/results/run-1/report.html").read_text(), "report")
+
     def test_a_pattern_that_matches_nothing_runs_nothing(self):
         done, result, _ = self.run_script("--case", "nope")
         self.assertEqual((done.returncode, result), (2, None))

@@ -138,11 +138,14 @@ def run(plugin, command):
         try:
             return subprocess.run([str(stage.plugin) if word == plugin else word for word in command]).returncode
         finally:
-            # Also after Ctrl-C: the copy is deleted next, and the reports in it with it.
-            stage.keep_reports()
-            if output and output.exists():
-                result = stage.restore(json.loads(output.read_text()))
-                output.write_text(json.dumps(result, indent=2) + "\n")
+            # Also after Ctrl-C, since the copy is deleted next. Neither step may cost the other: a
+            # report can fail to copy, and an interrupted runner can leave half a results file.
+            try:
+                if output and output.exists():
+                    result = stage.restore(json.loads(output.read_text()))
+                    output.write_text(json.dumps(result, indent=2) + "\n")
+            finally:
+                stage.keep_reports()
 
 
 if __name__ == "__main__":
