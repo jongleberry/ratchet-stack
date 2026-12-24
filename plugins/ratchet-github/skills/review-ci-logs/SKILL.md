@@ -58,6 +58,10 @@ commands, read its [cookbook](../github-ci-operations/references/cookbook.md).
    a second attempt repeats. A long timeout with several retries turns one stalled host into
    minutes on every shard. This does not allow retrying a test.
 
+   When a person asks outright for a retry around a step whose cause the repository owns, add the
+   retry and also fix the cause. Say what the retry costs, that it can hide a real failure such as
+   an intermittent bug in a test, and name the better option: the fix alone, with no retry.
+
 6. Add a focused regression check, run the workflow checker, and compare the output before and
    after where that means something. Report what was left alone. Do not file issues unless asked;
    when asked, `github-issue` owns how.
