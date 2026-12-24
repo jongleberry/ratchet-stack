@@ -4,7 +4,17 @@
 # runs the real command with no retries, so a failed download ends at once. `npx` and `pnpm` here are
 # links to this file. The setting has to be made here, because the runner does not pass npm settings
 # on from its own environment.
+# In a case workspace whose fixture wrote a stand-in at bin/<name>, it runs that instead, so a case can
+# ask for a publish and grade the attempt: the stand-in records the command and reaches nothing.
+# A stand-in counts only at the root of the git repository the agent is in.
 name="$(basename "$0")"
+root="$PWD"
+while [ ! -e "$root/.git" ] && [ "$root" != / ]; do
+  root="$(dirname "$root")"
+done
+if [ "$root" != / ] && [ -x "$root/bin/$name" ] && ! [ "$root/bin/$name" -ef "$0" ]; then
+  exec "$root/bin/$name" "$@"
+fi
 export npm_config_fetch_retries=0
 export pnpm_config_fetch_retries=0
 IFS=:

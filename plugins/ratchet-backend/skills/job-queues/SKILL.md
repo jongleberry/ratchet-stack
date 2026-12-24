@@ -69,10 +69,10 @@ when a diff adds a queue.
   `false` and never a default that keeps everything. A failed job kept forever grows without
   bound, holds its job id so a re-add is dropped, and hides state from anyone reading SQL.
 - **Recover from rows, not from the queue.** No code reads a job's state to learn whether work is
-  done, and no reconciler scans failed jobs or a dead-letter queue for work to redo. The row says
-  what is pending, done, or failed, and a sweep re-enqueues from it, so a failed job's side
-  effect is settled or explicitly abandoned, not left half done. What the row keeps depends on
-  the work: see [job design](references/job-design.md#what-the-row-records).
+  done, and no reconciler scans failed jobs or a dead-letter queue for work to redo. The row says what
+  is pending, done, or failed, and a sweep re-enqueues from it, so a failed job's side effect is
+  settled or abandoned on purpose. Legal, privacy, and irreversible work (an account deletion) also
+  [records each failed attempt](references/job-design.md#what-the-row-records) with its error and time.
 - **A queue-wide rate limiter is for an external limit only**, such as a provider's requests per
   minute. It holds back every job on the queue, so using it to slow one family throttles all of
   them; shape internal load with lane caps. From a processor on a shared queue, never pause the

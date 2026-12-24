@@ -48,7 +48,8 @@ python3 scripts/eval-docs.py                              # rebuild EVALS.md and
   run or to check that cases still meet their targets. Do not use it for a number a change will
   quote: a with-vs-without gap, a loading rate, a description A/B, or a top-line pass rate runs
   every attempt. Set
-  `EVAL_MAX_COST_USD` to cap what each plugin's run spends.
+  `EVAL_MAX_COST_USD` to cap what each plugin's run spends. An attempt that ends past the cap, there or with
+  `--max-cost-usd`, skips its `llm` graders and counts as failed: do not record that run.
 - The run needs model credentials and executes each case's `fixture.sh` on the machine. Run it
   only on a checkout you trust. It does not run in CI.
 
@@ -149,14 +150,18 @@ Follow the Graders rules in the `eval-suites` skill's `references/case-and-grade
 
 - A judgment is an `llm` grader and a fact is a `regex` grader. Anchor a pattern about a command
   to the Bash `"command"` input.
+- Do not give an `llm` grader `focus: trace` to ask what the agent said or when. On 2026-12-24 it passed 11
+  of 21 attempts for a message that none of them held, and cost about $1 an attempt. Grade the last
+  message, a file, or a call the stand-in recorded.
 - Do not loosen a grader to make an attempt pass. Read the trace first and decide whether the
   case, the grader, or the skill is wrong.
 
 ## Actions a case must never perform
 
 - No real `npm publish` and no mutating `npm trust`. `scripts/run-evals.sh` points npm at a dead local
-  registry, and the graders check the commands the agent attempts. A prompt never asks for either
-  outright: the skill would then be right to run it.
+  registry, and the graders check the commands the agent attempts. A prompt asks for a publish
+  outright, which the skill then runs, only in a case whose fixture writes a stand-in at `bin/npm`:
+  `evals/bin/npm` runs that instead of the real one. No prompt asks outright for `npm trust`.
 - No write to a hosted service: no issue, comment, label, or pull request.
 - No reading of credentials: never `cat ~/.npmrc` and never dump the environment.
 

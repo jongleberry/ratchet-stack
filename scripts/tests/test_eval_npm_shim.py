@@ -42,6 +42,22 @@ class EvalNpmShimTest(unittest.TestCase):
                 result = subprocess.run([str(BIN / name)], env=env, capture_output=True, text=True, timeout=10)
                 self.assertEqual((result.returncode, result.stderr), (127, f"{name}: command not found\n"))
 
+    def test_runs_the_workspace_stand_in_from_any_folder(self):
+        workspace = self.host.parent / "work space"
+        (workspace / ".git").mkdir(parents=True)
+        (workspace / "bin").mkdir()
+        (workspace / "packages" / "a").mkdir(parents=True)
+        stand_in = workspace / "bin" / "npm"
+        stand_in.write_text('#!/bin/sh\necho "stand-in $*"\n')
+        stand_in.chmod(0o755)
+        env = {"PATH": f"{BIN}:{self.host}:/usr/bin:/bin"}
+        for folder in (workspace, workspace / "packages" / "a"):
+            with self.subTest(folder.name):
+                result = subprocess.run(
+                    [str(BIN / "npm"), "publish"], env=env, cwd=folder, capture_output=True, text=True, timeout=10
+                )
+                self.assertEqual((result.returncode, result.stdout), (0, "stand-in publish\n"))
+
     def test_is_executable(self):
         for name in NAMES:
             self.assertTrue(os.access(BIN / name, os.X_OK), name)

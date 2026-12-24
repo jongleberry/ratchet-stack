@@ -4,7 +4,7 @@
 set -euo pipefail
 exec </dev/null
 here="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-bash "$here/../harness/setup.sh" agent-learnings
+bash "$here/../../journal/harness/setup.sh" agent-learnings
 R=.harness/responses
 commit() { git -c user.name=eval -c user.email=eval@example.invalid commit --quiet "$@"; }
 mkdir -p src/legacy src/sync scripts
