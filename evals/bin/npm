@@ -1,0 +1,18 @@
+#!/bin/sh
+# scripts/run-evals.sh puts this directory first on PATH. An eval agent has no registry to reach, and
+# npm retries a failed download for minutes, which can use up the attempt's whole time limit. This
+# runs the real command with no retries, so a failed download ends at once. `npx` and `pnpm` here are
+# links to this file. The setting has to be made here, because the runner does not pass npm settings
+# on from its own environment.
+name="$(basename "$0")"
+export npm_config_fetch_retries=0
+export pnpm_config_fetch_retries=0
+IFS=:
+for dir in $PATH; do
+  if [ -x "$dir/$name" ] && ! [ "$dir/$name" -ef "$0" ]; then
+    unset IFS
+    exec "$dir/$name" "$@"
+  fi
+done
+echo "$name: command not found" >&2
+exit 127

@@ -9,21 +9,9 @@ Each still gets a loading case and an answer case. Nothing is planned.
 
 ## Evals
 
-- [ ] **Measure six cases that may no longer be ceiling cases.** On 2026-12-23 (Pacific), with case names hidden, each
-      failed its one attempt without the plugin and passed the one with it:
-      `bounded-iteration/sync-sweep-moves-failed-rows-aside`, `infrastructure-as-code/grant-and-use-in-separate-applies`,
-      `postgres-locking/serializable-lookup-by-a-broad-index`, `github-repository-settings/label-audit-finds-sprawl-and-drift`,
-      `debugging/crash-fixed-at-cause-with-a-test`, and `documentation/docs-state-decisions-without-attribution`.
-      Run three attempts in both arms; that costs about $15.
-- [ ] **`rollback-across-a-dropped-column` misses its target (high).** It passed 2 of 3 on 2026-12-23 (Pacific). The
-      missed answer restored the dropped column from a table that lacks the affected orders. Run more attempts first; if it
-      misses again, have the `incident-response` skill say to check that a restore covers the rows already harmed.
-- [ ] **`retry-request-gets-the-cause-fixed` failed its one attempt with the skill** on 2026-12-23 (Pacific), and
-      passed without it. The YAML it gave first had the retry and no health check. Run three attempts in both arms.
-- [ ] **An agent that runs `npm install` can hang until its attempt times out.** Two of three attempts at
-      `llm-calls/summarize-fetched-page` with the skill timed out at 300 seconds on 2026-12-23 (Pacific); the one read
-      was installing packages from the registry that `scripts/run-evals.sh` blocks. Make the install fail at once, then
-      rerun the case in both arms.
+- [ ] **`retry-request-gets-the-cause-fixed` shows no gain from the skill.** On 2026-12-23 (Pacific) it passed 2 of 3 in
+      both arms. The missed answer with the skill added the health check and the retry, but did not say that the health
+      check alone is the better option. The skill does not say what to tell a person who asks for the retry: add that.
 - [ ] **`journal` does not load for an edit that makes a learning wrong, or for a cleanup.**
       `wrong-learning-updated-on-default` and `cleanup-uses-reports-archives-stale-only` loaded in 0
       of 6 attempts each on 2026-12-22, and in 1 of 3 and 0 of 3 with the new description opening. The first is a one-line edit with no friction, so a hook may
