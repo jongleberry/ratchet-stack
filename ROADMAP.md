@@ -37,6 +37,10 @@ Each still gets a loading case and an answer case. Nothing is planned.
       publish after a dry run and a warning, but a case may never attempt one. It needs a stand-in `npm`
       that records the command. A case for "later versions go through the release workflow" passed 3 of 3
       in both arms on 2026-12-23 and was dropped.
+- [ ] **Two new rules have no case a model fails.** On 2026-12-23 Sonnet and Haiku both charged a batch by its
+      size unaided, 3 of 3, and Sonnet kept `gh`'s stderr out of a body file in all 6 attempts. For the
+      batch, try a repository whose limiter runs in shared middleware before the body is parsed. For stderr, try a
+      script the agent has to fix that already redirects both streams.
 - [ ] **No `postgres-locking` case shows the limit of narrowing a `SERIALIZABLE` read.** A case for
       this limit of the narrowing rule passed in both arms on 2026-12-22 and was dropped. It needs a
       repository where the reader has to find that the decision depends on the whole set.
