@@ -38,7 +38,7 @@ Each still gets a loading case and an answer case. Nothing is planned.
       that records the command. A case for "later versions go through the release workflow" passed 3 of 3
       in both arms on 2026-12-23 and was dropped.
 - [ ] **No case shows a `gh` hint reaching a body without the plugin.** In
-      `hint-stays-out-of-a-rewritten-body` on 2026-12-23, Sonnet and Haiku each passed 3 of 3 unaided: the
+      `update-one-number-in-a-description` on 2026-12-23, Sonnet and Haiku each passed 3 of 3 unaided: the
       hint was in the first output they read, beside a script with `2>&1`. Try a long task where the
       agent retypes the body from output that merged both streams, or a `gh` that hints only on some calls.
 - [ ] **The fixture of `pull-requests/stop-when-body-write-fails` does not hold the fix its prompt describes.**
