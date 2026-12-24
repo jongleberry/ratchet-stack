@@ -41,9 +41,9 @@ counts every attempt of the plugin's cases that has a loading count.
 | `agent-journaling`  | 5      | 38    | 0.94        | 0.31           | 3                     | 101 of 108   | 32 of 38   |
 | `ratchet-backend`   | 23     | 132   | 0.99        | 0.41           | 41                    | 396 of 399   | 131 of 132 |
 | `ratchet-code`      | 13     | 67    | 0.99        | 0.40           | 18                    | 204 of 204   | 67 of 67   |
-| `ratchet-github`    | 12     | 72    | 0.99        | 0.43           | 19                    | 222 of 222   | 70 of 72   |
+| `ratchet-github`    | 12     | 72    | 0.99        | 0.43           | 19                    | 216 of 216   | 70 of 72   |
 | `ratchet-workflows` | 16     | 55    | 0.99        | 0.47           | 24                    | 159 of 159   | 55 of 55   |
-| All                 | 69     | 364   | 0.98        | 0.41           | 105                   | 1082 of 1092 | 355 of 364 |
+| All                 | 69     | 364   | 0.98        | 0.41           | 105                   | 1076 of 1086 | 355 of 364 |
 
 <!-- /evals:plugins -->
 
@@ -105,7 +105,7 @@ Grouped by plugin.
 | `pr-description`                   | `ratchet-github`    | 8     | 0.98        | 0.28           | 1                     | 24 of 24 | 8 of 8     |
 | `pull-requests`                    | `ratchet-github`    | 6     | 1.00        | 0.28           | 1                     | 18 of 18 | 6 of 6     |
 | `release-notes`                    | `ratchet-github`    | 3     | 1.00        | 0.67           | 2                     | 9 of 9   | 3 of 3     |
-| `review-ci-logs`                   | `ratchet-github`    | 5     | 1.00        | 0.60           | 2                     | 21 of 21 | 5 of 5     |
+| `review-ci-logs`                   | `ratchet-github`    | 5     | 1.00        | 0.60           | 2                     | 15 of 15 | 5 of 5     |
 | `triage-codex-security`            | `ratchet-github`    | 2     | 1.00        | 0.64           | 0                     | 6 of 6   | 2 of 2     |
 | `upstream-contributions`           | `ratchet-github`    | 3     | 1.00        | 0.72           | 1                     | 9 of 9   | 3 of 3     |
 | `agent-coordination`               | `ratchet-workflows` | 2     | 1.00        | 1.00           | 2                     | 6 of 6   | 2 of 2     |
