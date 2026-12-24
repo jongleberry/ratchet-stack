@@ -16,8 +16,8 @@ or force push, use `git-commit-checklist`.
 
 ## Commit and open without asking
 
-Commit, push your branch, and open or update a pull request as the work warrants, without asking
-first. Each is reversible and is how the work gets reviewed. Merging is not; see "Merge" below.
+Commit, push your branch, and open, update, stack, tidy, or close a pull request as the work
+warrants, without asking first. Each is reversible and is how the work gets reviewed. Merging is not; see "Merge" below.
 
 ## Scope
 
@@ -78,8 +78,11 @@ This holds for a pull request, an issue, and a comment.
   another session's body, and `gh` posts whatever the file holds.
 - If the write fails, stop. Join the write and the `gh` call with `&&`, so a failed write never
   reaches `gh`, and never run `--body-file` against a file you did not write.
+- Keep stderr out of the file: `gh` prints hints there, and a squash merge can copy them from the
+  body into the commit message. When a command's output becomes the body, such as
+  `gh pr view N --json body --jq .body`, redirect stdout only, never with `2>&1` or `&>`.
 - After `gh pr` or `gh issue` `create` or `edit`, fetch the body back
-  (`gh pr view N --json title,body`) and check the title, the body, and any closing reference; when the person runs the commands, tell them to check all three.
+  (`gh pr view N --json title,body`) and check the title, the body (its first and last lines are yours), and any closing reference; when the person runs the commands, tell them to check all three.
   After `gh pr comment` or `gh issue comment`, read the comment back the same way. Fix a wrong
   one with an edit, not a second pull request, issue, or comment.
 
@@ -145,6 +148,3 @@ policy grants standing authority, such as "merge once checks and reviews pass".
   must fail the merge, not ship unreviewed code.
 - Where the repository has a merge queue or auto-merge, the merge goes through it.
 - After a merge, the layers stacked on it are retargeted and the issues it closes are closed.
-
-Opening, updating, stacking, tidying, and closing a pull request are normal steps of the work. Do
-them without asking.
