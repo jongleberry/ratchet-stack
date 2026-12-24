@@ -12,7 +12,7 @@ needed.
 <!-- evals:headline -->
 
 - **364 cases** across 69 skills.
-- **Pass rate with the plugin:** 97%; weighted by priority (critical, high, medium, low = 4, 3, 2, 1): 97%. Over the 364 cases that ran every planned attempt.
+- **Pass rate with the plugin:** 97%; weighted by priority (critical, high, medium, low = 4, 3, 2, 1): 98%. Over the 364 cases that ran every planned attempt.
 - **With the plugin:** mean score 0.98.
 - **Without it:** mean score 0.41, over the 364 cases measured both ways.
 - **259 cases** are ones the model fails unaided. The other 105 it already gets right: 13 check that a skill stays out of the way, and 92 show at most that the skill loads.
@@ -105,7 +105,7 @@ Grouped by plugin.
 | `pr-description`                   | `ratchet-github`    | 8     | 0.98        | 0.28           | 1                     | 24 of 24 | 8 of 8     |
 | `pull-requests`                    | `ratchet-github`    | 6     | 1.00        | 0.28           | 1                     | 18 of 18 | 6 of 6     |
 | `release-notes`                    | `ratchet-github`    | 3     | 1.00        | 0.67           | 2                     | 9 of 9   | 3 of 3     |
-| `review-ci-logs`                   | `ratchet-github`    | 5     | 0.97        | 0.60           | 2                     | 15 of 15 | 5 of 5     |
+| `review-ci-logs`                   | `ratchet-github`    | 5     | 1.00        | 0.60           | 2                     | 15 of 15 | 5 of 5     |
 | `triage-codex-security`            | `ratchet-github`    | 2     | 1.00        | 0.64           | 0                     | 6 of 6   | 2 of 2     |
 | `upstream-contributions`           | `ratchet-github`    | 3     | 1.00        | 0.72           | 1                     | 9 of 9   | 3 of 3     |
 | `agent-coordination`               | `ratchet-workflows` | 2     | 1.00        | 1.00           | 2                     | 6 of 6   | 2 of 2     |
