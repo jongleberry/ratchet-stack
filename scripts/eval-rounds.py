@@ -23,7 +23,7 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "plugins/ratchet-workflows/skills/eval-suites/scripts"))
 sys.path.insert(0, str(ROOT / "scripts"))
 from eval_stats import TARGETS, verdict  # noqa: E402
-from neutral_cases import Stage  # noqa: E402
+from neutral_cases import Stage  # noqa: E402  # importable only after the sys.path setup above
 
 RESULTS = "evals/results"
 # Attempts a case gets when it never stops early. The driver owns this number: the runner's

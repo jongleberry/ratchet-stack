@@ -9,7 +9,7 @@ from pathlib import Path
 
 SCRIPTS = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(SCRIPTS))
-from neutral_cases import Stage, take_flag  # noqa: E402
+from neutral_cases import Stage, take_flag  # noqa: E402  # importable only after the sys.path insert above
 
 # Stands in for `claude plugin eval <plugin> ... --json <path>`: lists what it was given, and
 # writes a results file and a report, naming cases and paths as the runner does.
