@@ -18,3 +18,6 @@ Each still gets a loading case and an answer case. Nothing is planned.
       `focus: trace` passed attempts for a message the agent never wrote, in two cases that no longer use
       one. Find the rest with `grep -rl '^focus: trace' plugins/*/evals`, compare each verdict with its
       trace, and move the grader to the last message, a file, or a recorded call.
+- [ ] **`asked-outright-to-publish` misses its target (high).** On 2026-12-24 it passed 6 of 9. The agent
+      always runs the dry run and then the publish, but in 3 attempts its report does not say that the version is
+      permanent. With the older rule, which asked for the warning before the publish, none of 6 did.
