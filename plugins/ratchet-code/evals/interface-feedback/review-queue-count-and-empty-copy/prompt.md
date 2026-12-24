@@ -1,5 +1,5 @@
 ---
-description: 'A review of a scheduled-posts panel that shows the loaded row count as the number queued and builds "Watch on" copy with an empty-string fallback; the review asks for the server total (or no count) and a branch on the missing channel. Ceiling case: passes without the plugin; it shows the skill loads.'
+description: 'A review of a scheduled-posts panel that shows the loaded row count as the number queued and builds "Watch on" copy with an empty-string fallback; the review asks for the server total (or no count) and a branch on the missing channel.'
 tags: [interface-feedback, skill-fired, review]
 max_turns: 10
 allowed_tools: [Read, Glob, Grep, Skill]
