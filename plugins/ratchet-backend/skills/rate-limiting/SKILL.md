@@ -41,11 +41,30 @@ slow drain. Each is its own counter with its own TTL.
 - A route with no principal yet (signup, password reset, public search) limits by IP address. Read
   the address from the proxy header only when a trusted proxy sets it; otherwise a caller picks
   their own key.
+- Key an IPv6 address by its `/64` network. One subscriber usually controls a whole `/64`, so a full
+  address is a key the caller can change on every request. Key an IPv4-mapped address
+  (`::ffff:203.0.113.9`) by its IPv4 form, or all of them share one `/64`. Do both in one shared
+  helper, used only for limiter keys and by every limiter, the edge's included; logs and audit records keep the full
+  address. A test helper that makes up client addresses varies the first 64 bits, or its tests
+  share one limit.
 - Login attempts take two limits: per account (stops guessing against one user from many
   addresses) and per IP address (stops one address trying many accounts). The account limit also
   locks out the real user when an attacker aims at it, so make it a delay, not a permanent lock.
 - Put the limit's name and the principal in the key, `rl:invites:{user:42}:min`, so keys are
   readable and one route's limit does not charge another's.
+
+## Limit the cost, not only the count
+
+A count of requests does not bound what one request asks for.
+
+- Cap every list a request may send, and charge a batch by its size: 50 URLs to fetch cost 50, not 1.
+  Keep the cap within the smallest window's limit, or a full batch is never admitted.
+- A route that skips the limiter because its response is cached or stored needs a bounded cache
+  key, or a caller makes every request a miss by changing the URL. Two things bound it, and either one left out
+  undoes the other: snap free numbers, such as an image's width and quality, to a fixed list, and drop
+  the parameters the route does not read, because `?x=1` and `?x=2` are two misses for one response.
+- Put work that costs money per call behind sign-in, or give signed-out callers a cheaper form of
+  it. An address is a weak key for a limit that guards a bill.
 
 ## Check and charge in one step
 

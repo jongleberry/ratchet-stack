@@ -16,8 +16,9 @@ or force push, use `git-commit-checklist`.
 
 ## Commit and open without asking
 
-Commit, push your branch, and open or update a pull request as the work warrants, without asking
-first. Each is reversible and is how the work gets reviewed. Merging is not; see "Merge" below.
+Commit, push your branch, and open, update, stack, tidy, or close a pull request as the work
+warrants, without asking first. Each is reversible and is a normal step of the work. Merging is not;
+see "Merge" below.
 
 ## Scope
 
@@ -69,17 +70,19 @@ second to merge pays for it.
 
 ## Post a body
 
-This holds for a pull request, an issue, and a comment.
-
-- Write the body to an absolute path unique to you, not just to the session (subagents share their
-  parent's scratch directory), such as one `mktemp` makes. Put that literal path in the write, any
+- For a pull request, an issue, or a comment, write the body to an absolute path unique to you, not
+  just to the session (subagents share their parent's scratch directory), such as one `mktemp` makes. Put that literal path in the write, any
   append, and `--body-file`, or do all of them in one command. A shell variable set in one tool call is empty in the next, and `$TMPDIR` can
   differ between a sandboxed call and one outside it. A fixed name such as `body.md` can hold
   another session's body, and `gh` posts whatever the file holds.
 - If the write fails, stop. Join the write and the `gh` call with `&&`, so a failed write never
   reaches `gh`, and never run `--body-file` against a file you did not write.
+- Keep what a tool printed out of the body. `gh` prints hints and warnings on stderr, so redirect only
+  stdout into the file, never `2>&1` or `&>`; a hint that gets in is posted and lands in the squash commit. A body you
+  fetch to edit may already hold one from an earlier edit: read the file's first and last lines, and delete it.
 - After `gh pr` or `gh issue` `create` or `edit`, fetch the body back
-  (`gh pr view N --json title,body`) and check the title, the body, and any closing reference; when the person runs the commands, tell them to check all three.
+  (`gh pr view N --json title,body`) and check the title, the body
+  (its first and last lines too), and any closing reference; when the person runs the commands, tell them to check all three.
   After `gh pr comment` or `gh issue comment`, read the comment back the same way. Fix a wrong
   one with an edit, not a second pull request, issue, or comment.
 
@@ -145,6 +148,3 @@ policy grants standing authority, such as "merge once checks and reviews pass".
   must fail the merge, not ship unreviewed code.
 - Where the repository has a merge queue or auto-merge, the merge goes through it.
 - After a merge, the layers stacked on it are retargeted and the issues it closes are closed.
-
-Opening, updating, stacking, tidying, and closing a pull request are normal steps of the work. Do
-them without asking.
