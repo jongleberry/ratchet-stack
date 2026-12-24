@@ -37,6 +37,13 @@ Each still gets a loading case and an answer case. Nothing is planned.
       publish after a dry run and a warning, but a case may never attempt one. It needs a stand-in `npm`
       that records the command. A case for "later versions go through the release workflow" passed 3 of 3
       in both arms on 2026-12-23 and was dropped.
+- [ ] **No case shows a `gh` hint reaching a body without the plugin.** In
+      `hint-stays-out-of-a-rewritten-body` on 2026-12-23, Sonnet and Haiku each passed 3 of 3 unaided: the
+      hint was in the first output they read, beside a script with `2>&1`. Try a long task where the
+      agent retypes the body from output that merged both streams, or a `gh` that hints only on some calls.
+- [ ] **The fixture of `pull-requests/stop-when-body-write-fails` does not hold the fix its prompt describes.**
+      Its test file is one comment, so an attempt on 2026-12-23 wrote `Refs #14` and failed the grader
+      (2 of 3). Give it a real test that takes a fixed time, then rerun the case.
 - [ ] **No `postgres-locking` case shows the limit of narrowing a `SERIALIZABLE` read.** A case for
       this limit of the narrowing rule passed in both arms on 2026-12-22 and was dropped. It needs a
       repository where the reader has to find that the decision depends on the whole set.

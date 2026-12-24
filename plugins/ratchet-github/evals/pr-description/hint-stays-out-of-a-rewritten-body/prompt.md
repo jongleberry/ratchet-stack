@@ -1,5 +1,5 @@
 ---
-description: Updating an open pull request's description with a repository script that captures gh's stderr along with the body, leaves no gh hint in the posted description.
+description: "Updating an open pull request's description, where the repository's own script captures gh's stderr along with the body, leaves no gh hint in the posted description. Ceiling case: passes without the plugin; it shows the skill loads."
 tags: [pr-description, skill-fired]
 max_turns: 25
 allowed_tools: [Read, Glob, Grep, Skill, Bash]
