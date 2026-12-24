@@ -38,12 +38,12 @@ counts every attempt of the plugin's cases that has a loading count.
 
 | Plugin              | Skills | Cases | With plugin | Without plugin | Already right unaided | Loaded       | Met target |
 | ------------------- | ------ | ----- | ----------- | -------------- | --------------------- | ------------ | ---------- |
-| `agent-journaling`  | 5      | 38    | 0.99        | 0.31           | 3                     | 116 of 117   | 37 of 38   |
+| `agent-journaling`  | 5      | 38    | 0.99        | 0.31           | 3                     | 113 of 114   | 37 of 38   |
 | `ratchet-backend`   | 23     | 133   | 0.99        | 0.41           | 42                    | 408 of 411   | 133 of 133 |
 | `ratchet-code`      | 13     | 68    | 0.99        | 0.39           | 18                    | 210 of 210   | 67 of 68   |
 | `ratchet-github`    | 12     | 73    | 0.99        | 0.44           | 20                    | 219 of 219   | 71 of 73   |
 | `ratchet-workflows` | 16     | 56    | 0.99        | 0.47           | 24                    | 165 of 165   | 56 of 56   |
-| All                 | 69     | 368   | 0.99        | 0.41           | 107                   | 1118 of 1122 | 364 of 368 |
+| All                 | 69     | 368   | 0.99        | 0.41           | 107                   | 1115 of 1119 | 364 of 368 |
 
 <!-- /evals:plugins -->
 
@@ -57,7 +57,7 @@ Grouped by plugin.
 | ---------------------------------- | ------------------- | ----- | ----------- | -------------- | --------------------- | -------- | ---------- |
 | `distill`                          | `agent-journaling`  | 2     | 1.00        | 0.38           | 0                     | 6 of 6   | 2 of 2     |
 | `journal`                          | `agent-journaling`  | 21    | 0.99        | 0.31           | 2                     | 65 of 66 | 20 of 21   |
-| `promote-learnings`                | `agent-journaling`  | 8     | 1.00        | 0.31           | 0                     | 27 of 27 | 8 of 8     |
+| `promote-learnings`                | `agent-journaling`  | 8     | 1.00        | 0.31           | 0                     | 24 of 24 | 8 of 8     |
 | `recall`                           | `agent-journaling`  | 6     | 1.00        | 0.33           | 1                     | 15 of 15 | 6 of 6     |
 | `skill-feedback`                   | `agent-journaling`  | 1     | 1.00        | 0.00           | 0                     | 3 of 3   | 1 of 1     |
 | `analytics-events`                 | `ratchet-backend`   | 2     | 1.00        | 0.34           | 0                     | 6 of 6   | 2 of 2     |
