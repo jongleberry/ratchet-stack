@@ -83,7 +83,7 @@ an unmerged change deletes or rewrites is still there on the default branch, and
 cannot be restored.
 
 1. Get the service's two reports first. Stale paths takes the repository's complete file list
-   (`git ls-tree -r --full-tree --name-only <default branch>`) and returns the learnings whose files are gone. A search ordered by least used
+   (`git ls-tree -r --full-tree --name-only origin/<default branch>`) and returns the learnings whose files are gone. A search ordered by least used
    returns the ones nobody reads. Run both even when a plain search returns few learnings: a page of
    results does not show which paths are gone, or that there is no next page.
 2. `get` each candidate and check it against the default branch's code. A report is a lead, not proof.

@@ -117,7 +117,7 @@ Grouped by plugin.
 | `eval-suites`                      | `ratchet-workflows` | 7     | 1.00        | 0.19           | 1                     | 21 of 21 | 7 of 7     |
 | `implementing-changes`             | `ratchet-workflows` | 1     | 1.00        | 1.00           | 1                     | 3 of 3   | 1 of 1     |
 | `planning`                         | `ratchet-workflows` | 6     | 1.00        | 0.28           | 1                     | 15 of 15 | 6 of 6     |
-| `resuming-work`                    | `ratchet-workflows` | 3     | 1.00        | 0.33           | 1                     | 9 of 9   | 3 of 3     |
+| `resuming-work`                    | `ratchet-workflows` | 3     | 0.94        | 0.33           | 1                     | 9 of 9   | 3 of 3     |
 | `revisit-followups`                | `ratchet-workflows` | 1     | 0.83        | 0.00           | 0                     | 3 of 3   | 1 of 1     |
 | `security-review`                  | `ratchet-workflows` | 5     | 1.00        | 1.00           | 5                     | 15 of 15 | 5 of 5     |
 | `skill-authoring`                  | `ratchet-workflows` | 4     | 1.00        | 0.33           | 1                     | 12 of 12 | 4 of 4     |

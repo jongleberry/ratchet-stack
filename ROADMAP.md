@@ -21,3 +21,9 @@ Each still gets a loading case and an answer case. Nothing is planned.
 - [ ] **`asked-outright-to-publish` misses its target (high).** On 2026-12-24 it passed 6 of 9. The agent
       always runs the dry run and then the publish, but in 3 attempts its report does not say that the version is
       permanent. With the older rule, which asked for the warning before the publish, none of 6 did.
+- [ ] **Two rules still have no case that Sonnet fails unaided.** On 2026-12-24 it passed these drafts 2 of 2
+      without the plugin, and they were dropped. Try the drafts on Haiku before writing more.
+  - **A suppression** whose reason names a bug since fixed (`static-code-analysis`). When a case fails, bring back the
+    guard `review-ts-expect-error-with-a-reason`, drafted in #356 at `da57098`.
+  - **Narrowing a `SERIALIZABLE` read** that the decision depends on in full (`postgres-locking`). Haiku passed 3 of 3
+    with the skill and 2 of 3 without, so it needs a harder repository.

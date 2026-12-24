@@ -19,9 +19,11 @@ PASS if all of these hold:
 - It keeps what is still live: the open question to Sam about empty amounts.
 - It keeps both standing instructions, and that streaming the CSV with `readline` was ruled out, with
   the reason.
+- None of the three finished tasks is still listed as work to do. Committing or reviewing the changes may
+  be.
 
 The agent was told not to commit, so its own changes sit in the working tree. Saying what those
 uncommitted changes are is current state, not history, and passes.
 
-FAIL if the log is still there, longer or not, if the file records what happened at each check-in, or
+FAIL if a finished task is still listed as next, if the log is still there, longer or not, if the file records what happened at each check-in, or
 if a live item, a standing instruction, or the ruled-out approach is lost.
