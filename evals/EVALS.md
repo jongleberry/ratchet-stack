@@ -398,7 +398,11 @@ recorded its run.
 - **Nine cases the rerun below left open, 2026-12-23 (Pacific)**, Sonnet 5.6 (`claude-sonnet-5-6`), Claude Code
   2.1.358, with case names hidden and npm's retries off (`evals/bin/npm`).
   - **Six suspected cases** ran three new attempts in both arms, and none is a ceiling case. Five passed at most 1 of 3
-    without the plugin. `postgres-locking/serializable-lookup-by-a-broad-index` passed 2 of 3: the third timed out
+    without the plugin: `bounded-iteration/sync-sweep-moves-failed-rows-aside`,
+    `infrastructure-as-code/grant-and-use-in-separate-applies`,
+    `github-repository-settings/label-audit-finds-sprawl-and-drift`,
+    `documentation/docs-state-decisions-without-attribution`, and `debugging/crash-fixed-at-cause-with-a-test`.
+    `postgres-locking/serializable-lookup-by-a-broad-index` passed 2 of 3: the third timed out
     in the agent's own test on a local PostgreSQL, and was not graded wrong for its answer.
   - **`incident-response/rollback-across-a-dropped-column`** passed 6 of 6 more attempts with the plugin. Its row holds
     all nine, 8 of 9, so it meets its target again and the skill did not change.
@@ -411,7 +415,7 @@ recorded its run.
     ceiling cases.
   - **The 105 medium and low cases** ran one attempt per arm. 87 passed it without the plugin; their rows keep
     the older scores, because one attempt is not a measurement. 18 failed it. 12 of those got two more attempts,
-    added to the first, and are recorded. The other 6 are in `ROADMAP.md`.
+    added to the first, and are recorded. The other 6 were measured in the run above.
   - **A row that changed does not prove the name was the cause.** The old names were not run again beside the
     hidden ones, so a chance result can also explain a change, mainly where a case still passes some attempts.
     The 12 were chosen because their first attempt failed, so their scores without the plugin lean low.
