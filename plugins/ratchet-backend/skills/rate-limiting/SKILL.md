@@ -41,11 +41,28 @@ slow drain. Each is its own counter with its own TTL.
 - A route with no principal yet (signup, password reset, public search) limits by IP address. Read
   the address from the proxy header only when a trusted proxy sets it; otherwise a caller picks
   their own key.
+- Key an IPv6 address by its `/64` network, not the full address: one subscriber usually holds a
+  whole `/64`, so a script takes a new address, and a new limit, for each request. Key an
+  IPv4-mapped address (`::ffff:203.0.113.7`) by its IPv4 form, or every such caller shares one
+  `/64`. Do both in one shared helper that only limiter keys use; logs and audit records keep the
+  full address. A test helper that makes up client addresses varies the first 64 bits, or its
+  tests share one limit.
 - Login attempts take two limits: per account (stops guessing against one user from many
   addresses) and per IP address (stops one address trying many accounts). The account limit also
   locks out the real user when an attacker aims at it, so make it a delay, not a permanent lock.
 - Put the limit's name and the principal in the key, `rl:invites:{user:42}:min`, so keys are
   readable and one route's limit does not charge another's.
+
+## Limit the cost, not only the count
+
+A request count bounds nothing when one request may ask for any amount of work.
+
+- Cap every list a request may send (ids, recipients, page size), and charge a batch by its size:
+  50 ids take 50 from the limit. Keep the cap within the limit, or a full batch never passes.
+- Bound the key of a cache or a stored render, above all where a hit skips the limiter: drop
+  parameters the response does not read, and snap free numbers (width, quality) to a fixed list.
+  Otherwise each made-up value is a miss that does the full work.
+- Put work that costs money per call behind sign-in, or give signed-out callers a cheaper form.
 
 ## Check and charge in one step
 
