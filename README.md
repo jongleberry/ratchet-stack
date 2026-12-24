@@ -173,7 +173,7 @@ Every skill has [eval cases](evals) run with
 <!-- evals:headline -->
 
 - **364 cases** across 69 skills.
-- **Pass rate with the plugin:** 97%; weighted by priority (critical, high, medium, low = 4, 3, 2, 1): 97%. Over the 364 cases that ran every planned attempt.
+- **Pass rate with the plugin:** 97%; weighted by priority (critical, high, medium, low = 4, 3, 2, 1): 98%. Over the 364 cases that ran every planned attempt.
 - **With the plugin:** mean score 0.98.
 - **Without it:** mean score 0.41, over the 364 cases measured both ways.
 - **259 cases** are ones the model fails unaided. The other 105 it already gets right: 13 check that a skill stays out of the way, and 92 show at most that the skill loads.

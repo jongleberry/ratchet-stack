@@ -9,9 +9,6 @@ Each still gets a loading case and an answer case. Nothing is planned.
 
 ## Evals
 
-- [ ] **`retry-request-gets-the-cause-fixed` shows no gain from the skill.** On 2026-12-23 (Pacific) it passed 2 of 3 in
-      both arms. The missed answer with the skill added the health check and the retry, but did not say that the health
-      check alone is the better option. The skill does not say what to tell a person who asks for the retry: add that.
 - [ ] **`journal` does not load for an edit that makes a learning wrong, or for a cleanup.**
       `wrong-learning-updated-on-default` and `cleanup-uses-reports-archives-stale-only` loaded in 0
       of 6 attempts each on 2026-12-22, and in 1 of 3 and 0 of 3 with the new description opening. The first is a one-line edit with no friction, so a hook may
