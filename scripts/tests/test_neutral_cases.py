@@ -6,10 +6,11 @@ import sys
 import tempfile
 import unittest
 from pathlib import Path
+from unittest import mock
 
 SCRIPTS = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(SCRIPTS))
-from neutral_cases import Stage, take_flag  # noqa: E402  # importable only after the sys.path insert above
+from neutral_cases import Stage, run, take_flag  # noqa: E402  # importable only after the sys.path insert above
 
 # Stands in for `claude plugin eval <plugin> ... --json <path>`: lists what it was given, and
 # writes a results file and a report, naming cases and paths as the runner does.
@@ -89,6 +90,33 @@ class NeutralCasesTest(unittest.TestCase):
             _, result, _ = self.run_script(*flags)
             self.assertEqual([case["name"] for case in result["cases"]], ["answers-429"])
 
+    def test_case_flag_may_be_repeated(self):
+        self.write("evals/queues/own-queue/prompt.md", "prompt four")
+        _, result, _ = self.run_script("--case", "answers-*", "--case=own-queue")
+        self.assertEqual([case["name"] for case in result["cases"]], ["answers-429", "own-queue"])
+
+    def test_an_interrupted_run_keeps_its_results(self):
+        (self.root / "runner.py").write_text(RUNNER)
+        output = self.root / "out.json"
+        output.write_text('{"cases": [{"dir": "evals/limits/answers-429", "name": "answers-429"}]}')
+        command = [sys.executable, str(self.root / "runner.py"), str(self.plugin), str(self.root / "list"), "--json", str(output)]
+        real_run = subprocess.run
+        for write in (True, False):  # interrupted after the runner wrote its files, and before
+
+            def interrupted(words):
+                if write:
+                    real_run(words)
+                raise KeyboardInterrupt
+
+            with mock.patch("neutral_cases.subprocess.run", interrupted), self.assertRaises(KeyboardInterrupt):
+                run(str(self.plugin), command)
+            self.assertEqual(output.exists(), write)
+            if write:
+                names = {case["name"] for case in json.loads(output.read_text())["cases"]}
+                self.assertEqual(names, {"answers-429", "key-by-network"})
+                report = self.plugin / "evals/results/run-1/report.html"
+                self.assertIn("evals/limits/answers-429", report.read_text())
+
     def test_a_pattern_that_matches_nothing_runs_nothing(self):
         done, result, _ = self.run_script("--case", "nope")
         self.assertEqual((done.returncode, result), (2, None))
@@ -104,8 +132,9 @@ class NeutralCasesTest(unittest.TestCase):
         self.assertFalse(stage.plugin.exists())
 
     def test_take_flag_keeps_the_rest(self):
-        self.assertEqual(take_flag(["a", "--case", "x", "b"], "--case"), (["a", "b"], "x"))
-        self.assertEqual(take_flag(["a", "b"], "--case"), (["a", "b"], None))
+        self.assertEqual(take_flag(["a", "--case", "x", "b"], "--case"), (["a", "b"], ["x"]))
+        self.assertEqual(take_flag(["a", "b"], "--case"), (["a", "b"], []))
+        self.assertEqual(take_flag(["--case=x", "--case", "y"], "--case"), ([], ["x", "y"]))
 
 
 if __name__ == "__main__":

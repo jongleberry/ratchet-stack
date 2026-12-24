@@ -7,7 +7,8 @@ case look like one the model passes unaided (#398). So the runner gets a tempora
 `evals/<skill>/<case>` is `evals/group-01/case-0001`, and the results get the real names back.
 
 Usage: scripts/neutral_cases.py plugins/<plugin> -- claude plugin eval plugins/<plugin> [flags]
-A `--case <glob>` in the flags selects cases by their real names. Exits as the command does.
+A `--case <glob>` in the flags selects cases by their real names, and may be repeated. Exits as the
+command does.
 """
 import fnmatch
 import json
@@ -24,9 +25,9 @@ RESULTS = "results"
 class Stage:
     """A temporary copy of a plugin with neutral case folders. Use it as a context manager."""
 
-    def __init__(self, plugin, pattern=None):
+    def __init__(self, plugin, patterns=()):
         self.source = Path(plugin).resolve()
-        self.pattern = pattern
+        self.patterns = patterns
 
     def __enter__(self):
         self._tmp = tempfile.TemporaryDirectory(prefix="plugin-")
@@ -41,6 +42,9 @@ class Stage:
 
     def __exit__(self, *_):
         self._tmp.cleanup()
+
+    def _selected(self, name):
+        return not self.patterns or any(fnmatch.fnmatchcase(name, pattern) for pattern in self.patterns)
 
     def _copy(self):
         source, target = self.source / "evals", self.plugin / "evals"
@@ -64,7 +68,7 @@ class Stage:
         self.groups = {skill: f"group-{number:02}" for number, skill in enumerate(skills, 1)}
         for number, prompt in enumerate(prompts, 1):
             case, skill = prompt.parent, prompt.parent.parent.name
-            if skill == RESULTS or (self.pattern and not fnmatch.fnmatchcase(case.name, self.pattern)):
+            if skill == RESULTS or not self._selected(case.name):
                 continue
             name = f"case-{number:04}"
             group = target / self.groups[skill]
@@ -108,31 +112,37 @@ class Stage:
 
 
 def take_flag(command, flag):
-    """The command without `flag`, and the flag's last value, or None."""
-    rest, value, words = [], None, iter(command)
+    """The command without `flag`, and the values the flag had."""
+    rest, values, words = [], [], iter(command)
     for word in words:
         if word == flag:
-            value = next(words, None)
+            values += [value for value in [next(words, None)] if value is not None]
         elif word.startswith(f"{flag}="):
-            value = word.split("=", 1)[1]
+            values.append(word.split("=", 1)[1])
         else:
             rest.append(word)
-    return rest, value
+    return rest, values
 
 
 def run(plugin, command):
-    command, pattern = take_flag(command, "--case")
-    _, output = take_flag(command, "--json")
-    with Stage(plugin, pattern) as stage:
+    command, patterns = take_flag(command, "--case")
+    _, outputs = take_flag(command, "--json")
+    output = Path(outputs[-1]) if outputs else None
+    with Stage(plugin, patterns) as stage:
         if not stage.real:
-            print(f"No case of {plugin} matches --case {pattern}", file=sys.stderr)
+            print(f"No case of {plugin} matches --case {' '.join(patterns)}", file=sys.stderr)
             return 2
-        status = subprocess.run([str(stage.plugin) if word == plugin else word for word in command]).returncode
-        if output and Path(output).exists():
-            result = stage.restore(json.loads(Path(output).read_text()))
-            Path(output).write_text(json.dumps(result, indent=2) + "\n")
-        stage.keep_reports()
-    return status
+        if output:
+            # An older run's file has real names already, so it must not reach restore() below.
+            output.unlink(missing_ok=True)
+        try:
+            return subprocess.run([str(stage.plugin) if word == plugin else word for word in command]).returncode
+        finally:
+            # Also after Ctrl-C: the copy is deleted next, and the reports in it with it.
+            stage.keep_reports()
+            if output and output.exists():
+                result = stage.restore(json.loads(output.read_text()))
+                output.write_text(json.dumps(result, indent=2) + "\n")
 
 
 if __name__ == "__main__":

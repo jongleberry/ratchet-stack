@@ -11,7 +11,8 @@
 # which reads and writes only the case workspace.
 # The runner gets a copy of the plugin whose case folders have numbers for names, because the agent
 # can see the folder's name; scripts/neutral_cases.py puts the real names back in the results.
-# Extra `claude plugin eval` flags go in EVAL_FLAGS, e.g. EVAL_FLAGS='--runs 1'.
+# Extra `claude plugin eval` flags go in EVAL_FLAGS, e.g. EVAL_FLAGS='--runs 1'. A --case <glob> there takes a
+# case's real name, and may be repeated.
 # EVAL_STOP_EARLY=1 runs scripts/eval-rounds.py instead: two attempts, then one at a time, stopping each case
 # once its verdict against its priority target cannot change. EVAL_MAX_COST_USD caps the cost of
 # each plugin's run. It exits 1 when a case misses its target.
