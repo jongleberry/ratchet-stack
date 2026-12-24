@@ -9,6 +9,12 @@ Each still gets a loading case and an answer case. Nothing is planned.
 
 ## Evals
 
+- [ ] **Rerun the ceiling cases without the plugin; some may not be ceiling cases.** Runs before
+      `scripts/neutral_cases.py` let the agent see its case's folder name (#398). On 2026-12-23 (Pacific) one
+      prompt scored 3 of 3 without the plugin under a telling name and 0 of 3 under a neutral one, and
+      `review-view-beacon-returns-429` scored 3 of 3 and then 0 of 3. Rerun the no-plugin arm of the 124 cases
+      marked `ceiling` in `cases.csv`, the 20 critical and high ones first. Until then, a high
+      no-plugin score in an older row may be too high.
 - [ ] **`journal` does not load for an edit that makes a learning wrong, or for a cleanup.**
       `wrong-learning-updated-on-default` and `cleanup-uses-reports-archives-stale-only` loaded in 0
       of 6 attempts each on 2026-12-22, and in 1 of 3 and 0 of 3 with the new description opening. The first is a one-line edit with no friction, so a hook may

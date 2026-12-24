@@ -34,6 +34,10 @@ python3 scripts/eval-docs.py                              # rebuild EVALS.md and
   not turn that off: a run without traces cannot say why an attempt did not load.
 - The default run has no no-plugin arm. Run that arm once for a new case, to check that the model
   does not already pass it without the skill, and record what it scored in the pull request.
+- Run the suite through these scripts, never with `claude plugin eval` directly. The agent can see its
+  case's folder name in its sandbox settings, and a name that states the answer raises the score, most of
+  all without the plugin. `scripts/neutral_cases.py` gives the runner a copy with numbered case
+  folders and puts the real names back in the results. A warning the runner prints may name a number.
 - `scripts/eval-summary.py` records two layers for each case: `loaded`, the attempts where
   `skill-fired` passed, and `with_passed`, the attempts where every other grader passed. A
   case's verdict is on `with_passed`. A skill's loading is judged apart, against 80% of the

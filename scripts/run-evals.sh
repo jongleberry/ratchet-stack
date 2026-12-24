@@ -9,6 +9,8 @@
 # For agent-journaling only, --allow-real-servers starts the stand-in MCP servers its cases list in
 # `plugins:` (plugins/agent-journaling/harness/plugins/); they run the harness stub,
 # which reads and writes only the case workspace.
+# The runner gets a copy of the plugin whose case folders have numbers for names, because the agent
+# can see the folder's name; scripts/neutral_cases.py puts the real names back in the results.
 # Extra `claude plugin eval` flags go in EVAL_FLAGS, e.g. EVAL_FLAGS='--runs 1'.
 # EVAL_STOP_EARLY=1 runs scripts/eval-rounds.py instead: two attempts, then one at a time, stopping each case
 # once its verdict against its priority target cannot change. EVAL_MAX_COST_USD caps the cost of
@@ -80,7 +82,7 @@ for plugin in plugins/*/; do
     tools+=('mcp__plugin_agent-learnings_agent-learnings__*' 'mcp__plugin_agent-blackboard_agent-blackboard__*')
   fi
   # shellcheck disable=SC2086 # EVAL_FLAGS is a list of flags.
-  claude plugin eval "$plugin" \
+  python3 scripts/neutral_cases.py "$plugin" -- claude plugin eval "$plugin" \
     --trust-plugin \
     --scaffold \
     --model "${EVAL_MODEL:-sonnet}" \

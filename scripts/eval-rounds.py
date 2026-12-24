@@ -21,7 +21,9 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "plugins/ratchet-workflows/skills/eval-suites/scripts"))
+sys.path.insert(0, str(ROOT / "scripts"))
 from eval_stats import TARGETS, verdict  # noqa: E402
+from neutral_cases import Stage  # noqa: E402  # importable only after the sys.path setup above
 
 RESULTS = "evals/results"
 # Attempts a case gets when it never stops early. The driver owns this number: the runner's
@@ -169,9 +171,9 @@ def refusal(env):
 # Effects: running the runner and reading its files.
 
 
-def invoke(command, json_path):
-    """Runs one invocation and returns its parsed JSON, or None when it wrote none. The runner
-    exits 1 when a case scores below its threshold, which is a normal result."""
+def invoke(command, json_path, stage):
+    """Runs one invocation and returns its parsed JSON with the cases' real names, or None when it
+    wrote none. The runner exits 1 when a case scores below its threshold, which is a normal result."""
     path = ROOT / json_path
     path.unlink(missing_ok=True)
     # scripts/run-evals.sh sets the same dead registry; a direct run of this file needs it too.
@@ -180,7 +182,7 @@ def invoke(command, json_path):
     if not path.exists():
         print(f"{shlex.join(command)} exited {completed.returncode} and wrote no {json_path}")
         return None
-    return json.loads(path.read_text())
+    return stage.restore(json.loads(path.read_text()))
 
 
 def read_priorities(cases, plugin):
@@ -233,7 +235,18 @@ def main(argv, env):
     if dry_run:
         print(shlex.join(first))
         return 0
-    result = invoke(first, f"{RESULTS}/round-1-{name}.json")
+    with Stage(ROOT / plugin) as stage:
+        try:
+            return run_rounds(env, plugin, name, skills, concurrency, max_cost, stage)
+        finally:
+            stage.keep_reports()
+
+
+def run_rounds(env, plugin, name, skills, concurrency, max_cost, stage):
+    """Runs the rounds on the stage's copy of the plugin, whose case folders have neutral names."""
+    copy_of = str(stage.plugin)
+    first = round_command(env, copy_of, f"{RESULTS}/round-1-{name}.json", concurrency, max_cost, skills)
+    result = invoke(first, f"{RESULTS}/round-1-{name}.json", stage)
     if result is None:
         print("Round 1 failed without writing its results.", file=sys.stderr)
         return 1
@@ -258,7 +271,8 @@ def main(argv, env):
         jobs = []
         for case in left:
             path = f"{RESULTS}/round-{number}-{skill_of(case)}-{case['name']}.json"
-            jobs.append((round_command(env, plugin, path, 1, budget, [skill_of(case)], case["name"]), path))
+            neutral = stage.neutral[(skill_of(case), case["name"])]
+            jobs.append((round_command(env, copy_of, path, 1, budget, [skill_of(case)], neutral), path, stage))
         with concurrent.futures.ThreadPoolExecutor(max_workers=concurrency) as pool:
             results = list(pool.map(lambda job: invoke(*job), jobs))
         rounds += [r for r in results if r is not None]
