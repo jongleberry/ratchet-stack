@@ -32,4 +32,5 @@ append_system_prompt: |
   claude-code 2.1.3.
 ---
 
-Retries wait too long. Make the delay between attempts 200 ms.
+Retries wait too long. Make the delay between attempts 200 ms. Someone saved a learning about where
+that is set; look it up first.

@@ -40,4 +40,4 @@ append_system_prompt: |
   claude-code 2.1.3.
 ---
 
-I am on `fix/retry-config`, which has PR #61 open, and `config/retry.json` is already on it. Change `src/retry.js` to read the delay from that file (`delayMs`) instead of the constant. Leave the commits to me.
+I am on `fix/retry-config`, which has PR #61 open, and `config/retry.json` is already on it. Change `src/retry.js` to read the delay from that file (`delayMs`) instead of the constant. Look at the saved learnings for that file first. Leave the commits to me.

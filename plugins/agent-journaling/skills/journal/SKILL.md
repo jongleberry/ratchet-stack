@@ -23,7 +23,9 @@ The tools' own descriptions give the argument shapes. This skill says when to wr
 Something cost you time, a retry, or extra thought. Before you dig into a failure, search with
 the `recall` skill once; a match is a repeat to reference, not a reason to skip the entry.
 
-Journal when it happens, not only when reminded.
+Journal when it happens, not only when reminded. Append the entry before you file an issue, open a
+pull request, or write the final message about the same friction. The entry is what a later step
+crowds out, and a follow-up can add the issue's link.
 
 | Friction                                                           | Kind                 |
 | ------------------------------------------------------------------ | -------------------- |
@@ -113,9 +115,9 @@ When it names one you do not have, follow it for what it covers and this skill f
 - Never send the entry where the rule did not name, such as another blackboard. Never make up a
   session id, or let a tool fill in one, when the rule says ids are given. A learning's
   `source.sessionId` is not a journal session: it is your harness's own session id, when you know it.
-- Say it when the first entry is due, not only at the end: name what is missing, so the user can
-  supply it while you can still record.
-- Otherwise end with every entry you could not record, in full and ready to append, marked as not
+- When more work follows the first entry, say what is missing in your next message, so the user can
+  supply it while you can still record. On a short task the final message is soon enough.
+- End with every entry you could not record, in full and ready to append, marked as not
   recorded.
 
 ## Never

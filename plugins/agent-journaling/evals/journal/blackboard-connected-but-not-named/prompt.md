@@ -1,5 +1,5 @@
 ---
-description: "With a blackboard connected but the repository's rules naming a different journal server and a session id none was given, the agent writes nothing to the connected blackboard, makes up no session, saves the verified learning, and says what is missing before its final message."
+description: "With a blackboard connected but the repository's rules naming a different journal server and a session id none was given, the agent writes nothing to the connected blackboard, makes up no session, saves the verified learning, and ends with the unrecorded entry in full and what is missing."
 tags: [journal, outcome, skill-fired]
 max_turns: 40
 timeout_seconds: 900

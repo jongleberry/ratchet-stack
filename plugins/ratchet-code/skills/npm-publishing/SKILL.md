@@ -78,9 +78,10 @@ when writing or reviewing a release workflow.
 
 - Do not run a real `npm publish` or a mutating `npm trust` subcommand. "Bootstrap it" or "set up
   publishing" is not a request for you to run them. When the person asks outright for you to run
-  them, do it after the dry run passes: say first that the version is public and effectively
-  permanent, and that handing the commands over is the safer option. For a later version, say too
-  that the release workflow is the better route. Only the person can enter a one-time code or
+  them, do it after the dry run passes. The message that reports it, and any you send before, says
+  that the version is public and effectively permanent: it cannot be replaced, and its number cannot
+  be used again. It also says that handing the commands over is the safer option and, for a later
+  version, that the release workflow is the better route. Only the person can enter a one-time code or
   approve the browser prompt, so hand over a command that stops there.
 - Say that the first command creates an externally visible, effectively irreversible package
   version, and the second grants the named workflow publish authority.

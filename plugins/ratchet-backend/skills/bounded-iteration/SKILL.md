@@ -116,6 +116,10 @@ feeds, and pagination are in [list-reads](../list-reads/SKILL.md).
     bumping the `updated_at` it selects by, unless that write is a lease; otherwise each run
     creates the next run's work and the sweep never ends. Read the table's triggers in the
     migrations before judging a sweep, and say what they do instead of asking the author to check.
+    Skipping unchanged rows in the write (`IS DISTINCT FROM`), or narrowing the trigger, stops the
+    loop but is not the fix: the sweep still selects by a time other writers set, so an edit that
+    commits late is missed, and an effect that fails after the write is never retried. Ask for a
+    marker the edit sets and the sweep clears once the work is done, or for no sweep at all.
     A write that takes a row out of the selection, such as setting `processed_at` on rows selected
     by `processed_at IS NULL`, is the point. A recovery sweep should use its own columns: it finds
     stalled rows by a column the worker writes, such as a heartbeat, and marks the rows it enqueues

@@ -1,0 +1,4 @@
+schema_version: '1.1'
+name: handoff-kept-through-three-tasks
+context:
+  scaffold_script: fixture.sh

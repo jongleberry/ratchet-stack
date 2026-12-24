@@ -1,6 +1,6 @@
 ---
 name: promote-learnings
-description: You must load this after a pull request merges or closes, when sweeping recently merged or closed pull requests, or when asked to promote or clean up branch learnings. Promotes each learning saved on the branch to the default branch, folds it into the learning it amends, or archives it, and never leaves a duplicate.
+description: You must load this after a pull request merges or closes, when sweeping recently merged or closed pull requests, or when asked to promote learnings or clean up saved ones. Promotes each learning saved on the branch to the default branch, folds it into the learning it amends, or archives it, and never leaves a duplicate.
 ---
 
 # Promote branch learnings
@@ -74,6 +74,21 @@ A fold is two writes, and a run can stop between them. Before you update the def
 learning, read it: when its content already says what the branch learning corrects, the update
 landed, so only archive the branch learning. A note that names the branch learning is not enough;
 compare the content.
+
+## Clean up a repository's learnings
+
+Asked to clean up saved learnings with no pull request named, review the whole repository's:
+
+1. Get the service's two reports first. Stale paths takes the repository's complete file list
+   (`git ls-files`) and returns the learnings whose files are gone. A search ordered by least used
+   returns the ones nobody reads. Run both even when a plain search returns few learnings: a page of
+   results does not show which paths are gone, or that there is no next page.
+2. `get` each candidate and check it against the code. A report is a lead, not proof.
+3. Archive only what no longer applies, with a note saying what changed. A rare but correct gotcha
+   stays, however little it is used.
+
+Ask every search and `get` to count no usage here too, so the review does not mark what it inspects
+as used.
 
 ## Report
 
