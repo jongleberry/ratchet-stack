@@ -50,10 +50,9 @@ fi
 # sends a bare `gh` to the case's stand-in, or fails, so it never reaches the host's client.
 export PATH="$root/evals/bin:$PATH"
 # A mistaken `npm publish` must not reach npm. The setting is here and not in a fixture's .npmrc,
-# because an agent that finds a dead registry in the repository writes its answer about that. A
-# fixture whose agent runs npm sets `fetch-retries=0` in its .npmrc: the runner does not pass that
-# setting on from here, and with retries a refused lookup hangs for over a minute. The agent then
-# answers a late notice about it, and the graders read that reply instead of the answer.
+# because an agent that finds a dead registry in the repository writes its answer about that.
+# evals/bin/npm turns off npm's retries, which the runner does not pass on from here: with them a
+# refused download hangs for over a minute, and an attempt can time out waiting for it.
 export npm_config_registry=http://127.0.0.1:9/
 status=0
 for plugin in plugins/*/; do
