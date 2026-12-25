@@ -20,8 +20,9 @@ these pieces, use `react-app-structure`.
   an action the server then refuses.
 - The response to a create or an edit carries the same permission fields as the read. The client
   puts the result on screen in place of the record it had, and a response without them makes the
-  viewer's own Edit and Delete disappear until a reload. Return them from the server, and merge an
-  edit's response into the record the client holds instead of replacing it.
+  viewer's own Edit and Delete disappear until a reload. Return them from the server. Replace the
+  held record with a complete response, so a field the edit cleared goes away; merge only a
+  response the API defines as partial.
 - When an action is blocked for a reason the viewer can fix or wait out, say so before the
   click: show it disabled with the reason, or show the reason in its place ("You can start a
   discussion after 7 days"). Hiding the reason until an error after the click teaches the
@@ -77,7 +78,8 @@ function errorText(err: ApiError): string {
 - When a submit takes two writes (create a conversation, then send its first message), a retry
   after the second one fails reuses what the first created. Keep the created id, and the input it
   was created from, until the whole submit succeeds; create again only when that input changes.
-  Otherwise each retry leaves another empty record.
+  Otherwise each retry leaves another empty record. After a timeout the second write may have
+  landed: send the same client-generated id on each try so the server drops the repeat.
 - A keyboard shortcut submits only when the button would. In a browser, `form.requestSubmit()`
   ignores a disabled submit button, so a Ctrl+Enter handler sends an incomplete form, or sends it
   again while it is saving. Check the button first, in one shared helper.
