@@ -20,7 +20,8 @@ them (a passing run takes the sum of the jobs), and what you would use instead (
 Before editing or reviewing any workflow or composite action, read the
 [workflow baseline](references/workflow-baseline.md): the callers a shared action or workflow
 reaches, trigger types that restart passed checks, concurrency and cancellation, the 30-minute job bound,
-dependency containers (use `services:`), runner choice, and pinning. For a manually dispatched workflow that mutates shared infrastructure
+when a job that hits its timeout gets a higher limit and when it is split, dependency containers
+(use `services:`), runner choice, and pinning. For a manually dispatched workflow that mutates shared infrastructure
 or data, also read [destructive workflows](references/destructive-workflows.md). For a job on a
 self-hosted or otherwise persistent runner, or one moving from such a runner to a hosted one,
 also read [persistent runner workspaces](references/persistent-runners.md): checkout, workspace
@@ -128,8 +129,6 @@ head that is being checked.
 - Do not add a fixed `sleep` before a step to let something settle. Trigger on the event that
   says it has. `ratchet-backend:event-handlers` covers the same rule for handlers and jobs.
 - A timeout caps cost. It does not make polling event-driven.
-- A job that outgrows its timeout is split, not given a longer one. A raised timeout hides which
-  part became slow and lets the next regression through.
 - If the producer cannot emit a usable event, add the bridge at the producer or provider boundary
   and let that bridge dispatch the correlated completion event.
 - Bounded retries are allowed only for the same failed operation, and only when the failure is

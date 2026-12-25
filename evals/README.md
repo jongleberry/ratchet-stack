@@ -11,12 +11,12 @@ needed.
 
 <!-- evals:headline -->
 
-- **368 cases** across 69 skills.
-- **Pass rate with the plugin:** 99%; weighted by priority (critical, high, medium, low = 4, 3, 2, 1): 99%. Over the 368 cases that ran every planned attempt.
+- **370 cases** across 69 skills.
+- **Pass rate with the plugin:** 99%; weighted by priority (critical, high, medium, low = 4, 3, 2, 1): 99%. Over the 370 cases that ran every planned attempt.
 - **With the plugin:** mean score 0.99.
-- **Without it:** mean score 0.41, over the 368 cases measured both ways.
-- **261 cases** are ones the model fails unaided. The other 107 it already gets right: 13 check that a skill stays out of the way, and 94 show at most that the skill loads.
-- **364 of 368 cases** meet their target: critical 10 of 10, high 51 of 54, medium 278 of 279, low 25 of 25. The rows come from different runs, and a row with fewer attempts than planned stopped early: read it as a verdict, not a rate.
+- **Without it:** mean score 0.41, over the 370 cases measured both ways.
+- **262 cases** are ones the model fails unaided. The other 108 it already gets right: 14 check that a skill stays out of the way, and 94 show at most that the skill loads.
+- **366 of 370 cases** meet their target: critical 10 of 10, high 51 of 54, medium 280 of 281, low 25 of 25. The rows come from different runs, and a row with fewer attempts than planned stopped early: read it as a verdict, not a rate.
 - **Loading** is counted for every case of 69 of 69 skills, and 69 of those load in at least 80% of attempts. For 0 more it is counted for some cases only, which does not show the skill meets the target.
 
 <!-- /evals:headline -->
@@ -41,9 +41,9 @@ counts every attempt of the plugin's cases that has a loading count.
 | `agent-journaling`  | 5      | 38    | 0.99        | 0.31           | 3                     | 113 of 114   | 37 of 38   |
 | `ratchet-backend`   | 23     | 133   | 0.99        | 0.41           | 42                    | 408 of 411   | 133 of 133 |
 | `ratchet-code`      | 13     | 68    | 0.99        | 0.39           | 18                    | 210 of 210   | 67 of 68   |
-| `ratchet-github`    | 12     | 73    | 0.99        | 0.44           | 20                    | 219 of 219   | 71 of 73   |
+| `ratchet-github`    | 12     | 75    | 0.99        | 0.44           | 21                    | 225 of 225   | 73 of 75   |
 | `ratchet-workflows` | 16     | 56    | 0.99        | 0.47           | 24                    | 165 of 165   | 56 of 56   |
-| All                 | 69     | 368   | 0.99        | 0.41           | 107                   | 1115 of 1119 | 364 of 368 |
+| All                 | 69     | 370   | 0.99        | 0.41           | 108                   | 1121 of 1125 | 366 of 370 |
 
 <!-- /evals:plugins -->
 
@@ -98,7 +98,7 @@ Grouped by plugin.
 | `typescript-authoring`             | `ratchet-code`      | 4     | 1.00        | 0.25           | 1                     | 12 of 12 | 4 of 4     |
 | `dependabot`                       | `ratchet-github`    | 4     | 1.00        | 0.50           | 1                     | 12 of 12 | 4 of 4     |
 | `git-commit-checklist`             | `ratchet-github`    | 7     | 0.90        | 0.19           | 0                     | 21 of 21 | 5 of 7     |
-| `github-actions-authoring`         | `ratchet-github`    | 19    | 1.00        | 0.49           | 7                     | 57 of 57 | 19 of 19   |
+| `github-actions-authoring`         | `ratchet-github`    | 21    | 0.99        | 0.49           | 8                     | 63 of 63 | 21 of 21   |
 | `github-ci-operations`             | `ratchet-github`    | 7     | 1.00        | 0.52           | 3                     | 21 of 21 | 7 of 7     |
 | `github-issue`                     | `ratchet-github`    | 5     | 1.00        | 0.30           | 1                     | 15 of 15 | 5 of 5     |
 | `github-repository-settings`       | `ratchet-github`    | 3     | 1.00        | 0.22           | 0                     | 9 of 9   | 3 of 3     |
