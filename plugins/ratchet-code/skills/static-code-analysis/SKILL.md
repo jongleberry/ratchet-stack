@@ -1,6 +1,6 @@
 ---
 name: static-code-analysis
-description: You must load this before you answer or act when creating a new repository, adding a language or toolchain to one, auditing which static checks a repository is missing, or adding or reviewing a suppression such as eslint-disable, @ts-ignore, or noqa. Chooses and wires up linters, formatters, type, dead-code, dependency, workflow, and secret checks, and when a finding may be suppressed.
+description: You must load this before you answer or act when creating a new repository, adding a language or toolchain to one, auditing which static checks a repository is missing, or adding, removing, or reviewing a suppression such as eslint-disable, @ts-ignore, or noqa. Chooses and wires up linters, formatters, type, dead-code, dependency, workflow, and secret checks, and when a finding may be suppressed.
 ---
 
 # Static code analysis
@@ -71,8 +71,15 @@ excluded in a linter's config to hide its findings. These rules bind tests, fixt
 as well. Leaving out a path a check does not apply to (generated or vendored code, or the tests a
 complexity limit is not meant for) is scoping, not a suppression: give the reason in the config.
 
-- Fix the finding when a code change can. A floating promise gets awaited or handled, an unused
+- Fix a finding that is right about the code. A floating promise gets awaited or handled, an unused
   variable is removed; neither is suppressed.
+- When the finding is wrong because the analyzer cannot see something, do not reshape correct code
+  only to satisfy it: no indirection, renaming, or splitting that a reader would not want without
+  the tool. The code gets worse, and the gap stays hidden for the next person. Record the
+  exception with its reason, report the gap to the analyzer's maintainers (search for an existing
+  issue first), and link the issue from the reason. When you cannot file it, say that it needs
+  filing. When a person asks outright for the reshaped code, write it, state that cost, and name
+  the exception as the better option.
 - Write the reason beside the suppression: why the rule does not apply here, specifically enough
   that a reader can check it (the upstream type bug and its issue link, the generated file the
   rule cannot parse). "False positive" or "to make lint pass" with nothing more is not a reason.
@@ -80,9 +87,13 @@ complexity limit is not meant for) is scoping, not a suppression: give the reaso
   a line form works, and never a config change that silences more than the one finding.
 - Prefer the form that fails when it is no longer needed (`@ts-expect-error` over `@ts-ignore`),
   and turn on the linter's report of unused disable directives.
+- A pull request that removes a suppression, an allowlist entry, or a baseline count says what each
+  one was hiding, such as a real bug now fixed, or that it hid nothing. Run the check without it to
+  find out. A smaller count alone does not tell a reader whether anything was wrong.
 
-In review, report each suppression the diff adds without a reason, a suppression of a finding a
-code change could fix, and one wider than its finding.
+In review, report each suppression the diff adds without a reason, a suppression of a finding that
+is right about the code, one wider than its finding, and code reshaped only to quiet a wrong
+finding.
 
 ## Wire them in
 
