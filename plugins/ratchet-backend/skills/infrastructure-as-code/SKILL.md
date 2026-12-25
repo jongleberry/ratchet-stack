@@ -60,8 +60,8 @@ These hold for any alert, whether it is defined in IaC or in a monitoring tool.
   through it. A metric the worker itself publishes stops when the worker dies, so an alarm that
   treats missing data as healthy stays quiet during the outage it is for. Do not quiet a false
   alarm by loosening the threshold until the real failure passes too.
-- A missing signal is not evidence of a quiet period. When an alert or its gate depends on
-  telemetry, make the loss of that telemetry visible.
+- When an alert or its gate depends on telemetry, make the loss of that telemetry visible. A missing
+  signal is not a quiet period; see [error-handling](../error-handling/SKILL.md).
 - Build the alert from the monitoring already in place (its metrics, metric math, log filters, and
   notification routes) before adding a function, a scheduler, or other compute to evaluate, gate,
   or route it. That compute can fail silently and then needs an alarm of its own. When the

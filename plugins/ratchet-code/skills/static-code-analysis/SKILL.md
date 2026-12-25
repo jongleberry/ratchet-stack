@@ -71,8 +71,8 @@ excluded in a linter's config to hide its findings. These rules bind tests, fixt
 as well. Leaving out a path a check does not apply to (generated or vendored code, or the tests a
 complexity limit is not meant for) is scoping, not a suppression: give the reason in the config.
 
-- Fix a finding that is right about the code. A floating promise gets awaited or handled, an unused
-  variable is removed; neither is suppressed.
+- Fix a finding that is right about the code when a change in reach can. A floating promise gets
+  awaited or handled, an unused variable is removed; neither is suppressed.
 - When the finding is wrong because the analyzer cannot see something, do not reshape correct code
   only to satisfy it: no indirection, renaming, or splitting that a reader would not want without
   the tool. The code gets worse, and the gap stays hidden for the next person. Record the
@@ -91,9 +91,9 @@ complexity limit is not meant for) is scoping, not a suppression: give the reaso
   one was hiding, such as a real bug now fixed, or that it hid nothing. Run the check without it to
   find out. A smaller count alone does not tell a reader whether anything was wrong.
 
-In review, report each suppression the diff adds without a reason, a suppression of a finding that
-is right about the code, one wider than its finding, and code reshaped only to quiet a wrong
-finding.
+In review, report each suppression the diff adds without a reason, a suppression of a right
+finding that a change in reach could fix, one wider than its finding, and code reshaped only to
+quiet a wrong finding.
 
 ## Wire them in
 
