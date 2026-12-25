@@ -398,13 +398,18 @@ The rows are not from one run. `git log -- evals/cases.csv` leads from a row to 
 recorded its run.
 
 - **All 21 `github-actions-authoring` rows, 2026-12-25 UTC**, Sonnet 5.6 (`claude-sonnet-5-6`), Claude Code 2.1.358, are
-  from one run after the rule on a job that hits its timeout was split in two. No-plugin counts of the 19 older cases
+  from one session after the rule on a job that hits its timeout was split in two. No-plugin counts of the 19 older cases
   are from earlier runs.
+  - **Six rows are from a second run**, after review changed `job-sizing.md` and one line of the timeout rule: the two new
+    cases, `short-shards-are-merged`, `working-shards-stay-parallel`, `independent-jobs-are-not-chained`, and
+    `step-timeout-covers-the-waiter`. The other 15 were not re-measured on that text.
   - **`tight-timeout-is-raised` is a guard.** It passed 3 of 3 without the plugin, 9 of 11 with the old rule, which said
-    to split any job that outgrows its timeout, and 11 of 11 with the new one, all in the same session. Both misses kept
-    the 3-minute limit and added shards.
-  - **`job-past-its-target-is-sharded`** passed 3 of 3 with the old rule and with the new one, and 0 of 3 without the plugin.
-  - **`build-cache-under-the-size-cap` missed once** in this run. Eight more attempts on the same text passed 8 of 8;
+    to split any job that outgrows its timeout, and 14 of 14 with the new one. Both misses kept the 3-minute limit and
+    added shards.
+  - **`job-past-its-target-is-sharded`** passed 3 of 3 with the plugin and 0 of 3 without. Its grader now reads the
+    review's verdict. A version that failed any mention of a temporary limit passed 1 of 3: the two others rejected the
+    raise, asked for shards, and then named a labelled stopgap or a higher limit if the team accepts longer jobs.
+  - **`build-cache-under-the-size-cap` missed once** in the first run. Eight more attempts on the same text passed 8 of 8;
     its row holds the 2 of 3.
 - **The roadmap cases, 2026-12-24**, Sonnet 5.6 (`claude-sonnet-5-6`), Claude Code 2.1.358. Each "before" is from
   the same session.
