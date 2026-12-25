@@ -401,6 +401,11 @@ unaided by design.
 The rows are not from one run. `git log -- evals/cases.csv` leads from a row to the pull request that
 recorded its run.
 
+- **All four `interface-feedback` rows, 2026-12-25 UTC**, Sonnet (alias `sonnet`), Claude Code 2.1.358, are from one
+  run after the skill gained four rules: permission fields on a create or edit response, a retry after the second of two
+  writes, a keyboard shortcut on a disabled form, and a panel that cannot load its choices. Their no-plugin counts are
+  from earlier runs. No case covers the new rules: five drafted cases for the first three passed 3 of 3 without the
+  plugin and were dropped.
 - **All `infrastructure-as-code` and `static-code-analysis` rows, 2026-12-25 UTC**, Sonnet 5.6 (`claude-sonnet-5-6`),
   Claude Code 2.1.358, are from two runs after the skills gained rules on false alarms and on findings an analyzer gets
   wrong, and their descriptions changed.
