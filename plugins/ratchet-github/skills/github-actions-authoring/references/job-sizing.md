@@ -18,6 +18,9 @@ Two numbers size a workflow. Measure both from the jobs API, not from a guess.
 
 Then:
 
+- A job that hits its `timeout-minutes` is not by itself a reason to split. Read "Concurrency and
+  timeouts" in the [workflow baseline](workflow-baseline.md) first: a healthy job well below the
+  repository's target duration needs a higher limit, not a shard.
 - Shards always run in parallel, one shard to a job. Never run several shards one after
   another inside a job, such as a loop over a shard list: that turns parallel work into
   serial work.
