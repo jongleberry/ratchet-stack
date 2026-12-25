@@ -78,8 +78,8 @@ Check these before editing any workflow or composite action. A stricter reposito
   repository wants a job to take (10 minutes when it does not say), and the limit only stops a
   stuck run.
   - A step became much slower: fix that step. A raised limit would hide it.
-  - The job is healthy and well below the target: its limit is too tight. Raise the limit, up to
-    the target. Do not split the job, since each part would repeat the setup.
+  - The job is healthy and finishes within the target: its limit is too tight. Raise the limit, up
+    to the target. Do not split the job, since each part would repeat the setup.
   - The healthy job would pass the target: cut its work or shard it, as
     [job sizing](job-sizing.md) says. Do not raise the limit past the target.
   - The job runs one long operation that cannot be split, such as a rebuild: the target does not

@@ -10,17 +10,20 @@ to measure a queue.
 
 ## Size
 
-Two numbers size a workflow. Measure both from the jobs API, not from a guess.
+Three numbers size a workflow. Measure them from the jobs API, not from a guess.
 
 - **Overhead.** A shard's setup should be under 30% of its run time. Setup is everything
   before the work starts: runner start, checkout, toolchain install, cache restore.
-- **Wall time.** A workflow should finish in under 15 minutes end to end.
+- **Job time.** One job should finish within its target duration, which the
+  [workflow baseline](workflow-baseline.md) defines under "Concurrency and timeouts".
+- **Wall time.** A workflow should finish in under 15 minutes end to end. Jobs joined by `needs`
+  share that time, so two jobs in a row that each just meet their target can still pass it.
 
 Then:
 
 - A job that hits its `timeout-minutes` is not by itself a reason to split. Read "Concurrency and
-  timeouts" in the [workflow baseline](workflow-baseline.md) first: a healthy job well below the
-  repository's target duration needs a higher limit, not a shard.
+  timeouts" in the [workflow baseline](workflow-baseline.md) first: a healthy job that finishes
+  within its target duration needs a higher limit, not a shard.
 - Shards always run in parallel, one shard to a job. Never run several shards one after
   another inside a job, such as a loop over a shard list: that turns parallel work into
   serial work.
@@ -31,10 +34,10 @@ Then:
 - 30% is a ceiling, not a number to drive down. Past it, every shard removed makes the
   workflow slower and saves little. Shards at 31% drop a few shards, not most of them, and
   shards already under 30% keep their count.
-- When the workflow takes longer than 15 minutes, shard the job on its slowest path, up to
-  the count that keeps setup under 30%. If it is still too slow at that count, cut the setup
-  time; more shards would spend their time on setup, and on a saturated pool they add queue
-  wait, not speed.
+- When a job passes its target, shard that job. When the workflow takes longer than 15 minutes,
+  shard the job on its slowest path. Either way, stop at the count that keeps setup under 30%.
+  If it is still too slow at that count, cut the setup time; more shards would spend their time
+  on setup, and on a saturated pool they add queue wait, not speed.
 - Do not fan a workflow out into many tiny jobs. Every job waits for a runner and holds one
   of the account's concurrent-job slots, so hundreds of jobs that each run for seconds back
   up the queue for every repository in the account. The 30% figure applies to each leg of
