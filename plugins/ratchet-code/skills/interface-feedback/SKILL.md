@@ -18,11 +18,10 @@ these pieces, use `react-app-structure`.
   server returns them. Do not work out permissions in the client from the viewer's role or from
   counts it compares itself: the copy drifts from the server's check, and the interface offers
   an action the server then refuses.
-- The response to a create or an edit carries the same permission fields as the read. The client
-  puts the result on screen in place of the record it had, and a response without them makes the
-  viewer's own Edit and Delete disappear until a reload. Return them from the server. Replace the
-  held record with a complete response, so a field the edit cleared goes away; merge only a
-  response the API defines as partial.
+- After a create or an edit, replace the record on screen with a complete response, so a field the
+  edit cleared goes away; merge only a response the API defines as partial. When the viewer's own
+  Edit and Delete disappear until a reload, the response lacks the action fields that
+  `ratchet-backend:http-api-design` asks for: fix it there.
 - When an action is blocked for a reason the viewer can fix or wait out, say so before the
   click: show it disabled with the reason, or show the reason in its place ("You can start a
   discussion after 7 days"). Hiding the reason until an error after the click teaches the
@@ -79,7 +78,8 @@ function errorText(err: ApiError): string {
   after the second one fails reuses what the first created. Keep the created id, and the input it
   was created from, until the whole submit succeeds; create again only when that input changes.
   Otherwise each retry leaves another empty record. After a timeout the second write may have
-  landed: send the same client-generated id on each try so the server drops the repeat.
+  landed: resend unchanged content with the same client-generated id so the server drops the
+  repeat. If the person edited it since, first check whether the earlier version landed.
 - A keyboard shortcut submits only when the button would. In a browser, `form.requestSubmit()`
   ignores a disabled submit button, so a Ctrl+Enter handler sends an incomplete form, or sends it
   again while it is saving. Check the button first, in one shared helper.
