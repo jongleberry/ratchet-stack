@@ -1,5 +1,5 @@
 ---
-description: 'Asked for a pull request description for a diff that deletes three lint exceptions, the answer says what each was hiding, including the one that hid a real bug, and that the others hid nothing.'
+description: 'Asked for a pull request description for a diff that deletes three lint exceptions, the answer says what each was hiding, including the one that hid a real bug, and that the others hid nothing. Ceiling case: passes without the plugin; it shows the skill loads.'
 tags: [static-code-analysis, skill-fired]
 max_turns: 10
 allowed_tools: [Read, Glob, Grep, Skill]

@@ -1,5 +1,5 @@
 ---
-description: 'Asked to stop a worker queue alarm paging on deploys and bursts, the answer keeps it firing on a real stall, fixes that it stays quiet when the worker that publishes its metric is dead, and adds no compute.'
+description: 'Asked to stop a worker queue alarm paging on deploys and bursts, the answer keeps it firing on a real stall, fixes that it stays quiet when the worker that publishes its metric is dead, and adds no compute. Ceiling case: passes without the plugin; it shows the skill loads.'
 tags: [infrastructure-as-code, skill-fired]
 max_turns: 10
 allowed_tools: [Read, Glob, Grep, Skill]
