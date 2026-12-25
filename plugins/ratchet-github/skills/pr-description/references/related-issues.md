@@ -24,6 +24,30 @@ issue cannot tell whether work was forgotten, never needed one, or was left half
     reason; an automated or scheduled run has no person who asked.
   - _Scheduled or automated run:_ say which run or prompt produced it.
 
+  Write "No linked issue." and give the reason in a separate sentence, for the reason below.
+
+## A closing keyword closes whatever the sentence says
+
+GitHub looks for `close`, `closes`, `closed`, `fix`, `fixes`, `fixed`, `resolve`, `resolves`, or
+`resolved`, in any case and with or without a colon, directly before a reference such as `#123` or
+`owner/repo#123`. A pull request it names is closed as well as an issue. A sentence that says the
+opposite does not stop it: a description with the first line below closed #123, an open pull request, one
+second after the merge. GitHub documents no exception, so treat the other two the same way.
+
+| Written                                  | Write instead                          |
+| ---------------------------------------- | -------------------------------------- |
+| "No issue to close: #123 is the reason." | "No linked issue. This unblocks #123." |
+| "This does not fix #123."                | "#123 is not fixed by this."           |
+| "Fixes #123's CI failure."               | "Repairs the CI failure on #123."      |
+
+- Put one of these words directly before a number only when the merge should close that number.
+- Before the merge, search the body and the commit messages for these words followed by a number. Search
+  the title too: a squash merge usually makes it the commit message. In a review, report each one that
+  should not close. Do not rely on the pull request's list of linked issues: GitHub does not list a pull
+  request whose commit message holds the keyword.
+- Closing the wrong pull request can be final. A dependency bot deletes its branch when its pull request
+  closes, and a pull request cannot be reopened while its branch is gone.
+
 ## Why
 
 A later sweep, such as one that closes issues whose pull request merged or lists issues with no

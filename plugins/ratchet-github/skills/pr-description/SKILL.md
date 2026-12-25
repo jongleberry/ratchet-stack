@@ -19,8 +19,9 @@ code is this way. Build it from the final diff, not from the plan.
    remains, no closing keyword; N is an open issue, not a pull request). When it closes and
    refs none, say why in one plain line: the person asked for it directly in this session (an
    interactive session only; never invent an issue), or a scheduled or automated run produced it
-   (name the run). A later sweep can then tell why it exists. See
-   [related issues](references/related-issues.md).
+   (name the run). GitHub reads a closing keyword without its sentence: "No issue to close: #12"
+   closes #12 on merge, even when #12 is a pull request. Write "No linked issue.", and look for
+   this in a review. See [related issues](references/related-issues.md).
 2. **Change.** What the pull request does, at the level of behavior.
 3. **Impact.** What is different after merge, for each group it touches: users, developers (what
    they must now do differently), operators, callers, and CI, release, or review. State the blast
