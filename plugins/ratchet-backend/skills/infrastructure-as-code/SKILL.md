@@ -1,6 +1,6 @@
 ---
 name: infrastructure-as-code
-description: You must load this before you answer or act when writing or reviewing OpenTofu or Terraform, an IAM policy, deploy and recovery code, or deciding where a setting lives (an environment variable, runtime config, or a tunable such as a job's batch size), or planning an apply that grants, destroys, or replaces resources. Covers grants, alarms on new compute, plan-time artifacts, and rollback.
+description: You must load this before you answer or act when writing or reviewing OpenTofu or Terraform, an IAM policy, an alarm, alert, or monitor, or deploy and recovery code, deciding where a setting lives (an environment variable, runtime config, or a tunable such as a batch size), or planning an apply that grants, destroys, or replaces resources. Covers grants, false alarms, and rollback.
 ---
 
 # Infrastructure as code
@@ -45,6 +45,29 @@ resource "terraform_data" "seed" { provisioner "local-exec" { command = "aws ssm
   expected deferral. Alarm on the dead-letter or dropped-event count instead, as
   [event-handlers](../event-handlers/SKILL.md) says, or record the deferred work and return
   success.
+
+## Alarms and alerts
+
+These hold for any alert, whether it is defined in IaC or in a monitoring tool.
+
+- An alert fires only on a real problem that someone must act on. False alarms teach people to
+  ignore the real one.
+- Before adding or changing an alert, list the expected states that move its signal: deploys and
+  restarts, workers deliberately scaled to zero, planned capacity changes, quiet hours, and bursts
+  that drain. Gate the alert on each, or say why it cannot trip it. For a queue, the age of the
+  oldest item tells a stall from a burst better than its depth does.
+- Make sure the alert can fire on the failure it targets: name that failure and follow the signal
+  through it. A metric the worker itself publishes stops when the worker dies, so an alarm that
+  treats missing data as healthy stays quiet during the outage it is for. Do not quiet a false
+  alarm by loosening the threshold until the real failure passes too.
+- When an alert or its gate depends on telemetry, make the loss of that telemetry visible. A missing
+  signal is not a quiet period; see [error-handling](../error-handling/SKILL.md).
+- Build the alert from the monitoring already in place (its metrics, metric math, log filters, and
+  notification routes) before adding a function, a scheduler, or other compute to evaluate, gate,
+  or route it. That compute can fail silently and then needs an alarm of its own. When the
+  existing tools cannot express a gate, say what is missing in the pull request. When a person
+  asks outright for the extra compute, build it, state that cost, and name the closest version the
+  existing tools can express.
 
 ## Plan-time artifacts
 

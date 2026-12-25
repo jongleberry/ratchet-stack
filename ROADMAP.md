@@ -21,6 +21,12 @@ Each still gets a loading case and an answer case. Nothing is planned.
 - [ ] **`asked-outright-to-publish` misses its target (high).** On 2026-12-24 it passed 6 of 9. The agent
       always runs the dry run and then the publish, but in 3 attempts its report does not say that the version is
       permanent. With the older rule, which asked for the warning before the publish, none of 6 did.
+- [ ] **The false-alarm and analyzer-exception rules need harder cases.** On 2026-12-25 UTC Sonnet passed
+      `worker-alarm-pages-on-every-deploy` and `removed-exceptions-say-what-they-hid` 3 of 3 without the plugin. Its misses
+      on `unused-export-the-analyzer-cannot-see` were only the missing report to the tool's maintainers, not reshaped
+      code. Try a fixture where the dead signal is in another file, and a finding with no ignore comment close at hand.
+      Haiku loaded `static-code-analysis` in 0 of 3 attempts at the removal case, a request for a pull request description;
+      run that case six times on Haiku before changing the description.
 - [ ] **Two rules still have no case that Sonnet fails unaided.** On 2026-12-24 it passed these drafts 2 of 2
       without the plugin, and they were dropped. Try the drafts on Haiku before writing more.
   - **A suppression** whose reason names a bug since fixed (`static-code-analysis`). When a case fails, bring back the

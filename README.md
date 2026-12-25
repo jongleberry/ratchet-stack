@@ -118,7 +118,7 @@ Backend design: PostgreSQL, migrations, lists and loops, queues, HTTP APIs, webh
 | [`feature-rollout`](plugins/ratchet-backend/skills/feature-rollout/SKILL.md)                                   | Adding a feature flag, or a table or service that needs an entry point.                                                         |
 | [`http-api-design`](plugins/ratchet-backend/skills/http-api-design/SKILL.md)                                   | Shaping an HTTP API: resources, thin handlers, identifiers, secrets.                                                            |
 | [`incident-response`](plugins/ratchet-backend/skills/incident-response/SKILL.md)                               | Responding to a production incident: mitigate first, timeline, status updates.                                                  |
-| [`infrastructure-as-code`](plugins/ratchet-backend/skills/infrastructure-as-code/SKILL.md)                     | Writing OpenTofu, IAM policies, and deploy or recovery code that reads infrastructure.                                          |
+| [`infrastructure-as-code`](plugins/ratchet-backend/skills/infrastructure-as-code/SKILL.md)                     | Writing OpenTofu, IAM policies, alerts, and deploy or recovery code that reads infrastructure.                                  |
 | [`input-validation`](plugins/ratchet-backend/skills/input-validation/SKILL.md)                                 | Writing a request schema, form, or text helper: one owner for each limit, tests at the limit.                                   |
 | [`job-queues`](plugins/ratchet-backend/skills/job-queues/SKILL.md)                                             | Designing job queues (glide-mq, BullMQ): when to add a queue, lanes, concurrency, rate limits, and leases.                      |
 | [`list-reads`](plugins/ratchet-backend/skills/list-reads/SKILL.md)                                             | Writing a list endpoint, feed, or paginated query.                                                                              |
@@ -172,12 +172,12 @@ Every skill has [eval cases](evals) run with
 
 <!-- evals:headline -->
 
-- **371 cases** across 69 skills.
-- **Pass rate with the plugin:** 99%; weighted by priority (critical, high, medium, low = 4, 3, 2, 1): 99%. Over the 371 cases that ran every planned attempt.
+- **374 cases** across 69 skills.
+- **Pass rate with the plugin:** 99%; weighted by priority (critical, high, medium, low = 4, 3, 2, 1): 99%. Over the 374 cases that ran every planned attempt.
 - **With the plugin:** mean score 0.99.
-- **Without it:** mean score 0.41, over the 371 cases measured both ways.
-- **263 cases** are ones the model fails unaided. The other 108 it already gets right: 14 check that a skill stays out of the way, and 94 show at most that the skill loads.
-- **367 of 371 cases** meet their target: critical 10 of 10, high 51 of 54, medium 281 of 282, low 25 of 25. The rows come from different runs, and a row with fewer attempts than planned stopped early: read it as a verdict, not a rate.
+- **Without it:** mean score 0.41, over the 374 cases measured both ways.
+- **264 cases** are ones the model fails unaided. The other 110 it already gets right: 14 check that a skill stays out of the way, and 96 show at most that the skill loads.
+- **370 of 374 cases** meet their target: critical 10 of 10, high 51 of 54, medium 284 of 285, low 25 of 25. The rows come from different runs, and a row with fewer attempts than planned stopped early: read it as a verdict, not a rate.
 - **Loading** is counted for every case of 69 of 69 skills, and 69 of those load in at least 80% of attempts. For 0 more it is counted for some cases only, which does not show the skill meets the target.
 
 <!-- /evals:headline -->
