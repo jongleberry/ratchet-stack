@@ -27,6 +27,10 @@ Each still gets a loading case and an answer case. Nothing is planned.
       code. Try a fixture where the dead signal is in another file, and a finding with no ignore comment close at hand.
       Haiku loaded `static-code-analysis` in 0 of 3 attempts at the removal case, a request for a pull request description;
       run that case six times on Haiku before changing the description.
+- [ ] **Four rules in `interface-feedback` have no case.** On 2026-12-25 UTC Sonnet passed five drafts 3 of 3 without the
+      plugin: a created comment that loses its actions, and a direct question and a code review each for a retry after
+      the second write and for a shortcut on a disabled form. Nothing was drafted for a panel that cannot load its
+      choices. Try a task that writes the feature, where nothing in the prompt points at the failure.
 - [ ] **Two rules still have no case that Sonnet fails unaided.** On 2026-12-24 it passed these drafts 2 of 2
       without the plugin, and they were dropped. Try the drafts on Haiku before writing more.
   - **A suppression** whose reason names a bug since fixed (`static-code-analysis`). When a case fails, bring back the
