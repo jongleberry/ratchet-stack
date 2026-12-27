@@ -37,8 +37,10 @@ and on each page asserts what every page owes:
 
 Page width misses content inside a panel that clips its overflow (`overflow: hidden`): the page
 fits while a button in the panel is cut off. For a control beside a long name, assert that its
-`boundingBox()` ends inside the viewport, before any click or `scrollIntoViewIfNeeded()`. Both
-scroll a clipped panel sideways, which a person cannot do, so the test passes on the broken page.
+`boundingBox()` ends inside the panel's own box and inside the viewport: a panel narrower than the
+screen can cut off a control the viewport would hold. Measure before any click or
+`scrollIntoViewIfNeeded()`. Both scroll a clipped panel sideways, which a person cannot do, so the
+test passes on the broken page.
 
 Signed out, it also asserts that the page made no request to an endpoint scoped to a viewer,
 which would only answer 401. List the routes from the router, not by hand, so a new route is

@@ -401,13 +401,13 @@ unaided by design.
 The rows are not from one run. `git log -- evals/cases.csv` leads from a row to the pull request that
 recorded its run.
 
-- **All `http-api-design`, `interface-feedback` and `playwright-authoring` rows, 2026-12-27 UTC**, Sonnet (alias
-  `sonnet`), Claude Code 2.1.358, are from runs after the three skills gained rules. Their no-plugin counts are from
+- **All `http-api-design`, `interface-feedback` and `playwright-authoring` rows, 2026-12-27 UTC**, Sonnet 5.6
+  (`claude-sonnet-5-6`), Claude Code 2.1.358, are from runs after the three skills gained rules. Their no-plugin counts are from
   earlier runs. No case covers the new rules, and none was drafted: links saved with a record, the label for an account
   without a name, a repeat that finds the work done, a picker whose text was edited, a control cut off by its panel,
   and a reload before an optimistic write lands.
   - **`metadata-is-not-a-browser-test` failed first**, 0 of 2. Run six times each, it passed 1 with the new rules and 0
-    on the commit before them, so the old text no longer held. After the skill said that reading `<head>` in a `page`
+    on the commit before them, on the same model in every trace, so the old text no longer held. After the skill said that reading `<head>` in a `page`
     is still a browser test, and to say so, it passed 6 of 6. The rows are from a run of the whole skill after that.
 - **The four `interface-feedback` rules of 2026-12-25 UTC have no case**: permission fields on a create or edit
   response, a retry after the second of two writes, a keyboard shortcut on a disabled form, and a panel that cannot load
