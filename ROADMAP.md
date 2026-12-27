@@ -31,6 +31,10 @@ Each still gets a loading case and an answer case. Nothing is planned.
       plugin: a created comment that loses its actions, and a direct question and a code review each for a retry after
       the second write and for a shortcut on a disabled form. Nothing was drafted for a panel that cannot load its
       choices. Try a task that writes the feature, where nothing in the prompt points at the failure.
+- [ ] **Six rules from a second round of site testing have no case**, and none was drafted. `http-api-design`: a saved
+      link holds the public id, and an active account without a name is not called deleted. `interface-feedback`: a
+      repeat that finds the work done is shown as success, and editing a picker's text clears its choice.
+      `playwright-authoring`: measure a control its panel may cut off, and wait for the write before a reload.
 - [ ] **Two rules still have no case that Sonnet fails unaided.** On 2026-12-24 it passed these drafts 2 of 2
       without the plugin, and they were dropped. Try the drafts on Haiku before writing more.
   - **A suppression** whose reason names a bug since fixed (`static-code-analysis`). When a case fails, bring back the
