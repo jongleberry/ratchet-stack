@@ -16,7 +16,10 @@ a browser.
 - Use a browser for behavior that needs one: rendering, interaction, navigation, client state.
 - Check status codes, redirects, response headers, cache behavior, and page metadata with
   fetch-level HTTP tests. They run in milliseconds and do not flake on rendering. Browser tests
-  own the rendered interface.
+  own the rendered interface. In a Playwright suite that means the `request` fixture alone, with
+  assertions on the response's status, headers, and body text. A `page` opened to read `<head>` is
+  still a browser test, with JavaScript off or with the HTML passed to `page.evaluate`. Say in the
+  answer that these checks need no browser.
 - Do not repeat in the browser what a unit or component test already covers. Cover the flow that
   joins the parts, once.
 
