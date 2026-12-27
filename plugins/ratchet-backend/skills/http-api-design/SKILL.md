@@ -75,10 +75,14 @@ and ordering, invites enumeration, and ties every client to the storage layout.
 - Where a route takes a slug, a UUID may stay as a fallback for old links. Answer it with a
   permanent redirect to the canonical slug URL, so one resource has one URL for caches, search
   engines, and bookmarks.
+- A link saved to be opened later (in a notification, an email, or a stored record) holds the
+  public id, or is built from the current slug when it is read. One saved with a slug or a
+  username breaks when that name changes, and can open someone else's page once the name is reused.
 - Return the label a client shows (username, title, name, slug) as a non-null field, filled in by
   the server for every item in a list. Give it a fallback chain, such as username, then display
-  name, then a fixed "deleted user" label. Each client otherwise handles the missing value on its
-  own and renders a blank link, `null`, or an id.
+  name, then a fixed label. That label says "deleted user" only when the account is deleted, and
+  "unnamed user" when an active account has no name yet. Each client otherwise handles the missing
+  value on its own and renders a blank link, `null`, or an id.
 - When a link is retargeted to a new route, keep a link to the old route somewhere in the app.
   Otherwise the old page, still live, becomes unreachable.
 

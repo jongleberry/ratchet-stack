@@ -80,6 +80,11 @@ function errorText(err: ApiError): string {
   Otherwise each retry leaves another empty record. After a timeout the second write may have
   landed: resend unchanged content with the same client-generated id so the server drops the
   repeat. If the person edited it since, first check whether the earlier version landed.
+- When a reply is lost, the person repeats the action, and the repeat finds the work already done.
+  Show that as success: a removal answered "not found" removes the row, and an invitation the same
+  person already accepted opens as accepted. An error there says the opposite of what happened.
+- A search field that also holds a choice submits only the choice it shows. Editing the text clears
+  the choice; otherwise the form reads "Sam" and sends to the person picked before.
 - A keyboard shortcut submits only when the button would. In a browser, `form.requestSubmit()`
   ignores a disabled submit button, so a Ctrl+Enter handler sends an incomplete form, or sends it
   again while it is saving. Check the button first, in one shared helper.

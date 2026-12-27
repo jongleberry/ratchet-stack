@@ -32,6 +32,11 @@ and on each page asserts what every page owes:
   hostile content: seed at least one item with an unbroken long string, a long URL, and a wide
   table, or every page passes because every seeded body is short.
 
+Page width misses content inside a panel that clips its overflow (`overflow: hidden`): the page
+fits while a button in the panel is cut off. For a control beside a long name, assert that its
+`boundingBox()` ends inside the viewport, before any click or `scrollIntoViewIfNeeded()`. Both
+scroll a clipped panel sideways, which a person cannot do, so the test passes on the broken page.
+
 Signed out, it also asserts that the page made no request to an endpoint scoped to a viewer,
 which would only answer 401. List the routes from the router, not by hand, so a new route is
 swept without anyone adding it.
@@ -87,6 +92,8 @@ Select elements the way a user or an assistive tool finds them, in this order:
 - Never wait an arbitrary time. Use an auto-waiting assertion, or wait for a precise URL,
   request, response, or visible completion signal. Register a response wait before the action
   that triggers it.
+- Before reloading to check that an optimistic change was saved, wait for the write's response.
+  The row disappears before the request ends, and a reload at that moment can cancel it.
 - A click that sends no request and changes no interface is a hydration race, not a missing
   wait: the button was clicked before the framework attached its handler. Wait on the app's
   hydration signal once, in the navigation helper every test uses, such as an attribute the app
