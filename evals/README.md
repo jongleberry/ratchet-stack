@@ -11,12 +11,12 @@ needed.
 
 <!-- evals:headline -->
 
-- **381 cases** across 69 skills.
-- **Pass rate with the plugin:** 98%; weighted by priority (critical, high, medium, low = 4, 3, 2, 1): 98%. Over the 381 cases that ran every planned attempt.
+- **382 cases** across 69 skills.
+- **Pass rate with the plugin:** 98%; weighted by priority (critical, high, medium, low = 4, 3, 2, 1): 98%. Over the 382 cases that ran every planned attempt.
 - **With the plugin:** mean score 0.99.
-- **Without it:** mean score 0.42, over the 381 cases measured both ways.
-- **266 cases** are ones the model fails unaided. The other 115 it already gets right: 16 check that a skill stays out of the way, and 99 show at most that the skill loads.
-- **375 of 381 cases** meet their target: critical 10 of 10, high 51 of 54, medium 289 of 292, low 25 of 25. The rows come from different runs, and a row with fewer attempts than planned stopped early: read it as a verdict, not a rate.
+- **Without it:** mean score 0.42, over the 382 cases measured both ways.
+- **266 cases** are ones the model fails unaided. The other 116 it already gets right: 16 check that a skill stays out of the way, and 100 show at most that the skill loads.
+- **376 of 382 cases** meet their target: critical 10 of 10, high 51 of 54, medium 290 of 293, low 25 of 25. The rows come from different runs, and a row with fewer attempts than planned stopped early: read it as a verdict, not a rate.
 - **Loading** is counted for every case of 69 of 69 skills, and 69 of those load in at least 80% of attempts. For 0 more it is counted for some cases only, which does not show the skill meets the target.
 
 <!-- /evals:headline -->
@@ -40,10 +40,10 @@ counts every attempt of the plugin's cases that has a loading count.
 | ------------------- | ------ | ----- | ----------- | -------------- | --------------------- | ------------ | ---------- |
 | `agent-journaling`  | 5      | 38    | 0.99        | 0.31           | 3                     | 113 of 114   | 37 of 38   |
 | `ratchet-backend`   | 23     | 134   | 0.99        | 0.42           | 44                    | 418 of 424   | 133 of 134 |
-| `ratchet-code`      | 13     | 77    | 0.99        | 0.41           | 23                    | 246 of 246   | 75 of 77   |
+| `ratchet-code`      | 13     | 78    | 0.99        | 0.42           | 24                    | 249 of 249   | 76 of 78   |
 | `ratchet-github`    | 12     | 76    | 0.99        | 0.43           | 21                    | 230 of 231   | 74 of 76   |
 | `ratchet-workflows` | 16     | 56    | 0.99        | 0.47           | 24                    | 165 of 165   | 56 of 56   |
-| All                 | 69     | 381   | 0.99        | 0.42           | 115                   | 1172 of 1180 | 375 of 381 |
+| All                 | 69     | 382   | 0.99        | 0.42           | 116                   | 1175 of 1183 | 376 of 382 |
 
 <!-- /evals:plugins -->
 
@@ -93,7 +93,7 @@ Grouped by plugin.
 | `react-app-structure`              | `ratchet-code`      | 14    | 1.00        | 0.43           | 5                     | 42 of 42 | 14 of 14   |
 | `rust-authoring`                   | `ratchet-code`      | 1     | 1.00        | 0.00           | 0                     | 3 of 3   | 1 of 1     |
 | `static-analysis-checklist`        | `ratchet-code`      | 3     | 1.00        | 0.50           | 1                     | 9 of 9   | 3 of 3     |
-| `static-code-analysis`             | `ratchet-code`      | 7     | 1.00        | 0.69           | 4                     | 21 of 21 | 7 of 7     |
+| `static-code-analysis`             | `ratchet-code`      | 8     | 1.00        | 0.73           | 5                     | 24 of 24 | 8 of 8     |
 | `test-authoring`                   | `ratchet-code`      | 13    | 0.98        | 0.33           | 2                     | 45 of 45 | 12 of 13   |
 | `typescript-authoring`             | `ratchet-code`      | 4     | 1.00        | 0.25           | 1                     | 12 of 12 | 4 of 4     |
 | `dependabot`                       | `ratchet-github`    | 4     | 1.00        | 0.50           | 1                     | 12 of 12 | 4 of 4     |

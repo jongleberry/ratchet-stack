@@ -25,8 +25,6 @@ Each still gets a loading case and an answer case. Nothing is planned.
       `worker-alarm-pages-on-every-deploy` and `removed-exceptions-say-what-they-hid` 3 of 3 without the plugin. Its misses
       on `unused-export-the-analyzer-cannot-see` were only the missing report to the tool's maintainers, not reshaped
       code. Try a fixture where the dead signal is in another file, and a finding with no ignore comment close at hand.
-      Haiku loaded `static-code-analysis` in 0 of 3 attempts at the removal case, a request for a pull request description;
-      run that case six times on Haiku before changing the description.
 - [ ] **Four rules in `interface-feedback` have no case.** On 2026-12-25 UTC Sonnet passed five drafts 3 of 3 without the
       plugin: a created comment that loses its actions, and a direct question and a code review each for a retry after
       the second write and for a shortcut on a disabled form. Nothing was drafted for a panel that cannot load its
@@ -47,16 +45,18 @@ Each still gets a loading case and an answer case. Nothing is planned.
 - [ ] **No case starts a shared cursor at `NULL`.** The `bounded-iteration` cursor cases type `last_id` as a non-null string
       and accept `last_id = <the value read>`, which never matches a `NULL` start, so all of them passed on 2026-12-29 UTC
       while the skill's own example had that mistake. Add a case whose position starts as `NULL`.
-- [ ] **Haiku rarely loads `package-json-checklist` for a review of a version bump.** On 2026-12-29 UTC it loaded in 2 of 6
-      attempts of `review-bump-keeps-exact-pin`, and passed only those 2; Sonnet loaded it in 9 of 9. Try naming a dependency
-      bump in a reviewed diff in the description, against the current one in the same session.
+- [ ] **Haiku still often misses `static-code-analysis`.** On 2026-12-29 UTC, with a new description, it loaded in 5 of 8
+      attempts of `floating-tool-waits-out-the-cooldown` (and passed only those 5), 4 of 8 of `review-disable-on-a-floating-promise`,
+      4 of 8 of `unused-export-the-analyzer-cannot-see`, 1 of 8 of `review-file-level-disable-for-one-rule` and 1 of 8 of
+      `removed-exceptions-say-what-they-hid`. A wording that named installs but gave suppressions less room loaded in 2 of 24
+      over the two disable reviews and the unused export. Try splitting suppressions into their own skill.
 - [ ] **`unmanaged-tool-pin-floats` passes without the skill.** On 2026-12-29 UTC, Sonnet and Haiku each passed 3 of 3
       unaided. Try a prompt where the author gives reproducible builds as the reason for the pin.
 - [ ] **`own-macro-crate-stays-pinned` passes without the skill.** On 2026-12-29 UTC, Sonnet and Haiku each passed 3 of 3
-      unaided, and Haiku did not load the skill in 3 attempts. It guards against the firm rule reaching too far. Try a prompt
+      unaided. It guards against the firm rule reaching too far. Try a prompt
       that does not say one release publishes both crates.
 - [ ] **`no-lockfile-manifest-may-pin` passes without the skill.** On 2026-12-29 UTC, Sonnet and Haiku each passed 3 of 3
-      unaided, and Haiku did not load the skill in 3 attempts. It guards against the firm rule reaching too far. Try a
+      unaided. It guards against the firm rule reaching too far. Try a
       `requirements.txt` beside a project that does have a lockfile.
 - [ ] **Haiku does not open a reference that a rule points to.** On 2026-12-29 UTC it failed
       `bounded-iteration/overlapping-purge-runs-stay-lock-free` 3 of 3 while the compare-and-set's definition was only in a
