@@ -1,6 +1,6 @@
 # The suite's README.md
 
-Read this before writing or updating a suite's `README.md`, or its results table.
+Read this before writing, updating, or reviewing a suite's `README.md`, or its results table.
 
 Write it for someone who has not seen the suite and will not read the cases. In this order:
 

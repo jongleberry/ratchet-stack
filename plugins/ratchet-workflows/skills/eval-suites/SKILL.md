@@ -30,7 +30,7 @@ Write it for someone who has not seen the suite and will not read the cases: wha
 evaluates, the current results in one table from one run (with its date, commit, models, attempts,
 and cost), what each case checks, how to read the numbers, what is not measured, and how to run it.
 Give counts, report both arms when the suite has a baseline arm, and mark ceiling cases. Read [suite README](references/suite-readme.md)
-before writing or updating one.
+before writing, updating, or reviewing one.
 
 ## The pull request: the run record
 

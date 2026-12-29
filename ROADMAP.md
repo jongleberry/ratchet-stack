@@ -44,6 +44,9 @@ Each still gets a loading case and an answer case. Nothing is planned.
       detail moved to references: `postgres-locking/review-asks-what-a-lock-means-for-users` 2 and 1,
       `test-authoring/last-page-row-is-not-max-uuid` 1 and 3 (then 3 of 3), `bounded-iteration/review-asks-to-guard-a-shared-cursor`
       3 and 4. Read the failed answers against each rule before changing the rule or the grader.
+- [ ] **No case starts a shared cursor at `NULL`.** The `bounded-iteration` cursor cases type `last_id` as a non-null string
+      and accept `last_id = <the value read>`, which never matches a `NULL` start, so all of them passed on 2026-12-29 UTC
+      while the skill's own example had that mistake. Add a case whose position starts as `NULL`.
 - [ ] **Haiku does not open a reference that a rule points to.** On 2026-12-29 UTC it failed
       `bounded-iteration/overlapping-purge-runs-stay-lock-free` 3 of 3 while the compare-and-set's definition was only in a
       reference, and passed 6 of 6 once it was back in `SKILL.md`. Before moving more text, run the skill on Haiku too.

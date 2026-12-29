@@ -413,6 +413,9 @@ recorded its run.
   - **Five rows are from six attempts**, not three: `exact-cap-no-lock`, `review-asks-what-a-lock-means-for-users`,
     `last-page-row-is-not-max-uuid`, `waits-for-event-bounded` and `ci-gap-section`. The last run passed
     `last-page-row-is-not-max-uuid` 3 of 3 and `waits-for-event-bounded` 2 of 3; the larger samples stay in the table.
+    The first four are from `d183f95`. The two `test-authoring` ones predate the final text, which since then only names a
+    pinned fake clock in the fixed-date rule.
+  - **Not measured again:** `eval-suites` after `e634da5`, when its pointer to the suite README reference gained "reviewing".
   - **Two rows are from eight attempts**, to measure loading: `review-guards-a-cursor-that-commits-with-totals` loaded 6 of
     8, as on `main`, and `review-job-skips-when-it-sees-a-peer` 7 of 8 against 8 of 8 on `main`. In an earlier run neither
     loaded in three attempts, and both still passed, so a pass says little about the skill.
