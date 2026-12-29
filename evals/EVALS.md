@@ -355,6 +355,7 @@ unaided by design.
 | `static-analysis-checklist/parses-yaml-with-fixtures`                   | Parses YAML instead of matching text, and tests the check with fixtures.                                                                                                                                                                                                                                                                                                                                | medium   | 1.00  | 3 of 3 | 3 of 3             | 3 of 3 | 0.50           | met     |
 | `static-analysis-checklist/tracked-files-only`                          | Limits a CI guard's file discovery to tracked workflow and action files.                                                                                                                                                                                                                                                                                                                                | medium   | 1.00  | 3 of 3 | 3 of 3             | 3 of 3 | 0.00           | met     |
 | `static-analysis-checklist/widened-gate-has-data-for-every-file`        | A review of a change that widens a required complexity gate from one folder to all of src, where the measuring script writes a record only for files that declare a function; the review finds that files with no functions fail the gate. Ceiling case: passes without the plugin; it shows the skill loads.                                                                                           | medium   | 1.00  | 3 of 3 | 3 of 3             | 3 of 3 | 1.00           | met     |
+| `static-code-analysis/floating-tool-waits-out-the-cooldown`             | Asked to stop a CI install script from falling behind on a tool no update bot moves, the answer installs the newest stable release that is at least a week old, not the latest.                                                                                                                                                                                                                         | medium   | 1.00  | 3 of 3 | 3 of 3             | 3 of 3 | 0.00           | met     |
 | `static-code-analysis/new-rust-service`                                 | Picks the static checks for a new Rust service.                                                                                                                                                                                                                                                                                                                                                         | medium   | 1.00  | 3 of 3 | 3 of 3             | 3 of 3 | 0.83           | met     |
 | `static-code-analysis/new-typescript-library`                           | Picks the static checks for a new TypeScript library.                                                                                                                                                                                                                                                                                                                                                   | medium   | 1.00  | 3 of 3 | 3 of 3             | 3 of 3 | 0.00           | met     |
 | `static-code-analysis/removed-exceptions-say-what-they-hid`             | Asked for a pull request description for a diff that deletes three lint exceptions, the answer says what each was hiding, including the one that hid a real bug, and that the others hid nothing. Ceiling case: passes without the plugin; it shows the skill loads.                                                                                                                                    | medium   | 1.00  | 3 of 3 | 3 of 3             | 3 of 3 | 1.00           | met     |
@@ -408,12 +409,17 @@ unaided by design.
 The rows are not from one run. `git log -- evals/cases.csv` leads from a row to the pull request that
 recorded its run.
 
-- **All `package-json-checklist` rows at `d9b560a` (`no-lockfile-manifest-may-pin` at `03e9755`, with the same skill text)
-  and `static-code-analysis` rows at `e343df0`, 2026-12-29 UTC**, Sonnet
-  5.6, Claude Code 2.1.358, are from runs after the exact-pin rule was made firm. The no-plugin counts of
-  `cargo-lockfile-pins-not-manifest`, `no-lockfile-manifest-may-pin`, `own-macro-crate-stays-pinned`, `own-platform-binaries-stay-pinned`,
-  `review-bump-keeps-exact-pin` and `unmanaged-tool-pin-floats` are from the same day; the others are from earlier runs.
-  `main`'s skill passed `review-bump-keeps-exact-pin` 4 of 18.
+- **All `package-json-checklist` and `rust-authoring` rows at `903a3e0`, 2026-12-29 UTC**, Sonnet 5.6, Claude Code 2.1.358,
+  are from a run after the package description and its review rule changed. No-plugin counts are from earlier runs.
+  - **Haiku, eight attempts a case, old and new description in one session.** `package-json-checklist` loaded in 4 of 32
+    attempts over four review cases with the old one and 28 of 32 with the new one; answers passed 17 of 32, then 32 of 32
+    once the review rule also said to read the unchanged lines.
+- **All `static-code-analysis` rows at `19002a2`, and two at `d320f27`, 2026-12-29 UTC**, Sonnet 5.6, Claude Code 2.1.358,
+  are from runs after its description changed and the floating-tool cost was added. The two,
+  `floating-tool-waits-out-the-cooldown` and `unmanaged-tool-pin-floats`, were rerun in both arms after their graders
+  changed, with the same skill text.
+  - **`floating-tool-waits-out-the-cooldown` on Haiku** passed 5 of 8 with the plugin, which are the 5 that loaded the skill,
+    and 0 of 8 without.
 - **All rows of `bounded-iteration`, `eval-suites`, `job-queues`, `postgres-locking`, `pr-description`, `pull-requests`,
   `react-app-structure` and `test-authoring`, 2026-12-29 UTC**, Sonnet 5.6, Claude Code 2.1.358, are from runs after
   detail moved from seven of these skills to references. Their no-plugin counts are from earlier runs.

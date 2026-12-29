@@ -1,6 +1,6 @@
 ---
 name: package-json-checklist
-description: You must load this before you answer or act when writing or reviewing a package.json or pyproject.toml, adding, upgrading, overriding, patching, or moving a dependency, setting a package's entrypoints or exports, changing workspace metadata such as pnpm-workspace.yaml, or resolving a lockfile change. Checks package metadata, dependencies, entrypoints, and lockfiles.
+description: You must load this before you answer or act when writing or reviewing a package.json, Cargo.toml, or pyproject.toml, including a review of a pull request or diff that bumps a dependency, or when adding, upgrading, overriding, or patching one, setting entrypoints or exports, changing pnpm-workspace.yaml, or resolving a lockfile change. Covers version ranges, overrides, and lockfiles.
 ---
 
 # Package metadata checklist
@@ -65,10 +65,12 @@ workspace topology, registry, release process, and package layout.
      service or application keeps the range and holds the last good version in `Cargo.lock` with
      `cargo update -p <crate> --precise <version>`. A published library adds a temporary upper
      bound instead (`">=1.0.200, <1.0.219"`), because its lockfile does not reach its consumers.
-   - In a review of a project with a lockfile, report every exact version in a manifest the change
-     touches: one the change adds, one it only bumps (`"4.1.0"` to `"4.2.0"`), and one on a line it leaves alone. "The base
-     already pins it" is not a reason to drop the finding, because then no review ever removes a
-     pin. Give the range to write instead (`"^4.2.0"`), with the lockfile regenerated.
+   - In a review of a project with a lockfile, read every line of each manifest the change touches,
+     the diff's unchanged lines included, and list every exact version by name with the range to
+     write instead (`"^4.2.0"`): one the change adds, one it only bumps (`"4.1.0"` to `"4.2.0"`), and
+     each one on a line it leaves alone. Do not limit the finding to the changed line, or drop it
+     because the base already pins it: then no review ever removes a pin. Have the lockfile
+     regenerated.
    - A tool's own version requirement follows the same rule: a floor or a range, not `==`, for
      uv's `required-version` (`">=0.13"`), a `requires-python`, or `engines` (item 3). A `==` pin
      there breaks the update bot's bump, because the bot raises the lockfile past the pin.
