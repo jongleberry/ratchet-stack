@@ -111,8 +111,11 @@ feeds, and pagination are in [list-reads](../list-reads/SKILL.md).
     migrations before judging a sweep, and say what they do instead of asking the author to check.
     Ask for a marker the edit sets and the sweep clears once the work is done, or for no sweep at
     all. A write that takes a row out of the selection, such as setting `processed_at`, is the
-    point. Read [convergence](references/convergence.md) before writing or reviewing a sweep that
-    selects by `updated_at`, recovers stalled rows, or replays effects.
+    point. A recovery sweep uses its own columns, never `updated_at` when anything else can move it:
+    it finds stalled rows by a column the worker writes, such as a heartbeat, and marks the rows it
+    enqueues in a column of its own, so they are ineligible until they stall again and no other
+    writer can hide one. Read [convergence](references/convergence.md) before writing or reviewing a
+    sweep that selects by `updated_at`, recovers stalled rows, or replays effects.
 17. **A failed row leaves the front.** A sweep that selects oldest first selects a failing row
     again first on every run, and once a batch's worth of rows fail for good nothing behind them
     runs. On failure, or a skip, lost claim, or throw, push its due time back with backoff and
