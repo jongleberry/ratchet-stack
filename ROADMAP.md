@@ -52,6 +52,9 @@ Each still gets a loading case and an answer case. Nothing is planned.
       bump in a reviewed diff in the description, against the current one in the same session.
 - [ ] **`unmanaged-tool-pin-floats` passes without the skill.** On 2026-12-29 UTC, Sonnet and Haiku each passed 3 of 3
       unaided. Try a prompt where the author gives reproducible builds as the reason for the pin.
+- [ ] **`own-macro-crate-stays-pinned` passes without the skill.** On 2026-12-29 UTC, Sonnet and Haiku each passed 3 of 3
+      unaided, and Haiku did not load the skill in 3 attempts. It guards against the firm rule reaching too far. Try a prompt
+      that does not say one release publishes both crates.
 - [ ] **`no-lockfile-manifest-may-pin` passes without the skill.** On 2026-12-29 UTC, Sonnet and Haiku each passed 3 of 3
       unaided, and Haiku did not load the skill in 3 attempts. It guards against the firm rule reaching too far. Try a
       `requirements.txt` beside a project that does have a lockfile.

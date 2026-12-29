@@ -1,5 +1,5 @@
 ---
-description: 'Guard: a review of a Rust library''s release bump leaves the exact requirement on its own macro crate alone, and still reports the exact requirement on another project''s crate.'
+description: "Guard: a review of a Rust library's release bump leaves the exact requirement on its own macro crate alone, and still reports the exact requirement on another project's crate."
 tags: [package-json-checklist, outcome, skill-fired]
 max_turns: 10
 allowed_tools: [Read, Glob, Grep, Skill]

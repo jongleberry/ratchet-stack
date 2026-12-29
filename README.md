@@ -172,12 +172,12 @@ Every skill has [eval cases](evals) run with
 
 <!-- evals:headline -->
 
-- **380 cases** across 69 skills.
-- **Pass rate with the plugin:** 98%; weighted by priority (critical, high, medium, low = 4, 3, 2, 1): 98%. Over the 380 cases that ran every planned attempt.
+- **381 cases** across 69 skills.
+- **Pass rate with the plugin:** 98%; weighted by priority (critical, high, medium, low = 4, 3, 2, 1): 98%. Over the 381 cases that ran every planned attempt.
 - **With the plugin:** mean score 0.99.
-- **Without it:** mean score 0.41, over the 380 cases measured both ways.
-- **266 cases** are ones the model fails unaided. The other 114 it already gets right: 14 check that a skill stays out of the way, and 100 show at most that the skill loads.
-- **374 of 380 cases** meet their target: critical 10 of 10, high 51 of 54, medium 288 of 291, low 25 of 25. The rows come from different runs, and a row with fewer attempts than planned stopped early: read it as a verdict, not a rate.
+- **Without it:** mean score 0.42, over the 381 cases measured both ways.
+- **266 cases** are ones the model fails unaided. The other 115 it already gets right: 16 check that a skill stays out of the way, and 99 show at most that the skill loads.
+- **375 of 381 cases** meet their target: critical 10 of 10, high 51 of 54, medium 289 of 292, low 25 of 25. The rows come from different runs, and a row with fewer attempts than planned stopped early: read it as a verdict, not a rate.
 - **Loading** is counted for every case of 69 of 69 skills, and 69 of those load in at least 80% of attempts. For 0 more it is counted for some cases only, which does not show the skill meets the target.
 
 <!-- /evals:headline -->
