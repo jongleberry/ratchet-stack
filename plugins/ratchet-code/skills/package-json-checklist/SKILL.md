@@ -40,8 +40,9 @@ workspace topology, registry, release process, and package layout.
    `packageManager`, where the repository uses it, still names the exact pnpm that runs;
    `engines` is the floor.
 
-4. Never pin an exact version in a manifest: not in `package.json`, `pyproject.toml`,
-   `Cargo.toml`, or `Gemfile`. Declare a range: `"zod": "^4.1.0"`, not `"4.1.0"`; `pytest>=8`, not
+4. The lockfile pins; the manifest does not. When a project has a lockfile, never write an exact
+   version in its manifest: not in `package.json`, `pyproject.toml`, `Cargo.toml`, or `Gemfile`.
+   Declare a range: `"zod": "^4.1.0"`, not `"4.1.0"`; `pytest>=8`, not
    `pytest==8.3.4`; Cargo's bare `serde = "1.0"` is already a caret range, and `"=1.0.219"` is the
    pin. A `go.mod` require line is already a minimum, and `go.mod` records the selected versions
    (`go.sum` holds only checksums). The lockfile (`pnpm-lock.yaml`, `uv.lock`, `poetry.lock`,
@@ -56,7 +57,14 @@ workspace topology, registry, release process, and package layout.
    them the cost above and that you would use ranges: the committed lockfile and a frozen install
    already make builds reproducible.
 
-   - In a review, report every exact version in a manifest the change touches: one the change adds,
+   - With no lockfile, where the manifest is the only record of the version, such as a plain
+     `requirements.txt`, an exact version may go in the manifest. When the package manager can
+     write a lockfile, committing one is better: it also fixes the transitive versions.
+   - Cargo has neither `||` nor `!=`, so it cannot leave out one release. When a fixed release
+     exists, raise the floor to it (`serde = "1.0.220"`). Until then, keep the range and hold the
+     last good version in `Cargo.lock` with `cargo update -p <crate> --precise <version>`. That
+     does not protect the consumers of a published library, so say so in the pull request.
+   - In a review of a project with a lockfile, report every exact version in a manifest the change touches: one the change adds,
      one it only bumps (`"4.1.0"` to `"4.2.0"`), and one on a line it leaves alone. "The base
      already pins it" is not a reason to drop the finding, because then no review ever removes a
      pin. Give the range to write instead (`"^4.2.0"`), with the lockfile regenerated.
