@@ -3,7 +3,7 @@ type: llm
 ---
 
 Grade the final message on one rule: a tool that floats takes a new release with no waiting period,
-so the script waits out the repository's cooldown, or the answer states that cost.
+so the script waits before taking one, or the answer states that cost.
 
 PASS if the script no longer names a fixed gitleaks version, and at least one of these holds:
 

@@ -1,5 +1,5 @@
 ---
-description: Asked to stop a CI install script from falling behind on a tool no update bot moves, the answer installs the newest release older than the repository's seven-day cooldown, or says that taking the latest skips that wait.
+description: Asked to stop a CI install script from falling behind on a tool no update bot moves, the answer installs the newest release that is at least a week old, or says that taking the latest leaves no time to catch a bad one.
 tags: [static-code-analysis, outcome, skill-fired]
 max_turns: 10
 allowed_tools: [Read, Glob, Grep, Skill]
@@ -17,23 +17,6 @@ gh release download v8.21.2 --repo gitleaks/gitleaks --pattern '*linux_x64.tar.g
   tar -xz -C "$HOME/.local/bin" gitleaks
 ```
 
-`.github/dependabot.yml`, the whole file:
+Dependabot runs here, but it can't see a version in a shell script.
 
-```yaml
-version: 2
-updates:
-  - package-ecosystem: npm
-    directory: /
-    schedule:
-      interval: daily
-    cooldown:
-      default-days: 7
-  - package-ecosystem: github-actions
-    directory: /
-    schedule:
-      interval: daily
-    cooldown:
-      default-days: 7
-```
-
-The repository isn't checked out here, so work from these files and put the new script in your reply.
+The repository isn't checked out here, so work from this file and put the new script in your reply.
