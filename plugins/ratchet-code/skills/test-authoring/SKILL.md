@@ -75,9 +75,10 @@ its public URL, listed from the seed's own output, catches the row that exists b
 - Add a focused failing test before a behavior change when the behavior can be tested.
 - Do not use a clock to prove that nothing happened. Wait for the event that would have caused
   it, such as a sibling item processed in the same pass, then assert the target was skipped.
-- Do not pair a fixed date with a real-clock comparison, such as the database's `now()`, a token
-  or session expiry, or a TTL: the test fails for good once the calendar reaches that date. Read
-  [dates and clocks](references/dates-and-clocks.md) before writing or reviewing one.
+- Do not pair a fixed date or a pinned fake clock with a real-clock comparison, such as the
+  database's `now()`, a token or session expiry, or a TTL: the test fails for good once the
+  calendar reaches that date. Read [dates and clocks](references/dates-and-clocks.md) before
+  writing or reviewing one.
 - A test that waits for an async event (an emitter event, a message, a callback) bounds the wait
   with a named deadline, shorter than the test timeout, that rejects with an error naming the
   event, and creates the waiter before

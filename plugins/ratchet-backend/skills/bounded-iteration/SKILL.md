@@ -70,7 +70,8 @@ feeds, and pagination are in [list-reads](../list-reads/SKILL.md).
    lets a run write a position computed from a start another run has since replaced. Asked to guard a shared cursor
    that need not be shared, move the position into the job's data instead. Read [shared
    cursors](references/shared-cursors.md) before writing, reviewing, or guarding one, including when
-   a person asks for the guard.
+   a person asks for the guard. A sweep that keeps any persisted cursor, in job data too, says why a
+   predicate the processed row leaves, as in rule 16, does not work.
 6. **Runs that must not overlap do not start.** The starter checks the queue for a run in
    progress and does nothing when it finds one. The check counts neither itself nor another
    starter, so two that start together cannot both stand down. Read

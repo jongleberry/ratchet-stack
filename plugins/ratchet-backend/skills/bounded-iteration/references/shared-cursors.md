@@ -12,5 +12,4 @@ job's data instead of adding the guard: that removes the race, and a guard only 
 the person asks for the compare-and-set themselves, or has decided to keep the cursor, add it.
 Tell them that overlapping runs still repeat work, that a stale run's compare can match again
 after the cursor resets and move the next sweep past rows that then wait for a later one, and
-that you would move the position into the job's data. A sweep that keeps any persisted cursor says
-why a predicate the processed row leaves, as in rule 16, does not work.
+that you would move the position into the job's data.
