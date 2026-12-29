@@ -109,6 +109,11 @@ quiet a wrong finding.
   tool-version file, only when an update bot (Dependabot, Renovate) is set up to move that pin.
   Otherwise let it float on the latest release: a pin nothing moves stays on an old version, and
   its fixes never arrive. Check the bot's configuration covers that file before you keep a pin.
+- Say what floating costs: CI runs a new release as soon as it is published, and most compromised
+  releases are found and pulled only days later. When the installer can see release dates, install
+  the newest stable release older than the repository's cooldown (seven days when it sets none),
+  not the latest. When it cannot, float and tell the person that this tool has no waiting period.
+  A checksum published with the release does not help: whoever replaced the binary replaced it too.
 - Group a toolchain that releases together, such as `oxlint` and `oxfmt`.
 - Do not start with a baseline or ignore file in a new repository. Fix the finding or change the
   rule.

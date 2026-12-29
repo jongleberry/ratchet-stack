@@ -1,6 +1,6 @@
 ---
 name: package-json-checklist
-description: You must load this before you answer or act when writing or reviewing a package.json or pyproject.toml, adding, upgrading, overriding, patching, or moving a dependency, setting a package's entrypoints or exports, changing workspace metadata such as pnpm-workspace.yaml, or resolving a lockfile change. Checks package metadata, dependencies, entrypoints, and lockfiles.
+description: You must load this before you answer or act when writing or reviewing a package.json, Cargo.toml, or pyproject.toml, including a review of a pull request or diff that bumps a dependency, or when adding, upgrading, overriding, or patching one, setting entrypoints or exports, changing pnpm-workspace.yaml, or resolving a lockfile change. Covers version ranges, overrides, and lockfiles.
 ---
 
 # Package metadata checklist
