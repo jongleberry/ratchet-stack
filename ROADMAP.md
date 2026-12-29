@@ -47,6 +47,9 @@ Each still gets a loading case and an answer case. Nothing is planned.
 - [ ] **No case starts a shared cursor at `NULL`.** The `bounded-iteration` cursor cases type `last_id` as a non-null string
       and accept `last_id = <the value read>`, which never matches a `NULL` start, so all of them passed on 2026-12-29 UTC
       while the skill's own example had that mistake. Add a case whose position starts as `NULL`.
+- [ ] **Haiku rarely loads `package-json-checklist` for a review of a version bump.** On 2026-12-29 UTC it loaded in 2 of 6
+      attempts of `review-bump-keeps-exact-pin`, and passed only those 2; Sonnet loaded it in 9 of 9. Try naming a dependency
+      bump in a reviewed diff in the description, against the current one in the same session.
 - [ ] **Haiku does not open a reference that a rule points to.** On 2026-12-29 UTC it failed
       `bounded-iteration/overlapping-purge-runs-stay-lock-free` 3 of 3 while the compare-and-set's definition was only in a
       reference, and passed 6 of 6 once it was back in `SKILL.md`. Before moving more text, run the skill on Haiku too.
