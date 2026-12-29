@@ -85,15 +85,45 @@ function errorText(err: ApiError): string {
   person already accepted opens as accepted. An error there says the opposite of what happened.
 - A search field that also holds a choice submits only the choice it shows. Editing the text clears
   the choice; otherwise the form reads "Sam" and sends to the person picked before.
-- A keyboard shortcut submits only when the button would. In a browser, `form.requestSubmit()`
-  ignores a disabled submit button, so a Ctrl+Enter handler sends an incomplete form, or sends it
-  again while it is saving. Check the button first, in one shared helper.
+- In a browser, fields that are saved together sit in a `<form>` whose `onSubmit` does the work, with
+  a `type="submit"` button. A handler on the button's `onClick` misses Enter and skips the
+  browser's own validation.
+- Enter submits from a single-line field, which a form with a submit button does by itself. In a
+  multi-line field Enter adds a line, so Ctrl+Enter submits, and Cmd+Enter on a Mac. Ignore the
+  key while `event.isComposing`: it is choosing a character in an input method.
+- That shortcut submits only when the button would. `form.requestSubmit()` ignores a disabled
+  submit button, so a Ctrl+Enter handler sends an incomplete form, or sends it again while it is
+  saving. Check the button first, in one shared helper.
+- Every submit shows that it is running, from the click until the result is on screen: the button
+  is disabled and says so ("Saving..."). With no sign of it, a slow save looks like a dead button,
+  and people press it again or leave.
 - A panel that loads its choices ends in one of three states: the choices, an empty state, or an
   error with a way to try again. A toast alone leaves the panel on "Loading..." for good.
+
+## A form is open while other things change
+
+- While a save runs, lock the form's fields, not only its submit button. Text typed after the click
+  is not in the request, and it is lost when the form closes, resets, or reloads on success. In a
+  browser, put the fields in `<fieldset disabled={saving}>`. Unlock them when the save fails, with
+  the draft intact. Where a person keeps typing between sends, such as a chat composer, leave the
+  field editable instead, and on the reply clear only the text that was sent. Disabling the focused
+  field can drop keyboard focus, so check where it is during and after the save.
+- An edit form sends only the fields the person changed, compared with the values it loaded. A form
+  that sends every field also sends the old ones: a title edit from a tab opened yesterday turns a
+  post made private today back to public, and nobody chose that. Send a cleared field as an explicit
+  empty value, not by leaving it out. The server half is "Updates" in
+  `ratchet-backend:http-api-design`. When the endpoint only replaces the whole record, send the
+  version the form loaded, so the server can refuse a stale save.
+- When a write is refused because something changed elsewhere (often a 403, 404, or 409), say what
+  happened, and refetch the state the controls are drawn from: the row, its permission fields, its
+  counts. Otherwise the page keeps offering Approve on a request another person already rejected.
+  Keep what the person typed. A failure worth retrying, such as a timeout, keeps the action.
 
 ## Review
 
 For each action in the diff, ask where its visibility comes from and what the viewer sees when
 it is blocked. For each error path, ask what the person reads for a rate limit, for invalid
-input, and for an outage, and whether those three differ. For each submit, ask what happens
-when one of its parts fails. For each count, ask whether it is the server's total.
+input, and for an outage, and whether those three differ. For each submit, ask whether the
+keyboard can send it, what shows while it runs, what happens when one of its parts fails or when
+someone types during the save, and what it overwrites when the form is a day old. For each count,
+ask whether it is the server's total.
