@@ -11,12 +11,12 @@ needed.
 
 <!-- evals:headline -->
 
-- **376 cases** across 69 skills.
-- **Pass rate with the plugin:** 98%; weighted by priority (critical, high, medium, low = 4, 3, 2, 1): 98%. Over the 376 cases that ran every planned attempt.
+- **378 cases** across 69 skills.
+- **Pass rate with the plugin:** 98%; weighted by priority (critical, high, medium, low = 4, 3, 2, 1): 98%. Over the 378 cases that ran every planned attempt.
 - **With the plugin:** mean score 0.99.
-- **Without it:** mean score 0.41, over the 376 cases measured both ways.
-- **264 cases** are ones the model fails unaided. The other 112 it already gets right: 14 check that a skill stays out of the way, and 98 show at most that the skill loads.
-- **370 of 376 cases** meet their target: critical 10 of 10, high 51 of 54, medium 284 of 287, low 25 of 25. The rows come from different runs, and a row with fewer attempts than planned stopped early: read it as a verdict, not a rate.
+- **Without it:** mean score 0.41, over the 378 cases measured both ways.
+- **265 cases** are ones the model fails unaided. The other 113 it already gets right: 14 check that a skill stays out of the way, and 99 show at most that the skill loads.
+- **372 of 378 cases** meet their target: critical 10 of 10, high 51 of 54, medium 286 of 289, low 25 of 25. The rows come from different runs, and a row with fewer attempts than planned stopped early: read it as a verdict, not a rate.
 - **Loading** is counted for every case of 69 of 69 skills, and 69 of those load in at least 80% of attempts. For 0 more it is counted for some cases only, which does not show the skill meets the target.
 
 <!-- /evals:headline -->
@@ -40,10 +40,10 @@ counts every attempt of the plugin's cases that has a loading count.
 | ------------------- | ------ | ----- | ----------- | -------------- | --------------------- | ------------ | ---------- |
 | `agent-journaling`  | 5      | 38    | 0.99        | 0.31           | 3                     | 113 of 114   | 37 of 38   |
 | `ratchet-backend`   | 23     | 134   | 0.99        | 0.42           | 44                    | 418 of 424   | 133 of 134 |
-| `ratchet-code`      | 13     | 72    | 0.99        | 0.40           | 20                    | 234 of 234   | 70 of 72   |
+| `ratchet-code`      | 13     | 74    | 0.99        | 0.40           | 21                    | 237 of 237   | 72 of 74   |
 | `ratchet-github`    | 12     | 76    | 0.99        | 0.43           | 21                    | 230 of 231   | 74 of 76   |
 | `ratchet-workflows` | 16     | 56    | 0.99        | 0.47           | 24                    | 165 of 165   | 56 of 56   |
-| All                 | 69     | 376   | 0.99        | 0.41           | 112                   | 1160 of 1168 | 370 of 376 |
+| All                 | 69     | 378   | 0.99        | 0.41           | 113                   | 1163 of 1171 | 372 of 378 |
 
 <!-- /evals:plugins -->
 
@@ -87,13 +87,13 @@ Grouped by plugin.
 | `lint-rule-authoring`              | `ratchet-code`      | 3     | 1.00        | 0.33           | 1                     | 9 of 9   | 3 of 3     |
 | `native-app-architecture`          | `ratchet-code`      | 3     | 1.00        | 0.00           | 0                     | 9 of 9   | 3 of 3     |
 | `npm-publishing`                   | `ratchet-code`      | 4     | 0.97        | 0.42           | 0                     | 18 of 18 | 3 of 4     |
-| `package-json-checklist`           | `ratchet-code`      | 7     | 0.98        | 0.50           | 2                     | 24 of 24 | 7 of 7     |
+| `package-json-checklist`           | `ratchet-code`      | 8     | 1.00        | 0.44           | 2                     | 24 of 24 | 8 of 8     |
 | `performance-measurement`          | `ratchet-code`      | 3     | 0.94        | 0.33           | 1                     | 9 of 9   | 3 of 3     |
 | `playwright-authoring`             | `ratchet-code`      | 6     | 0.97        | 0.45           | 2                     | 18 of 18 | 6 of 6     |
 | `react-app-structure`              | `ratchet-code`      | 14    | 1.00        | 0.43           | 5                     | 42 of 42 | 14 of 14   |
 | `rust-authoring`                   | `ratchet-code`      | 1     | 1.00        | 0.00           | 0                     | 3 of 3   | 1 of 1     |
 | `static-analysis-checklist`        | `ratchet-code`      | 3     | 1.00        | 0.50           | 1                     | 9 of 9   | 3 of 3     |
-| `static-code-analysis`             | `ratchet-code`      | 6     | 1.00        | 0.64           | 3                     | 18 of 18 | 6 of 6     |
+| `static-code-analysis`             | `ratchet-code`      | 7     | 1.00        | 0.69           | 4                     | 21 of 21 | 7 of 7     |
 | `test-authoring`                   | `ratchet-code`      | 13    | 0.98        | 0.33           | 2                     | 45 of 45 | 12 of 13   |
 | `typescript-authoring`             | `ratchet-code`      | 4     | 1.00        | 0.25           | 1                     | 12 of 12 | 4 of 4     |
 | `dependabot`                       | `ratchet-github`    | 4     | 1.00        | 0.50           | 1                     | 12 of 12 | 4 of 4     |
