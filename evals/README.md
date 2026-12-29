@@ -39,11 +39,11 @@ counts every attempt of the plugin's cases that has a loading count.
 | Plugin              | Skills | Cases | With plugin | Without plugin | Already right unaided | Loaded       | Met target |
 | ------------------- | ------ | ----- | ----------- | -------------- | --------------------- | ------------ | ---------- |
 | `agent-journaling`  | 5      | 38    | 0.99        | 0.31           | 3                     | 113 of 114   | 37 of 38   |
-| `ratchet-backend`   | 23     | 134   | 0.98        | 0.42           | 44                    | 405 of 414   | 133 of 134 |
+| `ratchet-backend`   | 23     | 134   | 0.99        | 0.42           | 44                    | 418 of 424   | 133 of 134 |
 | `ratchet-code`      | 13     | 71    | 0.99        | 0.40           | 20                    | 237 of 237   | 69 of 71   |
 | `ratchet-github`    | 12     | 76    | 0.99        | 0.43           | 21                    | 230 of 231   | 74 of 76   |
 | `ratchet-workflows` | 16     | 56    | 0.99        | 0.47           | 24                    | 165 of 165   | 56 of 56   |
-| All                 | 69     | 375   | 0.99        | 0.41           | 112                   | 1150 of 1161 | 369 of 375 |
+| All                 | 69     | 375   | 0.99        | 0.41           | 112                   | 1163 of 1171 | 369 of 375 |
 
 <!-- /evals:plugins -->
 
@@ -61,7 +61,7 @@ Grouped by plugin.
 | `recall`                           | `agent-journaling`  | 6     | 1.00        | 0.33           | 1                     | 15 of 15 | 6 of 6     |
 | `skill-feedback`                   | `agent-journaling`  | 1     | 1.00        | 0.00           | 0                     | 3 of 3   | 1 of 1     |
 | `analytics-events`                 | `ratchet-backend`   | 2     | 1.00        | 0.34           | 0                     | 6 of 6   | 2 of 2     |
-| `bounded-iteration`                | `ratchet-backend`   | 14    | 0.93        | 0.14           | 1                     | 36 of 42 | 14 of 14   |
+| `bounded-iteration`                | `ratchet-backend`   | 14    | 0.99        | 0.14           | 1                     | 49 of 52 | 14 of 14   |
 | `dynamodb`                         | `ratchet-backend`   | 1     | 1.00        | 1.00           | 1                     | 3 of 3   | 1 of 1     |
 | `error-handling`                   | `ratchet-backend`   | 5     | 1.00        | 0.40           | 2                     | 15 of 15 | 5 of 5     |
 | `event-handlers`                   | `ratchet-backend`   | 1     | 1.00        | 0.17           | 0                     | 3 of 3   | 1 of 1     |
@@ -114,7 +114,7 @@ Grouped by plugin.
 | `debugging`                        | `ratchet-workflows` | 2     | 1.00        | 0.83           | 1                     | 6 of 6   | 2 of 2     |
 | `deciding-or-asking`               | `ratchet-workflows` | 1     | 1.00        | 0.00           | 0                     | 3 of 3   | 1 of 1     |
 | `documentation`                    | `ratchet-workflows` | 6     | 0.97        | 0.39           | 2                     | 18 of 18 | 6 of 6     |
-| `eval-suites`                      | `ratchet-workflows` | 7     | 1.00        | 0.19           | 1                     | 21 of 21 | 7 of 7     |
+| `eval-suites`                      | `ratchet-workflows` | 7     | 0.98        | 0.19           | 1                     | 21 of 21 | 7 of 7     |
 | `implementing-changes`             | `ratchet-workflows` | 1     | 1.00        | 1.00           | 1                     | 3 of 3   | 1 of 1     |
 | `planning`                         | `ratchet-workflows` | 6     | 1.00        | 0.28           | 1                     | 15 of 15 | 6 of 6     |
 | `resuming-work`                    | `ratchet-workflows` | 3     | 0.94        | 0.33           | 1                     | 9 of 9   | 3 of 3     |
