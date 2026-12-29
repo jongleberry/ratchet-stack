@@ -91,12 +91,9 @@ when a diff adds a queue.
    dispatcher that relies on priority, gets its own lane. Lanes are the orchestration layer;
    add none on top.
 4. **Size concurrency by what each job holds.** A job that holds a database connection across
-   statements, or for its whole run, gets its own lane with a cap. The caps of every holding lane
-   that can run in one process add up to less than that process's pool size, and the connections
-   left over are sized for the other jobs' load, since those jobs share them. Jobs that borrow a
-   connection per query share a small pool well. Do not clamp a whole worker's concurrency to the
-   pool size; that throttles every family to fix one. `postgres-node-performance-tuning` owns the
-   pool rules.
+   statements, or for its whole run, gets its own lane with a cap. Do not clamp a whole worker's
+   concurrency to the pool size; that throttles every family to fix one. Read
+   [connection caps](references/worker-tuning.md#connection-caps) to set the cap.
 
 Read [job design](references/job-design.md) for schedulers, flows, deduplication, and backfills,
 [worker tuning](references/worker-tuning.md) for queue-wide caps, priorities, lock duration, and
@@ -117,15 +114,10 @@ job count, and [lease patterns](references/lease-patterns.md) for a deferred job
   and exit if the work is done; make the write an upsert, a uniqueness constraint, a version
   guard, or a sent marker. Deduplication never replaces this. Write the result and its done state
   in one transaction. A non-transactional send is never exactly-once: [pick a mode](references/job-design.md#sends).
-- **A paid or external call follows the work's own state.** Decide whether to make it from the
-  entity's state re-read at the start, a stable job id, and the provider's idempotency key, and
-  accept a rare repeat after a crash between the call and the write. That allowance is for a call
-  that costs you, such as a model or a paid API. A call that moves a customer's money passes the
-  provider's idempotency key, derived from the job id, and is not retried without one. Do not
-  build a local reservation, receipt ledger, or "may have been billed" state to deduplicate a
-  call: that state needs its own recovery, and while it is ambiguous it blocks the work. Billing,
-  usage, telemetry, and analytics records are reporting. Write them per request, and never read
-  them at runtime to decide, gate, or deduplicate work.
+- **A paid or external call follows the work's own state**: the entity's state re-read at the start,
+  a stable job id, and the provider's idempotency key, never a local reservation, receipt ledger, or
+  usage log. A call that moves a customer's money is not retried without that key. Read
+  [paid calls](references/job-design.md#paid-calls) before writing or reviewing one.
 - **Choose a job id by entity and event**, per [bounded iteration](../bounded-iteration/SKILL.md),
   which owns why a stable id drops re-enqueues. **A continuation job gets a new identity**:
   re-adding the active job's id or deduplication id is silently dropped. Count waiting, active,

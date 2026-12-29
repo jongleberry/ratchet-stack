@@ -30,21 +30,8 @@ Abort an in-flight request when a newer one replaces it, such as typeahead searc
 `AbortController` aborted in the effect cleanup. Otherwise a slow earlier response can arrive
 after a newer one and overwrite it with stale results.
 
-```tsx
-useEffect(() => {
-  const controller = new AbortController()
-  fetch(`/api/search?q=${query}`, { signal: controller.signal })
-    .then((r) => r.json())
-    .then(setResults)
-    .catch((e) => {
-      if (e.name !== 'AbortError') throw e
-    })
-  return () => controller.abort()
-}, [query])
-```
-
-A scope-switching hook (a tab, filter, or workspace switch that refetches) follows the same rule:
-tag each request, ignore a stale response, and never refresh while one is in flight or a save is.
+A tab, filter, or workspace switch that refetches follows the same rule. Read
+[requests and refresh](references/requests-and-refresh.md) before writing either.
 
 ## Freshness
 
@@ -94,11 +81,9 @@ resource.
 - After a successful mutation, keep the submit button disabled until the navigation or refresh
   that follows has finished. Wrap `router.push` or `router.refresh()` in `startTransition` and
   disable on `isPending` as well, or the user can submit twice while the page is still stale.
-- `router.refresh()` re-renders server components but keeps client state. A promise held in
-  client state and read with `use()` is not recreated by it; create a new one when the mutation
-  succeeds.
-- Type a `use()` argument as `Promise<T>`, not `T | Promise<T>`. A union makes each caller guess
-  whether the value is ready, and the component then has two paths to test.
+- Before using `router.refresh()` with client state, or `use()`, read
+  [requests and refresh](references/requests-and-refresh.md): a refresh does not recreate a promise
+  held in client state.
 
 ## Components
 

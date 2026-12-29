@@ -42,16 +42,9 @@ second to merge pays for it.
 - A pull request targets the default branch unless it is a layer of a stack. A branch that does
   not depend on another open branch is its own pull request against the default branch, however
   small. Whether it depends on another branch decides this, not its size.
-- Root the stack on the default branch, from a commit already merged there, with the local
-  default branch up to date. Never root it on an unmerged branch.
-- Open each layer as a draft and mark it ready afterwards. Use only the stack tool's
-  non-interactive commands, never its bare pickers: [stacking](references/stacking.md).
+- Before creating, updating, or merging a stack, read [stacking](references/stacking.md): where to
+  root it, the stack tool's non-interactive commands, and updating a layer after the one below merges.
 - Do not wait for the first to merge before starting the second. Stack instead.
-- After a lower layer merges, the next layer targets the base it merged into and its diff shows
-  only its own changes. After a squash merge, the upper branch still holds the lower layer's
-  commits, so update it until its diff against the base shows only this layer's changes. The
-  `git-commit-checklist` skill has the steps.
-- Keep each layer reviewable alone. A layer that only makes sense with the next one belongs in it.
 
 ## Keep a branch current
 

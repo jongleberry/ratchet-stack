@@ -85,14 +85,8 @@ Use a table whenever the change moves something a reader can compare.
 
 ## Detail the change warrants
 
-- When a request or event crosses components, add a Mermaid `sequenceDiagram` of the new flow.
-  Use a `flowchart` for decision logic.
-- Say when the change takes effect: the flag, plan, environment, or rollout step that turns it
-  on, and whether current deployments already meet it.
-- For a cost change, give the direction and scope. Label each figure measured or estimated, with
-  the workload and assumptions. Say unmeasured when there is no defensible figure.
-- For a schema change, list the tables, columns, constraints, and indexes added, removed, and
-  changed, and which readers and writers change with them.
+- When the change crosses components, depends on a flag or rollout step, changes cost, or changes a
+  schema, read [change detail](references/change-detail.md) for what each must state.
 - Put long inventories, secondary diagrams, and calculations in a collapsed `<details>` block.
   Keep the problem, the main table, and material risks outside it. Leave a blank line after
   `</summary>` and before `</details>`, or the Markdown inside does not render.
@@ -100,12 +94,8 @@ Use a table whenever the change moves something a reader can compare.
 
 Read [examples](references/examples.md) when choosing between a table, a diagram, and prose.
 
-## When CI caught what local checks missed
-
-Add a short section only when a CI failure was traced to a local check that was skipped, or one
-that passed locally in a different scope. Link the first failing run and its commit, say what was
-run locally and why it missed the failure, and name the correction. Keep the section after CI
-turns green. An outage or a failure that can only happen in CI is not a gap; do not record one.
+When a CI failure was traced to a local check that was skipped or ran in a different scope, add the
+short section [CI gap](references/ci-gap.md) describes.
 
 ## What to leave out
 

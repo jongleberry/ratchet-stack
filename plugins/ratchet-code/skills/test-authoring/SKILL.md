@@ -75,14 +75,9 @@ its public URL, listed from the seed's own output, catches the row that exists b
 - Add a focused failing test before a behavior change when the behavior can be tested.
 - Do not use a clock to prove that nothing happened. Wait for the event that would have caused
   it, such as a sibling item processed in the same pass, then assert the target was skipped.
-- Do not pair a fixed date with a real-clock comparison: the database's `now()`, a token,
-  session, or key expiry checked against wall time, or a TTL. The literal stays put while the
-  real clock moves, so the test passes until the calendar reaches that date and then fails on
-  every run. Derive each date from the clock the test controls, or set expiries relative to it.
-  When a fake clock is pinned, everything the code under test compares against reads that same
-  clock: pass the time into the query instead of calling `now()`, or pin the database's time
-  too. In a review, a literal date next to an expiry, a TTL, or a `now()` comparison is the cue,
-  and the fix is never to move the date forward.
+- Do not pair a fixed date with a real-clock comparison, such as the database's `now()`, a token
+  or session expiry, or a TTL: the test fails for good once the calendar reaches that date. Read
+  [dates and clocks](references/dates-and-clocks.md) before writing or reviewing one.
 - A test that waits for an async event (an emitter event, a message, a callback) bounds the wait
   with a named deadline, shorter than the test timeout, that rejects with an error naming the
   event, and creates the waiter before
@@ -108,14 +103,10 @@ reliability fix. Do not describe it as one, and when reviewing, do not accept it
 `debugging` skill owns finding the cause, and its "Fix the cause" list covers a retry, a longer
 timeout, and a skipped or loosened test. A retry includes the runner's `retry` or `retries`
 setting and a rerun loop in CI; a loosened test includes a wider threshold, baseline, tolerance,
-or gate. Two more disguises:
+or gate.
 
-- A suite made sequential, or moved to a serial project, so tests stop sharing state at the same
-  time. The shared state is still there, and the suite is slower.
-- A private database, or another private copy of shared state, for each worker. It can be the
-  right design, but it costs setup time and stops the suite from catching interference between
-  callers, so a person decides it. One suite that needs a quiet database for a specific
-  assertion, such as a query plan, is not this.
+Making a suite sequential, or giving each worker a private copy of shared state, can leave the cause
+in place too: read [flake fixes](references/flake-fixes.md) before proposing or reviewing either.
 
 A test or step that uses more than half its timeout on a healthy CI run will become a flake: a
 slower runner or a busier machine pushes it over. Cut the work or split the test; do not raise

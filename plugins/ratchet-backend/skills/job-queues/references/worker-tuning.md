@@ -28,3 +28,13 @@ in [library names](library-names.md).
 9. **Job count is not a KPI.** Many small jobs with a dispatcher and a sweep are fine. Do not
    merge or remove jobs to cut the count. Judge a design by model calls or spend per item and by
    how simply the jobs share a lifecycle.
+
+## Connection caps
+
+**Size concurrency by what each job holds.** A job that holds a database connection across
+statements, or for its whole run, gets its own lane with a cap. The caps of every holding lane
+that can run in one process add up to less than that process's pool size, and the connections
+left over are sized for the other jobs' load, since those jobs share them. Jobs that borrow a
+connection per query share a small pool well. Do not clamp a whole worker's concurrency to the
+pool size; that throttles every family to fix one. `postgres-node-performance-tuning` owns the
+pool rules.
