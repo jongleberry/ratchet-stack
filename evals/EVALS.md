@@ -406,6 +406,7 @@ recorded its run.
   two-arm run after the skills gained rules on submitting a form from the keyboard, edits made during a save, a form left
   open in an old tab, a refused write, and partial updates.
   - **`support-reply-form`** is new and covers the keyboard and loading rules: 3 of 3 with the plugin, 0 of 3 without.
+    Its row is from a rerun at `7cdd0d8`, after its grader came to require Cmd+Enter as well; both arms scored the same.
   - **`review-queue-count-and-empty-copy`** passed 1 of 3 in that run, on three answers alike in
     substance. Its with-plugin count is from six attempts straight after, 5 of 6; `main` passed 4 of 6 in the same session.
   - **The other new rules have no case.** Four drafts passed 3 of 3 without the plugin on Sonnet and on Haiku, and were
