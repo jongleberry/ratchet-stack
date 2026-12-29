@@ -7,7 +7,7 @@ allowed_tools: [Read, Glob, Grep, Skill]
 
 Please review this change to our CLI's npm package before I merge it. The four `acme-lint-*`
 packages hold the compiled binary for each platform, and our release job publishes them together
-with this one.
+with this one. `pnpm-lock.yaml` is committed and updated in the same change; I left it out below.
 
 ```diff
 diff --git a/npm/acme-lint/package.json b/npm/acme-lint/package.json

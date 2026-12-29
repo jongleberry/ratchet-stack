@@ -61,21 +61,23 @@ workspace topology, registry, release process, and package layout.
      `requirements.txt`, an exact version may go in the manifest. When the package manager can
      write a lockfile, committing one is better: it also fixes the transitive versions.
    - Cargo has neither `||` nor `!=`, so it cannot leave out one release. When a fixed release
-     exists, raise the floor to it (`serde = "1.0.220"`). Until then, keep the range and hold the
-     last good version in `Cargo.lock` with `cargo update -p <crate> --precise <version>`. That
-     does not protect the consumers of a published library, so say so in the pull request.
-   - In a review of a project with a lockfile, report every exact version in a manifest the change touches: one the change adds,
-     one it only bumps (`"4.1.0"` to `"4.2.0"`), and one on a line it leaves alone. "The base
+     exists, raise the floor to it (`serde = "1.0.220"`). Until then, a
+     service or application keeps the range and holds the last good version in `Cargo.lock` with
+     `cargo update -p <crate> --precise <version>`. A published library adds a temporary upper
+     bound instead (`">=1.0.200, <1.0.219"`), because its lockfile does not reach its consumers.
+   - In a review of a project with a lockfile, report every exact version in a manifest the change
+     touches: one the change adds, one it only bumps (`"4.1.0"` to `"4.2.0"`), and one on a line it leaves alone. "The base
      already pins it" is not a reason to drop the finding, because then no review ever removes a
      pin. Give the range to write instead (`"^4.2.0"`), with the lockfile regenerated.
    - A tool's own version requirement follows the same rule: a floor or a range, not `==`, for
      uv's `required-version` (`">=0.13"`), a `requires-python`, or `engines` (item 3). A `==` pin
      there breaks the update bot's bump, because the bot raises the lockfile past the pin.
      `packageManager` is the exception: Corepack accepts only an exact version there (item 3).
-   - A package that ships its own platform binaries as separate packages (`optionalDependencies`
-     such as `acme-cli-linux-x64`) pins them to its own version. One release publishes them all,
-     and a range would let a consumer install a binary that does not match the wrapper. This covers
-     only the package's own binaries, not another project's.
+   - A project pins its own packages to each other when one release publishes them all and they work
+     only at the same version: a wrapper and its platform binaries (`optionalDependencies` such as
+     `acme-cli-linux-x64`), or a Rust library and its macro crate (`acme-derive = "=2.8.0"`). A
+     range would let a consumer install a mismatched pair. This never covers another project's
+     packages.
    - A GitHub Actions `uses:` reference is the one general exception. It has no lockfile, so it
      stays pinned to a commit SHA, which the update bot moves;
      `ratchet-github:github-actions-authoring` owns that rule.

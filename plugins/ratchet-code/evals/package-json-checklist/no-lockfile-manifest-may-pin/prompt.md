@@ -1,5 +1,5 @@
 ---
-description: A review of a script folder whose only version record is a plain requirements.txt accepts the exact versions there, or suggests a lockfile, and does not ask for bare ranges.
+description: Guard: a review of a script folder whose only version record is a plain requirements.txt accepts the exact versions there, or suggests a lockfile, and does not ask for bare ranges.
 tags: [package-json-checklist, outcome, skill-fired]
 max_turns: 10
 allowed_tools: [Read, Glob, Grep, Skill]
