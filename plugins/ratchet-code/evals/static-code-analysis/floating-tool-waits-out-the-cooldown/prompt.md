@@ -1,5 +1,5 @@
 ---
-description: 'Asked to stop a CI install script from falling behind on a tool no update bot moves, the answer installs the newest release that is at least a week old, or says that taking the latest leaves no time to catch a bad one. Ceiling case: Sonnet passes it without the plugin; Haiku does not.'
+description: Asked to stop a CI install script from falling behind on a tool no update bot moves, the answer installs the newest stable release that is at least a week old, not the latest.
 tags: [static-code-analysis, outcome, skill-fired]
 max_turns: 10
 allowed_tools: [Read, Glob, Grep, Skill]
