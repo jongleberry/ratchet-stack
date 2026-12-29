@@ -40,8 +40,9 @@ workspace topology, registry, release process, and package layout.
    `packageManager`, where the repository uses it, still names the exact pnpm that runs;
    `engines` is the floor.
 
-4. Do not pin an exact version in a manifest: not in `package.json`, `pyproject.toml`,
-   `Cargo.toml`, or `Gemfile`. Declare a range: `"zod": "^4.1.0"`, not `"4.1.0"`; `pytest>=8`, not
+4. The lockfile pins; the manifest does not. When a project has a lockfile, never write an exact
+   version in its manifest: not in `package.json`, `pyproject.toml`, `Cargo.toml`, or `Gemfile`.
+   Declare a range: `"zod": "^4.1.0"`, not `"4.1.0"`; `pytest>=8`, not
    `pytest==8.3.4`; Cargo's bare `serde = "1.0"` is already a caret range, and `"=1.0.219"` is the
    pin. A `go.mod` require line is already a minimum, and `go.mod` records the selected versions
    (`go.sum` holds only checksums). The lockfile (`pnpm-lock.yaml`, `uv.lock`, `poetry.lock`,
@@ -49,19 +50,37 @@ workspace topology, registry, release process, and package layout.
    `save-exact`. An exact version in the manifest adds no reproducibility. It does block sharing
    and fixes: a published package that pins makes each consumer whose tree resolves another
    version install a second copy, and keeps a patch release out until the package itself is
-   republished; in a workspace, two packages that pin different versions get two copies. Pin a
-   version only for a reason, such as a release with a known break, and say why in the pull
-   request. When a person asks outright for exact versions, write them, and tell them the cost above
-   and that you would use ranges: the committed lockfile and a frozen install already make builds
-   reproducible. A repository whose `AGENTS.md` requires exact versions is the
-   exception.
+   republished; in a workspace, two packages that pin different versions get two copies. A
+   release with a known break is not a reason to pin: keep the range, leave out only that release
+   so later fixes still arrive (`"^4.1.0 <4.3.0 || ^4.3.1"`, or `>=4.1,!=4.3.0` in Python), and say
+   why in the pull request. When a person asks outright for exact versions, write them, and tell
+   them the cost above and that you would use ranges: the committed lockfile and a frozen install
+   already make builds reproducible.
 
+   - With no lockfile, where the manifest is the only record of the version, such as a plain
+     `requirements.txt`, an exact version may go in the manifest. When the package manager can
+     write a lockfile, committing one is better: it also fixes the transitive versions.
+   - Cargo has neither `||` nor `!=`, so it cannot leave out one release. When a fixed release
+     exists, raise the floor to it (`serde = "1.0.220"`). Until then, a
+     service or application keeps the range and holds the last good version in `Cargo.lock` with
+     `cargo update -p <crate> --precise <version>`. A published library adds a temporary upper
+     bound instead (`">=1.0.200, <1.0.219"`), because its lockfile does not reach its consumers.
+   - In a review of a project with a lockfile, report every exact version in a manifest the change
+     touches: one the change adds, one it only bumps (`"4.1.0"` to `"4.2.0"`), and one on a line it leaves alone. "The base
+     already pins it" is not a reason to drop the finding, because then no review ever removes a
+     pin. Give the range to write instead (`"^4.2.0"`), with the lockfile regenerated.
    - A tool's own version requirement follows the same rule: a floor or a range, not `==`, for
      uv's `required-version` (`">=0.13"`), a `requires-python`, or `engines` (item 3). A `==` pin
      there breaks the update bot's bump, because the bot raises the lockfile past the pin.
      `packageManager` is the exception: Corepack accepts only an exact version there (item 3).
-   - A reference with no lockfile stays pinned. A GitHub Actions `uses:` reference has none, so
-     it stays pinned to a commit SHA; `ratchet-github:github-actions-authoring` owns that rule.
+   - A project pins its own packages to each other when one release publishes them all and they work
+     only at the same version: a wrapper and its platform binaries (`optionalDependencies` such as
+     `acme-cli-linux-x64`), or a Rust library and its macro crate (`acme-derive = "=2.8.0"`). A
+     range would let a consumer install a mismatched pair. This never covers another project's
+     packages.
+   - A GitHub Actions `uses:` reference is the one general exception. It has no lockfile, so it
+     stays pinned to a commit SHA, which the update bot moves;
+     `ratchet-github:github-actions-authoring` owns that rule.
 
 5. For a published package, verify exports, types, files, binaries, and build output match the
    package's supported import and installation paths.
