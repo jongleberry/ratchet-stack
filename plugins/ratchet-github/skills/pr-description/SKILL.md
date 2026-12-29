@@ -85,10 +85,14 @@ Use a table whenever the change moves something a reader can compare.
 
 ## Detail the change warrants
 
+- When a request or event crosses components, add a Mermaid `sequenceDiagram` of the new flow.
+  Use a `flowchart` for decision logic.
 - Say when the change takes effect: the flag, plan, environment, or rollout step that turns it
   on, and whether current deployments already meet it.
-- When the change crosses components, changes cost, or changes a schema, read
-  [change detail](references/change-detail.md) for what each must state.
+- For a cost change, give the direction and scope. Label each figure measured or estimated, with
+  the workload and assumptions. Say unmeasured when there is no defensible figure.
+- For a schema change, list the tables, columns, constraints, and indexes added, removed, and
+  changed, and which readers and writers change with them.
 - Put long inventories, secondary diagrams, and calculations in a collapsed `<details>` block.
   Keep the problem, the main table, and material risks outside it. Leave a blank line after
   `</summary>` and before `</details>`, or the Markdown inside does not render.
