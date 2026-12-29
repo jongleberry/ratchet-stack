@@ -86,11 +86,12 @@ function errorText(err: ApiError): string {
 - A search field that also holds a choice submits only the choice it shows. Editing the text clears
   the choice; otherwise the form reads "Sam" and sends to the person picked before.
 - In a browser, fields that are saved together sit in a `<form>` whose `onSubmit` does the work, with
-  a `type="submit"` button. A handler on the button's `onClick` misses Enter and skips the
-  browser's own validation.
+  a `type="submit"` button. Work in the button's `onClick` runs before the browser validates the
+  form, and without a form Enter never reaches it.
 - Enter submits from a single-line field, which a form with a submit button does by itself. In a
   multi-line field Enter adds a line, so Ctrl+Enter submits, and Cmd+Enter on a Mac. Ignore the
-  key while `event.isComposing`: it is choosing a character in an input method.
+  key while `event.isComposing` (`event.nativeEvent.isComposing` in React, whose own event lacks
+  it): it is choosing a character in an input method.
 - That shortcut submits only when the button would. `form.requestSubmit()` ignores a disabled
   submit button, so a Ctrl+Enter handler sends an incomplete form, or sends it again while it is
   saving. Check the button first, in one shared helper.
