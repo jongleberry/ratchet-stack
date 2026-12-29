@@ -35,6 +35,18 @@ For an operation that is not plain create, read, update, or delete, name the thi
 - With that split, the same service call works from a job, a script, or a test, and the transport
   can change without touching the rules.
 
+## Updates
+
+A `PATCH` changes only the fields its body names. A field left out keeps its stored value; one sent
+as `null` is cleared, where the field allows that.
+
+- Do not give an update schema defaults, and do not derive it from a create schema that has them: a
+  title-only edit then resets `visibility` to its default and can publish something private. Test
+  it: set every field to a non-default value, update one, and check the others.
+- Leaving fields out does not settle two edits of the same field. Where the later one must not win
+  in silence, or the endpoint replaces the whole record, take the version the client loaded and
+  answer 409 when it is no longer current.
+
 ## What the viewer may do
 
 A response about a resource carries, for the requesting viewer, a field for each action a client
