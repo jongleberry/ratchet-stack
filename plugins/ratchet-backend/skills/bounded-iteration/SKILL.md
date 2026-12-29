@@ -64,9 +64,12 @@ feeds, and pagination are in [list-reads](../list-reads/SKILL.md).
    the job's data and pass it to the job that continues the run. No two runs then write the same
    position, and overlapping runs repeat work at worst. A stored cursor that runs share is only
    for a position that must commit in the same transaction as domain rows, and it advances with a
-   compare-and-set. Asked to guard a shared cursor that need not be shared, move the position into the
-   job's data instead. Read [shared cursors](references/shared-cursors.md) before writing, reviewing,
-   or guarding one, including when a person asks for the guard.
+   compare-and-set on the value the batch started from (`WHERE last_id = <the value read>`), never
+   an unconditional write or a forward-only guard such as `last_id < $new`, which lets a run write a
+   position computed from a start another run has since replaced. Asked to guard a shared cursor
+   that need not be shared, move the position into the job's data instead. Read [shared
+   cursors](references/shared-cursors.md) before writing, reviewing, or guarding one, including when
+   a person asks for the guard.
 6. **Runs that must not overlap do not start.** The starter checks the queue for a run in
    progress and does nothing when it finds one. The check counts neither itself nor another
    starter, so two that start together cannot both stand down. Read
