@@ -31,7 +31,7 @@ Abort an in-flight request when a newer one replaces it, such as typeahead searc
 after a newer one and overwrite it with stale results.
 
 A tab, filter, or workspace switch that refetches follows the same rule. Read
-[requests and refresh](references/requests-and-refresh.md) before writing either.
+[requests and refresh](references/requests-and-refresh.md) before writing or reviewing either.
 
 ## Freshness
 
@@ -81,7 +81,7 @@ resource.
 - After a successful mutation, keep the submit button disabled until the navigation or refresh
   that follows has finished. Wrap `router.push` or `router.refresh()` in `startTransition` and
   disable on `isPending` as well, or the user can submit twice while the page is still stale.
-- Before using `router.refresh()` with client state, or `use()`, read
+- Before writing or reviewing `router.refresh()` with client state, or `use()`, read
   [requests and refresh](references/requests-and-refresh.md): a refresh does not recreate a promise
   held in client state.
 
