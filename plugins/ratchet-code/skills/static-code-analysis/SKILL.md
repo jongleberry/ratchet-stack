@@ -1,6 +1,6 @@
 ---
 name: static-code-analysis
-description: You must load this before you answer or act when creating a repository, adding a language or toolchain, writing or reviewing a script or CI step that installs or updates a tool, auditing which static checks are missing, or adding, removing, or reviewing a suppression such as eslint-disable, @ts-ignore, or noqa. Covers linters, formatters, type, dependency, and secret checks, and tool versions.
+description: You must load this before you answer or act when creating a repository, adding a language or toolchain, installing or updating a tool in a script or CI step, auditing which static checks are missing, answering a lint or dead-code finding that looks wrong, or when a diff adds or removes a suppression such as eslint-disable, @ts-ignore, or noqa. Covers linters, type, dependency, and secret checks.
 ---
 
 # Static code analysis
