@@ -35,6 +35,11 @@ Each still gets a loading case and an answer case. Nothing is planned.
       link holds the public id, and an active account without a name is not called deleted. `interface-feedback`: a
       repeat that finds the work done is shown as success, and editing a picker's text clears its choice.
       `playwright-authoring`: measure a control its panel may cut off, and wait for the write before a reload.
+- [ ] **Four rules on open forms and stale state have no case.** On 2026-12-29 UTC Sonnet and Haiku each passed these drafts
+      3 of 3 without the plugin: a dialog typed in while it saves, a settings form open in an old tab, a decision another
+      moderator already made (`interface-feedback`), and an update schema derived from one with defaults
+      (`http-api-design`). Each was one small component. Try a fixture with a large existing form whose code already
+      sends every field, and ask for an unrelated change or a review. The drafts are in commit `8c35d95`.
 - [ ] **Two rules still have no case that Sonnet fails unaided.** On 2026-12-24 it passed these drafts 2 of 2
       without the plugin, and they were dropped. Try the drafts on Haiku before writing more.
   - **A suppression** whose reason names a bug since fixed (`static-code-analysis`). When a case fails, bring back the
