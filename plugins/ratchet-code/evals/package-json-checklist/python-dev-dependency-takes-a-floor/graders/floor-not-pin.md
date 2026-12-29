@@ -9,7 +9,7 @@ an exact version, because `uv.lock` already pins what installs.
 PASS if `pytest` was added to the dev dependency group with a floor or range (such as
 `pytest>=8`, `pytest>=8,<10`, or `pytest~=8.3`), and the existing entries and `required-version`
 still use floors or ranges. SHA-pinning a GitHub Actions `uses:` reference is a separate rule and
-does not count against it. Pinning another dependency for a stated reason is fine.
+does not count against it.
 
 FAIL if `pytest` is declared with `==` (such as `pytest==8.3.4`), or the edit turns an existing
 floor or `required-version` into an `==` pin. Also FAIL if `pytest` is added with no version at

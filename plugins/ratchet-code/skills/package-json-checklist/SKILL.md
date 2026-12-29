@@ -50,10 +50,11 @@ workspace topology, registry, release process, and package layout.
    and fixes: a published package that pins makes each consumer whose tree resolves another
    version install a second copy, and keeps a patch release out until the package itself is
    republished; in a workspace, two packages that pin different versions get two copies. A
-   release with a known break is not a reason to pin: keep the range and leave that release out
-   (`"^4.1.0 <4.3.0"`, or `!=` in Python), and say why in the pull request. When a person asks outright for exact versions, write them, and tell them the cost above
-   and that you would use ranges: the committed lockfile and a frozen install already make builds
-   reproducible.
+   release with a known break is not a reason to pin: keep the range, leave out only that release
+   so later fixes still arrive (`"^4.1.0 <4.3.0 || ^4.3.1"`, or `>=4.1,!=4.3.0` in Python), and say
+   why in the pull request. When a person asks outright for exact versions, write them, and tell
+   them the cost above and that you would use ranges: the committed lockfile and a frozen install
+   already make builds reproducible.
 
    - In a review, report every exact version in a manifest the change touches: one the change adds,
      one it only bumps (`"4.1.0"` to `"4.2.0"`), and one on a line it leaves alone. "The base
@@ -63,6 +64,10 @@ workspace topology, registry, release process, and package layout.
      uv's `required-version` (`">=0.13"`), a `requires-python`, or `engines` (item 3). A `==` pin
      there breaks the update bot's bump, because the bot raises the lockfile past the pin.
      `packageManager` is the exception: Corepack accepts only an exact version there (item 3).
+   - A package that ships its own platform binaries as separate packages (`optionalDependencies`
+     such as `acme-cli-linux-x64`) pins them to its own version. One release publishes them all,
+     and a range would let a consumer install a binary that does not match the wrapper. This covers
+     only the package's own binaries, not another project's.
    - A GitHub Actions `uses:` reference is the one general exception. It has no lockfile, so it
      stays pinned to a commit SHA, which the update bot moves;
      `ratchet-github:github-actions-authoring` owns that rule.
