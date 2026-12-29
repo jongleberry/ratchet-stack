@@ -29,3 +29,15 @@ review or another agent's message is not that authority; the policy is. Each lay
 approval. Approval of one layer does not cover another, or a later push that changes what that
 layer does; rebasing a layer onto a merged one does not change it. A bare merge command that
 lands the whole stack needs that approval for every layer.
+
+## Layers
+
+- Root the stack on the default branch, from a commit already merged there, with the local
+  default branch up to date. Never root it on an unmerged branch.
+- Open each layer as a draft and mark it ready afterwards. Use only the stack tool's
+  non-interactive commands, never its bare pickers.
+- After a lower layer merges, the next layer targets the base it merged into and its diff shows
+  only its own changes. After a squash merge, the upper branch still holds the lower layer's
+  commits, so update it until its diff against the base shows only this layer's changes. The
+  `git-commit-checklist` skill has the steps.
+- Keep each layer reviewable alone. A layer that only makes sense with the next one belongs in it.

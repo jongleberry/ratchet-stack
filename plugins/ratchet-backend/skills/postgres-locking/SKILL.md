@@ -76,9 +76,9 @@ writers, and never close a race with a wider lock. A cap or a last-one guard fit
   lock the rows the transaction writes, or their parent.
 
 An advisory lock is for those cases only when no row exists to lock, or when the critical section
-must span transactions or outside I/O. That second case alone takes a session-level lock: hold it
-on a client reserved for it from its own small pool, never one that returns to the request pool
-or sits behind a transaction-mode pooler, and release it in a `finally`. Otherwise avoid them.
+must span transactions or outside I/O. Otherwise avoid them. Read
+[advisory locks](references/advisory-locks.md) before adding or reviewing one: its key, its bounded
+wait, and the session-level form.
 
 ## Record the reason
 
@@ -104,9 +104,6 @@ await tx.query('SELECT 1 FROM playlists WHERE id = $1 FOR NO KEY UPDATE', [playl
 - It covers no outside call, except the advisory case above, which exists to span one. An
   enqueue is an outside call: commit, then enqueue. A slow queue store inside the transaction
   stretches every lock it holds.
-- An advisory key covers exactly the writers that conflict. A key such as `hashtext(org_id)`
-  alone is shared by every other lock keyed on the same id; use the two-key form with a namespace
-  for the operation.
 - `SKIP LOCKED` is only for competing workers that select rows they then write in the same
   transaction, not for a job the queue runs single-flight. A sweep that deletes or updates the
   rows it found locks neither its candidates nor its cursor row ([bounded-iteration](../bounded-iteration/SKILL.md)).
@@ -128,14 +125,10 @@ widening one, or retrying `40001`: all below applies, and its description states
   wait and the lock-free design it would prefer. Otherwise, where an allowed reason applies, it ships
   the lock-free design, states the worst case, and puts the lock it would propose in the description
   for the owner to decide. Where none applies, as for a cap, there is no lock to propose or offer.
-- Before adding a guard against two runs overlapping (a lock, a compare-and-set claim, a retry on
-  conflict), check that they can overlap at all, from outside the diff. Find every caller and how
-  each is enqueued or scheduled, then what serialises them: a queue with concurrency 1 or an
-  ordering group, a job id or dedupe key held while a run is active, a unique constraint, an
-  existing lock; not one schedule, since a run that outlasts its interval overlaps the next. When
-  something does, leave the guard out and say what. When a caller bypasses it (an enqueue without
-  the key, two jobs on different lanes), route every caller through one lane or key; only when
-  that cannot be done is the guard justified, and the options below apply.
+- Before adding or approving a guard against two runs overlapping (a lock, a compare-and-set claim, a
+  retry on conflict), check from outside the diff that they can overlap at all, by
+  [overlap check](references/overlap-check.md). When something already serialises them, leave the
+  guard out and say what.
 - A reviewer's "race condition" finding, from a person or a bot, never by itself justifies a lock, a
   wider lock, or a coordination column. First verify it (`ratchet-workflows:change-review`): name
   the two writers, trace what each writes, and show they can run at the same time. If it cannot

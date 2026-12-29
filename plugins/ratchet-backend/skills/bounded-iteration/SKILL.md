@@ -63,17 +63,15 @@ feeds, and pagination are in [list-reads](../list-reads/SKILL.md).
    when insert order differs from commit order. A run's position belongs to that run: keep it in
    the job's data and pass it to the job that continues the run. No two runs then write the same
    position, and overlapping runs repeat work at worst. A stored cursor that runs share is only
-   for a position that must commit in the same transaction as domain rows. It follows
-   [table shapes](../postgres-schema-design/references/table-shapes.md) and advances with a
-   compare-and-set on the value the batch started from, never an unconditional write, so an
-   overlapping or stale run cannot move it backward. Asked to fix a race on a shared cursor that does
-   not need to be shared, including by a review finding that names a guard, move the position into the
-   job's data instead of adding the guard: that removes the race, and a guard only survives it. When
-   the person asks for the compare-and-set themselves, or has decided to keep the cursor, add it.
-   Tell them that overlapping runs still repeat work, that a stale run's compare can match again
-   after the cursor resets and move the next sweep past rows that then wait for a later one, and
-   that you would move the position into the job's data. A sweep that keeps any persisted cursor says
-   why a predicate the processed row leaves, as in rule 16, does not work.
+   for a position that must commit in the same transaction as domain rows, and it advances with a
+   compare-and-set on the value the batch started from
+   (`WHERE last_id IS NOT DISTINCT FROM <the value read>`, since `=` never matches the NULL a sweep
+   starts at), never an unconditional write or a forward-only guard such as `last_id < $new`, which
+   lets a run write a position computed from a start another run has since replaced. Asked to guard a shared cursor
+   that need not be shared, move the position into the job's data instead. Read [shared
+   cursors](references/shared-cursors.md) before writing, reviewing, or guarding one, including when
+   a person asks for the guard. A sweep that keeps any persisted cursor, in job data too, says why a
+   predicate the processed row leaves, as in rule 16, does not work.
 6. **Runs that must not overlap do not start.** The starter checks the queue for a run in
    progress and does nothing when it finds one. The check counts neither itself nor another
    starter, so two that start together cannot both stand down. Read
@@ -116,23 +114,13 @@ feeds, and pagination are in [list-reads](../list-reads/SKILL.md).
     bumping the `updated_at` it selects by, unless that write is a lease; otherwise each run
     creates the next run's work and the sweep never ends. Read the table's triggers in the
     migrations before judging a sweep, and say what they do instead of asking the author to check.
-    Skipping unchanged rows in the write (`IS DISTINCT FROM`), or narrowing the trigger, stops the
-    loop but is not the fix: the sweep still selects by a time other writers set, so an edit that
-    commits late is missed, and an effect that fails after the write is never retried. Ask for a
-    marker the edit sets and the sweep clears once the work is done, or for no sweep at all.
-    A write that takes a row out of the selection, such as setting `processed_at` on rows selected
-    by `processed_at IS NULL`, is the point. A recovery sweep should use its own columns: it finds
-    stalled rows by a column the worker writes, such as a heartbeat, and marks the rows it enqueues
-    in a column of its own. An event is a per-column field, such as `enqueued_at` or
-    `completed_at`, or a row in a history table ([table
-    shapes](../postgres-schema-design/references/table-shapes.md)). The mark makes the row
-    ineligible until it stalls again, and no other writer can hide a stalled row. `updated_at` is
-    not ruled out where the sweep controls all of its inputs (rule 1). Rule 1's no-harm exception
-    does not apply here, because another writer can hide a stalled row. Replay only idempotent
-    "ensure" effects: an on-create effect, such as a notification or a charge, repeats on every
-    run. Test it: once no eligible rows remain, another run writes nothing and creates no new job
-    (a repeated idempotent enqueue is not new work). Recurring work that is unconditional by
-    design, such as a scheduled materialized-view refresh, is exempt.
+    Ask for a marker the edit sets and the sweep clears once the work is done, or for no sweep at
+    all. A write that takes a row out of the selection, such as setting `processed_at`, is the
+    point. A recovery sweep uses its own columns, never `updated_at` when anything else can move it:
+    it finds stalled rows by a column the worker writes, such as a heartbeat, and marks the rows it
+    enqueues in a column of its own, so they are ineligible until they stall again and no other
+    writer can hide one. Read [convergence](references/convergence.md) before writing or reviewing a
+    sweep that selects by `updated_at`, recovers stalled rows, or replays effects.
 17. **A failed row leaves the front.** A sweep that selects oldest first selects a failing row
     again first on every run, and once a batch's worth of rows fail for good nothing behind them
     runs. On failure, or a skip, lost claim, or throw, push its due time back with backoff and

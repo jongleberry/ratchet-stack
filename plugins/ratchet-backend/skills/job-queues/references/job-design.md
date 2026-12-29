@@ -157,3 +157,15 @@ the order above, because attempts run out.
 Refresh a derived statistic (a count, a rank, a rollup) in a job that is asynchronous and
 debounced, never awaited on the write path. The write commits without it, and a burst of writes
 collapses into one refresh.
+
+## Paid calls
+
+**A paid or external call follows the work's own state.** Decide whether to make it from the
+entity's state re-read at the start, a stable job id, and the provider's idempotency key, and
+accept a rare repeat after a crash between the call and the write. That allowance is for a call
+that costs you, such as a model or a paid API. A call that moves a customer's money passes the
+provider's idempotency key, derived from the job id, and is not retried without one. Do not
+build a local reservation, receipt ledger, or "may have been billed" state to deduplicate a
+call: that state needs its own recovery, and while it is ambiguous it blocks the work. Billing,
+usage, telemetry, and analytics records are reporting. Write them per request, and never read
+them at runtime to decide, gate, or deduplicate work.
