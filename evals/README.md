@@ -11,12 +11,12 @@ needed.
 
 <!-- evals:headline -->
 
-- **382 cases** across 69 skills.
-- **Pass rate with the plugin:** 98%; weighted by priority (critical, high, medium, low = 4, 3, 2, 1): 98%. Over the 382 cases that ran every planned attempt.
+- **384 cases** across 69 skills.
+- **Pass rate with the plugin:** 98%; weighted by priority (critical, high, medium, low = 4, 3, 2, 1): 98%. Over the 384 cases that ran every planned attempt.
 - **With the plugin:** mean score 0.99.
-- **Without it:** mean score 0.41, over the 382 cases measured both ways.
-- **267 cases** are ones the model fails unaided. The other 115 it already gets right: 16 check that a skill stays out of the way, and 99 show at most that the skill loads.
-- **376 of 382 cases** meet their target: critical 10 of 10, high 51 of 54, medium 290 of 293, low 25 of 25. The rows come from different runs, and a row with fewer attempts than planned stopped early: read it as a verdict, not a rate.
+- **Without it:** mean score 0.41, over the 384 cases measured both ways.
+- **270 cases** are ones the model fails unaided. The other 114 it already gets right: 16 check that a skill stays out of the way, and 98 show at most that the skill loads.
+- **378 of 384 cases** meet their target: critical 10 of 10, high 51 of 54, medium 292 of 295, low 25 of 25. The rows come from different runs, and a row with fewer attempts than planned stopped early: read it as a verdict, not a rate.
 - **Loading** is counted for every case of 69 of 69 skills, and 69 of those load in at least 80% of attempts. For 0 more it is counted for some cases only, which does not show the skill meets the target.
 
 <!-- /evals:headline -->
@@ -40,10 +40,10 @@ counts every attempt of the plugin's cases that has a loading count.
 | ------------------- | ------ | ----- | ----------- | -------------- | --------------------- | ------------ | ---------- |
 | `agent-journaling`  | 5      | 38    | 0.99        | 0.31           | 3                     | 113 of 114   | 37 of 38   |
 | `ratchet-backend`   | 23     | 134   | 0.99        | 0.42           | 44                    | 418 of 424   | 133 of 134 |
-| `ratchet-code`      | 13     | 78    | 0.99        | 0.40           | 23                    | 249 of 249   | 76 of 78   |
+| `ratchet-code`      | 13     | 80    | 0.99        | 0.39           | 22                    | 252 of 252   | 78 of 80   |
 | `ratchet-github`    | 12     | 76    | 0.99        | 0.43           | 21                    | 230 of 231   | 74 of 76   |
 | `ratchet-workflows` | 16     | 56    | 0.99        | 0.47           | 24                    | 165 of 165   | 56 of 56   |
-| All                 | 69     | 382   | 0.99        | 0.41           | 115                   | 1175 of 1183 | 376 of 382 |
+| All                 | 69     | 384   | 0.99        | 0.41           | 114                   | 1178 of 1186 | 378 of 384 |
 
 <!-- /evals:plugins -->
 
@@ -83,7 +83,7 @@ Grouped by plugin.
 | `service-boundaries`               | `ratchet-backend`   | 3     | 1.00        | 0.78           | 2                     | 9 of 9   | 3 of 3     |
 | `structured-logging`               | `ratchet-backend`   | 3     | 1.00        | 0.33           | 1                     | 9 of 9   | 3 of 3     |
 | `webhooks`                         | `ratchet-backend`   | 2     | 1.00        | 0.67           | 1                     | 6 of 6   | 2 of 2     |
-| `interface-feedback`               | `ratchet-code`      | 5     | 0.98        | 0.40           | 2                     | 18 of 18 | 5 of 5     |
+| `interface-feedback`               | `ratchet-code`      | 7     | 1.00        | 0.29           | 1                     | 21 of 21 | 7 of 7     |
 | `lint-rule-authoring`              | `ratchet-code`      | 3     | 1.00        | 0.33           | 1                     | 9 of 9   | 3 of 3     |
 | `native-app-architecture`          | `ratchet-code`      | 3     | 1.00        | 0.00           | 0                     | 9 of 9   | 3 of 3     |
 | `npm-publishing`                   | `ratchet-code`      | 4     | 0.97        | 0.42           | 0                     | 18 of 18 | 3 of 4     |
