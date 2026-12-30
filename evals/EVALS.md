@@ -442,6 +442,8 @@ recorded its run.
 - **All `interface-feedback` rows, 2026-12-30 UTC**, Sonnet 5.6 (`claude-sonnet-5-6`), Claude Code 2.1.358, are from a
   two-arm run at `d426030`, after the skill gained the rule on one-time codes and its description named them.
   - **`emailed-code-gets-longer` and `sign-in-link-fills-the-code`** are new: each 3 of 3 with the plugin, 0 of 3 without.
+    The first row is from a rerun at `f2cbbb7`, after its grader came to require the automatic submit in the code, not only an
+    offer of it; both arms scored the same.
 - **All `http-api-design` rows, 2026-12-29 UTC**, and the `interface-feedback` run of that day, Sonnet 5.6, Claude Code 2.1.358, are from a
   two-arm run after the skills gained rules on submitting a form from the keyboard, edits made during a save, a form left
   open in an old tab, a refused write, and partial updates.
