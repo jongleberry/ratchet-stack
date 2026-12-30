@@ -1,6 +1,6 @@
 ---
 name: interface-feedback
-description: You must load this before you answer or act when writing or reviewing interface code that shows an action button, a count, text built from data, a toast or error message, or a form's submit, including a review of a panel or component. Show only actions the server allows and totals it sent, render errors by code, and check a submit's preconditions so it never succeeds partly in silence.
+description: You must load this before you answer or act when writing or reviewing interface code that shows an action button, a count, text built from data, a toast or error message, a form's submit, or a one-time code field, including a review of a panel or component. Show only actions the server allows and totals it sent, render errors by code, and never let a submit half succeed in silence.
 ---
 
 # Interface feedback
@@ -101,6 +101,24 @@ function errorText(err: ApiError): string {
 - A panel that loads its choices ends in one of three states: the choices, an empty state, or an
   error with a way to try again. A toast alone leaves the panel on "Loading..." for good.
 
+## A one-time code submits itself
+
+- A sign-in or confirmation code that the person types, pastes, or autofills submits as soon as it is
+  complete and valid in form, with no click or Enter. Someone who pastes a code and sees nothing
+  happen thinks the page is broken. Strip spaces and hyphens before the check, and do not set a
+  `maxLength` that cuts a pasted "123 456" short.
+- It submits once. The automatic submit, Enter, and the button share one handler, which returns early
+  while a request runs. In React, guard with a ref, since state is stale until the next render.
+- Submit from the input's change event, not from an effect that watches the value. An effect also
+  fires for a code prefilled from a link, and that one waits for the button: opening a link does not
+  show intent to sign in, and link scanners open links too.
+- Keep the submit button, for a retry and for a prefilled code.
+- A wrong code shows the error and leaves the field focused and editable. Do not resend it until the
+  person changes it or submits again. While the request runs, `readOnly` locks the field and keeps
+  its focus.
+- Every code field in an app works this way: sign-in, authenticator, email verification, "Confirm
+  it's you". When a change touches one, compare it with the others.
+
 ## A form is open while other things change
 
 - While a save runs, lock the form's fields, not only its submit button. Text typed after the click
@@ -126,5 +144,6 @@ For each action in the diff, ask where its visibility comes from and what the vi
 it is blocked. For each error path, ask what the person reads for a rate limit, for invalid
 input, and for an outage, and whether those three differ. For each submit, ask whether the
 keyboard can send it, what shows while it runs, what happens when one of its parts fails or when
-someone types during the save, and what it overwrites when the form is a day old. For each count,
-ask whether it is the server's total.
+someone types during the save, and what it overwrites when the form is a day old. For each one-time
+code field, ask whether a pasted code submits once and a prefilled one waits. For each count, ask
+whether it is the server's total.
