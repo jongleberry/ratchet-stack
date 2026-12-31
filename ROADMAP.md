@@ -9,6 +9,13 @@ Each still gets a loading case and an answer case. Nothing is planned.
 
 ## Evals
 
+- [ ] **The rule on keeping painted content still has no case that the older text fails.** On 2026-12-31 UTC Haiku passed the
+      toolbar case 5 of 6 with the rule and 4 of 6 with the text before it, and the sidebar case 6 of 6 with either. Two drafts,
+      a dismissible notice and a build error about search params, passed 3 of 3 unaided on both models and were dropped. Nothing
+      measures the parts on a viewport value in shared context, a right-aligned row, or a position check in a browser test. Try
+      the viewport value first.
+- [ ] **`review-detail-page-awaits-every-list` can still miss.** On 2026-12-31 UTC Sonnet passed 8 of 9, then 3 of 3. The miss put
+      two lists in one boundary so that neither would move. If it recurs, state one boundary per section in `SKILL.md`.
 - [ ] **The rule on jobs that read a replica has no case that the model fails unaided.** On 2026-12-31 UTC the review case passed
       3 of 3 without the plugin on Sonnet and Haiku. So did two drafts, both dropped: moving a job's read to the replica, and
       writing a new job beside others that read it. Try a sweep that calls such a job for many rows, or a row that is

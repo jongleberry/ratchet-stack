@@ -66,6 +66,10 @@ becoming visible, never because time passed: a 30-second poll is 120 requests an
 - Before adding a `loading.tsx`, `<Suspense>`, or an await to a page, read [streaming](references/streaming.md):
   await only the entity that decides status; stream lists for signed-in viewers only. `loading.tsx`
   streams for crawlers too, and one above `notFound()` sends status 200: a soft 404.
+- Content that has painted does not move while the page streams and hydrates, or people click the
+  wrong thing. No empty fallback around visible controls: reserve their real size. No saved open or
+  closed state applied after hydration: read it on the server. See
+  [streaming](references/streaming.md#keep-painted-content-still).
 - Load a client component only signed-in or admin viewers use with `next/dynamic` (or
   `React.lazy`), and render it only when the viewer is signed in or an admin, so the public page
   never downloads it; a check inside the component runs after the download. `ssr: false` is
