@@ -33,6 +33,12 @@ Each still gets a loading case and an answer case. Nothing is planned.
       link holds the public id, and an active account without a name is not called deleted. `interface-feedback`: a
       repeat that finds the work done is shown as success, and editing a picker's text clears its choice.
       `playwright-authoring`: measure a control its panel may cut off, and wait for the write before a reload.
+- [ ] **The rules for two actions at once have a case only in `test-authoring`.** On 2026-12-31 UTC Sonnet and Haiku each
+      passed nine drafts 3 of 3 without the plugin: a refused write that reopens a stale row, a Cancel beside a running
+      deletion (twice), an upload's real Cancel and a queue with several moderators (`interface-feedback`), a shared
+      pending id and a reorder that locks its list (`react-app-structure`), and a reply lost after a save (twice,
+      `playwright-authoring`). Each was one small component. Try a large existing list and an unrelated change to it.
+      Six of the drafts are in commit `0118cf2`.
 - [ ] **Four rules on open forms and stale state have no case.** On 2026-12-29 UTC Sonnet and Haiku each passed these drafts
       3 of 3 without the plugin: a dialog typed in while it saves, a settings form open in an old tab, a decision another
       moderator already made (`interface-feedback`), and an update schema derived from one with defaults

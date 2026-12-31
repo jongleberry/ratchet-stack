@@ -64,25 +64,20 @@ function errorText(err: ApiError): string {
 - Check what a submit needs before the person submits: a required profile field such as a
   username, an upload still in progress or failed, a quota. Ask for a missing field before or
   inside the form, not in a dialog that opens after Submit while the button says "Saving...".
-- Keep Submit disabled, with the reason shown, while an upload is pending.
-- A failed part blocks the submit or asks first: "The image failed to upload. Post without it?"
-  Never create the record and drop the failed part in silence. The person believes the post is
-  complete, and nobody learns that the upload failed.
-- When the server does complete only part of a request, the response says which part, and the
-  interface shows it.
+- Keep Submit disabled, with the reason shown, while an upload is pending. A failed part blocks the
+  submit or asks first: "The image failed to upload. Post without it?" Never drop it in silence.
+- When the server completes only part of a request, its response and the interface say which part.
 - After a write commits, a failed follow-up read (a preview, a refetch) must not report the write
   as failed. Show the saved result or a fallback, and offer to retry the read. Reporting "Save
   failed" for a write that landed invites a second submit and a duplicate. Catch the write and
   the read separately.
 - When a submit takes two writes (create a conversation, then send its first message), a retry
-  after the second one fails reuses what the first created. Keep the created id, and the input it
-  was created from, until the whole submit succeeds; create again only when that input changes.
-  Otherwise each retry leaves another empty record. After a timeout the second write may have
-  landed: resend unchanged content with the same client-generated id so the server drops the
-  repeat. If the person edited it since, first check whether the earlier version landed.
+  after the second one fails reuses what the first created, or each retry leaves another empty
+  record. Keep the created id until the whole submit succeeds; create again only when the input it
+  came from changes. After a timeout the second write may have landed: see "Two actions run at once".
 - When a reply is lost, the person repeats the action, and the repeat finds the work already done.
   Show that as success: a removal answered "not found" removes the row, and an invitation the same
-  person already accepted opens as accepted. An error there says the opposite of what happened.
+  person already accepted opens as accepted.
 - A search field that also holds a choice submits only the choice it shows. Editing the text clears
   the choice; otherwise the form reads "Sam" and sends to the person picked before.
 - In a browser, fields that are saved together sit in a `<form>` whose `onSubmit` does the work, with
@@ -96,28 +91,34 @@ function errorText(err: ApiError): string {
   submit button, so a Ctrl+Enter handler sends an incomplete form, or sends it again while it is
   saving. Check the button first, in one shared helper.
 - Every submit shows that it is running, from the click until the result is on screen: the button
-  is disabled and says so ("Saving..."). With no sign of it, a slow save looks like a dead button,
-  and people press it again or leave.
+  is disabled and says so ("Saving..."). Otherwise a slow save looks like a dead button.
 - A panel that loads its choices ends in one of three states: the choices, an empty state, or an
   error with a way to try again. A toast alone leaves the panel on "Loading..." for good.
 
 ## A one-time code submits itself
 
 - A sign-in or confirmation code that the person types, pastes, or autofills submits as soon as it is
-  complete and valid in form, with no click or Enter. Someone who pastes a code and sees nothing
-  happen thinks the page is broken. Strip spaces and hyphens before the check, and do not set a
-  `maxLength` that cuts a pasted "123 456" short.
+  complete and valid in form, with no click or Enter. Strip spaces and
+  hyphens before the check, and do not set a `maxLength` that cuts a pasted "123 456" short.
 - It submits once. The automatic submit, Enter, and the button share one handler, which returns early
   while a request runs. In React, guard with a ref, since state is stale until the next render.
 - Submit from the input's change event, not from an effect that watches the value. An effect also
-  fires for a code prefilled from a link, and that one waits for the button: opening a link does not
-  show intent to sign in, and link scanners open links too.
-- Keep the submit button, for a retry and for a prefilled code.
+  fires for a code prefilled from a link, and that one waits for the button: link scanners open
+  links too. Keep the submit button, for that and for a retry.
 - A wrong code shows the error and leaves the field focused and editable. Do not resend it until the
   person changes it or submits again. While the request runs, `readOnly` locks the field and keeps
   its focus.
-- Every code field in an app works this way: sign-in, authenticator, email verification, "Confirm
-  it's you". When a change touches one, compare it with the others.
+- Every code field in an app works this way. When a change touches one, compare it with the others.
+
+## Two actions run at once
+
+Read [overlapping and lost writes](references/overlapping-and-lost-writes.md) before writing or
+reviewing row actions, a confirmation dialog, or a retry after a timeout.
+
+- Keep the controls an action affects busy until its outcome is usable, and only those. One row
+  finishing never unlocks another that is still running, and other rows stay usable.
+- Disable a Cancel that only closes the dialog while an operation that cannot be undone runs: it
+  reads as stopping it. Keep a Cancel that really stops the work.
 
 ## A form is open while other things change
 
@@ -126,7 +127,7 @@ function errorText(err: ApiError): string {
   browser, put the fields in `<fieldset disabled={saving}>`. Unlock them when the save fails, with
   the draft intact. Where a person keeps typing between sends, such as a chat composer, leave the
   field editable instead, and on the reply clear only the text that was sent. Disabling the focused
-  field can drop keyboard focus, so check where it is during and after the save.
+  field can drop keyboard focus: check where it is afterwards.
 - An edit form sends only the fields the person changed, compared with the values it loaded. A form
   that sends every field also sends the old ones: a title edit from a tab opened yesterday turns a
   post made private today back to public, and nobody chose that. Send a cleared field as an explicit
@@ -136,14 +137,14 @@ function errorText(err: ApiError): string {
 - When a write is refused because something changed elsewhere (often a 403, 404, or 409), say what
   happened, and refetch the state the controls are drawn from: the row, its permission fields, its
   counts. Otherwise the page keeps offering Approve on a request another person already rejected.
-  Keep what the person typed. A failure worth retrying, such as a timeout, keeps the action.
+  Keep those controls busy until the refetch lands, not until the refusal does; if it fails, offer to
+  retry it. Keep what the person typed. A failure worth retrying, such as a timeout, keeps the action.
 
 ## Review
 
-For each action in the diff, ask where its visibility comes from and what the viewer sees when
-it is blocked. For each error path, ask what the person reads for a rate limit, for invalid
-input, and for an outage, and whether those three differ. For each submit, ask whether the
-keyboard can send it, what shows while it runs, what happens when one of its parts fails or when
-someone types during the save, and what it overwrites when the form is a day old. For each one-time
-code field, ask whether a pasted code submits once and a prefilled one waits. For each count, ask
-whether it is the server's total.
+For each action in the diff, ask where its visibility comes from, what the viewer sees when it is
+blocked, and what a second row's action does to it. For each error path, ask whether a rate limit,
+invalid input, and an outage read differently. For each submit, ask whether the keyboard can send
+it, what shows while it runs, what happens when a part fails or someone types during the save, and
+what it overwrites when the form is a day old. For each one-time code field, ask whether a pasted
+code submits once and a prefilled one waits. For each count, ask whether it is the server's total.

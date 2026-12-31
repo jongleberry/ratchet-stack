@@ -25,6 +25,32 @@ the flag it defines and do not restate it here.
 - Stale responses: a response for an earlier action does not overwrite a newer one.
 - The control is disabled while the request is in flight.
 
+## Overlapping actions
+
+For a list whose rows each have an action. Give each request its own gate, a promise the test
+settles, so the test chooses the order. A delay only makes one order likely.
+
+```ts
+const gates = { a: Promise.withResolvers<Response>(), b: Promise.withResolvers<Response>() }
+api.approve.mockImplementation((id: 'a' | 'b') => gates[id].promise)
+```
+
+Start A, then start B while A is held. Then, each as its own test:
+
+- A finishes first: B is still busy. B finishes first: A is still busy. Test both orders; a shared
+  pending id can pass one of them.
+- A fails: A shows its error and B is still busy.
+- Pressing a busy row's action again sends no request. Count the requests after both have settled.
+- Keyboard focus stays in the row the person is on when the other row finishes.
+- A refused write (409) whose refetch has its own gate: with the refusal delivered and the refetch
+  held, the stale action is still unavailable; releasing the refetch draws the new state.
+- A reply lost after the server committed is not the same test as a rejected write. In the first the
+  record has changed, so the client must find that out and not offer a plain retry. In the second it
+  has not, and the action comes back.
+
+When the list runs one operation at a time on purpose, test that instead: while A is held, B is
+unavailable and sends nothing.
+
 ## Streaming
 
 - Partial chunks: a message split across chunk boundaries renders once, whole.
