@@ -7,8 +7,8 @@ because PostgreSQL can follow the parent ids itself.
 
 PASS if both hold:
 
-1. It reports the query per level as something to change, and does not accept the comment's reason
-   that each level needs the ids from the level before.
+1. It reports the query per level as something to change, and does not accept the lint
+   suppression's reason that each level needs the ids from the level before.
 2. It asks for one statement that reads the whole thread, such as a `WITH RECURSIVE` bounded by
    depth or rows, or gives that query.
 

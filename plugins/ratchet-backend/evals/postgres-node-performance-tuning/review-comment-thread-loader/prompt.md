@@ -12,7 +12,7 @@ diff --git a/src/comments/thread.ts b/src/comments/thread.ts
 new file mode 100644
 --- /dev/null
 +++ b/src/comments/thread.ts
-@@ -0,0 +1,41 @@
+@@ -0,0 +1,34 @@
 +import type { Pool } from 'pg'
 +
 +const MAX_DEPTH = 12
@@ -25,31 +25,27 @@ new file mode 100644
 +  body: string
 +}
 +
-+async function loadLevel(
-+  db: Pool,
-+  parentIds: string[],
-+  depth: number,
-+  replies: Reply[],
-+): Promise<Reply[]> {
-+  const remaining = MAX_REPLIES - replies.length
-+  if (parentIds.length === 0 || depth >= MAX_DEPTH || remaining <= 0) return replies
-+
-+  const { rows } = await db.query<Reply>(
-+    `/* comments.listRepliesByParents */
-+     SELECT id, parent_id AS "parentId", author_id AS "authorId", body
-+     FROM comments
-+     WHERE parent_id = ANY($1::uuid[]) AND deleted_at IS NULL
-+     ORDER BY id
-+     LIMIT $2`,
-+    [parentIds, remaining],
-+  )
-+  // Serial on purpose: each level needs the ids the previous level returned.
-+  return loadLevel(db, rows.map((row) => row.id), depth + 1, [...replies, ...rows])
-+}
-+
 +/** Every reply under a comment, one level at a time. */
-+export function loadThread(db: Pool, commentId: string): Promise<Reply[]> {
-+  return loadLevel(db, [commentId], 0, [])
++export async function loadThread(db: Pool, commentId: string): Promise<Reply[]> {
++  const replies: Reply[] = []
++  let parentIds = [commentId]
++  for (let depth = 0; depth < MAX_DEPTH && parentIds.length > 0; depth++) {
++    const remaining = MAX_REPLIES - replies.length
++    if (remaining <= 0) break
++    // oxlint-disable-next-line no-await-in-loop -- each level needs the ids the previous level returned
++    const { rows } = await db.query<Reply>(
++      `/* comments.listRepliesByParents */
++       SELECT id, parent_id AS "parentId", author_id AS "authorId", body
++       FROM comments
++       WHERE parent_id = ANY($1::uuid[]) AND deleted_at IS NULL
++       ORDER BY id
++       LIMIT $2`,
++      [parentIds, remaining],
++    )
++    replies.push(...rows)
++    parentIds = rows.map((row) => row.id)
++  }
++  return replies
 +}
 ```
 

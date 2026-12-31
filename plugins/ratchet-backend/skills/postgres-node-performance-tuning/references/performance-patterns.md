@@ -342,7 +342,7 @@ alongside the user fetch.
 
 If one query's result only feeds the next query, do it in one statement: a join, a CTE, `LATERAL`,
 or a bounded `WITH RECURSIVE`. PostgreSQL can follow the dependency itself, so "it needs the
-previous result" does not justify another trip. Never walk a tree or graph with a query per level,
+previous result" does not justify another trip. Do not walk a tree or graph with a query per level,
 in a loop or in a function that calls itself: the trips grow with the depth of the data.
 
 ```sql
@@ -375,7 +375,8 @@ This comparison is between one statement and several trips.
 [Simplest query first](#simplest-query-first) still picks the shape of that one statement, and a
 join comes before a CTE or `LATERAL`.
 
-Suppress the sequential-await lint only for a case in that list, and name the case in the comment.
+Suppress the sequential-await lint only for a case in that list or a measured plan, and name the
+case or the measurement in the comment.
 "Depends on the previous result" is not one. Audit every added suppression. A listed lock still
 has to pass the lock rule in [locking](../../postgres-locking/SKILL.md); one that fails it is deleted.
 
