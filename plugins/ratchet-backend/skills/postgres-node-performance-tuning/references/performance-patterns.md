@@ -336,12 +336,49 @@ callbacks, and `Promise.all` fan-outs. `no-await-in-loop` misses a helper that q
 and `Promise.all(items.map(helper))`; review those call sites by hand.
 
 Overlap independent cache and PostgreSQL reads with `Promise.all`, such as a rate-limiter check
-alongside the user fetch. Serialize only true dependencies, where one result feeds the next call. Suppress the
-sequential-await lint only when each step consumes the previous step's result; a shared
-transaction client or lock ordering is not a data dependency. A lock that must be taken first
-stays a separate, earlier statement; never reorder or parallelize it. Do not keep a lock only
-because it exists: one that fails the lock rule in
-[schema design](../../postgres-schema-design/SKILL.md) is deleted. Audit every added suppression.
+alongside the user fetch.
+
+### One query feeds the next
+
+If one query's result only feeds the next query, do it in one statement: a join, a CTE, `LATERAL`,
+or a bounded `WITH RECURSIVE`. PostgreSQL can follow the dependency itself, so "it needs the
+previous result" does not justify another trip. Do not walk a tree or graph with a query per level,
+in a loop or in a function that calls itself: the trips grow with the depth of the data.
+
+```sql
+/* folders.listSubtree */
+WITH RECURSIVE subtree AS (
+  SELECT id, parent_id, name, 0 AS depth FROM folders WHERE id = $1
+  UNION ALL
+  SELECT f.id, f.parent_id, f.name, s.depth + 1
+  FROM subtree s JOIN folders f ON f.parent_id = s.id
+  WHERE s.depth < $2
+)
+SELECT id, parent_id, name, depth FROM subtree LIMIT $3;
+```
+
+Bound the depth and the rows, index the column the walk joins on, and add a `CYCLE` clause when the
+data can loop. A per-level sort or cap goes inside the statement too.
+
+A second trip is right only when something outside the statement must happen in between, or a
+measured plan shows the single statement is worse than the trips together:
+
+- a background sweep whose batches commit separately;
+- keyset paging that bounds memory or page size;
+- a lock taken first, then the read it protects. The later statement gets a new snapshot at `READ
+  COMMITTED`; folded into the locking statement, the read can predate the lock wait. Never reorder
+  or parallelize the two;
+- a call to another service, or work PostgreSQL cannot do, between the queries;
+- a parent read from a cache, with only the rest read from PostgreSQL.
+
+This comparison is between one statement and several trips.
+[Simplest query first](#simplest-query-first) still picks the shape of that one statement, and a
+join comes before a CTE or `LATERAL`.
+
+Suppress the sequential-await lint only for a case in that list or a measured plan, and name the
+case or the measurement in the comment.
+"Depends on the previous result" is not one. Audit every added suppression. A listed lock still
+has to pass the lock rule in [locking](../../postgres-locking/SKILL.md); one that fails it is deleted.
 
 Correctness comes before round trips. Before folding a statement away, state the guarantee it
 gave (what it locked, which snapshot it read) and reject the fold if that weakens. An `EXISTS`

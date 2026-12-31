@@ -98,7 +98,10 @@ it beats that simple query, not merely the previous version; see
 - Validate a query change at representative cardinality. Watch latency, memory, lock time, and
   connection pressure together.
 - Cut round trips without weakening correctness: fold dependent reads, batch per-item lookups, and
-  overlap independent reads. One statement per batch also holds when the per-item query sits
+  overlap independent reads. When one query's result only feeds the next query, write one statement
+  (a join, a CTE, `LATERAL`, or a bounded `WITH RECURSIVE`); do not walk a tree with a query per
+  level. That dependency does not justify another trip or a suppressed sequential-await lint. A
+  lock, a separate commit, an external call between the queries, or a measured plan does. One statement per batch also holds when the per-item query sits
   behind a callback, a loader, or a hook called for each row; see
   [round trips](references/performance-patterns.md#round-trips).
 - Serve a prefix autocomplete with a btree in the `"C"` collation, and a vector search with the
