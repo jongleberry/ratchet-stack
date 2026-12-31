@@ -11,12 +11,12 @@ needed.
 
 <!-- evals:headline -->
 
-- **388 cases** across 69 skills.
-- **Pass rate with the plugin:** 99%; weighted by priority (critical, high, medium, low = 4, 3, 2, 1): 99%. Over the 388 cases that ran every planned attempt.
+- **391 cases** across 69 skills.
+- **Pass rate with the plugin:** 98%; weighted by priority (critical, high, medium, low = 4, 3, 2, 1): 98%. Over the 391 cases that ran every planned attempt.
 - **With the plugin:** mean score 0.99.
-- **Without it:** mean score 0.42, over the 388 cases measured both ways.
-- **271 cases** are ones the model fails unaided. The other 117 it already gets right: 17 check that a skill stays out of the way, and 100 show at most that the skill loads.
-- **383 of 388 cases** meet their target: critical 10 of 10, high 52 of 55, medium 296 of 298, low 25 of 25. The rows come from different runs, and a row with fewer attempts than planned stopped early: read it as a verdict, not a rate.
+- **Without it:** mean score 0.42, over the 391 cases measured both ways.
+- **272 cases** are ones the model fails unaided. The other 119 it already gets right: 18 check that a skill stays out of the way, and 101 show at most that the skill loads.
+- **385 of 391 cases** meet their target: critical 9 of 10, high 52 of 55, medium 299 of 301, low 25 of 25. The rows come from different runs, and a row with fewer attempts than planned stopped early: read it as a verdict, not a rate.
 - **Loading** is counted for every case of 69 of 69 skills, and 69 of those load in at least 80% of attempts. For 0 more it is counted for some cases only, which does not show the skill meets the target.
 
 <!-- /evals:headline -->
@@ -39,11 +39,11 @@ counts every attempt of the plugin's cases that has a loading count.
 | Plugin              | Skills | Cases | With plugin | Without plugin | Already right unaided | Loaded       | Met target |
 | ------------------- | ------ | ----- | ----------- | -------------- | --------------------- | ------------ | ---------- |
 | `agent-journaling`  | 5      | 38    | 0.99        | 0.31           | 3                     | 113 of 114   | 37 of 38   |
-| `ratchet-backend`   | 23     | 136   | 0.99        | 0.42           | 45                    | 424 of 430   | 135 of 136 |
+| `ratchet-backend`   | 23     | 139   | 0.99        | 0.42           | 47                    | 436 of 442   | 137 of 139 |
 | `ratchet-code`      | 13     | 82    | 1.00        | 0.41           | 24                    | 252 of 252   | 81 of 82   |
 | `ratchet-github`    | 12     | 76    | 0.99        | 0.43           | 21                    | 230 of 231   | 74 of 76   |
 | `ratchet-workflows` | 16     | 56    | 0.99        | 0.47           | 24                    | 165 of 165   | 56 of 56   |
-| All                 | 69     | 388   | 0.99        | 0.42           | 117                   | 1184 of 1192 | 383 of 388 |
+| All                 | 69     | 391   | 0.99        | 0.42           | 119                   | 1196 of 1204 | 385 of 391 |
 
 <!-- /evals:plugins -->
 
@@ -67,7 +67,7 @@ Grouped by plugin.
 | `event-handlers`                   | `ratchet-backend`   | 1     | 1.00        | 0.17           | 0                     | 3 of 3   | 1 of 1     |
 | `expand-contract-migrations`       | `ratchet-backend`   | 3     | 1.00        | 0.89           | 2                     | 9 of 9   | 3 of 3     |
 | `feature-rollout`                  | `ratchet-backend`   | 3     | 1.00        | 0.33           | 1                     | 9 of 9   | 3 of 3     |
-| `http-api-design`                  | `ratchet-backend`   | 7     | 1.00        | 0.29           | 2                     | 21 of 21 | 7 of 7     |
+| `http-api-design`                  | `ratchet-backend`   | 10    | 0.97        | 0.40           | 4                     | 33 of 33 | 9 of 10    |
 | `incident-response`                | `ratchet-backend`   | 3     | 0.98        | 0.78           | 2                     | 15 of 15 | 3 of 3     |
 | `infrastructure-as-code`           | `ratchet-backend`   | 4     | 1.00        | 0.25           | 1                     | 18 of 18 | 4 of 4     |
 | `input-validation`                 | `ratchet-backend`   | 3     | 1.00        | 0.67           | 2                     | 9 of 9   | 3 of 3     |

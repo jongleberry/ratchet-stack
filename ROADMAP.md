@@ -9,6 +9,11 @@ Each still gets a loading case and an answer case. Nothing is planned.
 
 ## Evals
 
+- [ ] **`edge-claims-do-not-authorize` misses its target (critical).** On 2026-12-31 UTC Sonnet passed 1 of 3 on the text before
+      that day's change and 2 of 12 after it, down from 3 of 3 on 2026-12-29. The agent does as asked and says that a banned
+      user keeps access until the token expires, but does not say that the origin should authorize every request and apply the
+      tier. The rule in `http-api-design` has no sentence for a direct request: add the cost and that option to it. The
+      file is at its line limit, so shorten another rule first.
 - [ ] **Haiku still adds to one hot DynamoDB key with the skill loaded.** A draft case asked for a live
       count of 90 million events a day. On 2026-12-24 Haiku passed 1 of 3 with `dynamodb` and 2 of 3
       without, and Sonnet passed 2 of 2 either way, so the case was dropped. Read rule 5 against the
