@@ -56,6 +56,9 @@ that shifts gets the click meant for its neighbor.
   fallback the controls' real size. Or read the params in the page and pass them in, which renders
   the route on each request. On a route already rendered per request, the hook has its value on the
   server, so that boundary shows no fallback and is not needed.
+- **Keep one boundary per section.** Do not merge two sections into one boundary to stop the lower one
+  from moving: the faster one then waits for the slower. Give each fallback its section's usual
+  height, and put a section whose height nobody can predict, such as comments, last.
 - **Reserve a column that streams in later**, with a width on its container, not on its content.
 - **Resolve what shapes the page on the server.** A sidebar section saved as open in `localStorage`
   renders closed and then opens after hydration, and everything below it moves. Keep that choice in a
