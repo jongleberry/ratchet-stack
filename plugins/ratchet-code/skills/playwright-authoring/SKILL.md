@@ -127,6 +127,13 @@ Select elements the way a user or an assistive tool finds them, in this order:
   path other specs open too, and a fixed shared slug seeded from more than one spec file.
 - Mock the network only for third-party behavior, fault injection, streaming, or a condition that
   cannot be seeded.
+- To overlap two actions, hold each request in its own `page.route` handler on a promise the test
+  resolves, never a delay, and release them in both orders. Press the keys a person would, since
+  `click()` waits for a disabled button. The cases to cover are "Overlapping actions" in the
+  `test-authoring` skill's client state reference.
+- A reply lost after the server saved is `await route.fetch()`, then `await route.abort()`. A
+  rejected write is `route.fulfill({ status: 409 })`, which never reaches the server. `abort()` alone
+  tests a write that was not sent.
 - Capture diagnostics (trace, screenshot) on failure.
 - Run against a production build, not a dev server. Clear stale build output and worker cache
   before starting servers, since leftovers cause false failures such as hydration mismatches and

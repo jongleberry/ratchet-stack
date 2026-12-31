@@ -33,6 +33,13 @@ after a newer one and overwrite it with stale results.
 A tab, filter, or workspace switch that refetches follows the same rule. Read
 [requests and refresh](references/requests-and-refresh.md) before writing or reviewing either.
 
+Only a read is superseded. Two mutations on different rows are independent: do not abort the first
+or ignore its reply when the second starts. Hold a set of pending ids, not one `pendingId`, and let
+each completion remove only its own id, after the read that follows it. With one `pendingId`, starting B unlocks
+A, and A finishing unlocks B. One flag for the whole list is right when the app runs those
+operations one at a time on purpose, such as a reorder. What the controls show meanwhile:
+`interface-feedback`.
+
 ## Freshness
 
 The browser makes a request because of a user action, a navigation, a server push, or the tab
