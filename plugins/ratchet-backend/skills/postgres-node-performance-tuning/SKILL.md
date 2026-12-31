@@ -60,8 +60,9 @@ it beats that simple query, not merely the previous version; see
   as an argument (`/* ${label} */`) takes the names out of the SQL, so a search for a name from
   the slow-query log, or a static check keyed on it, no longer finds the statement. To remove
   duplication, share the column list or a fragment and keep one literal statement per operation.
-- Run transactions through one helper; `node-postgres-transactions` owns how, including a
-  client borrowed inside a caller's transaction.
+- Run transactions through one helper, and run a single read without one, on the pool.
+  `node-postgres-transactions` owns when to open one and how, including a client borrowed inside a
+  caller's transaction.
 - An `INSERT` on a path that can be retried (a job, a webhook, a client retry) is idempotent with
   `ON CONFLICT`. A get-or-create on a lookup table reads first and inserts only on a miss: nearly
   every call finds the row, and an identity or sequence default is evaluated before the conflict
