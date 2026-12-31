@@ -1,8 +1,8 @@
 # Performance patterns
 
 Use pools and release checked-out clients in `finally`, especially for cursors, streams, and COPY.
-Route ordinary reads to a replica when its lag is acceptable; route read-after-write, locking, and
-transaction-consistent reads to the writer. Do not hold a client across unrelated application work.
+Route ordinary reads to a replica when its lag is acceptable; [read routing](read-routing.md) lists
+the reads that go to the writer. Do not hold a client across unrelated application work.
 Avoid advisory locks (see [locks](../../postgres-locking/SKILL.md)), and never hold a
 transaction, a connection, or an advisory lock across an external call, including an enqueue
 (commit, then enqueue); take
