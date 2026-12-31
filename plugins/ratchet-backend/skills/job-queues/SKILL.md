@@ -104,7 +104,9 @@ job count, and [lease patterns](references/lease-patterns.md) for a deferred job
 - **Pass ids; re-read state when the job starts.** The payload names the entities by id, not
   their fields. A job runs after a backlog, a delay, or a retry, when a copied email, price, or
   status may be stale or its row deleted. The processor loads each row first and exits cleanly
-  when the row is gone or no longer needs the work. Carry only a value that identifies the event;
+  when the row is gone or no longer needs the work. On a replica, a missing row may only be late:
+  returning loses the work with no error. Read the primary, or throw so the queue retries; see
+  [jobs that read a replica](references/replica-reads.md). Carry only a value that identifies the event;
   for work newer state replaces, a version to compare with the row. See
   [job design](references/job-design.md#payloads). The payload sits in the queue store (Redis or
   Valkey), readable by anyone with queue access. Never put a secret or personal data in one. When

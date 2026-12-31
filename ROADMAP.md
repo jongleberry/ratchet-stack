@@ -9,6 +9,10 @@ Each still gets a loading case and an answer case. Nothing is planned.
 
 ## Evals
 
+- [ ] **The rule on jobs that read a replica has no case that the model fails unaided.** On 2026-12-31 UTC the review case passed
+      3 of 3 without the plugin on Sonnet and Haiku. So did two drafts, both dropped: moving a job's read to the replica, and
+      writing a new job beside others that read it. Try a sweep that calls such a job for many rows, or a row that is
+      present on the replica but older than the write.
 - [ ] **`author-read-once` varies between runs.** On 2026-12-31 UTC Sonnet passed 6 of 9 over two runs, and 3 of 6 on the text
       before that day's change. Each miss wrote the display name's `CASE` straight into the query. Make the rule on derived
       fields say that a first use also goes through a helper that takes the alias, then run six attempts per side.
