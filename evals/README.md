@@ -11,12 +11,12 @@ needed.
 
 <!-- evals:headline -->
 
-- **397 cases** across 69 skills.
-- **Pass rate with the plugin:** 98%; weighted by priority (critical, high, medium, low = 4, 3, 2, 1): 98%. Over the 397 cases that ran every planned attempt.
+- **399 cases** across 69 skills.
+- **Pass rate with the plugin:** 98%; weighted by priority (critical, high, medium, low = 4, 3, 2, 1): 98%. Over the 399 cases that ran every planned attempt.
 - **With the plugin:** mean score 0.99.
-- **Without it:** mean score 0.42, over the 397 cases measured both ways.
-- **273 cases** are ones the model fails unaided. The other 124 it already gets right: 19 check that a skill stays out of the way, and 105 show at most that the skill loads.
-- **391 of 397 cases** meet their target: critical 9 of 10, high 54 of 57, medium 303 of 305, low 25 of 25. The rows come from different runs, and a row with fewer attempts than planned stopped early: read it as a verdict, not a rate.
+- **Without it:** mean score 0.43, over the 399 cases measured both ways.
+- **273 cases** are ones the model fails unaided. The other 126 it already gets right: 19 check that a skill stays out of the way, and 107 show at most that the skill loads.
+- **393 of 399 cases** meet their target: critical 9 of 10, high 54 of 57, medium 305 of 307, low 25 of 25. The rows come from different runs, and a row with fewer attempts than planned stopped early: read it as a verdict, not a rate.
 - **Loading** is counted for every case of 69 of 69 skills, and 69 of those load in at least 80% of attempts. For 0 more it is counted for some cases only, which does not show the skill meets the target.
 
 <!-- /evals:headline -->
@@ -40,10 +40,10 @@ counts every attempt of the plugin's cases that has a loading count.
 | ------------------- | ------ | ----- | ----------- | -------------- | --------------------- | ------------ | ---------- |
 | `agent-journaling`  | 5      | 38    | 0.99        | 0.31           | 3                     | 113 of 114   | 37 of 38   |
 | `ratchet-backend`   | 23     | 145   | 0.99        | 0.44           | 52                    | 456 of 463   | 143 of 145 |
-| `ratchet-code`      | 13     | 82    | 1.00        | 0.41           | 24                    | 252 of 252   | 81 of 82   |
+| `ratchet-code`      | 13     | 84    | 1.00        | 0.42           | 26                    | 258 of 258   | 83 of 84   |
 | `ratchet-github`    | 12     | 76    | 0.99        | 0.43           | 21                    | 230 of 231   | 74 of 76   |
 | `ratchet-workflows` | 16     | 56    | 0.99        | 0.47           | 24                    | 165 of 165   | 56 of 56   |
-| All                 | 69     | 397   | 0.99        | 0.42           | 124                   | 1216 of 1225 | 391 of 397 |
+| All                 | 69     | 399   | 0.99        | 0.43           | 126                   | 1222 of 1231 | 393 of 399 |
 
 <!-- /evals:plugins -->
 
@@ -90,7 +90,7 @@ Grouped by plugin.
 | `package-json-checklist`           | `ratchet-code`      | 11    | 1.00        | 0.50           | 4                     | 33 of 33 | 11 of 11   |
 | `performance-measurement`          | `ratchet-code`      | 3     | 0.94        | 0.33           | 1                     | 9 of 9   | 3 of 3     |
 | `playwright-authoring`             | `ratchet-code`      | 6     | 1.00        | 0.45           | 2                     | 18 of 18 | 6 of 6     |
-| `react-app-structure`              | `ratchet-code`      | 14    | 1.00        | 0.43           | 5                     | 42 of 42 | 14 of 14   |
+| `react-app-structure`              | `ratchet-code`      | 16    | 1.00        | 0.50           | 7                     | 48 of 48 | 16 of 16   |
 | `rust-authoring`                   | `ratchet-code`      | 1     | 1.00        | 0.00           | 0                     | 3 of 3   | 1 of 1     |
 | `static-analysis-checklist`        | `ratchet-code`      | 3     | 1.00        | 0.50           | 1                     | 9 of 9   | 3 of 3     |
 | `static-code-analysis`             | `ratchet-code`      | 8     | 1.00        | 0.60           | 4                     | 24 of 24 | 8 of 8     |
