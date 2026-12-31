@@ -124,6 +124,11 @@ partial view of the user, so the origin authorizes every request on its own.
   response. A shared entry that holds one viewer's state cannot be shared.
 - A list cached only by a time limit is served to logged-out viewers only. A signed-in viewer must
   see their own writes at once.
+- Read a value once per request and pass it down. When several helpers need the same row, key, or
+  cache version, the caller loads it and hands it to them. Before you add a helper that copies its
+  neighbors, check what each one fetches: a copy that fetches the shared value again adds a read to
+  every request. Change them to take it as an argument. Read it again only when it must be fresh,
+  such as after a lock, a commit, or a write in the same request.
 - The per-request authentication step does not query the database on the normal path. Cache the
   positive result of the session check and the current-user read, expiring no later than the
   session does. Delete it on sign-out, revocation, and any write to the cached user fields (a role,
