@@ -11,12 +11,12 @@ needed.
 
 <!-- evals:headline -->
 
-- **394 cases** across 69 skills.
-- **Pass rate with the plugin:** 98%; weighted by priority (critical, high, medium, low = 4, 3, 2, 1): 98%. Over the 394 cases that ran every planned attempt.
+- **396 cases** across 69 skills.
+- **Pass rate with the plugin:** 98%; weighted by priority (critical, high, medium, low = 4, 3, 2, 1): 98%. Over the 396 cases that ran every planned attempt.
 - **With the plugin:** mean score 0.99.
-- **Without it:** mean score 0.42, over the 394 cases measured both ways.
-- **273 cases** are ones the model fails unaided. The other 121 it already gets right: 19 check that a skill stays out of the way, and 102 show at most that the skill loads.
-- **388 of 394 cases** meet their target: critical 9 of 10, high 52 of 55, medium 302 of 304, low 25 of 25. The rows come from different runs, and a row with fewer attempts than planned stopped early: read it as a verdict, not a rate.
+- **Without it:** mean score 0.42, over the 396 cases measured both ways.
+- **273 cases** are ones the model fails unaided. The other 123 it already gets right: 19 check that a skill stays out of the way, and 104 show at most that the skill loads.
+- **390 of 396 cases** meet their target: critical 9 of 10, high 53 of 56, medium 303 of 305, low 25 of 25. The rows come from different runs, and a row with fewer attempts than planned stopped early: read it as a verdict, not a rate.
 - **Loading** is counted for every case of 69 of 69 skills, and 69 of those load in at least 80% of attempts. For 0 more it is counted for some cases only, which does not show the skill meets the target.
 
 <!-- /evals:headline -->
@@ -39,11 +39,11 @@ counts every attempt of the plugin's cases that has a loading count.
 | Plugin              | Skills | Cases | With plugin | Without plugin | Already right unaided | Loaded       | Met target |
 | ------------------- | ------ | ----- | ----------- | -------------- | --------------------- | ------------ | ---------- |
 | `agent-journaling`  | 5      | 38    | 0.99        | 0.31           | 3                     | 113 of 114   | 37 of 38   |
-| `ratchet-backend`   | 23     | 142   | 0.99        | 0.43           | 49                    | 445 of 451   | 140 of 142 |
+| `ratchet-backend`   | 23     | 144   | 0.99        | 0.44           | 51                    | 453 of 460   | 142 of 144 |
 | `ratchet-code`      | 13     | 82    | 1.00        | 0.41           | 24                    | 252 of 252   | 81 of 82   |
 | `ratchet-github`    | 12     | 76    | 0.99        | 0.43           | 21                    | 230 of 231   | 74 of 76   |
 | `ratchet-workflows` | 16     | 56    | 0.99        | 0.47           | 24                    | 165 of 165   | 56 of 56   |
-| All                 | 69     | 394   | 0.99        | 0.42           | 121                   | 1205 of 1213 | 388 of 394 |
+| All                 | 69     | 396   | 0.99        | 0.42           | 123                   | 1213 of 1222 | 390 of 396 |
 
 <!-- /evals:plugins -->
 
@@ -76,7 +76,7 @@ Grouped by plugin.
 | `llm-calls`                        | `ratchet-backend`   | 3     | 1.00        | 0.44           | 1                     | 9 of 9   | 3 of 3     |
 | `node-postgres-transactions`       | `ratchet-backend`   | 3     | 1.00        | 0.67           | 2                     | 9 of 9   | 3 of 3     |
 | `postgres-locking`                 | `ratchet-backend`   | 18    | 0.95        | 0.43           | 7                     | 54 of 57 | 17 of 18   |
-| `postgres-node-performance-tuning` | `ratchet-backend`   | 11    | 1.00        | 0.45           | 3                     | 33 of 33 | 11 of 11   |
+| `postgres-node-performance-tuning` | `ratchet-backend`   | 13    | 0.98        | 0.54           | 5                     | 41 of 42 | 13 of 13   |
 | `postgres-partitioning-uuid-v7`    | `ratchet-backend`   | 9     | 1.00        | 0.30           | 1                     | 27 of 27 | 9 of 9     |
 | `postgres-schema-design`           | `ratchet-backend`   | 15    | 0.99        | 0.24           | 3                     | 45 of 45 | 15 of 15   |
 | `rate-limiting`                    | `ratchet-backend`   | 8     | 1.00        | 0.50           | 4                     | 24 of 24 | 8 of 8     |
