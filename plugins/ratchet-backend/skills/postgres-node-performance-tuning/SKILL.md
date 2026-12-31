@@ -102,7 +102,9 @@ it beats that simple query, not merely the previous version; see
   overlap independent reads. When one query's result only feeds the next query, write one statement
   (a join, a CTE, `LATERAL`, or a bounded `WITH RECURSIVE`); do not walk a tree with a query per
   level. That dependency does not justify another trip or a suppressed sequential-await lint. A
-  lock, a separate commit, an external call between the queries, or a measured plan does. One statement per batch also holds when the per-item query sits
+  lock, a separate commit, an external call between the queries, or a measured plan does. Rows
+  passed through a chain of steps that each add a field are not a dependency: when a step's query
+  reads only fields the original rows had, start it with the others and merge after. One statement per batch also holds when the per-item query sits
   behind a callback, a loader, or a hook called for each row; see
   [round trips](references/performance-patterns.md#round-trips).
 - Send a read to a replica only when an old answer does no harm. These go to the primary, though none
