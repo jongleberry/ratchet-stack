@@ -85,6 +85,10 @@ its public URL, listed from the seed's own output, catches the row that exists b
   the action that emits it. A bare one-shot listener hangs until the whole shard times out, and
   the failure names no event. The deadline is a failure bound, not a sleep. Read
   [vitest](references/vitest.md) for the helper.
+- When a list's rows each save on their own, test two at once. Hold each reply on its own promise,
+  never a delay. Write three tests: the first to start finishes first, the second finishes first, and
+  one fails while the other still runs. In each, assert the other row is still busy. See
+  "Overlapping actions" in [client state](references/client-state.md).
 - Test failures and security-relevant validation. Compare an allowed actor with one who lacks
   only the required permission. Check the response, saved state and queued work in both cases.
   On denial, expect only intended effects such as audit records.
@@ -131,10 +135,8 @@ After the rules above, read the one file for the runner in use:
 - Playwright and other browser tests: use the `playwright-authoring` skill as well. If the spec
   starts a server or binds a port, directly or through an import, follow the port reservation
   rule in [backend integration](references/backend-integration.md).
-- Tests for client state (paginated lists, optimistic actions, two rows saving at once, streaming),
-  and a claim that one client matches another: [client state](references/client-state.md). A test
-  of overlapping requests holds each reply behind its own gate, never a delay, and finishes them in
-  both orders
+- Tests for client state (paginated lists, optimistic actions, streaming), and a claim that one
+  client matches another: [client state](references/client-state.md)
 - Replacing a parser, serializer, or library behind a stable interface:
   [replacing a library](references/replacing-a-library.md)
 
