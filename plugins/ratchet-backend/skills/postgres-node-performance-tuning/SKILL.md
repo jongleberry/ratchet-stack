@@ -105,6 +105,13 @@ it beats that simple query, not merely the previous version; see
   lock, a separate commit, an external call between the queries, or a measured plan does. One statement per batch also holds when the per-item query sits
   behind a callback, a loader, or a hook called for each row; see
   [round trips](references/performance-patterns.md#round-trips).
+- Start lookups that add fields to the same rows together, in one `Promise.all`, and merge the
+  results by id. `attachB(await attachA(rows))` is not a dependency when B's query reads only
+  fields the original rows had. This holds for new code too, even when the function beside it
+  chains its lookups. A step waits only for a field an earlier step added. Each query takes its
+  own pool connection, so keep their number small and fixed; one transaction client still runs
+  them one at a time. See
+  [rows passed through a chain](references/performance-patterns.md#rows-passed-through-a-chain).
 - Send a read to a replica only when an old answer does no harm. These go to the primary, though none
   looks like read-after-write: filling a cache that writes evict, finding which keys to evict, a
   check that can refuse a write, the row behind a unique violation, an access check, and work state

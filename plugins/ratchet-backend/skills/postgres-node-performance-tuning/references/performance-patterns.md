@@ -338,6 +338,38 @@ and `Promise.all(items.map(helper))`; review those call sites by hand.
 Overlap independent cache and PostgreSQL reads with `Promise.all`, such as a rate-limiter check
 alongside the user fetch.
 
+### Rows passed through a chain
+
+Passing rows through a chain of steps does not make their queries dependent. Each step below takes
+the rows the step before it returned and adds a field, so the chain reads as a dependency, but
+every query needs only the ids the first read returned:
+
+```ts
+// Wrong: three trips in a row
+const withLabels = await attachLabels(tickets)
+const withAssignees = await attachAssignees(withLabels)
+const withSla = await attachSla(withAssignees)
+
+// Right: start them together, then merge by ticket id
+const [labels, assignees, slas] = await Promise.all([
+  labelsByTicket(ids),
+  assigneesByTicket(ids),
+  slaByTicket(ids),
+])
+```
+
+Helpers that take rows and return them with a field added can still start together: call each with
+the original rows, then merge the added fields by id.
+
+For each step, open the function and check which fields its query reads. If the original rows
+already have them, start that query with the others and merge the results after. A step waits only
+when its query reads a field an earlier step added; then treat that pair as
+[one query feeding the next](#one-query-feeds-the-next), and leave the rest together.
+
+Each query that runs at the same time takes its own pool connection, so keep the number per request
+small and fixed, and count it in the pool budget. On one transaction client the statements still
+run one at a time: merge them into fewer statements, or leave them in order.
+
 ### One query feeds the next
 
 If one query's result only feeds the next query, do it in one statement: a join, a CTE, `LATERAL`,
@@ -377,7 +409,7 @@ join comes before a CTE or `LATERAL`.
 
 Suppress the sequential-await lint only for a case in that list or a measured plan, and name the
 case or the measurement in the comment.
-"Depends on the previous result" is not one. Audit every added suppression. A listed lock still
+"Depends on the previous result" is not one, and neither is "each step takes the rows of the one before". Audit every added suppression. A listed lock still
 has to pass the lock rule in [locking](../../postgres-locking/SKILL.md); one that fails it is deleted.
 
 Correctness comes before round trips. Before folding a statement away, state the guarantee it

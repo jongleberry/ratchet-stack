@@ -20,8 +20,13 @@ Each still gets a loading case and an answer case. Nothing is planned.
       3 of 3 without the plugin on Sonnet and Haiku. So did two drafts, both dropped: moving a job's read to the replica, and
       writing a new job beside others that read it. Try a sweep that calls such a job for many rows, or a row that is
       present on the replica but older than the write.
-- [ ] **`author-read-once` varies between runs.** On 2026-12-31 UTC Sonnet passed 6 of 9 over two runs, and 3 of 6 on the text
-      before that day's change. Each miss wrote the display name's `CASE` straight into the query. Make the rule on derived
+- [ ] **Haiku writes a new list read without loading a skill.** On 2026-12-31 UTC two of six attempts at
+      `add-the-escalated-tickets-list` loaded none, and both copied the chained lookups beside it; the four that loaded
+      `list-reads` passed. Run eight attempts of the `list-reads` description against a wording that names "add a list function".
+- [ ] **The limits on starting lookups together have no case.** Nothing measures lookups on one transaction client, or a page
+      whose lookups would take too many pool connections. Try adding a lookup to a list read inside a transaction.
+- [ ] **`author-read-once` varies between runs.** On 2026-12-31 UTC Sonnet passed 6 of 9 over two runs, 3 of 6 on the text
+      before that day's change, and 6 of 6 over two later runs. Each miss wrote the display name's `CASE` straight into the query. Make the rule on derived
       fields say that a first use also goes through a helper that takes the alias, then run six attempts per side.
 - [ ] **`cache-the-plan-limits-lookup` sits under a skill that seldom loads for it.** On 2026-12-31 UTC the tuning skill loaded in
       1 of 3 attempts on Sonnet and 0 of 6 on Haiku; `http-api-design` loaded in all nine, and all nine passed. Move the case to

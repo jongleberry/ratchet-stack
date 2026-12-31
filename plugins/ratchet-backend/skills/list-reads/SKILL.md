@@ -59,6 +59,9 @@ ranking over every row is its global-ranking rule, not a list read.
     `EXISTS` per term, inside the one walk and its inspected-row cap of rules 5 and 8. Do not
     `IN (...)` an unbounded list. Bound the query's input, not the stored data: do not cap how
     many tags an item may carry to make a query cheap.
+12. **Lookups that add fields to the page start together**, not each on the rows the last one
+    returned, unless one reads a field another added; see
+    [rows passed through a chain](../postgres-node-performance-tuning/references/performance-patterns.md#rows-passed-through-a-chain).
 
 Rules 8 to 10 are the contract for a page that crosses an API boundary. A sweep that reads its own
 table may still end on a short batch, as in [bounded-iteration](../bounded-iteration/SKILL.md).
