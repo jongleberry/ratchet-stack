@@ -50,10 +50,12 @@ export default async function PostPage({ params }: { params: Promise<{ slug: str
 Content that has painted does not move. When more HTML streams in, or the page hydrates, a control
 that shifts gets the click meant for its neighbor.
 
-- **No empty fallback around visible controls.** `<Suspense fallback={null}>` around a toolbar, often
-  added because it reads the search params, takes no space, and the toolbar pushes the page down when
-  it arrives. Give the fallback the controls' real size, or render the controls without a boundary:
-  read the params in the page and pass them in.
+- **No empty fallback around visible controls.** On a statically rendered route, Next.js asks for a
+  boundary around `useSearchParams`, and the server HTML holds only the fallback. With
+  `fallback={null}` the toolbar takes no space until it hydrates, then pushes the page down. Give the
+  fallback the controls' real size. Or read the params in the page and pass them in, which renders
+  the route on each request. On a route already rendered per request, the hook has its value on the
+  server, so that boundary shows no fallback and is not needed.
 - **Reserve a column that streams in later**, with a width on its container, not on its content.
 - **Resolve what shapes the page on the server.** A sidebar section saved as open in `localStorage`
   renders closed and then opens after hydration, and everything below it moves. Keep that choice in a
