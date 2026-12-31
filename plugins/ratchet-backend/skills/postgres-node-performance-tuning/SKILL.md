@@ -105,6 +105,11 @@ it beats that simple query, not merely the previous version; see
   lock, a separate commit, an external call between the queries, or a measured plan does. One statement per batch also holds when the per-item query sits
   behind a callback, a loader, or a hook called for each row; see
   [round trips](references/performance-patterns.md#round-trips).
+- Send a read to a replica only when an old answer does no harm. These go to the primary, though none
+  looks like read-after-write: filling a cache that writes evict, finding which keys to evict, a
+  check that can refuse a write, the row behind a unique violation, an access check, and work state
+  such as a lease or a cursor. Keep the lists and searches around them on the replica. Read
+  [read routing](references/read-routing.md) before choosing a pool or moving a read.
 - Serve a prefix autocomplete with a btree in the `"C"` collation, and a vector search with the
   vector index's k-nearest walk and a tunable k; see
   [search indexes](references/search-indexes.md).

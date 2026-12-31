@@ -118,8 +118,9 @@ partial view of the user, so the origin authorizes every request on its own.
 ## Reads on the request path
 
 - A read that does not depend on the viewer (an entity, a public list, a count) goes through the
-  shared cache, evicted on write. Where a cached getter for an entity exists, every route reads
-  through it, not straight from the database. `service-boundaries` owns eviction.
+  shared cache, evicted on write. Fill it from the primary: a replica that lags puts the old row
+  back after the eviction. Where a cached getter for an entity exists, every route reads through it,
+  not straight from the database. `service-boundaries` owns eviction.
 - Read the viewer's state about it (liked, saved, can edit) separately and merge it into the
   response. A shared entry that holds one viewer's state cannot be shared.
 - A list cached only by a time limit is served to logged-out viewers only. A signed-in viewer must
