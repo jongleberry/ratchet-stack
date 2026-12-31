@@ -424,7 +424,7 @@ unaided by design.
 The rows are not from one run. `git log -- evals/cases.csv` leads from a row to the pull request that
 recorded its run.
 
-- **All `job-queues` rows at `ee2198f`, 2026-12-31 UTC**, Sonnet 5.6, Claude Code 2.1.358, are from a run after a rule on jobs that
+- **All `job-queues` rows at `81db086`, 2026-12-31 UTC**, Sonnet 5.6, Claude Code 2.1.358, are from a run after a rule on jobs that
   read a replica was added: 42 of 42 attempts passed. No-plugin counts of the 13 older cases are from earlier runs.
   **`review-index-job-reads-the-replica` passes without the plugin**, 3 of 3 on Sonnet and on Haiku, so it shows that the skill
   loads, not that the new rule helps.
