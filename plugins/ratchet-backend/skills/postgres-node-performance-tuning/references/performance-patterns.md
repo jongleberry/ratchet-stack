@@ -358,6 +358,9 @@ const [labels, assignees, slas] = await Promise.all([
 ])
 ```
 
+Helpers that take rows and return them with a field added can still start together: call each with
+the original rows, then merge the added fields by id.
+
 For each step, open the function and check which fields its query reads. If the original rows
 already have them, start that query with the others and merge the results after. A step waits only
 when its query reads a field an earlier step added; then treat that pair as
