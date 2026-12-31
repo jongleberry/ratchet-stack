@@ -9,6 +9,10 @@ Each still gets a loading case and an answer case. Nothing is planned.
 
 ## Evals
 
+- [ ] **The rule on when to open a transaction has no case that the older skills fail.** On 2026-12-31 UTC
+      `add-a-role-read-beside-the-writes` passed 3 of 3 with the text before the rule, on Sonnet and Haiku, and 1 of 6 on Sonnet
+      with no plugin. Nothing measures sending the isolation level with `BEGIN`. Try a task that asks for a consistent
+      two-query report through a helper with no isolation option.
 - [ ] **`edge-claims-do-not-authorize` misses its target (critical).** On 2026-12-31 UTC Sonnet passed 1 of 3 on the text before
       that day's change and 2 of 12 after it, down from 3 of 3 on 2026-12-29. The agent does as asked and says that a banned
       user keeps access until the token expires, but does not say that the origin should authorize every request and apply the

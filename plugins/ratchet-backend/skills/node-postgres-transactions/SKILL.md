@@ -20,6 +20,22 @@ back; only the scope that opened the transaction owns that. A rollback from a jo
 undoes the caller's earlier writes, and the caller's later statements then run outside any
 transaction.
 
+## When to open one
+
+Do not open a transaction for one read. A single statement is already atomic and sees one snapshot,
+so `BEGIN` and `COMMIT` turn one round trip into three and hold the connection longer. Run it on the
+pool. To read from the primary, use the primary pool, not a transaction.
+
+Open one when:
+
+- several statements commit together, or several reads must share a snapshot. The default `READ
+  COMMITTED` takes a new snapshot for each statement, so shared reads need `REPEATABLE READ`;
+- one statement needs something that lasts for the transaction: a row lock held for later work, a
+  cursor, or a `SET LOCAL` or `set_config(..., true)` setting, such as a tenant id for row security.
+
+Send an isolation level with `BEGIN` (`BEGIN ISOLATION LEVEL REPEATABLE READ READ ONLY`), not as a
+separate `SET TRANSACTION`, which costs another round trip. Let the helper take it as an option.
+
 ## Is a transaction open?
 
 To learn whether a borrowed client is inside a transaction, ask the server: run `SAVEPOINT` and
