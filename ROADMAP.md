@@ -20,6 +20,9 @@ Each still gets a loading case and an answer case. Nothing is planned.
 - [ ] **`author-read-once` varies between runs.** On 2026-12-31 UTC Sonnet passed 6 of 9 over two runs, and 3 of 6 on the text
       before that day's change. Each miss wrote the display name's `CASE` straight into the query. Make the rule on derived
       fields say that a first use also goes through a helper that takes the alias, then run six attempts per side.
+- [ ] **`cache-the-plan-limits-lookup` sits under a skill that seldom loads for it.** On 2026-12-31 UTC the tuning skill loaded in
+      1 of 3 attempts on Sonnet and 0 of 6 on Haiku; `http-api-design` loaded in all nine, and all nine passed. Move the case to
+      `http-api-design` and run three attempts per arm.
 - [ ] **The list of reads that need the primary is measured only for cache fills.** A draft review that moved an access check, a
       unique-violation lookup, and an eviction lookup to the replica passed 3 of 3 unaided on Sonnet and Haiku on 2026-12-31 UTC,
       so it was dropped. Try a task that adds one of those reads to a file where every other read uses the replica.

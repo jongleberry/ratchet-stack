@@ -39,11 +39,11 @@ counts every attempt of the plugin's cases that has a loading count.
 | Plugin              | Skills | Cases | With plugin | Without plugin | Already right unaided | Loaded       | Met target |
 | ------------------- | ------ | ----- | ----------- | -------------- | --------------------- | ------------ | ---------- |
 | `agent-journaling`  | 5      | 38    | 0.99        | 0.31           | 3                     | 113 of 114   | 37 of 38   |
-| `ratchet-backend`   | 23     | 145   | 0.99        | 0.44           | 52                    | 456 of 463   | 143 of 145 |
+| `ratchet-backend`   | 23     | 145   | 0.99        | 0.44           | 52                    | 455 of 463   | 143 of 145 |
 | `ratchet-code`      | 13     | 84    | 1.00        | 0.42           | 26                    | 258 of 258   | 83 of 84   |
 | `ratchet-github`    | 12     | 76    | 0.99        | 0.43           | 21                    | 230 of 231   | 74 of 76   |
 | `ratchet-workflows` | 16     | 56    | 0.99        | 0.47           | 24                    | 165 of 165   | 56 of 56   |
-| All                 | 69     | 399   | 0.99        | 0.43           | 126                   | 1222 of 1231 | 393 of 399 |
+| All                 | 69     | 399   | 0.99        | 0.43           | 126                   | 1221 of 1231 | 393 of 399 |
 
 <!-- /evals:plugins -->
 
@@ -76,7 +76,7 @@ Grouped by plugin.
 | `llm-calls`                        | `ratchet-backend`   | 3     | 1.00        | 0.44           | 1                     | 9 of 9   | 3 of 3     |
 | `node-postgres-transactions`       | `ratchet-backend`   | 3     | 1.00        | 0.67           | 2                     | 9 of 9   | 3 of 3     |
 | `postgres-locking`                 | `ratchet-backend`   | 18    | 0.95        | 0.43           | 7                     | 54 of 57 | 17 of 18   |
-| `postgres-node-performance-tuning` | `ratchet-backend`   | 13    | 0.98        | 0.54           | 5                     | 41 of 42 | 13 of 13   |
+| `postgres-node-performance-tuning` | `ratchet-backend`   | 13    | 0.97        | 0.54           | 5                     | 40 of 42 | 13 of 13   |
 | `postgres-partitioning-uuid-v7`    | `ratchet-backend`   | 9     | 1.00        | 0.30           | 1                     | 27 of 27 | 9 of 9     |
 | `postgres-schema-design`           | `ratchet-backend`   | 15    | 0.99        | 0.24           | 3                     | 45 of 45 | 15 of 15   |
 | `rate-limiting`                    | `ratchet-backend`   | 8     | 1.00        | 0.50           | 4                     | 24 of 24 | 8 of 8     |
