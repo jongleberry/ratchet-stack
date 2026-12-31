@@ -45,4 +45,5 @@ async function indexPost(postId: string, { lastAttempt }: { lastAttempt: boolean
 - Check whether the library's attempt count includes the running attempt before writing the test for
   the last one.
 - A sweep or a batch that calls the same function for many rows catches that error for each row, so
-  one deleted row does not stop the rest.
+  one missing row does not stop the rest. The row may only be late, so do not count it as done:
+  enqueue its own delayed job, or leave it for the next sweep to select again.
