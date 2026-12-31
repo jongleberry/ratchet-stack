@@ -11,12 +11,12 @@ needed.
 
 <!-- evals:headline -->
 
-- **396 cases** across 69 skills.
-- **Pass rate with the plugin:** 98%; weighted by priority (critical, high, medium, low = 4, 3, 2, 1): 98%. Over the 396 cases that ran every planned attempt.
+- **397 cases** across 69 skills.
+- **Pass rate with the plugin:** 98%; weighted by priority (critical, high, medium, low = 4, 3, 2, 1): 98%. Over the 397 cases that ran every planned attempt.
 - **With the plugin:** mean score 0.99.
-- **Without it:** mean score 0.42, over the 396 cases measured both ways.
-- **273 cases** are ones the model fails unaided. The other 123 it already gets right: 19 check that a skill stays out of the way, and 104 show at most that the skill loads.
-- **390 of 396 cases** meet their target: critical 9 of 10, high 53 of 56, medium 303 of 305, low 25 of 25. The rows come from different runs, and a row with fewer attempts than planned stopped early: read it as a verdict, not a rate.
+- **Without it:** mean score 0.42, over the 397 cases measured both ways.
+- **273 cases** are ones the model fails unaided. The other 124 it already gets right: 19 check that a skill stays out of the way, and 105 show at most that the skill loads.
+- **391 of 397 cases** meet their target: critical 9 of 10, high 54 of 57, medium 303 of 305, low 25 of 25. The rows come from different runs, and a row with fewer attempts than planned stopped early: read it as a verdict, not a rate.
 - **Loading** is counted for every case of 69 of 69 skills, and 69 of those load in at least 80% of attempts. For 0 more it is counted for some cases only, which does not show the skill meets the target.
 
 <!-- /evals:headline -->
@@ -39,11 +39,11 @@ counts every attempt of the plugin's cases that has a loading count.
 | Plugin              | Skills | Cases | With plugin | Without plugin | Already right unaided | Loaded       | Met target |
 | ------------------- | ------ | ----- | ----------- | -------------- | --------------------- | ------------ | ---------- |
 | `agent-journaling`  | 5      | 38    | 0.99        | 0.31           | 3                     | 113 of 114   | 37 of 38   |
-| `ratchet-backend`   | 23     | 144   | 0.99        | 0.44           | 51                    | 453 of 460   | 142 of 144 |
+| `ratchet-backend`   | 23     | 145   | 0.99        | 0.44           | 52                    | 456 of 463   | 143 of 145 |
 | `ratchet-code`      | 13     | 82    | 1.00        | 0.41           | 24                    | 252 of 252   | 81 of 82   |
 | `ratchet-github`    | 12     | 76    | 0.99        | 0.43           | 21                    | 230 of 231   | 74 of 76   |
 | `ratchet-workflows` | 16     | 56    | 0.99        | 0.47           | 24                    | 165 of 165   | 56 of 56   |
-| All                 | 69     | 396   | 0.99        | 0.42           | 123                   | 1213 of 1222 | 390 of 396 |
+| All                 | 69     | 397   | 0.99        | 0.42           | 124                   | 1216 of 1225 | 391 of 397 |
 
 <!-- /evals:plugins -->
 
@@ -71,7 +71,7 @@ Grouped by plugin.
 | `incident-response`                | `ratchet-backend`   | 3     | 0.98        | 0.78           | 2                     | 15 of 15 | 3 of 3     |
 | `infrastructure-as-code`           | `ratchet-backend`   | 4     | 1.00        | 0.25           | 1                     | 18 of 18 | 4 of 4     |
 | `input-validation`                 | `ratchet-backend`   | 3     | 1.00        | 0.67           | 2                     | 9 of 9   | 3 of 3     |
-| `job-queues`                       | `ratchet-backend`   | 13    | 1.00        | 0.64           | 6                     | 39 of 39 | 13 of 13   |
+| `job-queues`                       | `ratchet-backend`   | 14    | 1.00        | 0.67           | 7                     | 42 of 42 | 14 of 14   |
 | `list-reads`                       | `ratchet-backend`   | 5     | 1.00        | 0.60           | 2                     | 12 of 12 | 5 of 5     |
 | `llm-calls`                        | `ratchet-backend`   | 3     | 1.00        | 0.44           | 1                     | 9 of 9   | 3 of 3     |
 | `node-postgres-transactions`       | `ratchet-backend`   | 3     | 1.00        | 0.67           | 2                     | 9 of 9   | 3 of 3     |
