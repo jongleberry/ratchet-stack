@@ -15,7 +15,7 @@ new file mode 100644
 @@ -0,0 +1,21 @@
 +import { withTransaction } from '../db'
 +
-+/** The numbers printed on a customer's statement. The entries must add up to the closing balance. */
++/** The numbers printed on a customer's statement. The balance and the entries must reflect the same moment. */
 +export async function getStatement(accountId: string, from: Date, to: Date) {
 +  return withTransaction({ isolation: 'REPEATABLE READ', readOnly: true }, async (client) => {
 +    const account = await client.query(

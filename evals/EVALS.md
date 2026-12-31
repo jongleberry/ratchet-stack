@@ -453,7 +453,7 @@ recorded its run.
     the reference: 9 of 9 passed.
   - **`author-read-once` varies between runs.** It passed 1 of 3, then 5 of 6 with the new text, and 3 of 6 with the old text the
     same day. The row holds the last six. Each miss wrote the display name's `CASE` in the query, not through a helper.
-- **All `node-postgres-transactions` rows and `postgres-node-performance-tuning/add-a-role-read-beside-the-writes` at
+- **The `node-postgres-transactions` rows and `postgres-node-performance-tuning/add-a-role-read-beside-the-writes` at
   `dd18eb3`, 2026-12-31 UTC**, Sonnet 5.6, Claude Code 2.1.358, are from runs after a rule on when to open a transaction was
   added. The no-plugin count of `borrowed-client-transaction-probe` is from an earlier run.
   - **The new rule shows no gain over the old text.** `add-a-role-read-beside-the-writes` passed 1 of 6 without the plugin over
@@ -462,6 +462,8 @@ recorded its run.
   - **`review-transaction-around-one-select` passes without the plugin**, 3 of 3 on Sonnet. A first grader failed answers that
     joined the other function's two writes into one statement, which is correct; it was fixed before this run.
   - **`review-statement-totals-share-a-snapshot` is a guard.** It passed 3 of 3 without the plugin on both models.
+    Its row is at `2c6a5b0`, from a rerun later that day after its docstring stopped claiming that the entries add up to the
+    balance: 3 of 3 in both arms on Sonnet.
 - **All `http-api-design` rows at `eac72f4`, 2026-12-31 UTC**, Sonnet 5.6, Claude Code 2.1.358, are from a run after a rule to
   read a shared value once per request was added. The text it ran also had one sentence on filling a cache from the primary,
   which lands two pull requests later. No-plugin counts of the seven older cases are from earlier runs.
