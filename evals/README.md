@@ -76,7 +76,7 @@ Grouped by plugin.
 | `llm-calls`                        | `ratchet-backend`   | 3     | 1.00        | 0.44           | 1                     | 9 of 9   | 3 of 3     |
 | `node-postgres-transactions`       | `ratchet-backend`   | 1     | 1.00        | 0.00           | 0                     | 3 of 3   | 1 of 1     |
 | `postgres-locking`                 | `ratchet-backend`   | 18    | 0.95        | 0.43           | 7                     | 54 of 57 | 17 of 18   |
-| `postgres-node-performance-tuning` | `ratchet-backend`   | 10    | 0.99        | 0.50           | 3                     | 30 of 30 | 10 of 10   |
+| `postgres-node-performance-tuning` | `ratchet-backend`   | 10    | 1.00        | 0.47           | 3                     | 30 of 30 | 10 of 10   |
 | `postgres-partitioning-uuid-v7`    | `ratchet-backend`   | 9     | 1.00        | 0.30           | 1                     | 27 of 27 | 9 of 9     |
 | `postgres-schema-design`           | `ratchet-backend`   | 15    | 0.99        | 0.24           | 3                     | 45 of 45 | 15 of 15   |
 | `rate-limiting`                    | `ratchet-backend`   | 8     | 1.00        | 0.50           | 4                     | 24 of 24 | 8 of 8     |
