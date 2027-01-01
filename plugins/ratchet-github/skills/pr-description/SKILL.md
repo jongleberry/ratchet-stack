@@ -1,6 +1,6 @@
 ---
 name: pr-description
-description: You must load this before you answer or act when opening or updating a pull request, writing its title or body, or reviewing a branch or pull request before it merges, including whether its description's claims (tests run, fixed, now works) match the diff. Write a pull request description that stands without the diff - the problem, the change, the impact, and before/after evidence.
+description: You must load this before you answer or act when opening or updating a pull request, writing its title or body, or reviewing a branch or pull request before it merges, including whether its description's claims (tests run, fixed, now works) match the diff. Covers the problem, the change, the impact, before/after evidence, and the screenshots every web interface change needs.
 ---
 
 # Pull request descriptions
@@ -27,8 +27,8 @@ code is this way. Build it from the final diff, not from the plan.
    they must now do differently), operators, callers, and CI, release, or review. State the blast
    radius: which services, packages, routes, jobs, or tables change, and which do not.
 4. **Before and after.** Show the difference as evidence: a real run for a change in behavior,
-   before and after screenshots or a video for a change to an interface, and a table, not a list,
-   for the cases it compares.
+   images for a change to an interface (see "Images for an interface change"), and a table, not a
+   list, for the cases it compares.
 5. **Rollout and risk**, when they apply: a migration, a flag, an order of deploys, how to revert.
 6. **Trade-offs**, when the change has any: every choice that gave something up, including those
    you settled alone and thought too small for a reviewer to question: a reviewer cannot push
@@ -42,6 +42,19 @@ code is this way. Build it from the final diff, not from the plan.
    "Trade-offs and decisions".
 8. **Provenance**, last, when an agent wrote the change; see "Provenance" below.
 
+## Images for an interface change
+
+A pull request that changes what a person sees always has images in its description: before and
+after for each state it changes, or the finished screen for something new. Use a video when the change
+is motion or a flow. Words and text tables do not replace them, and nobody has to ask for them.
+
+- Take the before images first, while the base is still running. Read
+  [screenshots and video](references/screenshots-and-video.md) to capture and attach them.
+- When you cannot capture them, put the table in the description with a slot for each image, and tell
+  the person, outside it, to fill the slots before the pull request opens.
+- When interface files change and nothing on screen does, say so in one line and add no images.
+- In a review, a visible change without images is a finding to fix before the merge.
+
 ## Show one real run
 
 When the change alters what a command, endpoint, screen, or job does, show one real run of it
@@ -49,16 +62,10 @@ from the point of view of a customer or user: what they had, what they did, and 
 back, before and after the change.
 
 - Take the example from a real scenario: the business case or the report that led to the
-  change, with realistic names and data. Not a contrived fixture with `foo` and `bar`: that shows
-  a code path ran, not that the feature does what its user needs. Replace anything private.
-- The reader should be able to tell from the description alone how the feature works, so a
-  feature built wrongly is caught before merge.
-- Show the inputs and outputs themselves, in code blocks. A change to an interface attaches
-  screenshots of each state it changes, before and after, or a video when the change is motion
-  or a flow a still cannot show. Read [screenshots and video](references/screenshots-and-video.md)
-  to capture and attach them.
-  A table, a checklist, or a sentence such as "now reports 2 instead of 4" summarizes a run
-  and does not replace it. A table may sit beside the run when there are several cases.
+  change, with realistic names and data, not a contrived fixture with `foo` and `bar`. Replace
+  anything private.
+- Show the inputs and outputs themselves, in code blocks. A table, a checklist, or a sentence such
+  as "now reports 2 instead of 4" may sit beside the run, and does not replace it.
 - Copy the output; do not retype or tidy it. Cut a long output only with a visible marker, and
   keep the lines that differ. When the behavior was not run, say so; write no output that was
   not produced.
@@ -78,10 +85,8 @@ Use a table whenever the change moves something a reader can compare.
 | User interface | State, before and after screenshots                 |
 
 - Give measured numbers with the method and sample size. Do not claim a speedup without them.
-- For each flag, say what it covers and what happens when it is off. A reviewer needs to know
-  which code paths the flag does not protect.
-- Keep one row per case. Leave out rows that did not change, except a case a reviewer would
-  worry about: show that one as unchanged.
+- For each flag, say what it covers, what it does not protect, and what happens when it is off.
+- Keep one row per case. Leave out unchanged rows, except one a reviewer would worry about.
 
 ## Detail the change warrants
 
@@ -96,9 +101,8 @@ Use a table whenever the change moves something a reader can compare.
 - Put long inventories, secondary diagrams, and calculations in a collapsed `<details>` block.
   Keep the problem, the main table, and material risks outside it. Leave a blank line after
   `</summary>` and before `</details>`, or the Markdown inside does not render.
-- A one-line fix needs only prose.
-
-Read [examples](references/examples.md) when choosing between a table, a diagram, and prose.
+- A one-line fix needs only prose. Read [examples](references/examples.md) to pick a table, diagram,
+  or prose.
 
 ## When CI caught what local checks missed
 
@@ -111,13 +115,10 @@ turns green. An outage or a failure that can only happen in CI is not a gap; do 
 
 - Routine passing checks. "Tests pass" and "lint is clean" are what CI reports. Mention a check
   only when it is new, was skipped, or is the evidence for a claim.
-- A file-by-file narration of the diff.
-- The history of the work: abandoned attempts, the order things were done in, the conversation
-  that led here.
+- A file-by-file narration of the diff, and the history of the work, such as abandoned attempts.
 - Anything private when the repository is public.
 
-Say plainly what was not done or not verified. A known gap stated in the description costs less
-than one found in review.
+Say plainly what was not done or not verified: a stated gap costs less than one found in review.
 
 ## Provenance
 
@@ -129,8 +130,7 @@ find the session that holds the reasoning.
   local database with a prepared fixture and no production data.
 - **Agent:** the agent and its model, and the session name or id. The model is the agent's own
   claim, which nothing in the pull request can prove; say so.
-- **Harness:** the tool the agent ran in, such as Antigravity, the Claude Code CLI, or the
-  Claude Code desktop app. The same model behaves differently in each.
+- **Harness:** the tool the agent ran in, such as the Claude Code CLI or its desktop app.
 - **Branch or worktree** the work was done in.
 
 Leave out the machine's hostname, the account's username, and absolute paths: they are private
