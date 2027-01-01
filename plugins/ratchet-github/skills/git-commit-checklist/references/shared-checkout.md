@@ -40,8 +40,9 @@ a sign that it is stale. Remove one only when all of these hold:
    the file system the repository is on. A placeholder goes away when the command that holds it
    ends.
 
-If you cannot see other sessions' processes, leave the lock and report it. Remove it with the age check in the same command, so a
-new lock created since the checks is not removed, and only a regular file at that path:
+If you cannot see other sessions' processes, leave the lock and report it. Remove it with the age
+check in the same command, so a new lock created since the checks is not removed, and only a
+regular file at that path:
 `find "$lock" -maxdepth 0 -type f -mmin +5 -delete`.
 
 Removing a lock that a live command still holds lets two writers replace the file at once, and
