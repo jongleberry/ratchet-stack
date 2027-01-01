@@ -10,14 +10,16 @@ Read every applicable `AGENTS.md` first. Repository-local policy overrides these
 What a person sees before and after they act should match what the server will do, in a web app, a
 native app, or a command-line tool. For where a React app puts these pieces, use `react-app-structure`.
 
-Most changes touch one of these. Read its reference before you write or review:
+Most changes touch one of these. Follow the rule here, and read its reference for the cases it meets:
 
-- an action that creates, changes, or removes a record: [every copy on screen](references/stale-copies.md),
-  such as other lists, counts, and sidebars;
-- an action that removes, disables, or swaps the control just used, or opens or closes a dialog:
-  [keyboard focus](references/keyboard-focus.md);
-- a form, editor, or dialog a person can leave with work in it: [unsaved changes](references/unsaved-changes.md);
-- a row, header, card, toolbar, or dialog layout: [narrow screens](references/narrow-screens.md).
+- An action that creates, changes, or removes a record updates every copy on screen: search the code for
+  the other lists, counts, sidebars, and open panes that read it. See [stale copies](references/stale-copies.md).
+- An action that removes, disables, or swaps the control just used moves keyboard focus to a named place:
+  the next row, or the heading when none is left. See [keyboard focus](references/keyboard-focus.md).
+- A form or dialog asks before it discards changed text, on Cancel, Escape, and a click outside alike, and
+  closes at once when nothing changed. See [unsaved changes](references/unsaved-changes.md).
+- In a row, card, or toolbar, text a person wrote wraps (`min-width: 0`, `overflow-wrap: anywhere`), not cut
+  with an ellipsis. Buttons and badges keep their size, and the row wraps at 320px. See [narrow screens](references/narrow-screens.md).
 
 ## Show only the actions the viewer can take
 
@@ -141,10 +143,8 @@ reviewing row actions, a confirmation dialog, or a retry after a timeout.
 
 ## Review
 
-For each action in the diff, ask where its visibility comes from, what the viewer sees when it is
-blocked, what a second row's action does to it, which other copies of the record it leaves stale, and
-where keyboard focus is when it ends. For each error path, ask whether a rate limit, invalid input,
-and an outage read differently. For each submit, ask whether the keyboard can send it, what shows
-while it runs, what happens when a part fails or someone types during the save, and what it
-overwrites when the form is a day old or its last save timed out. For each count, ask whether it is
-the server's total.
+For each action, ask where its visibility comes from, what shows when it is blocked, what a second row's
+action does to it, which copies it leaves stale, and where focus is when it ends. For each error path, ask
+whether a rate limit, invalid input, and an outage read differently. For each submit, ask whether the
+keyboard can send it, what shows while it runs, what happens when a part fails or someone types during the
+save, and what it overwrites when the form is a day old. For each count, ask whether it is the server's total.
