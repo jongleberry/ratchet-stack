@@ -9,6 +9,10 @@ Each still gets a loading case and an answer case. Nothing is planned.
 
 ## Evals
 
+- [ ] **The `ci-gap-section` grader and the trade-off rule disagree.** On 2027-01-01 UTC Sonnet passed 12 of 15 on one text and
+      11 of 18 on the next, and most misses differed from passing answers only in how they worded the dropped alias. The grader
+      bans the alias attempt's history, and the skill asks for a row on that choice. Say in the grader that a trade-off row is
+      allowed and "was tried and dropped" is not, then run nine attempts.
 - [ ] **The rule on keeping painted content still has no case that the older text fails.** On 2026-12-31 UTC Haiku passed the
       toolbar case 5 of 6 with the rule and 4 of 6 with the text before it, and the sidebar case 6 of 6 with either. Two drafts,
       a dismissible notice and a build error about search params, passed 3 of 3 unaided on both models and were dropped. Nothing
