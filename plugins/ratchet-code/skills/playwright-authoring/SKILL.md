@@ -64,7 +64,8 @@ control is the failure the test exists to catch.
 
 Open a later page by URL only for a reason, and write the reason in a comment beside the `goto`:
 
-- The URL is itself what is under test, such as a link sent by email or a shared URL.
+- The URL is itself what is under test, such as a link sent by email or a shared URL. A request that
+  names a view by its URL only says which view: when a control leads there, click it.
 - The test checks how one page behaves, not how a user reaches it, such as the route sweep above
   or a page loaded right after seeding its state.
 
