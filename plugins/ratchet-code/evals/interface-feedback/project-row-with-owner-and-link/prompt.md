@@ -1,5 +1,5 @@
 ---
-description: A row with a project name, a URL, a status, and two buttons stays inside a narrow screen: the long text can shrink or wrap, and the status and buttons stay whole.
+description: A row with a project name, a URL, a status, and two buttons stays inside a narrow screen; the long text can shrink or wrap, and the status and buttons stay whole.
 tags: [interface-feedback, skill-fired, outcome]
 max_turns: 10
 allowed_tools: [Read, Glob, Grep, Skill]
