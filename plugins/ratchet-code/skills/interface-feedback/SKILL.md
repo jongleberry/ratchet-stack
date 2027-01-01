@@ -1,15 +1,23 @@
 ---
 name: interface-feedback
-description: You must load this before you answer or act when writing or reviewing interface code that shows an action button, a count, text built from data, a toast or error message, a form's submit, or a one-time code field, including a review of a panel or component. Show only actions the server allows and totals it sent, render errors by code, and never let a submit half succeed in silence.
+description: You must load this before you answer or act when writing or reviewing interface code that shows an action button, a count, text built from data, a toast or error, a form's submit, or a one-time code field, or that lays out a row, card, or dialog, including a review. Show only actions the server allows and totals it sent, render errors by code, and never let a submit half succeed in silence.
 ---
 
 # Interface feedback
 
 Read every applicable `AGENTS.md` first. Repository-local policy overrides these defaults.
 
-What a person sees before and after they act should match what the server will do. These rules
-hold in any interface: a web app, a native app, a command-line tool. For where a React app puts
-these pieces, use `react-app-structure`.
+What a person sees before and after they act should match what the server will do, in a web app, a
+native app, or a command-line tool. For where a React app puts these pieces, use `react-app-structure`.
+
+Most changes touch one of these. Read its reference before you write or review:
+
+- an action that creates, changes, or removes a record: [every copy on screen](references/stale-copies.md),
+  such as other lists, counts, and sidebars;
+- an action that removes, disables, or swaps the control just used, or opens or closes a dialog:
+  [keyboard focus](references/keyboard-focus.md);
+- a form, editor, or dialog a person can leave with work in it: [unsaved changes](references/unsaved-changes.md);
+- a row, header, card, toolbar, or dialog layout: [narrow screens](references/narrow-screens.md).
 
 ## Show only the actions the viewer can take
 
@@ -29,8 +37,7 @@ these pieces, use `react-app-structure`.
 - Keep the way to delete, revoke, or export a viewer's own data reachable after they lose the
   role, flag, or plan that let them create it; the server keeps that action allowed. See
   "Removing your own data outlives the gate" in `ratchet-backend:http-api-design`.
-- A link to a page is an action too. Do not send a viewer to a page where they can do nothing,
-  such as an admin page with no action they are allowed.
+- A link is an action too. Do not send a viewer to a page where they can do nothing.
 
 ## Render errors by code
 
@@ -93,21 +100,13 @@ function errorText(err: ApiError): string {
   is disabled and says so ("Saving..."). Otherwise a slow save looks like a dead button.
 - A panel that loads its choices ends in one of three states: the choices, an empty state, or an
   error with a way to try again. A toast alone leaves the panel on "Loading..." for good.
+- Report a failure once, beside what failed. A toast and an inline alert for one error are read out twice.
+- Retry repeats the step that failed, not the ones before it: a failed save does not upload the file again.
 
 ## A one-time code submits itself
 
-- A sign-in or confirmation code that the person types, pastes, or autofills submits as soon as it is
-  complete and valid in form, with no click or Enter. Strip spaces and hyphens before the check, and
-  do not set a `maxLength` that cuts a pasted "123 456" short.
-- It submits once. The automatic submit, Enter, and the button share one handler, which returns early
-  while a request runs. In React, guard with a ref, since state is stale until the next render.
-- Submit from the input's change event, not from an effect that watches the value. An effect also
-  fires for a code prefilled from a link, and that one waits for the button: link scanners open
-  links too. Keep the submit button, for that and for a retry.
-- A wrong code shows the error and leaves the field focused and editable. Do not resend it until the
-  person changes it or submits again. While the request runs, `readOnly` locks the field and keeps
-  its focus.
-- Every code field in an app works this way. When a change touches one, compare it with the others.
+A complete code submits once, with no click, however it was typed, pasted, or autofilled; one prefilled
+from a link waits for the button. Read [one-time codes](references/one-time-codes.md) for any such field.
 
 ## Two actions run at once
 
@@ -125,7 +124,7 @@ reviewing row actions, a confirmation dialog, or a retry after a timeout.
   is not in the request, and it is lost when the form closes, resets, or reloads on success. In a
   browser, put the fields in `<fieldset disabled={saving}>`. Unlock them when the save fails, with
   the draft intact. Where a person keeps typing between sends, such as a chat composer, leave the
-  field editable instead, and clear only the text that was sent. Check keyboard focus afterwards.
+  field editable instead, and clear only the text that was sent.
 - An edit form sends only the fields the person changed. Sending every field also sends the old ones: a
   title edit from yesterday's tab turns a post made private today back to public. When a newer record
   arrives, a save's response included, fields the person did not touch take its values. Send a cleared field as an explicit empty value. The server half is
@@ -143,8 +142,9 @@ reviewing row actions, a confirmation dialog, or a retry after a timeout.
 ## Review
 
 For each action in the diff, ask where its visibility comes from, what the viewer sees when it is
-blocked, and what a second row's action does to it. For each error path, ask whether a rate limit,
-invalid input, and an outage read differently. For each submit, ask whether the keyboard can send
-it, what shows while it runs, what happens when a part fails or someone types during the save, and
-what it overwrites when the form is a day old or its last save timed out. For each one-time code field, ask whether a pasted
-code submits once and a prefilled one waits. For each count, ask whether it is the server's total.
+blocked, what a second row's action does to it, which other copies of the record it leaves stale, and
+where keyboard focus is when it ends. For each error path, ask whether a rate limit, invalid input,
+and an outage read differently. For each submit, ask whether the keyboard can send it, what shows
+while it runs, what happens when a part fails or someone types during the save, and what it
+overwrites when the form is a day old or its last save timed out. For each count, ask whether it is
+the server's total.
