@@ -34,13 +34,13 @@ a sign that it is stale. Remove one only when all of these hold:
    loses that: run `ps -eo pid,args` alone, and filter its output in a separate step. For each
    git process, find the repository it targets: its `-C`, `--git-dir`, or `--file` argument, a
    `GIT_DIR` in `/proc/<pid>/environ`, and otherwise `readlink /proc/<pid>/cwd` (`lsof -p <pid>`
-   on macOS), also outside the sandbox.
+   on macOS), also outside the sandbox. A git process whose repository you cannot tell counts as
+   working in this one: leave the lock.
 3. It is not a mount, such as a sandbox's read-only placeholder: `findmnt -T "$lock"` shows only
    the file system the repository is on. A placeholder goes away when the command that holds it
    ends.
 
-If you cannot see other sessions' processes, or cannot tell which repository a git process
-targets, leave the lock and report it. Remove it with the age check in the same command, so a
+If you cannot see other sessions' processes, leave the lock and report it. Remove it with the age check in the same command, so a
 new lock created since the checks is not removed, and only a regular file at that path:
 `find "$lock" -maxdepth 0 -type f -mmin +5 -delete`.
 
