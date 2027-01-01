@@ -51,6 +51,21 @@ Start A, then start B while A is held. Then, each as its own test:
 When the list runs one operation at a time on purpose, test that instead: while A is held, B is
 unavailable and sends nothing.
 
+## The edit after a lost reply
+
+A form that compares its draft with the values it loaded can leave out a correction. Use a fake server
+that keeps the record, so that it can store a write and still fail the reply, and assert on its
+record, not on the form: the form shows the draft whether or not it was sent.
+
+- Store a change and lose its reply, set the field back, edit another field, and save. The server's
+  record has both the old value and the new edit.
+- Change a field of the record that the form did not touch before the retry. It is still there after.
+- Give the read that follows the lost reply its own gate. While it is held, the form does not say
+  saved or failed. When it fails, the retry sends only the read, and the draft is intact.
+- Refuse the same write instead: the record never changed, and the action comes back.
+- For a create, send the same content again and count one record. Then start a new one on purpose,
+  with the same content, and count two.
+
 ## Streaming
 
 - Partial chunks: a message split across chunk boundaries renders once, whole.

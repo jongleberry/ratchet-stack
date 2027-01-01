@@ -45,4 +45,22 @@ than the write's response when a read follows it.
 A timeout or a dropped connection does not say whether the write landed. Do not show it as refused.
 
 - Resend unchanged content with the same client-generated id, so the server drops the repeat.
+- A deliberate new create gets a new id, or the server drops it as a repeat.
 - If the person edited the content since, first check whether the earlier version landed.
+
+### The next edit after a lost reply
+
+An edit form that compares its draft with the values it loaded goes wrong here. A private item is
+set to public, the server saves that, and the reply is lost. The person sets it back to private and
+edits the title. Visibility now equals the value first loaded, so the form sends the title alone, says
+"Saved", and the item stays public.
+
+- After a lost reply, read the record again and compare the draft with what the read returned. Keep
+  the draft as the person left it.
+- Send only the fields that differ. A full record would undo what someone else changed meanwhile.
+- If the read fails, offer to retry the read, and hold the save until one succeeds. Where the save
+  cannot wait, also send every field of the request whose outcome is unknown, even one set back to
+  its first value.
+- A read can run before a slow write lands. Where the server can still finish a timed-out request,
+  send the version the read returned with the next save, so the server can refuse one that is stale.
+- A refused write needs none of this: the record did not change.

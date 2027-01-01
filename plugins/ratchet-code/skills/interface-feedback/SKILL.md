@@ -37,8 +37,7 @@ these pieces, use `react-app-structure`.
 The server sends an error code beside its message (`ratchet-backend:error-handling` owns that
 contract). The client:
 
-- maps the code to text from its own message catalog, so wording and translation live in one
-  place;
+- maps the code to text from its own message catalog, the one place for wording and translation;
 - shows the server's message for a code the catalog does not have yet, instead of a generic one;
 - shows the details the error carries, such as the wait in `retry_after` or the limit that was
   reached ("You can post again in 4 minutes");
@@ -98,8 +97,8 @@ function errorText(err: ApiError): string {
 ## A one-time code submits itself
 
 - A sign-in or confirmation code that the person types, pastes, or autofills submits as soon as it is
-  complete and valid in form, with no click or Enter. Strip spaces and
-  hyphens before the check, and do not set a `maxLength` that cuts a pasted "123 456" short.
+  complete and valid in form, with no click or Enter. Strip spaces and hyphens before the check, and
+  do not set a `maxLength` that cuts a pasted "123 456" short.
 - It submits once. The automatic submit, Enter, and the button share one handler, which returns early
   while a request runs. In React, guard with a ref, since state is stale until the next render.
 - Submit from the input's change event, not from an effect that watches the value. An effect also
@@ -126,19 +125,20 @@ reviewing row actions, a confirmation dialog, or a retry after a timeout.
   is not in the request, and it is lost when the form closes, resets, or reloads on success. In a
   browser, put the fields in `<fieldset disabled={saving}>`. Unlock them when the save fails, with
   the draft intact. Where a person keeps typing between sends, such as a chat composer, leave the
-  field editable instead, and on the reply clear only the text that was sent. Disabling the focused
-  field can drop keyboard focus: check where it is afterwards.
-- An edit form sends only the fields the person changed, compared with the values it loaded. A form
-  that sends every field also sends the old ones: a title edit from a tab opened yesterday turns a
-  post made private today back to public, and nobody chose that. Send a cleared field as an explicit
-  empty value, not by leaving it out. The server half is "Updates" in
-  `ratchet-backend:http-api-design`. When the endpoint only replaces the whole record, send the
-  version the form loaded, so the server can refuse a stale save.
+  field editable instead, and clear only the text that was sent. Check keyboard focus afterwards.
+- An edit form sends only the fields the person changed, compared with what the server last returned.
+  Sending every field also sends the old ones: a title edit from yesterday's tab turns a post made
+  private today back to public. Send a cleared field as an explicit empty value. The server half is
+  "Updates" in `ratchet-backend:http-api-design`. When the endpoint only replaces the whole record,
+  send the version the form loaded, so the server can refuse a stale save.
+- A save that timed out may have landed. Before the next save, read the record again and compare with
+  that, or a field set back to its first value looks unchanged and is left out. Write that read in the
+  change that sends only changed fields; do not leave it as a follow-up.
 - When a write is refused because something changed elsewhere (often a 403, 404, or 409), say what
   happened, and refetch the state the controls are drawn from: the row, its permission fields, its
   counts. Otherwise the page keeps offering Approve on a request another person already rejected.
-  Keep those controls busy until the refetch lands, not until the refusal does; if it fails, offer to
-  retry it. Keep what the person typed. A failure worth retrying, such as a timeout, keeps the action.
+  Keep those controls busy until the refetch lands; if it fails, offer to retry it. Keep the draft. A
+  failure worth retrying, such as a timeout, keeps the action.
 
 ## Review
 
@@ -146,5 +146,5 @@ For each action in the diff, ask where its visibility comes from, what the viewe
 blocked, and what a second row's action does to it. For each error path, ask whether a rate limit,
 invalid input, and an outage read differently. For each submit, ask whether the keyboard can send
 it, what shows while it runs, what happens when a part fails or someone types during the save, and
-what it overwrites when the form is a day old. For each one-time code field, ask whether a pasted
+what it overwrites when the form is a day old or its last save timed out. For each one-time code field, ask whether a pasted
 code submits once and a prefilled one waits. For each count, ask whether it is the server's total.
