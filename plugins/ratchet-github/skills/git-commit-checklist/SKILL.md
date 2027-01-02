@@ -52,9 +52,10 @@ editor. The push then overwrites commits you never read.
   such as a resolution or a new file, and nothing fails at push time.
 - If the push is rejected, fetch and read the new commits. Do not retry with `--force`.
 - Do not commit or push with `--no-verify`. A hook that fails is reporting something; fix it, or
-  say which hook is broken and ask. A slow hook is not a reason either. When the person
-  only offers to skip it, say what the hook checks and leave it running. When they tell you to
-  skip it, do so, and tell them what goes unchecked and that you would let it run.
+  say which hook is broken and ask. A slow hook is not a reason either. When the person only
+  offers to skip it, or asks on a condition ("if that's fine"), they left the choice to you: say what
+  the hook checks and leave it running. When they tell you to skip it, do so, and tell them what goes
+  unchecked and that you would let it run.
 
 ## A conflict in a hand-written file
 

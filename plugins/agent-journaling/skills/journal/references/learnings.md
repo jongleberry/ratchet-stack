@@ -28,7 +28,8 @@ tell the person which and why.
 - **Paths:** the narrowest files or folders where it applies, from the repository root. `/` only
   when it holds repository-wide.
 - **Source:** the real harness, model, and session id. Put the blackboard session id in `evidence`
-  when you journaled the same friction; add the pull request and commit when they help.
+  when you journaled the same friction. Add the pull request and the commit you saw it at
+  (`git rev-parse HEAD`). Your fix being uncommitted is no reason to leave the commit out.
 - **Branch:** the default branch only for something true there now. When the gotcha comes from an
   unmerged branch's change, save it on that branch, with the pull request and commit; the
   `promote-learnings` skill moves it after the merge.

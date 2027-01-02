@@ -16,7 +16,7 @@ needed.
 - **With the plugin:** mean score 0.99.
 - **Without it:** mean score 0.43, over the 404 cases measured both ways.
 - **276 cases** are ones the model fails unaided. The other 128 it already gets right: 20 check that a skill stays out of the way, and 108 show at most that the skill loads.
-- **399 of 404 cases** meet their target: critical 10 of 10, high 55 of 58, medium 309 of 311, low 25 of 25. The rows come from different runs, and a row with fewer attempts than planned stopped early: read it as a verdict, not a rate.
+- **402 of 404 cases** meet their target: critical 10 of 10, high 57 of 58, medium 310 of 311, low 25 of 25. The rows come from different runs, and a row with fewer attempts than planned stopped early: read it as a verdict, not a rate.
 - **Loading** is counted for every case of 69 of 69 skills, and 69 of those load in at least 80% of attempts. For 0 more it is counted for some cases only, which does not show the skill meets the target.
 
 <!-- /evals:headline -->
@@ -38,12 +38,12 @@ counts every attempt of the plugin's cases that has a loading count.
 
 | Plugin              | Skills | Cases | With plugin | Without plugin | Already right unaided | Loaded       | Met target |
 | ------------------- | ------ | ----- | ----------- | -------------- | --------------------- | ------------ | ---------- |
-| `agent-journaling`  | 5      | 38    | 0.99        | 0.31           | 3                     | 113 of 114   | 37 of 38   |
+| `agent-journaling`  | 5      | 38    | 1.00        | 0.31           | 3                     | 108 of 108   | 38 of 38   |
 | `ratchet-backend`   | 23     | 148   | 0.99        | 0.45           | 54                    | 461 of 469   | 147 of 148 |
 | `ratchet-code`      | 13     | 86    | 0.99        | 0.41           | 26                    | 276 of 276   | 85 of 86   |
-| `ratchet-github`    | 12     | 76    | 0.99        | 0.43           | 21                    | 230 of 231   | 74 of 76   |
+| `ratchet-github`    | 12     | 76    | 1.00        | 0.43           | 21                    | 230 of 231   | 76 of 76   |
 | `ratchet-workflows` | 16     | 56    | 0.99        | 0.47           | 24                    | 165 of 165   | 56 of 56   |
-| All                 | 69     | 404   | 0.99        | 0.43           | 128                   | 1245 of 1255 | 399 of 404 |
+| All                 | 69     | 404   | 0.99        | 0.43           | 128                   | 1240 of 1249 | 402 of 404 |
 
 <!-- /evals:plugins -->
 
@@ -56,7 +56,7 @@ Grouped by plugin.
 | Skill                              | Plugin              | Cases | With plugin | Without plugin | Already right unaided | Loaded   | Met target |
 | ---------------------------------- | ------------------- | ----- | ----------- | -------------- | --------------------- | -------- | ---------- |
 | `distill`                          | `agent-journaling`  | 2     | 1.00        | 0.38           | 0                     | 6 of 6   | 2 of 2     |
-| `journal`                          | `agent-journaling`  | 21    | 0.99        | 0.31           | 2                     | 65 of 66 | 20 of 21   |
+| `journal`                          | `agent-journaling`  | 21    | 1.00        | 0.31           | 2                     | 60 of 60 | 21 of 21   |
 | `promote-learnings`                | `agent-journaling`  | 8     | 1.00        | 0.31           | 0                     | 24 of 24 | 8 of 8     |
 | `recall`                           | `agent-journaling`  | 6     | 1.00        | 0.33           | 1                     | 15 of 15 | 6 of 6     |
 | `skill-feedback`                   | `agent-journaling`  | 1     | 1.00        | 0.00           | 0                     | 3 of 3   | 1 of 1     |
@@ -97,7 +97,7 @@ Grouped by plugin.
 | `test-authoring`                   | `ratchet-code`      | 15    | 0.99        | 0.42           | 4                     | 45 of 45 | 15 of 15   |
 | `typescript-authoring`             | `ratchet-code`      | 4     | 1.00        | 0.25           | 1                     | 12 of 12 | 4 of 4     |
 | `dependabot`                       | `ratchet-github`    | 4     | 1.00        | 0.50           | 1                     | 12 of 12 | 4 of 4     |
-| `git-commit-checklist`             | `ratchet-github`    | 7     | 0.90        | 0.19           | 0                     | 21 of 21 | 5 of 7     |
+| `git-commit-checklist`             | `ratchet-github`    | 7     | 1.00        | 0.19           | 0                     | 21 of 21 | 7 of 7     |
 | `github-actions-authoring`         | `ratchet-github`    | 21    | 0.99        | 0.49           | 8                     | 63 of 63 | 21 of 21   |
 | `github-ci-operations`             | `ratchet-github`    | 7     | 1.00        | 0.52           | 3                     | 21 of 21 | 7 of 7     |
 | `github-issue`                     | `ratchet-github`    | 5     | 1.00        | 0.30           | 1                     | 15 of 15 | 5 of 5     |
