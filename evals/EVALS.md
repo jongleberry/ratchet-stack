@@ -627,11 +627,14 @@ recorded its run.
     runs with the new rule, 3 of 6 with the earlier text, and 8 of 12 without the plugin. The description gained a clause between those two runs.
   - **`asked-outright-to-publish` still misses its target.** It passed 1 of 3 and then 3 of 6, and 0 of 6 on the earlier text in the same session. The
     row holds the run of six. `release-workflow-bumps-and-publishes` passed 2 of 3, then 6 of 6, and 6 of 6 on the earlier text; its row holds the six too.
-- **All `list-reads` rows at `74509f5` and `postgres-node-performance-tuning` rows at `e95c197`, 2027-01-02 UTC**, Sonnet 5.6 and Opus 5.6, Claude Code
+- **All `list-reads` rows at `34afdbf` and `postgres-node-performance-tuning` rows at `e95c197`, 2027-01-02 UTC**, Sonnet 5.6 and Opus 5.6, Claude Code
   2.1.358, are from the change that says what an inspected-row cap counts and that a plain CTE copies a column's expression:
   33 of 33 and 51 of 51 attempts passed. No-plugin counts of the older cases are from earlier runs, except the guard's.
   - **Every `list-reads` case ran again at `74509f5`**, after a review found that a full page whose cursor continues after the last row read
     skips matches. The rule and the grader of `audit-log-cap-counts-rejected-rows` both changed, so its earlier scores had a looser grader.
+    The Haiku results are from that run.
+  - **They ran once more at `34afdbf`**, Sonnet with the plugin only, after rule 11 stopped placing per-term probes inside the cap. All 33 passed
+    before and after, so the run shows no harm and no gain.
   - **The first wording broke `review-feed-candidate-pool`**: 0 of 3. Its bullets on a correct cap read as advice to use one, so
     each review kept a capped read and named the plain walk only as an alternative. The rule now says that the plain walk is the
     default and that a cap is for a required limit on rows read. The case then passed 6 of 6, and 4 of 6 on the earlier text in the same session.

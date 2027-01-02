@@ -69,7 +69,8 @@ ranking over every row is its global-ranking rule, not a list read.
     (tags, ids, keywords, statuses), set a maximum count per query. Every surface that accepts the
     filter (API, UI, export, internal callers) rejects an over-cap request with the same
     validation error, so no path reaches the query with more. Then probe an index with one keyed
-    `EXISTS` per term, inside the one walk and its inspected-row cap of rules 5 and 8. Do not
+    `EXISTS` per term, in the `WHERE` of the one walk. Where rule 5 requires an inspected-row cap, the
+    probes go outside the cap's `LIMIT`, since they do not bound the index range. Do not
     `IN (...)` an unbounded list. Bound the query's input, not the stored data: do not cap how
     many tags an item may carry to make a query cheap.
 12. **Lookups that add fields to the page start together**, not each on the rows the last one
