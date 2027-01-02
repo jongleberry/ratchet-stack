@@ -11,6 +11,7 @@ For each action, say where focus is when it ends:
 | What the action does                          | Where focus goes                                                              |
 | --------------------------------------------- | ----------------------------------------------------------------------------- |
 | Disables its own button while it runs         | stays: use `aria-disabled="true"` and a handler that returns early            |
+| Saves a form that stays open                  | stays on the button, also when nothing is left to change: `aria-disabled`     |
 | Removes its row                               | the next row, else the row before, else the list's heading or its empty state |
 | Swaps its button, such as Follow for Unfollow | the new button; keep one element and change its label where you can           |
 | Leaves its button disabled for good           | the next control the person can use, or the heading of its section            |

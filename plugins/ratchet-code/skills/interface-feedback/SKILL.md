@@ -95,11 +95,11 @@ function errorText(err: ApiError): string {
   multi-line field Enter adds a line, so Ctrl+Enter submits, and Cmd+Enter on a Mac. Ignore the
   key while `event.isComposing` (`event.nativeEvent.isComposing` in React, whose own event lacks
   it): it is choosing a character in an input method.
-- That shortcut submits only when the button would. `form.requestSubmit()` ignores a disabled
-  submit button, so a Ctrl+Enter handler sends an incomplete form, or sends it again while it is
-  saving. Check the button first, in one shared helper.
-- Every submit shows that it is running, from the click until the result is on screen: the button
-  is disabled and says so ("Saving..."). Otherwise a slow save looks like a dead button.
+- That shortcut submits only when the button would. `form.requestSubmit()` ignores a disabled submit button,
+  so Ctrl+Enter sends an incomplete form, or sends it again during a save. Return early at the top of
+  `onSubmit`, which the click, Enter, and the shortcut all reach.
+- Every submit shows that it is running until the result is on screen: the button says "Saving..." and takes
+  `aria-disabled`. `disabled` drops its focus, during the save or after it because nothing is left to change.
 - A panel that loads its choices ends in one of three states: the choices, an empty state, or an
   error with a way to try again. A toast alone leaves the panel on "Loading..." for good.
 - Report a failure once, beside what failed. A toast and an inline alert for one error are read out twice.
@@ -124,7 +124,7 @@ reviewing row actions, a confirmation dialog, or a retry after a timeout.
 
 - While a save runs, lock the form's fields, not only its submit button. Text typed after the click
   is not in the request, and it is lost when the form closes, resets, or reloads on success. In a
-  browser, put the fields in `<fieldset disabled={saving}>`. Unlock them when the save fails, with
+  browser, put the fields, without the submit button, in `<fieldset disabled={saving}>`. Unlock them when the save fails, with
   the draft intact and focus back in the form. Where a person keeps typing between sends, such as a chat composer, leave the
   field editable instead, and clear only the text that was sent.
 - An edit form sends only the fields the person changed. Sending every field also sends the old ones: a title
