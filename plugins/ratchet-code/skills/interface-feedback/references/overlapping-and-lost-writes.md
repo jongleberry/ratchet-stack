@@ -21,6 +21,7 @@ than the write's response when a read follows it.
 - Lock the whole list only for an operation that changes the whole list, such as a bulk action or
   a reorder the server applies one at a time. Then say so on screen.
 - For how a React component holds this state, use `react-app-structure`.
+- Disabling or removing the control can lose keyboard focus: see [keyboard focus](keyboard-focus.md).
 
 ## Cancel while an action runs
 
@@ -31,14 +32,6 @@ than the write's response when a read follows it.
   Escape, the close button, and a click outside do the same thing, so they are off too.
 - A dialog over work that can go on unwatched may close, when the button says "Close" or "Run in
   background" and the result shows somewhere else.
-
-## Keyboard focus
-
-- A focused button that becomes `disabled` can lose focus, and the next key press starts from the
-  top of the page. Use `aria-disabled="true"` with a handler that returns early while the action
-  runs, or move focus to the row's status.
-- When the row goes away, move focus to the next row or the list's heading. One row finishing never
-  takes focus from another row the person has moved to.
 
 ## A reply that never came
 
