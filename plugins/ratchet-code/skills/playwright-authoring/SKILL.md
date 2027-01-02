@@ -64,7 +64,8 @@ control is the failure the test exists to catch.
 
 Open a later page by URL only for a reason, and write the reason in a comment beside the `goto`:
 
-- The URL is itself what is under test, such as a link sent by email or a shared URL.
+- The URL is itself what is under test, such as a link sent by email or a shared URL. A request that
+  names a view by its URL only says which view: when a control leads there, click it.
 - The test checks how one page behaves, not how a user reaches it, such as the route sweep above
   or a page loaded right after seeding its state.
 
@@ -134,6 +135,8 @@ Select elements the way a user or an assistive tool finds them, in this order:
 - A reply lost after the server saved is `await route.fetch()`, then `await route.abort()`. A
   rejected write is `route.fulfill({ status: 409 })`, which never reaches the server. `abort()` alone
   tests a write that was not sent.
+- Check who can see something after an edit from a second browser context, signed out or as another
+  user. The editor's page shows its own draft, and its owner can open a private item anyway.
 - Capture diagnostics (trace, screenshot) on failure.
 - Run against a production build, not a dev server. Clear stale build output and worker cache
   before starting servers, since leftovers cause false failures such as hydration mismatches and
