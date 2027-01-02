@@ -123,18 +123,18 @@ reviewing row actions, a confirmation dialog, or a retry after a timeout.
 ## A form is open while other things change
 
 - While a save runs, lock the form's fields, not only its submit button. Text typed after the click
-  is not in the request, and it is lost when the form closes, resets, or reloads on success. In a
-  browser, put the fields, without the submit button, in `<fieldset disabled={saving}>`. Unlock them when the save fails, with
-  the draft intact and focus back in the form. Where a person keeps typing between sends, such as a chat composer, leave the
-  field editable instead, and clear only the text that was sent.
-- An edit form sends only the fields the person changed. Sending every field also sends the old ones: a title
-  edit from yesterday's tab turns a post made private today back to public. When a newer record arrives, a
-  save's response included, fields the person did not touch take its values. Send a cleared field as an explicit
+  is not in the request, and it is lost when the form closes, resets, or reloads on success. In a browser, lock text fields with
+  `readOnly={saving}`: a `disabled` field, or one in `<fieldset disabled>`, drops keyboard focus when Enter sends the form, and unlocking
+  does not bring it back. Disable a select or checkbox, which has no `readOnly`, and focus it again in an effect after the save. A
+  failed save keeps the draft. Where a person types between sends, as in a chat, leave the field editable, and clear only what was sent.
+- An edit form sends only the fields the person edited. Sending every field also sends the old ones: a title
+  edit from yesterday's tab turns a post made private today back to public. Send a cleared field as an explicit
   empty value. The server half is "Updates" in `ratchet-backend:http-api-design`. When the endpoint only
   replaces the whole record, send the version the form loaded, so the server can refuse a stale save.
-- A save that timed out may have landed. Remember its fields and send them again with the next save, or one
-  set back to its first value looks unchanged and is left out: `draft[f] !== saved[f] || unconfirmed.has(f)`.
-  Write this in the change that sends only changed fields. See [lost replies](references/overlapping-and-lost-writes.md).
+- Keep those fields in one object, `edits`, set in each `onChange`. Show `{ ...record, ...edits }`, send `update(id, edits)` as it is, and clear it only
+  when a save succeeds or the person discards. Never build the request with `if (title !== record.title)`: when a save times out but landed, a field
+  set back to its first value is skipped and stays wrong on the server. Compare values only to decide whether closing asks first. A newer record, a
+  save's response included, replaces `record` unless its version is lower. See [lost replies](references/overlapping-and-lost-writes.md).
 - When a write is refused because something changed elsewhere (often a 403, 404, or 409), say what
   happened, and refetch the state the controls are drawn from: the row, its permission fields, its
   counts. Otherwise the page keeps offering Approve on a request another person already rejected.

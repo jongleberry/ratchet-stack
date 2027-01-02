@@ -43,35 +43,40 @@ A timeout or a dropped connection does not say whether the write landed. Do not 
 
 ### The next edit after a lost reply
 
-An edit form that compares its draft with the values it loaded goes wrong here. A private item is
-set to public, the server saves that, and the reply is lost. The person sets it back to private and
-edits the title. Visibility now equals the value first loaded, so the form sends the title alone, says
-"Saved", and the item stays public.
+An edit form that works out what changed by comparing its draft with the record goes wrong in three ways:
 
-Comparing the whole draft with a newer record goes wrong the other way. A field the person never
-touched still holds its old value in the draft, so it differs from a co-owner's edit, and sending it
-undoes that edit. An ordinary save's response can carry such an edit too.
+- **After a lost reply.** A private item is set to public, the server saves that, and the reply is lost. The
+  person sets it back to private and edits the title. Visibility now equals the value first loaded, so the
+  form sends the title alone, says "Saved", and the item stays public.
+- **After a newer record that matches.** The person types B over A. A refetch brings B, since a co-owner made
+  the same edit, so the field no longer looks changed. The next refetch brings C and replaces the person's B.
+- **After a co-owner's edit.** A field the person never touched still holds its old value, so it differs from
+  the newer record, and sending it undoes that edit.
 
-```ts
-const fields = ['title', 'description', 'visibility'] as const
-const changed = fields.filter((f) => draft[f] !== saved[f] || unconfirmed.has(f))
-try {
-  const record = await api.update(id, pick(draft, changed)) // the fields are locked while this runs
-  setSaved(record)
-  setDraft(record) // untouched fields take a co-owner's edit
-  unconfirmed.clear()
-} catch (err) {
-  if (outcomeUnknown(err)) changed.forEach((f) => unconfirmed.add(f)) // a timeout or a lost connection
+Keep the person's edits in an object of their own instead, and draw the form from both:
+
+```tsx
+const [record, setRecord] = useState(initial)
+const [edits, setEdits] = useState<Partial<Listing>>({}) // a field is here from its first change
+const values = { ...record, ...edits } // what the inputs show
+
+const takeNewer = (next: Listing) => setRecord((now) => (next.version > now.version ? next : now))
+useEffect(() => takeNewer(latest), [latest]) // a refetch or a poll: `edits` is not touched
+
+async function save() {
+  const saved = await api.update(id, edits) // the fields are locked; when this throws, `edits` stays
+  takeNewer(saved)
+  setEdits({})
 }
 ```
 
-- Save stays available while any field is unconfirmed, even when the draft equals what was loaded.
-- When a newer record arrives while the person is editing, such as from a refetch, replace `saved`, and
-  the draft of only the fields that are neither changed nor unconfirmed.
+- A save's response can be older than a refetch that landed while it was on its way, so it goes through the
+  same version check. Without versions, read the record again after the save and show that.
+- Save stays available while `edits` holds a field, even when its value equals what was loaded.
+  The warning about [unsaved changes](unsaved-changes.md) still compares values: text typed back is no loss.
 - Reading the record again after a timeout can tell the person whether the save landed. It does not
   replace sending the fields: the read can fail, or run before the slow write lands.
 - Where the API has versions, every save carries the version the form holds, the one that may time out
   included. The next save then raises the version and the server refuses the late write, or refuses the
   next save because the first one landed: read the record again, and send it with the new version.
   Without versions, a write that lands after the next save still wins: say so.
-- A refused write needs none of this: the record did not change.
