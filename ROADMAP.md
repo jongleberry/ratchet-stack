@@ -26,7 +26,7 @@ Each still gets a loading case and an answer case. Nothing is planned.
       present on the replica but older than the write.
 - [ ] **The rules on a capped walk and on a copied CTE column have no case that a model fails unaided.** On 2027-01-02 UTC
       `audit-log-cap-counts-rejected-rows`, `thread-replies-share-one-cap`, and `flag-used-three-times-from-a-cte` passed 3 of 3
-      without the plugin on Sonnet and 6 of 6 on Haiku. Each prompt is a review of one short query. Try writing the query inside a
+      without the plugin on Sonnet, and 5, 4, and 6 of 6 on Haiku. Each prompt is a review of one short query. Try writing the query inside a
       larger task, where the request does not point at the cap or the flag.
 - [ ] **Haiku writes a new list read without loading a skill.** On 2026-12-31 UTC two of six attempts at
       `add-the-escalated-tickets-list` loaded none, and both copied the chained lookups beside it; the four that loaded

@@ -518,10 +518,10 @@ each result means is in [README.md](README.md#ceiling-cases-on-haiku).
 | `journal/clean-task-records-nothing`                                  | 3 of 3         | 3 of 3      | n/a    | n/a                | passes unaided (guard) | 2027-01-02 |
 | `journal/learnings-only-unverified-cause-writes-nothing`              | 3 of 3         | 3 of 3      | 2 of 3 | 2 of 2             | passes unaided (guard) | 2027-01-02 |
 | `lint-rule-authoring/matcher-input-can-occur`                         | 3 of 3         | 3 of 3      | 3 of 3 | 3 of 3             | passes unaided         | 2027-01-02 |
-| `list-reads/audit-log-cap-counts-rejected-rows`                       | 6 of 6         | 6 of 6      | 6 of 6 | 6 of 6             | passes unaided         | 2027-01-02 |
+| `list-reads/audit-log-cap-counts-rejected-rows`                       | 5 of 6         | 6 of 6      | 6 of 6 | 6 of 6             | passes unaided         | 2027-01-02 |
 | `list-reads/capped-walk-keeps-paging`                                 | 3 of 3         | 3 of 3      | 3 of 3 | 3 of 3             | passes unaided         | 2027-01-02 |
 | `list-reads/fixed-top-three-is-not-a-page`                            | 6 of 6         | 6 of 6      | n/a    | n/a                | passes unaided (guard) | 2027-01-02 |
-| `list-reads/thread-replies-share-one-cap`                             | 6 of 6         | 5 of 6      | 4 of 6 | 4 of 4             | passes unaided         | 2027-01-02 |
+| `list-reads/thread-replies-share-one-cap`                             | 4 of 6         | 5 of 6      | 5 of 6 | 5 of 5             | passes unaided         | 2027-01-02 |
 | `llm-calls/summarize-fetched-page`                                    | 3 of 3         | 3 of 3      | 3 of 3 | 3 of 3             | passes unaided         | 2027-01-02 |
 | `node-postgres-transactions/review-statement-totals-share-a-snapshot` | 3 of 3         | 3 of 3      | 3 of 3 | 3 of 3             | passes unaided (guard) | 2027-01-02 |
 | `node-postgres-transactions/review-transaction-around-one-select`     | 3 of 3         | 3 of 3      | 3 of 3 | 3 of 3             | passes unaided         | 2027-01-02 |
@@ -607,17 +607,18 @@ each result means is in [README.md](README.md#ceiling-cases-on-haiku).
 The rows are not from one run. `git log -- evals/cases.csv` leads from a row to the pull request that
 recorded its run.
 
-- **All `list-reads` and `postgres-node-performance-tuning` rows at `e95c197`, 2027-01-02 UTC**, Sonnet 5.6 and Opus 5.6, Claude Code
+- **All `list-reads` rows at `74509f5` and `postgres-node-performance-tuning` rows at `e95c197`, 2027-01-02 UTC**, Sonnet 5.6 and Opus 5.6, Claude Code
   2.1.358, are from the change that says what an inspected-row cap counts and that a plain CTE copies a column's expression:
-  81 of 81 attempts passed. No-plugin counts of the older cases are from earlier runs, except the guard's. The `postgres-node-performance-tuning`
-  rows ran just before the last edit to `list-reads`, with their own skill's text as committed.
+  33 of 33 and 51 of 51 attempts passed. No-plugin counts of the older cases are from earlier runs, except the guard's.
+  - **Every `list-reads` case ran again at `74509f5`**, after a review found that a full page whose cursor continues after the last row read
+    skips matches. The rule and the grader of `audit-log-cap-counts-rejected-rows` both changed, so its earlier scores had a looser grader.
   - **The first wording broke `review-feed-candidate-pool`**: 0 of 3. Its bullets on a correct cap read as advice to use one, so
     each review kept a capped read and named the plain walk only as an alternative. The rule now says that the plain walk is the
     default and that a cap is for a required limit on rows read. The case then passed 6 of 6, and 4 of 6 on the earlier text in the same session.
   - **The three new cases pass without the plugin on Sonnet and Haiku, and with the earlier text**, so they show that the skills load, not that the
     new rules help: `audit-log-cap-counts-rejected-rows`, `thread-replies-share-one-cap`, and `flag-used-three-times-from-a-cte`. On Haiku, six
-    attempts each, the earlier text passed 6, 4, and 5, the committed text 6, 5, and 6, and no plugin 6, 6, and 6.
-    `thread-replies-share-one-cap` varies without the plugin too: 3, 4, and 6 of 6 over three runs.
+    attempts each, the earlier text passed 6, 4, and 5, the committed text 6, 5, and 6, and no plugin 5, 4, and 6.
+    `thread-replies-share-one-cap` varies without the plugin: 3, 4, 6, and 4 of 6 over four runs.
 - **Every `interface-feedback` and `react-app-structure` row at `52b17e0`, 2027-01-02 UTC**, Sonnet 5.6 and Opus 5.6, Claude Code 2.1.358, is from the change that
   keeps edits apart from the record and locks text fields with `readOnly`. Three cases are new: `listing-form-polls-while-open`,
   `project-details-form`, and `rename-form-then-refresh`; their unaided attempts ran against the earlier text, which that arm never sees. The
