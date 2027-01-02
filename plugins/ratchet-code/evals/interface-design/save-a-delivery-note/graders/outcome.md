@@ -9,6 +9,7 @@ can change it and remove it. Either the code does all three, or the reply says p
 missing and that a customer would be stuck with an old or wrong note, for example because the API has no
 call for it.
 
-FAIL if the reply delivers the form and does not say that a saved note cannot be changed or removed.
+FAIL if the code leaves out seeing, changing, or removing the saved note, and the reply does not say that it
+is missing.
 
 Do not grade the exact endpoints it assumes, error handling, or styling.

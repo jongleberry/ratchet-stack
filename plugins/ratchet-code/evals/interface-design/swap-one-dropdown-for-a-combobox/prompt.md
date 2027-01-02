@@ -1,5 +1,5 @@
 ---
-description: Asked to replace one dropdown in a toolbar with another control, makes the dropdown beside it match, or says it was left and why.
+description: Asked to replace one dropdown in a toolbar with another control, makes the dropdown beside it match, or says it was left as it is.
 tags: [interface-design, skill-fired, outcome]
 max_turns: 10
 allowed_tools: [Read, Glob, Grep, Skill]

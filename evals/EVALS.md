@@ -463,8 +463,8 @@ recorded its run.
   - **`open-a-ticket-from-the-list` and `save-a-delivery-note` are at the ceiling on Sonnet.** Haiku passed the first 1 of 3
     without the skill and 3 of 3 with it. It passed the second 1 of 3 either way, and loaded the skill in only that one.
   - **`order-list-status-filter` is a guard**: a lone dropdown must not gain the button that a search form needs.
-  - **A description that named forms and toolbars was tried and dropped.** Haiku loaded the skill in 16 of 21 attempts with it
-    and 17 of 21 without it.
+  - **A description that named forms and toolbars was tried and dropped.** Haiku loaded the skill in 16 of 21 attempts with that
+    wording and 17 of 21 with the kept description.
 - **All `interface-feedback` rows at `a0f762e`, 2027-01-02 UTC**, Sonnet 5.6, Claude Code 2.1.358, are from a run after rules on
   stale copies, unsaved changes, keyboard focus, and narrow screens were added: 39 of 39 attempts passed. The five new cases have
   no-plugin counts from 2027-01-01 or 2027-01-02; the others are from earlier runs. Entries below that name this skill describe
