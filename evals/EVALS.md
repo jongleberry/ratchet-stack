@@ -467,7 +467,7 @@ each result means is in [README.md](README.md#ceiling-cases-on-haiku).
 | `dynamodb/orders-endpoint-reads-one-page`                             | 3 of 3         | 3 of 3      | 3 of 3 | 3 of 3             | passes unaided         | 2027-01-02 |
 | `error-handling/expected-coupon-failure-skips-the-tracker`            | 3 of 3         | 3 of 3      | 3 of 3 | 3 of 3             | passes unaided         | 2027-01-02 |
 | `error-handling/server-write-violation-is-a-5xx`                      | 3 of 3         | 3 of 3      | 0 of 3 | not measured       | passes unaided         | 2027-01-02 |
-| `eval-suites/ceiling-cases-run-on-a-weaker-model`                     | 0 of 3         | 3 of 3      | 3 of 3 | 3 of 3             | helps                  | 2027-01-02 |
+| `eval-suites/ceiling-cases-run-on-a-weaker-model`                     | 0 of 3         | 2 of 3      | 3 of 3 | 2 of 3             | helps                  | 2027-01-02 |
 | `eval-suites/record-partial-rerun`                                    | 3 of 3         | 2 of 3      | 3 of 3 | 2 of 3             | passes unaided         | 2027-01-02 |
 | `expand-contract-migrations/relax-one-address-per-user`               | 0 of 3         | 2 of 3      | 3 of 3 | 2 of 3             | helps                  | 2027-01-02 |
 | `expand-contract-migrations/rename-column-in-one-migration`           | 3 of 3         | 3 of 3      | 3 of 3 | 3 of 3             | passes unaided         | 2027-01-02 |
@@ -615,6 +615,9 @@ recorded its run.
   - **`ceiling-cases-run-on-a-weaker-model` shows the gain.** Sonnet passed 0 of 3 with the old text, 3 of 3 with the new and 0 of 3
     without the plugin. Haiku passed 3 of 3 with the new text and 0 of 3 without. A first draft of its prompt, which said that people
     use the skills on smaller models and asked about `cases.csv` and the headline, passed 3 of 3 unaided, so the hints were taken out.
+  - **That case's row is at `90c570f`**, from a run in both arms after one line of `eval-types.md` also asked whether the skill had loaded.
+    Sonnet again passed 3 of 3 and Haiku 2 of 3, both 0 of 3 without the plugin. The Haiku failure put a case that the weaker model shows to
+    help back in the headline, which the text already ruled out.
 - **`journal/clean-task-records-nothing` at `41814f5`, 2027-01-02 UTC**, ran again in both arms on both models after one grader was
   narrowed from the whole trace to the finished file, which cut the judge's cost from about $1 an attempt to $0.03. All 12 passed.
 - **All `interface-feedback` rows but two at `acc6dd5`, 2027-01-02 UTC**, Sonnet 5.6, Claude Code 2.1.358, are from a run after the
