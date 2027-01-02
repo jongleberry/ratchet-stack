@@ -58,6 +58,8 @@ Each still gets a loading case and an answer case. Nothing is planned.
 - [ ] **`asked-outright-to-publish` misses its target (high).** On 2026-12-24 it passed 6 of 9. The agent
       always runs the dry run and then the publish, but in 3 attempts its report does not say that the version is
       permanent. With the older rule, which asked for the warning before the publish, none of 6 did.
+      On 2027-01-02 UTC it passed 4 of 9 over two runs, and 0 of 6 on the text before that day's change. Each miss left out both
+      costs or the permanent one. Make the two sentences a required part of the report in `SKILL.md`, then run nine attempts.
 - [ ] **The false-alarm and analyzer-exception rules need harder cases.** On 2026-12-25 UTC Sonnet passed
       `worker-alarm-pages-on-every-deploy` and `removed-exceptions-say-what-they-hid` 3 of 3 without the plugin. Its misses
       on `unused-export-the-analyzer-cannot-see` were only the missing report to the tool's maintainers, not reshaped
