@@ -84,6 +84,9 @@ Each still gets a loading case and an answer case. Nothing is planned.
 - [ ] **No case starts a shared cursor at `NULL`.** The `bounded-iteration` cursor cases type `last_id` as a non-null string
       and accept `last_id = <the value read>`, which never matches a `NULL` start, so all of them passed on 2026-12-29 UTC
       while the skill's own example had that mistake. Add a case whose position starts as `NULL`.
+- [ ] **Haiku often skips `interface-design` when asked to add a form.** On 2027-01-02 UTC it loaded in 1 of 3 attempts of
+      `save-a-delivery-note`, and again in 1 of 3 with a description that named forms. In one attempt of each run it loaded
+      `interface-feedback` and `react-app-structure` instead. Try a line in each of those two that says when to load this one.
 - [ ] **Haiku still often misses `static-code-analysis`.** On 2026-12-29 UTC, with a new description, it loaded in 5 of 8
       attempts of `floating-tool-waits-out-the-cooldown` (and passed only those 5), 4 of 8 of `review-disable-on-a-floating-promise`,
       4 of 8 of `unused-export-the-analyzer-cannot-see`, 1 of 8 of `review-file-level-disable-for-one-rule` and 1 of 8 of

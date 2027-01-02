@@ -11,13 +11,13 @@ needed.
 
 <!-- evals:headline -->
 
-- **412 cases** across 69 skills.
-- **Pass rate with the plugin:** 99%; weighted by priority (critical, high, medium, low = 4, 3, 2, 1): 99%. Over the 412 cases that ran every planned attempt.
+- **419 cases** across 70 skills.
+- **Pass rate with the plugin:** 99%; weighted by priority (critical, high, medium, low = 4, 3, 2, 1): 99%. Over the 419 cases that ran every planned attempt.
 - **With the plugin:** mean score 0.99.
-- **Without it:** mean score 0.43, over the 412 cases measured both ways.
-- **282 cases** are ones the model fails unaided. The other 130 it already gets right: 21 check that a skill stays out of the way, and 109 show at most that the skill loads.
-- **410 of 412 cases** meet their target: critical 10 of 10, high 57 of 58, medium 317 of 318, low 26 of 26. The rows come from different runs, and a row with fewer attempts than planned stopped early: read it as a verdict, not a rate.
-- **Loading** is counted for every case of 69 of 69 skills, and 69 of those load in at least 80% of attempts. For 0 more it is counted for some cases only, which does not show the skill meets the target.
+- **Without it:** mean score 0.43, over the 419 cases measured both ways.
+- **286 cases** are ones the model fails unaided. The other 133 it already gets right: 22 check that a skill stays out of the way, and 111 show at most that the skill loads.
+- **417 of 419 cases** meet their target: critical 10 of 10, high 57 of 58, medium 324 of 325, low 26 of 26. The rows come from different runs, and a row with fewer attempts than planned stopped early: read it as a verdict, not a rate.
+- **Loading** is counted for every case of 70 of 70 skills, and 70 of those load in at least 80% of attempts. For 0 more it is counted for some cases only, which does not show the skill meets the target.
 
 <!-- /evals:headline -->
 
@@ -40,10 +40,10 @@ counts every attempt of the plugin's cases that has a loading count.
 | ------------------- | ------ | ----- | ----------- | -------------- | --------------------- | ------------ | ---------- |
 | `agent-journaling`  | 5      | 38    | 1.00        | 0.31           | 3                     | 108 of 108   | 38 of 38   |
 | `ratchet-backend`   | 23     | 148   | 0.99        | 0.45           | 54                    | 461 of 469   | 147 of 148 |
-| `ratchet-code`      | 13     | 91    | 1.00        | 0.41           | 27                    | 279 of 279   | 90 of 91   |
+| `ratchet-code`      | 14     | 98    | 1.00        | 0.42           | 30                    | 300 of 300   | 97 of 98   |
 | `ratchet-github`    | 12     | 79    | 1.00        | 0.43           | 22                    | 242 of 243   | 79 of 79   |
 | `ratchet-workflows` | 16     | 56    | 0.99        | 0.47           | 24                    | 165 of 165   | 56 of 56   |
-| All                 | 69     | 412   | 0.99        | 0.43           | 130                   | 1255 of 1264 | 410 of 412 |
+| All                 | 70     | 419   | 0.99        | 0.43           | 133                   | 1276 of 1285 | 417 of 419 |
 
 <!-- /evals:plugins -->
 
@@ -83,6 +83,7 @@ Grouped by plugin.
 | `service-boundaries`               | `ratchet-backend`   | 3     | 1.00        | 0.78           | 2                     | 9 of 9   | 3 of 3     |
 | `structured-logging`               | `ratchet-backend`   | 3     | 1.00        | 0.33           | 1                     | 9 of 9   | 3 of 3     |
 | `webhooks`                         | `ratchet-backend`   | 2     | 1.00        | 0.67           | 1                     | 6 of 6   | 2 of 2     |
+| `interface-design`                 | `ratchet-code`      | 7     | 1.00        | 0.52           | 3                     | 21 of 21 | 7 of 7     |
 | `interface-feedback`               | `ratchet-code`      | 13    | 1.00        | 0.28           | 2                     | 39 of 39 | 13 of 13   |
 | `lint-rule-authoring`              | `ratchet-code`      | 3     | 1.00        | 0.33           | 1                     | 9 of 9   | 3 of 3     |
 | `native-app-architecture`          | `ratchet-code`      | 3     | 1.00        | 0.00           | 0                     | 9 of 9   | 3 of 3     |
