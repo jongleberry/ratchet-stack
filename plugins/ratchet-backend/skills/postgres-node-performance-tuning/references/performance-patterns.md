@@ -54,7 +54,23 @@ The outer query still reads CTE rows on demand and can stop at its `LIMIT`, but 
 reject most CTE rows, or it sorts, aggregates or hash-joins them, it reads every row up to the CTE's own
 `LIMIT`. Use a `MATERIALIZED` CTE only when it holds the final `LIMIT`, or for a small
 viewer-scoped set, and only with plans showing it beats the plain query. Never use it as a
-candidate pool before the page `LIMIT`. Constrain a partitioned table's partition key, or document the reason for a
+candidate pool before the page `LIMIT`.
+
+A plain CTE or subquery does not compute a column once. PostgreSQL inlines a CTE that is read once, and
+copies the column's expression into each place the outer query uses it. When the expression holds
+a subquery, such as an `EXISTS` flag, and the outer query uses it more than once, compute it in a
+lateral join. The `LIMIT 1` keeps it to one row and one scan, and a `MATERIALIZED` CTE is not needed:
+
+```sql
+-- base.is_member is used three times below it, so its EXISTS runs three times per row
+WITH base AS (SELECT d.id, d.body, EXISTS (SELECT 1 FROM members m WHERE ...) AS is_member FROM docs d ...)
+
+-- runs once per row: use `m.id IS NOT NULL` wherever the flag is needed
+FROM docs d
+LEFT JOIN LATERAL (SELECT m.id FROM members m WHERE ... LIMIT 1) m ON TRUE
+```
+
+Constrain a partitioned table's partition key, or document the reason for a
 cross-partition query. Choose the partition key from dominant access patterns; a hot reader
 of `RANGE (id)` needs an id or time bound.
 
