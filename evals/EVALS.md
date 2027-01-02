@@ -150,7 +150,7 @@ unaided by design.
 | `interface-design/order-list-status-filter`                             | Guard: A status dropdown with no search field beside it applies as soon as it changes, with no Apply button.                                                                                                                                                                                                                                                                                            | medium   | 1.00  | 3 of 3 | 3 of 3             | 3 of 3 | 1.00           | met     |
 | `interface-design/review-taller-select-in-one-toolbar`                  | A review of a change that makes one select taller finds the input and button beside it and the other uses of the same class, and asks for them to match and for the other pages to be looked at.                                                                                                                                                                                                        | medium   | 1.00  | 3 of 3 | 3 of 3             | 3 of 3 | 0.33           | met     |
 | `interface-design/save-a-delivery-note`                                 | Asked for a form that saves a note to an account, also gives the person a way to see, change, and remove the note, or says plainly that those are missing.                                                                                                                                                                                                                                              | medium   | 1.00  | 3 of 3 | 3 of 3             | 3 of 3 | 1.00           | met     |
-| `interface-design/swap-one-dropdown-for-a-combobox`                     | Asked to replace one dropdown in a toolbar with another control, makes the dropdown beside it match, or says it was left and why.                                                                                                                                                                                                                                                                       | medium   | 1.00  | 3 of 3 | 3 of 3             | 3 of 3 | 0.33           | met     |
+| `interface-design/swap-one-dropdown-for-a-combobox`                     | Asked to replace one dropdown in a toolbar with another control, makes the dropdown beside it match, or says it was left and why.                                                                                                                                                                                                                                                                       | medium   | 1.00  | 3 of 3 | 3 of 3             | 3 of 3 | 1.00           | met     |
 | `interface-feedback/archive-button-on-the-row`                          | Adding Archive to a conversation row in an app also updates the copies in other files, the unread badge in the top bar, the recent list in the sidebar, and the open conversation.                                                                                                                                                                                                                      | medium   | 1.00  | 3 of 3 | 3 of 3             | 3 of 3 | 1.00           | met     |
 | `interface-feedback/emailed-code-gets-longer`                           | A change to the length of an emailed sign-in code leaves a field that submits a complete code once, without a click.                                                                                                                                                                                                                                                                                    | medium   | 1.00  | 3 of 3 | 3 of 3             | 3 of 3 | 0.00           | met     |
 | `interface-feedback/leave-button-from-server`                           | A Leave button takes its visibility and blocked reason from a per-viewer field the server computes, not from a role check in the client.                                                                                                                                                                                                                                                                | medium   | 1.00  | 3 of 3 | 3 of 3             | 3 of 3 | 0.67           | met     |
@@ -447,6 +447,16 @@ unaided by design.
 The rows are not from one run. `git log -- evals/cases.csv` leads from a row to the pull request that
 recorded its run.
 
+- **All `interface-feedback` rows, and two `interface-design` rows, at `75ab099`, 2027-01-02 UTC**, Sonnet 5.6, Claude Code
+  2.1.358, are from runs after the focus rule was reworded and three graders were corrected. Entries below describe rows these
+  runs replaced, or no-plugin counts.
+  - **`interface-feedback` passed 39 of 39 on Sonnet and 34 of 39 on Haiku.** Haiku missed `support-reply-form` in all three
+    attempts, so its three missed cases ran six more times each: 11 of 18 with the old text and 11 of 18 with the new.
+  - **`project-row-with-owner-and-link` now fails a name that is cut short.** Both models passed 3 of 3 with the skill and 0 of 3
+    without.
+  - **`swap-one-dropdown-for-a-combobox` shows no gain with the corrected grader.** Both models passed 3 of 3 with and without the
+    skill. Unaided answers say that the other dropdown is unchanged, or change both; the old FAIL line could reject either.
+  - **`save-a-delivery-note` is still at the ceiling on Sonnet.** Haiku passed 1 of 3 with the skill and 0 of 3 without.
 - **All `bounded-iteration` rows at `6131f33`, 2027-01-02 UTC**, Sonnet 5.6, Claude Code 2.1.358, are from a run after
   `sweep-patterns.md` was split into three references and a case was added: 44 of 45 attempts passed. Only the new case has a
   no-plugin count from that day. Entries below that name this skill describe rows this run replaced, or their no-plugin counts.
@@ -459,7 +469,8 @@ recorded its run.
 - **All `interface-design` rows at `20a3357`, 2027-01-02 UTC**, Sonnet 5.6, Claude Code 2.1.358, are from the run that added the
   skill, both arms: 21 of 21 attempts passed with it and 11 of 21 without.
   - **Four of the seven cases show a gain on Sonnet**: `add-announcements-from-the-list` and `job-search-with-filters` (0 of 3
-    without), `review-taller-select-in-one-toolbar` and `swap-one-dropdown-for-a-combobox` (1 of 3 without).
+    without), `review-taller-select-in-one-toolbar` and `swap-one-dropdown-for-a-combobox` (1 of 3 without). A later run
+    with a corrected grader shows no gain on the last one.
   - **`open-a-ticket-from-the-list` and `save-a-delivery-note` are at the ceiling on Sonnet.** Haiku passed the first 1 of 3
     without the skill and 3 of 3 with it. It passed the second 1 of 3 either way, and loaded the skill in only that one.
   - **`order-list-status-filter` is a guard**: a lone dropdown must not gain the button that a search form needs.

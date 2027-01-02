@@ -15,7 +15,7 @@ needed.
 - **Pass rate with the plugin:** 99%; weighted by priority (critical, high, medium, low = 4, 3, 2, 1): 99%. Over the 420 cases that ran every planned attempt.
 - **With the plugin:** mean score 0.99.
 - **Without it:** mean score 0.43, over the 420 cases measured both ways.
-- **287 cases** are ones the model fails unaided. The other 133 it already gets right: 22 check that a skill stays out of the way, and 111 show at most that the skill loads.
+- **286 cases** are ones the model fails unaided. The other 134 it already gets right: 22 check that a skill stays out of the way, and 112 show at most that the skill loads.
 - **418 of 420 cases** meet their target: critical 10 of 10, high 57 of 58, medium 325 of 326, low 26 of 26. The rows come from different runs, and a row with fewer attempts than planned stopped early: read it as a verdict, not a rate.
 - **Loading** is counted for every case of 70 of 70 skills, and 70 of those load in at least 80% of attempts. For 0 more it is counted for some cases only, which does not show the skill meets the target.
 
@@ -40,10 +40,10 @@ counts every attempt of the plugin's cases that has a loading count.
 | ------------------- | ------ | ----- | ----------- | -------------- | --------------------- | ------------ | ---------- |
 | `agent-journaling`  | 5      | 38    | 1.00        | 0.31           | 3                     | 108 of 108   | 38 of 38   |
 | `ratchet-backend`   | 23     | 149   | 0.99        | 0.44           | 54                    | 455 of 462   | 148 of 149 |
-| `ratchet-code`      | 14     | 98    | 1.00        | 0.42           | 30                    | 300 of 300   | 97 of 98   |
+| `ratchet-code`      | 14     | 98    | 1.00        | 0.42           | 31                    | 300 of 300   | 97 of 98   |
 | `ratchet-github`    | 12     | 79    | 1.00        | 0.43           | 22                    | 242 of 243   | 79 of 79   |
 | `ratchet-workflows` | 16     | 56    | 0.99        | 0.47           | 24                    | 165 of 165   | 56 of 56   |
-| All                 | 70     | 420   | 0.99        | 0.43           | 133                   | 1270 of 1278 | 418 of 420 |
+| All                 | 70     | 420   | 0.99        | 0.43           | 134                   | 1270 of 1278 | 418 of 420 |
 
 <!-- /evals:plugins -->
 
@@ -83,7 +83,7 @@ Grouped by plugin.
 | `service-boundaries`               | `ratchet-backend`   | 3     | 1.00        | 0.78           | 2                     | 9 of 9   | 3 of 3     |
 | `structured-logging`               | `ratchet-backend`   | 3     | 1.00        | 0.33           | 1                     | 9 of 9   | 3 of 3     |
 | `webhooks`                         | `ratchet-backend`   | 2     | 1.00        | 0.67           | 1                     | 6 of 6   | 2 of 2     |
-| `interface-design`                 | `ratchet-code`      | 7     | 1.00        | 0.52           | 3                     | 21 of 21 | 7 of 7     |
+| `interface-design`                 | `ratchet-code`      | 7     | 1.00        | 0.62           | 4                     | 21 of 21 | 7 of 7     |
 | `interface-feedback`               | `ratchet-code`      | 13    | 1.00        | 0.28           | 2                     | 39 of 39 | 13 of 13   |
 | `lint-rule-authoring`              | `ratchet-code`      | 3     | 1.00        | 0.33           | 1                     | 9 of 9   | 3 of 3     |
 | `native-app-architecture`          | `ratchet-code`      | 3     | 1.00        | 0.00           | 0                     | 9 of 9   | 3 of 3     |
