@@ -11,12 +11,12 @@ needed.
 
 <!-- evals:headline -->
 
-- **430 cases** across 70 skills.
-- **Pass rate with the plugin:** 99%; weighted by priority (critical, high, medium, low = 4, 3, 2, 1): 99%. Over the 430 cases that ran every planned attempt.
+- **431 cases** across 70 skills.
+- **Pass rate with the plugin:** 99%; weighted by priority (critical, high, medium, low = 4, 3, 2, 1): 99%. Over the 431 cases that ran every planned attempt.
 - **With the plugin:** mean score 0.99.
-- **Without it:** mean score 0.43, over the 430 cases measured both ways.
-- **290 cases** are ones the model fails unaided. The other 140 it already gets right: 22 check that a skill stays out of the way, and 118 show at most that the skill loads.
-- **428 of 430 cases** meet their target: critical 10 of 10, high 57 of 58, medium 335 of 336, low 26 of 26. The rows come from different runs, and a row with fewer attempts than planned stopped early: read it as a verdict, not a rate.
+- **Without it:** mean score 0.43, over the 431 cases measured both ways.
+- **290 cases** are ones the model fails unaided. The other 141 it already gets right: 22 check that a skill stays out of the way, and 119 show at most that the skill loads.
+- **429 of 431 cases** meet their target: critical 10 of 10, high 57 of 58, medium 336 of 337, low 26 of 26. The rows come from different runs, and a row with fewer attempts than planned stopped early: read it as a verdict, not a rate.
 - **Loading** is counted for every case of 70 of 70 skills, and 70 of those load in at least 80% of attempts. For 0 more it is counted for some cases only, which does not show the skill meets the target.
 
 <!-- /evals:headline -->
@@ -41,9 +41,9 @@ counts every attempt of the plugin's cases that has a loading count.
 | `agent-journaling`  | 5      | 38    | 1.00        | 0.31           | 3                     | 108 of 108   | 38 of 38   |
 | `ratchet-backend`   | 23     | 152   | 0.99        | 0.46           | 57                    | 475 of 483   | 151 of 152 |
 | `ratchet-code`      | 14     | 104   | 0.99        | 0.43           | 34                    | 316 of 318   | 103 of 104 |
-| `ratchet-github`    | 12     | 79    | 1.00        | 0.43           | 22                    | 242 of 243   | 79 of 79   |
+| `ratchet-github`    | 12     | 80    | 1.00        | 0.44           | 23                    | 245 of 246   | 80 of 80   |
 | `ratchet-workflows` | 16     | 57    | 0.99        | 0.46           | 24                    | 168 of 168   | 57 of 57   |
-| All                 | 70     | 430   | 0.99        | 0.43           | 140                   | 1309 of 1320 | 428 of 430 |
+| All                 | 70     | 431   | 0.99        | 0.43           | 141                   | 1312 of 1323 | 429 of 431 |
 
 <!-- /evals:plugins -->
 
@@ -101,7 +101,7 @@ Grouped by plugin.
 | `git-commit-checklist`             | `ratchet-github`    | 7     | 1.00        | 0.19           | 0                     | 21 of 21 | 7 of 7     |
 | `github-actions-authoring`         | `ratchet-github`    | 21    | 0.99        | 0.49           | 8                     | 63 of 63 | 21 of 21   |
 | `github-ci-operations`             | `ratchet-github`    | 7     | 1.00        | 0.52           | 3                     | 21 of 21 | 7 of 7     |
-| `github-issue`                     | `ratchet-github`    | 5     | 1.00        | 0.30           | 1                     | 15 of 15 | 5 of 5     |
+| `github-issue`                     | `ratchet-github`    | 6     | 1.00        | 0.42           | 2                     | 18 of 18 | 6 of 6     |
 | `github-repository-settings`       | `ratchet-github`    | 3     | 1.00        | 0.22           | 0                     | 9 of 9   | 3 of 3     |
 | `pr-description`                   | `ratchet-github`    | 12    | 1.00        | 0.27           | 2                     | 42 of 42 | 12 of 12   |
 | `pull-requests`                    | `ratchet-github`    | 6     | 0.97        | 0.28           | 1                     | 17 of 18 | 6 of 6     |
@@ -144,9 +144,9 @@ apart, and holds when Haiku meets the target with the plugin. None of this is in
 | `agent-journaling`  | 3             | 0     | 0              | 0      | 0             | 3 of 3 held   | 0                |
 | `ratchet-backend`   | 57            | 12    | 30             | 4      | 0             | 11 of 11 held | 0                |
 | `ratchet-code`      | 34            | 7     | 21             | 2      | 0             | 4 of 4 held   | 0                |
-| `ratchet-github`    | 22            | 9     | 9              | 2      | 0             | 2 of 2 held   | 0                |
+| `ratchet-github`    | 23            | 10    | 9              | 2      | 0             | 2 of 2 held   | 0                |
 | `ratchet-workflows` | 24            | 5     | 17             | 0      | 0             | 2 of 2 held   | 0                |
-| All                 | 140           | 33    | 77             | 8      | 0             | 22 of 22 held | 0                |
+| All                 | 141           | 34    | 77             | 8      | 0             | 22 of 22 held | 0                |
 
 <!-- /evals:haiku -->
 
