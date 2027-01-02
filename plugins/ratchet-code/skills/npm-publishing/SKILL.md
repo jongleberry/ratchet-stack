@@ -117,5 +117,9 @@ npm trust github @scope/package \
 - Ask the human to confirm the payload, package name, repository, workflow filename, and publish
   permission immediately before running the commands.
 - Afterward, have the human verify any newly published version and run `npm trust list` again.
+- npm can take several minutes or longer to serve a new version. Until then `npm view` can return
+  `E404` or the old `latest`, and the version can appear before its tarball does. When `npm publish`
+  exited 0, do not publish again or change credentials: check later, and call the version
+  installable only once its tarball downloads.
 - Do not retry an authorization or registry failure blindly. Do not fall back to a long-lived npm
   token without explicit direction.

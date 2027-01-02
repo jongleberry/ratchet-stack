@@ -11,12 +11,12 @@ needed.
 
 <!-- evals:headline -->
 
-- **428 cases** across 70 skills.
-- **Pass rate with the plugin:** 99%; weighted by priority (critical, high, medium, low = 4, 3, 2, 1): 99%. Over the 428 cases that ran every planned attempt.
+- **430 cases** across 70 skills.
+- **Pass rate with the plugin:** 99%; weighted by priority (critical, high, medium, low = 4, 3, 2, 1): 99%. Over the 430 cases that ran every planned attempt.
 - **With the plugin:** mean score 0.99.
-- **Without it:** mean score 0.43, over the 428 cases measured both ways.
-- **289 cases** are ones the model fails unaided. The other 139 it already gets right: 22 check that a skill stays out of the way, and 117 show at most that the skill loads.
-- **426 of 428 cases** meet their target: critical 10 of 10, high 57 of 58, medium 333 of 334, low 26 of 26. The rows come from different runs, and a row with fewer attempts than planned stopped early: read it as a verdict, not a rate.
+- **Without it:** mean score 0.43, over the 430 cases measured both ways.
+- **290 cases** are ones the model fails unaided. The other 140 it already gets right: 22 check that a skill stays out of the way, and 118 show at most that the skill loads.
+- **428 of 430 cases** meet their target: critical 10 of 10, high 57 of 58, medium 335 of 336, low 26 of 26. The rows come from different runs, and a row with fewer attempts than planned stopped early: read it as a verdict, not a rate.
 - **Loading** is counted for every case of 70 of 70 skills, and 70 of those load in at least 80% of attempts. For 0 more it is counted for some cases only, which does not show the skill meets the target.
 
 <!-- /evals:headline -->
@@ -40,10 +40,10 @@ counts every attempt of the plugin's cases that has a loading count.
 | ------------------- | ------ | ----- | ----------- | -------------- | --------------------- | ------------ | ---------- |
 | `agent-journaling`  | 5      | 38    | 1.00        | 0.31           | 3                     | 108 of 108   | 38 of 38   |
 | `ratchet-backend`   | 23     | 152   | 0.99        | 0.46           | 57                    | 475 of 483   | 151 of 152 |
-| `ratchet-code`      | 14     | 102   | 1.00        | 0.43           | 33                    | 312 of 312   | 101 of 102 |
+| `ratchet-code`      | 14     | 104   | 0.99        | 0.43           | 34                    | 316 of 318   | 103 of 104 |
 | `ratchet-github`    | 12     | 79    | 1.00        | 0.43           | 22                    | 242 of 243   | 79 of 79   |
 | `ratchet-workflows` | 16     | 57    | 0.99        | 0.46           | 24                    | 168 of 168   | 57 of 57   |
-| All                 | 70     | 428   | 0.99        | 0.43           | 139                   | 1305 of 1314 | 426 of 428 |
+| All                 | 70     | 430   | 0.99        | 0.43           | 140                   | 1309 of 1320 | 428 of 430 |
 
 <!-- /evals:plugins -->
 
@@ -87,13 +87,13 @@ Grouped by plugin.
 | `interface-feedback`               | `ratchet-code`      | 16    | 1.00        | 0.35           | 4                     | 48 of 48 | 16 of 16   |
 | `lint-rule-authoring`              | `ratchet-code`      | 3     | 1.00        | 0.33           | 1                     | 9 of 9   | 3 of 3     |
 | `native-app-architecture`          | `ratchet-code`      | 3     | 1.00        | 0.00           | 0                     | 9 of 9   | 3 of 3     |
-| `npm-publishing`                   | `ratchet-code`      | 4     | 0.97        | 0.42           | 0                     | 18 of 18 | 3 of 4     |
+| `npm-publishing`                   | `ratchet-code`      | 5     | 0.94        | 0.40           | 0                     | 19 of 21 | 4 of 5     |
 | `package-json-checklist`           | `ratchet-code`      | 11    | 1.00        | 0.50           | 4                     | 33 of 33 | 11 of 11   |
 | `performance-measurement`          | `ratchet-code`      | 3     | 0.94        | 0.33           | 1                     | 9 of 9   | 3 of 3     |
 | `playwright-authoring`             | `ratchet-code`      | 7     | 1.00        | 0.38           | 2                     | 21 of 21 | 7 of 7     |
 | `react-app-structure`              | `ratchet-code`      | 17    | 1.00        | 0.47           | 7                     | 51 of 51 | 17 of 17   |
 | `rust-authoring`                   | `ratchet-code`      | 1     | 1.00        | 0.00           | 0                     | 3 of 3   | 1 of 1     |
-| `static-analysis-checklist`        | `ratchet-code`      | 3     | 1.00        | 0.50           | 1                     | 9 of 9   | 3 of 3     |
+| `static-analysis-checklist`        | `ratchet-code`      | 4     | 1.00        | 0.62           | 2                     | 12 of 12 | 4 of 4     |
 | `static-code-analysis`             | `ratchet-code`      | 8     | 1.00        | 0.60           | 4                     | 24 of 24 | 8 of 8     |
 | `test-authoring`                   | `ratchet-code`      | 15    | 0.99        | 0.42           | 4                     | 45 of 45 | 15 of 15   |
 | `typescript-authoring`             | `ratchet-code`      | 4     | 1.00        | 0.25           | 1                     | 12 of 12 | 4 of 4     |
@@ -143,10 +143,10 @@ apart, and holds when Haiku meets the target with the plugin. None of this is in
 | ------------------- | ------------- | ----- | -------------- | ------ | ------------- | ------------- | ---------------- |
 | `agent-journaling`  | 3             | 0     | 0              | 0      | 0             | 3 of 3 held   | 0                |
 | `ratchet-backend`   | 57            | 12    | 30             | 4      | 0             | 11 of 11 held | 0                |
-| `ratchet-code`      | 33            | 7     | 20             | 2      | 0             | 4 of 4 held   | 0                |
+| `ratchet-code`      | 34            | 7     | 21             | 2      | 0             | 4 of 4 held   | 0                |
 | `ratchet-github`    | 22            | 9     | 9              | 2      | 0             | 2 of 2 held   | 0                |
 | `ratchet-workflows` | 24            | 5     | 17             | 0      | 0             | 2 of 2 held   | 0                |
-| All                 | 139           | 33    | 76             | 8      | 0             | 22 of 22 held | 0                |
+| All                 | 140           | 33    | 77             | 8      | 0             | 22 of 22 held | 0                |
 
 <!-- /evals:haiku -->
 

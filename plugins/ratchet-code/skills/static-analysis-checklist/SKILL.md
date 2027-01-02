@@ -1,6 +1,6 @@
 ---
 name: static-analysis-checklist
-description: You must load this before you answer or act when adding, changing, or reviewing a CI guard, policy check, or script that fails a build when it finds a pattern in code, configuration, or workflows, or when wiring a lint rule into a repository. Place, wire up, and validate one static-analysis invariant. For the code inside a lint rule, use lint-rule-authoring.
+description: You must load this before you answer or act when adding, changing, or reviewing a CI guard, policy check, or script that fails a build when it finds a pattern in code, configuration, or workflows or measures a rendered page, or when wiring a lint rule into a repository. Place, wire up, and validate one static-analysis invariant. For the code inside a lint rule, use lint-rule-authoring.
 ---
 
 # Static analysis checklist
@@ -28,7 +28,11 @@ syntax, and rollout policy.
    and unsafe writable workspace mounts, and allow unrelated YAML keys and ordinary read-only
    mounts.
 3. Add meaningful accepted and rejected fixtures before the rule. Cover path routing, parser
-   boundaries, equivalent YAML forms, and every allowed exception. Before replacing or deleting a
+   boundaries, equivalent YAML forms, and every allowed exception. For each branch that skips,
+   resets, or exempts something, also add a rejected fixture with the defect inside or beside the
+   exempted thing: the accepted fixture proves the exemption works, and only this one shows what it
+   hides. Do the same for a check that measures a rendered page, and make a check that loops over
+   what it found fail when it found nothing. Before replacing or deleting a
    security guard, port its old fixture corpus to the replacement and pass it first, so the
    rewrite cannot quietly stop blocking a case the old guard caught.
 4. Keep discovery limited to tracked, intended files. A guard validates tracked git state:

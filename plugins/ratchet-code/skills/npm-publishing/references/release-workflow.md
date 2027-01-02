@@ -46,12 +46,13 @@ build.
 
 ## Failures
 
-| Error                   | Meaning                                   | Check, in order                                                                                                                                                        |
-| ----------------------- | ----------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `E404 Not Found` on PUT | The registry rejected the token npm sent. | `npm --version` is 11.5.1 or newer. Then the trusted publisher on npmjs.com names this owner, repository, workflow filename, and environment exactly.                  |
-| `ENEEDAUTH`             | npm found no credentials to send.         | The job grants `id-token: write`. Then `registry-url` is set on `actions/setup-node`; jobs without it have failed this way. Then the trusted publisher, as for `E404`. |
+| Error                                                               | Meaning                                   | Check, in order                                                                                                                                                        |
+| ------------------------------------------------------------------- | ----------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `E404 Not Found` on PUT                                             | The registry rejected the token npm sent. | `npm --version` is 11.5.1 or newer. Then the trusted publisher on npmjs.com names this owner, repository, workflow filename, and environment exactly.                  |
+| `ENEEDAUTH`                                                         | npm found no credentials to send.         | The job grants `id-token: write`. Then `registry-url` is set on `actions/setup-node`; jobs without it have failed this way. Then the trusted publisher, as for `E404`. |
+| `E404` on a read, such as `npm view`, after a publish that exited 0 | npm is still processing the new version.  | Wait and check again. Do not publish again or change the token. It is installable once the tarball downloads.                                                          |
 
-The `E404` is misleading: the package exists. With `registry-url` set and no token provided,
+The `E404` on PUT is misleading: the package exists. With `registry-url` set and no token provided,
 `actions/setup-node` writes a placeholder `NODE_AUTH_TOKEN` (`XXXXX-XXXXX-XXXXX-XXXXX`) so npm does
 not warn about an unset variable. When npm does not complete the OIDC exchange, because it is
 too old or because the trusted publisher does not match, it sends that placeholder and the
