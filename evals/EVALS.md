@@ -496,7 +496,7 @@ recorded its run.
     each state in words and left the images out of the description. Haiku went from 1 of 3 to 3 of 3.
   - **`interface-file-with-nothing-visible` is a guard at the ceiling**, 3 of 3 in every arm: the new rule must not ask for images
     of a change nobody can see. `review-interface-change-without-images` passed 3 of 3 with either text and 0 of 3 with no plugin.
-  - **`ci-gap-section` varies with either text.** Over every run that day the old text passed 12 of 15 and the new 11 of 18. The
+  - **`ci-gap-section` varies with either text.** Over every run on 2027-01-01 the old text passed 12 of 15 and the new 11 of 18. The
     judge sometimes reads a trade-off row about the dropped alias, which the skill asks for, as the work history it bans.
   - **`description-lists-every-trade-off` missed one of three, then passed 9 of 9**, and its row holds those nine. The miss named no
     alternative to matching emails without case.
