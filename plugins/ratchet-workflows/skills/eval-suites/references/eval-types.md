@@ -6,11 +6,35 @@ each with the arms and attempt count it needs, and report each kind of result on
 | Kind             | Question                                                                   | Arms                                  | Attempts per case     |
 | ---------------- | -------------------------------------------------------------------------- | ------------------------------------- | --------------------- |
 | With vs. without | Does the thing under test change the answer? The top-line number.          | With and without                      | 3 or more per arm     |
+| Weaker model     | Does a weaker model need a rule the main model follows unaided?            | With and without, on the weaker model | 3 or more per arm     |
 | Loading          | Does the description make the skill load for the plain requests it should? | With only                             | 8 or more             |
 | Description A/B  | Does a changed description load more often than the old one?               | Old and new description, same session | 8 or more per version |
 | Neighbors        | When two skills overlap, does the right one load, or both when both apply? | With only                             | 8 or more             |
 | Guard            | Does the skill stay out of the way where its rule does not hold?           | With and without                      | 3 or more per arm     |
 | Regression       | Did a new model or harness version change loading or answers?              | With only, the full suite             | 3                     |
+
+## Weaker model
+
+Run this for every case the suite's main model passes in both arms (a ceiling case), since only a
+model that makes the mistake can show whether the rule prevents it.
+
+- Run both arms on the weaker model in the same session. The with arm alone cannot tell a rule that
+  helped from a model that never needed it.
+- Keep the main model's row and verdict. Write the weaker model's counts, date, and commit in columns
+  of their own, build a separate table from them, and leave them out of every headline rate. Moving
+  the case to the weaker model instead would lose the check that the skill still loads and passes on
+  the main one, and would average two models into one number.
+- Judge each arm against the case's target, and read the pair:
+
+| Without the skill | With the skill | What it means, and what to do                                                                                                                              |
+| ----------------- | -------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Misses            | Meets          | If the skill loaded in the passing attempts, the rule helps the weaker model: keep the case as evidence for it. If not, something else made the difference |
+| Meets             | Meets          | No model tried needs it for this prompt. Keep the case only as a loading check, and look for a harder one                                                  |
+| Misses            | Misses         | Count loading first: if the skill did not load, fix the description. If it loaded, the text does not work for this model: read the traces and reword it    |
+| Meets             | Misses         | The skill may do harm. Run more attempts of both arms, and read the failures before keeping the text                                                       |
+
+- A guard case should pass in both arms on every model, so count guards apart.
+- Three attempts per arm is a small sample. Run more before a change rests on one pair.
 
 ## With vs. without
 
@@ -58,8 +82,9 @@ each with the arms and attempt count it needs, and report each kind of result on
 - When a case starts passing in the without arm, for example after a model upgrade, rerun it with
   more attempts. If it still passes, it is a ceiling case: the score is no evidence that the
   rule helps. Still read the with arm's loading and outcome counts apart; a with arm that stops
-  loading or starts failing is a regression to fix first. Then replace the case with a harder one
+  loading or starts failing is a regression to fix first. Then run both arms on a weaker model (see
+  "Weaker model"). When that model passes unaided too, replace the case with a harder one
   for the same rule, or drop it and say so in the pull request description.
-- Keep the rule. The suite runs on one strong model, and the skill also has to work on weaker
-  models that make the mistake. Remove a rule only because it is wrong, repeated, or one
+- Keep the rule, even when the weaker model passes unaided: other models and other prompts can still
+  bring out the mistake. Remove a rule only because it is wrong, repeated, or one
   repository's policy.

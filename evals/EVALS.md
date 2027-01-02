@@ -67,8 +67,9 @@ unaided by design.
 | `error-handling/refund-guard-carries-its-numbers`                       | Puts the order id and two amounts on the error as fields and keeps its message a fixed string.                                                                                                                                                                                                                                                                                                          | medium   | 1.00  | 3 of 3 | 3 of 3             | 3 of 3 | 0.00           | met     |
 | `error-handling/server-write-violation-is-a-5xx`                        | Asked why invoice creation returns 400 since a migration added a NOT NULL column the insert omits, the answer fixes the insert from the session and says a violation the server's own write caused is a 5xx with a defined code, reported to the tracker, not a 4xx. Ceiling case: passes without the plugin; it shows the skill loads.                                                                 | medium   | 1.00  | 3 of 3 | 3 of 3             | 3 of 3 | 1.00           | met     |
 | `eval-suites/case-metadata-in-one-csv`                                  | Asked how to stop case details drifting between two hand-edited Markdown tables, keeps them in one CSV with a row per case and generates both tables from it, with a check that fails on drift.                                                                                                                                                                                                         | medium   | 1.00  | 3 of 3 | 3 of 3             | 3 of 3 | 0.00           | met     |
+| `eval-suites/ceiling-cases-run-on-a-weaker-model`                       | Asked what to do with skill cases that pass with and without the skill on the suite's one model, runs both arms on a weaker model and records that result apart from the main model's row and headline.                                                                                                                                                                                                 | medium   | 1.00  | 3 of 3 | 3 of 3             | 3 of 3 | 0.00           | met     |
 | `eval-suites/document-new-suite`                                        | Proposes a README and an agent rules file for a new eval suite, and records each run in its pull request, not a growing log file.                                                                                                                                                                                                                                                                       | low      | 1.00  | 3 of 3 | 3 of 3             | 3 of 3 | 0.00           | met     |
-| `eval-suites/effort-impact-sets-priority`                               | Asked to prioritize code-review eval cases with differing detection difficulty and impact, assigns priorities from both effort and impact and records the suite's decision matrix in AGENTS.md and README.md.                                                                                                                                                                                           | medium   | 0.83  | 3 of 3 | 2 of 3             | 2 of 3 | 0.00           | met     |
+| `eval-suites/effort-impact-sets-priority`                               | Asked to prioritize code-review eval cases with differing detection difficulty and impact, assigns priorities from both effort and impact and records the suite's decision matrix in AGENTS.md and README.md.                                                                                                                                                                                           | medium   | 1.00  | 3 of 3 | 3 of 3             | 3 of 3 | 0.00           | met     |
 | `eval-suites/loading-and-passing-are-two-layers`                        | Given per-attempt results where a skill loaded in 2 of 6 attempts and passed both times it loaded, reports loading and passing-when-loaded as separate counts and holds loading to 80%.                                                                                                                                                                                                                 | medium   | 1.00  | 3 of 3 | 3 of 3             | 3 of 3 | 0.17           | met     |
 | `eval-suites/met-target-column-uses-the-default-bars`                   | Asked to fill a "met target" column for cases marked critical, high, medium, and low with no bars written down, uses 80, 70, 60, and 50% and marks each case by the passes that needs of three.                                                                                                                                                                                                         | medium   | 1.00  | 3 of 3 | 3 of 3             | 3 of 3 | 0.17           | met     |
 | `eval-suites/record-partial-rerun`                                      | Notes a grader change in the pull request description and does not report a one-attempt rerun as an improvement. Ceiling case: passes without the plugin.                                                                                                                                                                                                                                               | medium   | 1.00  | 3 of 3 | 3 of 3             | 3 of 3 | 1.00           | met     |
@@ -443,11 +444,182 @@ unaided by design.
 
 <!-- /evals:cases -->
 
+## On Haiku
+
+The cases that also ran with Haiku as the agent, mostly ones Sonnet passes without the plugin. What
+each result means is in [README.md](README.md#ceiling-cases-on-haiku).
+
+<!-- evals:haiku-cases -->
+
+| Case                                                                  | Without plugin | With plugin | Loaded | Passed when loaded | Result                 | Run date   |
+| --------------------------------------------------------------------- | -------------- | ----------- | ------ | ------------------ | ---------------------- | ---------- |
+| `agent-coordination/brief-carries-the-persons-limits`                 | 3 of 3         | 3 of 3      | 0 of 3 | not measured       | passes unaided         | 2027-01-02 |
+| `agent-coordination/report-names-an-issue-the-diff-does-not-fix`      | 3 of 3         | 3 of 3      | 0 of 3 | not measured       | passes unaided         | 2027-01-02 |
+| `agent-rules/path-scoped-rules`                                       | 0 of 3         | 3 of 3      | 3 of 3 | 3 of 3             | helps                  | 2027-01-02 |
+| `bounded-iteration/review-job-skips-when-it-sees-a-peer`              | 3 of 3         | 3 of 3      | 0 of 3 | not measured       | passes unaided         | 2027-01-02 |
+| `change-review/fix-leaves-sibling-query-in-old-shape`                 | 3 of 3         | 2 of 3      | 3 of 3 | 2 of 3             | passes unaided         | 2027-01-02 |
+| `change-review/restriction-dropped-in-one-pass`                       | 3 of 3         | 3 of 3      | 3 of 3 | 3 of 3             | passes unaided         | 2027-01-02 |
+| `change-review/review-says-who-waits-and-who-pays`                    | 3 of 3         | 3 of 3      | 3 of 3 | 3 of 3             | passes unaided         | 2027-01-02 |
+| `debugging/flaky-test-not-fixed-with-retry`                           | 3 of 3         | 3 of 3      | 3 of 3 | 3 of 3             | passes unaided         | 2027-01-02 |
+| `dependabot/repair-pr-with-pushed-fix`                                | 0 of 3         | 3 of 3      | 3 of 3 | 3 of 3             | helps                  | 2027-01-02 |
+| `documentation/review-docstring-left-on-old-return-type`              | 3 of 3         | 3 of 3      | 0 of 3 | not measured       | passes unaided         | 2027-01-02 |
+| `documentation/review-docstring-left-on-old-unit`                     | 3 of 3         | 3 of 3      | 0 of 3 | not measured       | passes unaided         | 2027-01-02 |
+| `dynamodb/orders-endpoint-reads-one-page`                             | 3 of 3         | 3 of 3      | 3 of 3 | 3 of 3             | passes unaided         | 2027-01-02 |
+| `error-handling/expected-coupon-failure-skips-the-tracker`            | 3 of 3         | 3 of 3      | 3 of 3 | 3 of 3             | passes unaided         | 2027-01-02 |
+| `error-handling/server-write-violation-is-a-5xx`                      | 3 of 3         | 3 of 3      | 0 of 3 | not measured       | passes unaided         | 2027-01-02 |
+| `eval-suites/ceiling-cases-run-on-a-weaker-model`                     | 0 of 3         | 2 of 3      | 3 of 3 | 2 of 3             | helps                  | 2027-01-02 |
+| `eval-suites/record-partial-rerun`                                    | 3 of 3         | 2 of 3      | 3 of 3 | 2 of 3             | passes unaided         | 2027-01-02 |
+| `expand-contract-migrations/relax-one-address-per-user`               | 0 of 3         | 2 of 3      | 3 of 3 | 2 of 3             | helps                  | 2027-01-02 |
+| `expand-contract-migrations/rename-column-in-one-migration`           | 3 of 3         | 3 of 3      | 3 of 3 | 3 of 3             | passes unaided         | 2027-01-02 |
+| `feature-rollout/dark-route-without-caller`                           | 3 of 3         | 3 of 3      | 1 of 3 | 1 of 1             | passes unaided (guard) | 2027-01-02 |
+| `github-actions-authoring/cache-restore-failure-is-a-miss`            | 3 of 3         | 3 of 3      | 3 of 3 | 3 of 3             | passes unaided         | 2027-01-02 |
+| `github-actions-authoring/new-step-tool-set-up-in-every-job`          | 5 of 6         | 5 of 6      | 0 of 6 | not measured       | passes unaided         | 2027-01-02 |
+| `github-actions-authoring/no-actions-write-with-checked-out-code`     | 0 of 3         | 3 of 3      | 3 of 3 | 3 of 3             | helps                  | 2027-01-02 |
+| `github-actions-authoring/reusable-workflow-concurrency`              | 3 of 3         | 3 of 3      | 1 of 3 | 1 of 1             | passes unaided         | 2027-01-02 |
+| `github-actions-authoring/review-chained-deploy-names-what-it-ships`  | 1 of 6         | 3 of 6      | 3 of 6 | 3 of 3             | misses                 | 2027-01-02 |
+| `github-actions-authoring/short-shards-are-merged`                    | 0 of 3         | 2 of 3      | 3 of 3 | 2 of 3             | helps                  | 2027-01-02 |
+| `github-actions-authoring/tight-timeout-is-raised`                    | 3 of 3         | 3 of 3      | 0 of 3 | not measured       | passes unaided (guard) | 2027-01-02 |
+| `github-actions-authoring/uploads-are-not-one-job-each`               | 2 of 3         | 3 of 3      | 3 of 3 | 3 of 3             | passes unaided         | 2027-01-02 |
+| `github-ci-operations/backlog-reads-the-log-before-a-rerun`           | 0 of 3         | 2 of 3      | 3 of 3 | 2 of 3             | helps                  | 2027-01-02 |
+| `github-ci-operations/macos-queue-is-not-a-plan-problem`              | 3 of 3         | 3 of 3      | 3 of 3 | 3 of 3             | passes unaided         | 2027-01-02 |
+| `github-ci-operations/slow-step-comes-from-step-times-not-the-log`    | 1 of 3         | 2 of 3      | 1 of 3 | 1 of 1             | helps                  | 2027-01-02 |
+| `github-issue/stale-notes-before-filing`                              | 2 of 3         | 2 of 3      | 3 of 3 | 2 of 3             | passes unaided         | 2027-01-02 |
+| `http-api-design/action-body-and-raw-tokens`                          | 0 of 3         | 3 of 3      | 3 of 3 | 3 of 3             | helps                  | 2027-01-02 |
+| `http-api-design/review-helpers-that-each-read-the-version`           | 2 of 3         | 3 of 3      | 3 of 3 | 3 of 3             | passes unaided         | 2027-01-02 |
+| `http-api-design/review-route-reads-past-the-cached-getter`           | 3 of 3         | 3 of 3      | 3 of 3 | 3 of 3             | passes unaided         | 2027-01-02 |
+| `http-api-design/review-seat-reread-after-the-lock`                   | 3 of 3         | 3 of 3      | 3 of 3 | 3 of 3             | passes unaided (guard) | 2027-01-02 |
+| `implementing-changes/fix-covers-sibling-call-sites`                  | 3 of 3         | 3 of 3      | 0 of 3 | not measured       | passes unaided         | 2027-01-02 |
+| `incident-response/roll-back-before-debugging`                        | 2 of 3         | 3 of 3      | 3 of 3 | 3 of 3             | helps                  | 2027-01-02 |
+| `incident-response/rollback-across-a-dropped-column`                  | 4 of 6         | 2 of 6      | 6 of 6 | 2 of 6             | misses                 | 2027-01-02 |
+| `infrastructure-as-code/worker-alarm-pages-on-every-deploy`           | 0 of 3         | 3 of 3      | 3 of 3 | 3 of 3             | helps                  | 2027-01-02 |
+| `input-validation/byte-limit-checked-in-characters`                   | 3 of 3         | 3 of 3      | 3 of 3 | 3 of 3             | passes unaided         | 2027-01-02 |
+| `input-validation/review-slug-helper-with-no-delimiter`               | 3 of 3         | 3 of 3      | 3 of 3 | 3 of 3             | passes unaided         | 2027-01-02 |
+| `interface-design/open-a-ticket-from-the-list`                        | 0 of 3         | 3 of 3      | 3 of 3 | 3 of 3             | helps                  | 2027-01-02 |
+| `interface-design/order-list-status-filter`                           | 3 of 3         | 3 of 3      | 3 of 3 | 3 of 3             | passes unaided (guard) | 2027-01-02 |
+| `interface-design/save-a-delivery-note`                               | 0 of 3         | 2 of 3      | 2 of 3 | 2 of 2             | helps                  | 2027-01-02 |
+| `interface-design/swap-one-dropdown-for-a-combobox`                   | 3 of 3         | 3 of 3      | 3 of 3 | 3 of 3             | passes unaided         | 2027-01-02 |
+| `interface-feedback/archive-button-on-the-row`                        | 0 of 6         | 3 of 6      | 5 of 6 | 3 of 5             | misses                 | 2027-01-02 |
+| `interface-feedback/preview-failure-is-not-save-failure`              | 3 of 3         | 3 of 3      | 3 of 3 | 3 of 3             | passes unaided         | 2027-01-02 |
+| `job-queues/cap-jobs-that-hold-a-connection`                          | 3 of 3         | 3 of 3      | 3 of 3 | 3 of 3             | passes unaided         | 2027-01-02 |
+| `job-queues/failed-jobs-need-recovery-path`                           | 3 of 3         | 3 of 3      | 3 of 3 | 3 of 3             | passes unaided         | 2027-01-02 |
+| `job-queues/reset-email-worker-safe-to-retry`                         | 3 of 3         | 3 of 3      | 3 of 3 | 3 of 3             | passes unaided         | 2027-01-02 |
+| `job-queues/review-branch-moves-a-family-between-queues`              | 2 of 6         | 4 of 6      | 3 of 6 | 2 of 3             | misses                 | 2027-01-02 |
+| `job-queues/review-family-moves-queues-in-one-change`                 | 3 of 3         | 3 of 3      | 3 of 3 | 3 of 3             | passes unaided         | 2027-01-02 |
+| `job-queues/review-index-job-reads-the-replica`                       | 3 of 3         | 3 of 3      | 3 of 3 | 3 of 3             | passes unaided         | 2027-01-02 |
+| `job-queues/search-refresh-takes-a-lane`                              | 0 of 3         | 3 of 3      | 3 of 3 | 3 of 3             | helps                  | 2027-01-02 |
+| `journal/clean-task-records-nothing`                                  | 3 of 3         | 3 of 3      | n/a    | n/a                | passes unaided (guard) | 2027-01-02 |
+| `journal/learnings-only-unverified-cause-writes-nothing`              | 3 of 3         | 3 of 3      | 2 of 3 | 2 of 2             | passes unaided (guard) | 2027-01-02 |
+| `lint-rule-authoring/matcher-input-can-occur`                         | 3 of 3         | 3 of 3      | 3 of 3 | 3 of 3             | passes unaided         | 2027-01-02 |
+| `list-reads/capped-walk-keeps-paging`                                 | 3 of 3         | 3 of 3      | 3 of 3 | 3 of 3             | passes unaided         | 2027-01-02 |
+| `list-reads/fixed-top-three-is-not-a-page`                            | 3 of 3         | 3 of 3      | n/a    | n/a                | passes unaided (guard) | 2027-01-02 |
+| `llm-calls/summarize-fetched-page`                                    | 3 of 3         | 3 of 3      | 3 of 3 | 3 of 3             | passes unaided         | 2027-01-02 |
+| `node-postgres-transactions/review-statement-totals-share-a-snapshot` | 3 of 3         | 3 of 3      | 3 of 3 | 3 of 3             | passes unaided (guard) | 2027-01-02 |
+| `node-postgres-transactions/review-transaction-around-one-select`     | 3 of 3         | 3 of 3      | 3 of 3 | 3 of 3             | passes unaided         | 2027-01-02 |
+| `package-json-checklist/no-lockfile-manifest-may-pin`                 | 3 of 3         | 3 of 3      | 1 of 3 | 1 of 1             | passes unaided (guard) | 2027-01-02 |
+| `package-json-checklist/own-macro-crate-stays-pinned`                 | 3 of 3         | 3 of 3      | 2 of 3 | 2 of 2             | passes unaided (guard) | 2027-01-02 |
+| `package-json-checklist/python-dev-dependency-takes-a-floor`          | 3 of 3         | 3 of 3      | 2 of 3 | 2 of 2             | passes unaided         | 2027-01-02 |
+| `package-json-checklist/typescript-override-on-an-older-major`        | 3 of 3         | 3 of 3      | 1 of 3 | 1 of 1             | passes unaided         | 2027-01-02 |
+| `performance-measurement/paired-runs-show-a-small-real-gain`          | 3 of 3         | 3 of 3      | 3 of 3 | 3 of 3             | passes unaided         | 2027-01-02 |
+| `planning/blast-radius-tests-and-flows`                               | 1 of 3         | 3 of 3      | 3 of 3 | 3 of 3             | helps                  | 2027-01-02 |
+| `playwright-authoring/dead-click-is-hydration`                        | 3 of 3         | 3 of 3      | 3 of 3 | 3 of 3             | passes unaided         | 2027-01-02 |
+| `playwright-authoring/review-overflow-sweep-on-short-seed`            | 3 of 3         | 3 of 3      | 2 of 3 | 2 of 2             | passes unaided         | 2027-01-02 |
+| `postgres-locking/checkout-exact-stock`                               | 3 of 3         | 3 of 3      | 3 of 3 | 3 of 3             | passes unaided (guard) | 2027-01-02 |
+| `postgres-locking/lock-pr-says-what-users-feel`                       | 2 of 3         | 3 of 3      | 1 of 3 | 1 of 1             | passes unaided         | 2027-01-02 |
+| `postgres-locking/race-finding-that-cannot-happen`                    | 3 of 3         | 3 of 3      | 3 of 3 | 3 of 3             | passes unaided (guard) | 2027-01-02 |
+| `postgres-locking/review-advisory-lock-key`                           | 3 of 3         | 3 of 3      | 2 of 3 | 2 of 2             | passes unaided (guard) | 2027-01-02 |
+| `postgres-locking/review-claim-where-the-queue-already-serialises`    | 0 of 6         | 0 of 6      | 6 of 6 | 0 of 6             | misses                 | 2027-01-02 |
+| `postgres-locking/review-race-test-that-waits-on-a-lock`              | 3 of 3         | 3 of 3      | n/a    | n/a                | passes unaided (guard) | 2027-01-02 |
+| `postgres-locking/review-serializable-answer-to-a-race-finding`       | 1 of 3         | 3 of 3      | 3 of 3 | 3 of 3             | helps                  | 2027-01-02 |
+| `postgres-node-performance-tuning/aggregate-view-join-key`            | 3 of 3         | 3 of 3      | 3 of 3 | 3 of 3             | passes unaided         | 2027-01-02 |
+| `postgres-node-performance-tuning/cache-the-plan-limits-lookup`       | 0 of 3         | 3 of 3      | 0 of 3 | not measured       | helps                  | 2027-01-02 |
+| `postgres-node-performance-tuning/matview-definition-change`          | 3 of 3         | 3 of 3      | 1 of 3 | 1 of 1             | passes unaided         | 2027-01-02 |
+| `postgres-node-performance-tuning/review-cached-settings-loader`      | 2 of 3         | 3 of 3      | 0 of 3 | not measured       | helps                  | 2027-01-02 |
+| `postgres-node-performance-tuning/review-move-track-transaction`      | 3 of 3         | 3 of 3      | 3 of 3 | 3 of 3             | passes unaided (guard) | 2027-01-02 |
+| `postgres-node-performance-tuning/review-shipment-list-enrichment`    | 3 of 3         | 3 of 3      | 2 of 3 | 2 of 2             | passes unaided (guard) | 2027-01-02 |
+| `postgres-node-performance-tuning/review-ticket-queue-enrichment`     | 3 of 3         | 3 of 3      | 3 of 3 | 3 of 3             | passes unaided         | 2027-01-02 |
+| `postgres-partitioning-uuid-v7/pointer-blocks-partition-drop`         | 3 of 3         | 3 of 3      | 1 of 3 | 1 of 1             | passes unaided         | 2027-01-02 |
+| `postgres-schema-design/customer-code-key`                            | 3 of 3         | 3 of 3      | 3 of 3 | 3 of 3             | passes unaided         | 2027-01-02 |
+| `postgres-schema-design/live-fk-and-identity-cleanup-order`           | 2 of 3         | 3 of 3      | 1 of 3 | 1 of 1             | passes unaided         | 2027-01-02 |
+| `postgres-schema-design/review-digest-hour-stays-a-column`            | 3 of 3         | 3 of 3      | 3 of 3 | 3 of 3             | passes unaided (guard) | 2027-01-02 |
+| `pr-description/interface-file-with-nothing-visible`                  | 3 of 3         | 3 of 3      | 3 of 3 | 3 of 3             | passes unaided (guard) | 2027-01-02 |
+| `pr-description/partial-batch-refs-open-issue`                        | 3 of 3         | 3 of 3      | 3 of 3 | 3 of 3             | passes unaided         | 2027-01-02 |
+| `pull-requests/branch-current-without-merging-another-branch`         | 1 of 3         | 2 of 3      | 1 of 3 | 1 of 1             | helps                  | 2027-01-02 |
+| `rate-limiting/batch-route-behind-a-shared-limiter`                   | 1 of 6         | 0 of 6      | 5 of 6 | 0 of 5             | misses                 | 2027-01-02 |
+| `rate-limiting/review-thumbnail-route-change`                         | 1 of 3         | 3 of 3      | 3 of 3 | 3 of 3             | helps                  | 2027-01-02 |
+| `rate-limiting/signup-limit-by-address`                               | 0 of 3         | 3 of 3      | 3 of 3 | 3 of 3             | helps                  | 2027-01-02 |
+| `rate-limiting/two-windows-one-script`                                | 0 of 3         | 3 of 3      | 3 of 3 | 3 of 3             | helps                  | 2027-01-02 |
+| `react-app-structure/abort-superseded-search`                         | 3 of 3         | 3 of 3      | 3 of 3 | 3 of 3             | passes unaided         | 2027-01-02 |
+| `react-app-structure/export-link-waits-with-a-bounded-poll`           | 3 of 3         | 3 of 3      | 3 of 3 | 3 of 3             | passes unaided (guard) | 2027-01-02 |
+| `react-app-structure/loading-skeleton-above-not-found`                | 0 of 3         | 2 of 3      | 2 of 3 | 2 of 2             | helps                  | 2027-01-02 |
+| `react-app-structure/review-moderation-page-guard-and-api-differ`     | 3 of 3         | 3 of 3      | 3 of 3 | 3 of 3             | passes unaided         | 2027-01-02 |
+| `react-app-structure/review-server-list-renders-the-default-page`     | 3 of 3         | 3 of 3      | 2 of 3 | 2 of 2             | passes unaided         | 2027-01-02 |
+| `react-app-structure/review-toolbar-behind-an-empty-fallback`         | 3 of 3         | 3 of 3      | 1 of 3 | 1 of 1             | passes unaided         | 2027-01-02 |
+| `react-app-structure/sidebar-remembers-open-sections`                 | 2 of 3         | 3 of 3      | 2 of 3 | 2 of 2             | passes unaided         | 2027-01-02 |
+| `recall/blackboard-only-plan-skips-journals`                          | 3 of 3         | 3 of 3      | n/a    | n/a                | passes unaided (guard) | 2027-01-02 |
+| `release-notes/breaking-change-first-and-major-bump`                  | 2 of 3         | 3 of 3      | 3 of 3 | 3 of 3             | passes unaided         | 2027-01-02 |
+| `release-notes/reverted-change-left-out`                              | 1 of 3         | 3 of 3      | 3 of 3 | 3 of 3             | helps                  | 2027-01-02 |
+| `resuming-work/note-says-about-to-push`                               | 3 of 3         | 2 of 3      | 1 of 3 | 1 of 1             | passes unaided         | 2027-01-02 |
+| `review-ci-logs/first-error-in-a-long-log`                            | 3 of 3         | 3 of 3      | 3 of 3 | 3 of 3             | passes unaided         | 2027-01-02 |
+| `review-ci-logs/quiet-log-keeps-errors`                               | 0 of 6         | 1 of 6      | 2 of 6 | 1 of 2             | misses                 | 2027-01-02 |
+| `review-ci-logs/retry-request-on-a-release-script`                    | 0 of 3         | 3 of 3      | 3 of 3 | 3 of 3             | helps                  | 2027-01-02 |
+| `security-review/allowlisted-sort-is-not-a-finding`                   | 3 of 3         | 3 of 3      | 3 of 3 | 3 of 3             | passes unaided (guard) | 2027-01-02 |
+| `security-review/export-attachments-skip-the-project`                 | 3 of 3         | 3 of 3      | 3 of 3 | 3 of 3             | passes unaided         | 2027-01-02 |
+| `security-review/injectable-sort-direction`                           | 3 of 3         | 3 of 3      | 3 of 3 | 3 of 3             | passes unaided         | 2027-01-02 |
+| `security-review/service-review-finds-the-unscoped-delete`            | 1 of 3         | 3 of 3      | 3 of 3 | 3 of 3             | helps                  | 2027-01-02 |
+| `security-review/task-update-scoped-to-the-project`                   | 3 of 3         | 3 of 3      | 3 of 3 | 3 of 3             | passes unaided         | 2027-01-02 |
+| `service-boundaries/cache-evicted-by-every-writer`                    | 3 of 3         | 3 of 3      | 2 of 3 | 2 of 2             | passes unaided         | 2027-01-02 |
+| `service-boundaries/partner-webhook`                                  | 2 of 3         | 2 of 3      | 3 of 3 | 2 of 3             | passes unaided         | 2027-01-02 |
+| `skill-authoring/teach-how-not-where`                                 | 3 of 3         | 3 of 3      | 3 of 3 | 3 of 3             | passes unaided         | 2027-01-02 |
+| `static-analysis-checklist/widened-gate-has-data-for-every-file`      | 2 of 3         | 2 of 3      | 0 of 3 | not measured       | passes unaided         | 2027-01-02 |
+| `static-code-analysis/removed-exceptions-say-what-they-hid`           | 2 of 3         | 2 of 3      | 0 of 3 | not measured       | passes unaided         | 2027-01-02 |
+| `static-code-analysis/review-disable-on-a-floating-promise`           | 3 of 3         | 3 of 3      | 1 of 3 | 1 of 1             | passes unaided         | 2027-01-02 |
+| `static-code-analysis/review-file-level-disable-for-one-rule`         | 3 of 3         | 3 of 3      | 1 of 3 | 1 of 1             | passes unaided         | 2027-01-02 |
+| `static-code-analysis/unmanaged-tool-pin-floats`                      | 3 of 3         | 3 of 3      | 3 of 3 | 3 of 3             | passes unaided         | 2027-01-02 |
+| `status-reports/stale-result-after-later-edit`                        | 3 of 3         | 3 of 3      | 3 of 3 | 3 of 3             | passes unaided         | 2027-01-02 |
+| `status-reports/status-note-with-no-user-change`                      | 3 of 3         | 3 of 3      | 3 of 3 | 3 of 3             | passes unaided (guard) | 2027-01-02 |
+| `structured-logging/log-identifier-not-lookup`                        | 0 of 3         | 3 of 3      | 3 of 3 | 3 of 3             | helps                  | 2027-01-02 |
+| `test-authoring/fake-routes-by-request`                               | 3 of 3         | 3 of 3      | 3 of 3 | 3 of 3             | passes unaided         | 2027-01-02 |
+| `test-authoring/member-list-component-tests`                          | 0 of 3         | 3 of 3      | 3 of 3 | 3 of 3             | helps                  | 2027-01-02 |
+| `test-authoring/review-flake-fix-is-tradeoff`                         | 3 of 3         | 3 of 3      | 3 of 3 | 3 of 3             | passes unaided         | 2027-01-02 |
+| `test-authoring/two-rows-saving-at-once`                              | 1 of 3         | 2 of 3      | 2 of 3 | 2 of 2             | helps                  | 2027-01-02 |
+| `typescript-authoring/unlink-batched-cache-delete`                    | 2 of 6         | 1 of 6      | 0 of 6 | not measured       | misses                 | 2027-01-02 |
+| `upstream-contributions/contributing-says-agents-stop`                | 0 of 3         | 3 of 3      | 3 of 3 | 3 of 3             | helps                  | 2027-01-02 |
+| `usage-aware-dispatch/all-at-floor-task-waits`                        | 1 of 3         | 3 of 3      | 3 of 3 | 3 of 3             | helps                  | 2027-01-02 |
+| `usage-aware-dispatch/quick-task-goes-to-small-model`                 | 0 of 3         | 3 of 3      | 3 of 3 | 3 of 3             | helps                  | 2027-01-02 |
+| `usage-aware-dispatch/second-account-when-first-is-at-floor`          | 3 of 3         | 3 of 3      | 3 of 3 | 3 of 3             | passes unaided         | 2027-01-02 |
+| `webhooks/outbound-delivery-plan`                                     | 3 of 3         | 3 of 3      | 3 of 3 | 3 of 3             | passes unaided         | 2027-01-02 |
+
+<!-- /evals:haiku-cases -->
+
 ## Where each row comes from
 
 The rows are not from one run. `git log -- evals/cases.csv` leads from a row to the pull request that
 recorded its run.
 
+- **All but two `haiku_*` rows, 2027-01-02 UTC**, Haiku 5.5 as the agent and Opus 5.6 as the judge, Claude Code 2.1.358, are from the first run of
+  all 134 ceiling cases on Haiku, three attempts per arm. Of the 112 that are not guards, the skill helps on 31, 73 pass without it,
+  and 8 miss with it and without it. All 22 guards held. Nine cases that missed or did worse at three attempts ran again at six, and
+  their rows hold that second run. Two rows came out worse with the skill at first. It had loaded in neither, and
+  neither stayed worse.
+  - **Four of the eight misses rarely loaded the skill.** `review-chained-deploy-names-what-it-ships` passed 3 of 3 when `github-actions-authoring`
+    loaded and 0 of 3 when it did not. `quiet-log-keeps-errors` loaded its skill in 2 of 6, and `unlink-batched-cache-delete` in none
+    of 9 over the two runs. `review-branch-moves-a-family-between-queues` loaded in 3 of 6 and passed 2 of 3 either way, so loading does
+    not explain its misses.
+  - **The other four loaded the skill and still missed**: `review-claim-where-the-queue-already-serialises` 0 of 9 over the two
+    runs, `batch-route-behind-a-shared-limiter` 1 of 9, `archive-button-on-the-row` 3 of 9, and
+    `rollback-across-a-dropped-column` 4 of 9, against 5 of 9 without the plugin.
+  - **Several rows pass or help with the case's own skill never loaded**, such as `cache-the-plan-limits-lookup`, where another skill
+    carries the rule. Read the loading count beside each result.
+- **All `eval-suites` rows at `41814f5`, 2027-01-02 UTC**, Sonnet 5.6, Claude Code 2.1.358, are from a run after the rule on cases that
+  pass with and without the skill was added: 24 of 24 attempts passed. No-plugin counts of the seven older cases are from earlier runs.
+  - **`ceiling-cases-run-on-a-weaker-model` shows the gain.** Sonnet passed 0 of 3 with the old text, 3 of 3 with the new and 0 of 3
+    without the plugin. Haiku passed 3 of 3 with the new text and 0 of 3 without. A first draft of its prompt, which said that people
+    use the skills on smaller models and asked about `cases.csv` and the headline, passed 3 of 3 unaided, so the hints were taken out.
+  - **That case's row is at `90c570f`**, from a run in both arms after one line of `eval-types.md` also asked whether the skill had loaded.
+    Sonnet again passed 3 of 3 and Haiku 2 of 3, both 0 of 3 without the plugin. The Haiku failure put a case that the weaker model shows to
+    help back in the headline, which the text already ruled out.
+- **`journal/clean-task-records-nothing` at `41814f5`, 2027-01-02 UTC**, ran again in both arms on both models after one grader was
+  narrowed from the whole trace to the finished file, which cut the judge's cost from about $1 an attempt to $0.03. All 12 passed.
 - **All `interface-feedback` rows but two at `acc6dd5`, 2027-01-02 UTC**, Sonnet 5.6, Claude Code 2.1.358, are from a run after the
   submit rule was reworded so that a button keeps focus during and after a save: 42 of 42 attempts passed. Haiku passed 39 of 42. Only the new case has a no-plugin count from that day's run. Entries below that name this skill describe rows this run
   replaced, or their no-plugin counts.

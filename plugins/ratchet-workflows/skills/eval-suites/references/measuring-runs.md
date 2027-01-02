@@ -234,6 +234,10 @@ Columns:
   suite's score is not the pass rate, such as a share of graders passed;
 - how many attempts the skill loaded in, how many of those passed, the verdict (met or missed),
   whether the baseline arm is at the ceiling, and the gap between arms;
+- for a ceiling case, a weaker model's result in columns that carry its name, such as
+  `haiku_with_passed`: both arms' passes and attempts, loading, run date, commit, harness version,
+  cost, and what the pair shows. The script that records a run picks the columns from the run's agent
+  model, so a weaker model's run cannot overwrite the main model's;
 - total cost, and agent cost and judge cost when the runner reports them.
 
 For an arm that stopped early, leave its rate, its interval, and the gap empty, and keep the

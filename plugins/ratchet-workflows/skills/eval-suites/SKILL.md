@@ -92,6 +92,12 @@ kinds of eval a skill suite runs and the attempts each needs, and
   it did; the priority target is for the overall rate, and loading has its own, 80% by default.
   Fix low loading in the description, not the body. `references/measuring-runs.md`, "Two
   layers", has the arithmetic.
+- When a case passes in both arms, it is at the ceiling for that model. Run both arms again on the
+  next weaker model people use the skill with. Record that result in columns of its own in
+  `cases.csv`, beside the main model's: never over its row, and never in its headline. When the
+  weaker model fails without the skill and passes with it, the case is evidence again. When it
+  passes unaided too, look for a harder case. `references/eval-types.md`, "Weaker model", reads
+  each outcome.
 - Pilot a new case with one attempt to check its graders. Measure with at least three attempts
   per arm before quoting a number.
 - Compare a change against a control measured in the same session. Scores drift between days, so
@@ -117,8 +123,8 @@ description records the run. Reject a claim of improvement that rests on a singl
 comparison with a number from an earlier day.
 
 An equal score means different things at the two ends. When both arms pass, the case is at the
-ceiling: the suite ran on one model, and a model that already does the right thing cannot show
-what a weaker one would do, so the score is evidence neither for the change nor against it. When
+ceiling: a model that already does the right thing cannot show what a weaker one would do, so the
+score is evidence neither for the change nor against it. Ask for both arms on a weaker model. When
 both arms fail a case that tests the changed rule, the rule did not work in those attempts: read
 them, and fix the rule, the case, or its grader before keeping the change. An equal score between
 the two is noise at this sample; measure more attempts before reading it.

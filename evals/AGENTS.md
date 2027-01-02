@@ -13,6 +13,7 @@ pnpm run evals                  # every case, each with its plugin
 pnpm run evals <skill> ...      # the cases of those skills, in their plugins
 EVAL_FLAGS='--runs 1' pnpm run evals <skill>              # pilot a new case
 EVAL_ABLATION=with-without pnpm run evals <skill>         # add a no-plugin arm
+EVAL_CEILING=1 pnpm run evals [skill ...]                 # ceiling cases with no Haiku result yet, on Haiku
 EVAL_STOP_EARLY=1 pnpm run evals <skill>                  # stop each case once its verdict is settled
 python3 scripts/eval-summary.py                           # write the run's rows to cases.csv
 python3 scripts/eval-docs.py                              # rebuild EVALS.md and the README tables
@@ -21,15 +22,23 @@ python3 scripts/eval-docs.py                              # rebuild EVALS.md and
 - Sonnet is the agent and Opus is the judge. Opus is never the agent (the owner's decision of
   2026-12-22). Measure with three attempts, the default. Quote a loading rate only from six attempts
   or more of a case.
-- Haiku is the agent for a ceiling case, both arms: `EVAL_MODEL=haiku EVAL_ABLATION=with-without`.
-  It shows whether a weaker model needs the rule. Put its results in the pull request, not in
-  `cases.csv`: `eval-summary.py` would replace the Sonnet row and mix models in the headline. When
-  the skill did not load, the with arm says nothing about its text.
+- Haiku is the agent for a ceiling case, both arms, to show whether a weaker model needs the rule.
+  `EVAL_CEILING=1` runs every ceiling case that has no Haiku result yet, and `EVAL_CEILING=all` runs
+  them all again, such as after a Haiku upgrade. When a run makes a row a ceiling case, run it on
+  Haiku in the same pull request.
+- `eval-summary.py` writes a Haiku run to the row's `haiku_*` columns and leaves the Sonnet columns
+  alone, so no Sonnet number moves. Read `haiku_result` by "Weaker model" in the `eval-suites` skill's
+  `references/eval-types.md`. When the skill did not load, the with arm says nothing about its text.
+  Do not record a Haiku run of old text, such as the control of a comparison.
 - Rerun a loading miss on the current model and Claude Code version before changing a description. A
   new model can load a skill it skipped before, with no change to the text.
 - `sonnet` is an alias, and `cases.csv` records only the alias. When a score moves, compare the
   `model` in the `init` line of both runs' traces before blaming the skill, and name the exact model
   in the note in `EVALS.md`.
+- A run deletes the results in `evals/results/` first, so two runs that overlap need a folder each:
+  `EVAL_RESULTS_DIR=evals/results/<name>`. Pass its files to `eval-summary.py`. The runner takes at
+  most 8 attempts at once (`EVAL_CONCURRENCY`, 6 by default), so split a long run by plugin, and keep
+  to two or three at a time.
 - `pnpm run evals` keeps every attempt's trace, under the path each failed attempt prints. Do
   not turn that off: a run without traces cannot say why an attempt did not load.
 - The default run has no no-plugin arm. Run that arm once for a new case, to check that the model
@@ -172,6 +181,7 @@ The `eval-suites` skill's `references/eval-types.md` defines each kind. Here:
 | Kind             | Command                                                               |
 | ---------------- | --------------------------------------------------------------------- |
 | With vs. without | `EVAL_ABLATION=with-without pnpm run evals <skill>`                   |
+| Weaker model     | `EVAL_CEILING=1 pnpm run evals <skill>`                               |
 | Loading          | `EVAL_FLAGS='--runs 8 --case <case>' pnpm run evals <skill>`          |
 | Description A/B  | The loading command once per description version, in the same session |
 | Neighbors        | A case with a `tool_used` grader for each skill that should load      |
