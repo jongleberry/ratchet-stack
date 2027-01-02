@@ -139,6 +139,7 @@ Writing code and its checks: TypeScript, Rust, React and native apps, tests, pac
 
 | Skill                                                                                         | Use it when                                                                               |
 | --------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------- |
+| [`interface-design`](plugins/ratchet-code/skills/interface-design/SKILL.md)                   | Page structure, complete features, consistent controls, filters, and checking by eye.     |
 | [`interface-feedback`](plugins/ratchet-code/skills/interface-feedback/SKILL.md)               | Showing actions, errors, and submit results to a user.                                    |
 | [`lint-rule-authoring`](plugins/ratchet-code/skills/lint-rule-authoring/SKILL.md)             | Writing the code of a lint rule or AST check: bindings, untraceable names, fixtures.      |
 | [`native-app-architecture`](plugins/ratchet-code/skills/native-app-architecture/SKILL.md)     | Structuring a native app around a portable core with thin views.                          |
