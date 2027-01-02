@@ -89,9 +89,26 @@ Each still gets a loading case and an answer case. Nothing is planned.
 - [ ] **Haiku often skips `interface-design` when asked to add a form.** On 2027-01-02 UTC it loaded in 1 of 3 attempts of
       `save-a-delivery-note`, and again in 1 of 3 with a description that named forms. In one attempt of each run it loaded
       `interface-feedback` and `react-app-structure` instead. Try a line in each of those two that says when to load this one.
-- [ ] **Haiku misses a stale copy in `archive-button-on-the-row`.** On 2027-01-02 UTC it passed 4 of 15 attempts, 2 of 6 with the old
-      submit rule and 2 of 9 with the new. Ten of the 11 failures never refreshed the unread badge in the top bar. Try a step in
-      `stale-copies.md` that lists every key read on screen before writing the update.
+- [ ] **Haiku misses a stale copy in `archive-button-on-the-row`.** On 2027-01-02 UTC it passed 4 of 15 attempts over two submit
+      rules, then 3 of 9 in a later run, and 0 of 9 without the plugin. Most failures never refreshed the unread badge in the top bar.
+      Try a step in `stale-copies.md` that lists every key read on screen before writing the update.
+- [ ] **Haiku approves a claim that the queue already makes needless.** On 2027-01-02 UTC it passed 0 of 9 attempts of
+      `review-claim-where-the-queue-already-serialises`, with `postgres-locking` loaded in 8, and 0 of 9 without the plugin. Each
+      review called the claim the right shape and asked only for crash recovery. Try a first step in the rule: name the callers
+      and the job id, then say whether two runs can overlap at all, before judging the claim.
+- [ ] **Haiku gives a batch its own, larger budget.** On 2027-01-02 UTC it passed 1 of 9 attempts of
+      `batch-route-behind-a-shared-limiter` with the plugin and 2 of 9 without. In the six read, five charged the batch by URL but
+      against a new limit of 200 to 1,000 a minute beside the single route's 60, so a batch still fetches more. Try saying that the
+      batch shares the single route's budget, and that the cap or the shared limit changes when a full batch does not fit.
+- [ ] **The rollback rule does not help Haiku.** On 2027-01-02 UTC it passed 4 of 9 attempts of `rollback-across-a-dropped-column`
+      with `incident-response` and 5 of 9 without. Most failures refused the rollback and then did not repair the orders whose region
+      was lost. Try a line that asks how the rows a migration already changed get their data back.
+- [ ] **Haiku skips four skills where loading decides the result.** On 2027-01-02 UTC `github-actions-authoring` loaded in 3 of 6
+      attempts of `review-chained-deploy-names-what-it-ships` and passed only those. `review-ci-logs` loaded in 2 of 6 of
+      `quiet-log-keeps-errors`, `job-queues` in 3 of 6 of `review-branch-moves-a-family-between-queues`, and `typescript-authoring`
+      in 0 of 9 of `unlink-batched-cache-delete`. Try each description against a wording that names the plain request.
+- [ ] **73 cases pass without their skill on Sonnet and on Haiku.** [EVALS.md](evals/EVALS.md#on-haiku) lists them as of 2027-01-02
+      UTC. They show only that the skill loads. When a rule behind one changes, write a harder case first.
 - [ ] **Haiku still often misses `static-code-analysis`.** On 2026-12-29 UTC, with a new description, it loaded in 5 of 8
       attempts of `floating-tool-waits-out-the-cooldown` (and passed only those 5), 4 of 8 of `review-disable-on-a-floating-promise`,
       4 of 8 of `unused-export-the-analyzer-cannot-see`, 1 of 8 of `review-file-level-disable-for-one-rule` and 1 of 8 of
