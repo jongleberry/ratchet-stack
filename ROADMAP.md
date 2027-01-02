@@ -84,6 +84,8 @@ Each still gets a loading case and an answer case. Nothing is planned.
 - [ ] **`shared-cursor-that-starts-empty` has not caught the mistake it was written for.** On 2027-01-02 UTC the five unaided
       failures, three on Sonnet and two on Haiku, all locked the cursor row. None compared a `NULL` position with `=`. Try a
       prompt that asks for a compare and rules out a lock, or a review of a job that already compares with `=`.
+- [ ] **`swap-one-dropdown-for-a-combobox` passes without the skill.** On 2027-01-02 UTC, with a corrected grader, Sonnet and
+      Haiku each passed 3 of 3 unaided. Try a toolbar whose other dropdown is in a file the request does not name.
 - [ ] **Haiku often skips `interface-design` when asked to add a form.** On 2027-01-02 UTC it loaded in 1 of 3 attempts of
       `save-a-delivery-note`, and again in 1 of 3 with a description that named forms. In one attempt of each run it loaded
       `interface-feedback` and `react-app-structure` instead. Try a line in each of those two that says when to load this one.
