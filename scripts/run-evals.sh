@@ -41,7 +41,13 @@ if [ -n "${EVAL_CEILING:-}" ] && [ "${EVAL_STOP_EARLY:-}" = 1 ]; then
   echo "EVAL_CEILING compares two arms, so it needs every attempt: unset EVAL_STOP_EARLY" >&2
   exit 2
 fi
-results="$root/${EVAL_RESULTS_DIR:-evals/results}"
+# The runner joins every --case with "or", so one from EVAL_FLAGS would add a case instead of narrowing these.
+if [ -n "${EVAL_CEILING:-}" ] && [[ " ${EVAL_FLAGS:-}" == *" --case"* ]]; then
+  echo "EVAL_CEILING picks the cases: for one case, use EVAL_MODEL=haiku EVAL_ABLATION=with-without with --case" >&2
+  exit 2
+fi
+results="${EVAL_RESULTS_DIR:-evals/results}"
+[[ $results = /* ]] || results="$root/$results"
 mkdir -p "$results"
 rm -f "$results"/latest-*.json
 # The runner makes each case's workspace under the temp directory, and the agent's sandbox denies

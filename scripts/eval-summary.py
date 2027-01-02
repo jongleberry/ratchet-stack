@@ -8,7 +8,8 @@ An attempt passes when every grader but `skill-fired` passed; `loaded` counts th
 `skill-fired` passed, and `loaded_passed` the passes among those. It replaces only the rows of the cases the run covered, keeping each row's `checks`; a new case
 takes its `checks` from the prompt's description. A run with no without-plugin arm keeps the row's
 earlier without-plugin result. A run with Haiku as the agent fills only the row's `haiku_*`
-columns, so it never changes a Sonnet number. Run scripts/eval-docs.py afterwards to rebuild the tables.
+columns, so it never changes a Sonnet number. A Haiku run is recorded only when both arms ran every
+planned attempt, because its result compares the two. Run scripts/eval-docs.py afterwards to rebuild the tables.
 """
 import importlib.util
 import json
@@ -44,14 +45,17 @@ def money(value):
 
 
 def record(row, case, data, commit):
-    """The row with this run's result of its case. Haiku's goes to columns of its own."""
+    """The row with this run's result of its case. Haiku's goes to columns of its own, or is None
+    when an arm is missing or short, since the two arms are only read as a pair from one run."""
     runs = case["arms"]["with"]
     without = case["arms"].get("without") or []
+    agent = data["suite"].get("modelOverride") or ""
+    if "haiku" in agent and min(len(runs), len(without)) < case["runsPerCase"]:
+        return None
     graded = any(g["name"] == "skill-fired" for run in runs for g in run["graders"])
     fired = [run for run in runs if loaded(run)]
     total = sum(run["costUsd"] or 0 for run in runs + without)
     judge = sum(run.get("judgeCostUsd") or 0 for run in runs + without)
-    agent = data["suite"].get("modelOverride") or ""
     result = {
         "run_date": data["startedAt"][:10],
         "commit": commit,
@@ -100,7 +104,11 @@ def main(paths):
                 "case": name,
                 "checks": docs.description(name),
             }
-            rows[name] = record(row, case, data, commit)
+            recorded = record(row, case, data, commit)
+            if recorded is None:
+                print(f"NOT RECORDED {name}: a Haiku run needs every attempt of both arms")
+                continue
+            rows[name] = recorded
         attempts = sum(len(runs) for case in cases for runs in case["arms"].values())
         print(f"{path}: started {data['startedAt']}, Claude Code {data['claudeVersion']}, ", end="")
         print(f"{len(cases)} cases, {attempts} attempts, ${data['costUsd']:.2f}.")

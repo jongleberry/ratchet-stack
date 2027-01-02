@@ -103,12 +103,13 @@ Each still gets a loading case and an answer case. Nothing is planned.
 - [ ] **The rollback rule does not help Haiku.** On 2027-01-02 UTC it passed 4 of 9 attempts of `rollback-across-a-dropped-column`
       with `incident-response` and 5 of 9 without. Most failures refused the rollback and then did not repair the orders whose region
       was lost. Try a line that asks how the rows a migration already changed get their data back.
-- [ ] **Haiku skips four skills where loading decides the result.** On 2027-01-02 UTC `github-actions-authoring` loaded in 3 of 6
+- [ ] **Haiku skips four skills on cases it then misses.** On 2027-01-02 UTC `github-actions-authoring` loaded in 3 of 6
       attempts of `review-chained-deploy-names-what-it-ships` and passed only those. `review-ci-logs` loaded in 2 of 6 of
       `quiet-log-keeps-errors`, `job-queues` in 3 of 6 of `review-branch-moves-a-family-between-queues`, and `typescript-authoring`
-      in 0 of 9 of `unlink-batched-cache-delete`. Try each description against a wording that names the plain request.
+      in 0 of 9 of `unlink-batched-cache-delete`. Try each description against a wording that names the plain request. The queue
+      case passed 2 of 3 both when loaded and when not, so read its failures first.
 - [ ] **73 cases pass without their skill on Sonnet and on Haiku.** [EVALS.md](evals/EVALS.md#on-haiku) lists them as of 2027-01-02
-      UTC. They show only that the skill loads. When a rule behind one changes, write a harder case first.
+      UTC. They can show only that the skill loads, and in ten of them it never did on Haiku. When a rule behind one changes, write a harder case first.
 - [ ] **Haiku still often misses `static-code-analysis`.** On 2026-12-29 UTC, with a new description, it loaded in 5 of 8
       attempts of `floating-tool-waits-out-the-cooldown` (and passed only those 5), 4 of 8 of `review-disable-on-a-floating-promise`,
       4 of 8 of `unused-export-the-analyzer-cannot-see`, 1 of 8 of `review-file-level-disable-for-one-rule` and 1 of 8 of

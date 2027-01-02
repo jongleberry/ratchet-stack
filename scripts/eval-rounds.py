@@ -2,11 +2,11 @@
 """Runs the eval suite in rounds, two attempts and then one at a time, and stops each case once
 the attempts left cannot change its verdict against its priority target, as the `eval-suites` skill's references/measuring-runs.md
 ("Stopping early") describes. Runs one plugin, and writes the merged result to
-evals/results/latest-<plugin>.json.
+latest-<plugin>.json in EVAL_RESULTS_DIR (default: evals/results).
 
 Usage: scripts/eval-rounds.py --plugin plugins/<plugin> [--dry-run] [skill ...]
        (default: every skill of the plugin; scripts/run-evals.sh calls it once per plugin)
-Reads EVAL_MODEL, EVAL_JUDGE_MODEL, EVAL_CONCURRENCY, EVAL_FLAGS as scripts/run-evals.sh does,
+Reads EVAL_MODEL, EVAL_JUDGE_MODEL, EVAL_CONCURRENCY, EVAL_FLAGS, EVAL_RESULTS_DIR as scripts/run-evals.sh does,
 and EVAL_MAX_COST_USD as a cost ceiling for this plugin's run.
 """
 import concurrent.futures

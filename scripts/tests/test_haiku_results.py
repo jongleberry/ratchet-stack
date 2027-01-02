@@ -1,6 +1,8 @@
 """Haiku's results sit beside Sonnet's in evals/cases.csv and never change a Sonnet number."""
 
 import importlib.util
+import os
+import subprocess
 import unittest
 from pathlib import Path
 from unittest import mock
@@ -37,7 +39,7 @@ def row(**values):
 class RecordTest(unittest.TestCase):
     def test_haiku_fills_only_its_own_columns(self):
         before = row(with_passed="3", with_attempts="3", without_passed="3", agent_model="sonnet")
-        case, data = run("haiku", [attempt(True), attempt(False, fired=False)], [attempt(False)])
+        case, data = run("haiku", [attempt(True), attempt(True), attempt(False, fired=False)], [attempt(False)] * 3)
         after = summary.record(before, case, data, "abc1234")
         changed = {column for column in after if after[column] != before[column]}
         self.assertTrue(all(column.startswith("haiku_") for column in changed), changed)
@@ -45,7 +47,7 @@ class RecordTest(unittest.TestCase):
         self.assertEqual(
             [after[f"haiku_{c}"] for c in ("with_passed", "with_attempts", "loaded", "loaded_passed",
                                            "without_passed", "without_attempts", "cost_total", "cost_judge")],
-            ["1", "2", "1", "1", "0", "1", "0.0900", "0.0300"],
+            ["2", "3", "2", "2", "0", "3", "0.1800", "0.0600"],
         )  # fmt: skip
 
     def test_sonnet_keeps_the_haiku_columns(self):
@@ -55,10 +57,28 @@ class RecordTest(unittest.TestCase):
         self.assertEqual((after["haiku_with_passed"], after["with_passed"]), ("2", "3"))
         self.assertEqual((after["agent_model"], after["without_score"]), ("sonnet", "0.50"))
 
-    def test_a_run_of_one_arm_keeps_the_earlier_baseline(self):
-        before = row(haiku_without_passed="1", haiku_without_attempts="3")
-        case, data = run("haiku", [attempt(True)] * 3)
-        self.assertEqual(summary.record(before, case, data, "abc1234")["haiku_without_passed"], "1")
+    def test_haiku_is_not_recorded_without_every_attempt_of_both_arms(self):
+        for with_runs, without_runs in ((3, 0), (2, 3), (3, 2)):
+            with self.subTest(with_runs=with_runs, without_runs=without_runs):
+                case, data = run("haiku", [attempt(True)] * with_runs, [attempt(True)] * without_runs)
+                self.assertIsNone(summary.record(row(), case, data, "abc1234"))
+
+    def test_a_sonnet_run_of_one_arm_keeps_the_earlier_baseline(self):
+        before = row(without_passed="1", without_attempts="3")
+        case, data = run("sonnet", [attempt(True)] * 3)
+        self.assertEqual(summary.record(before, case, data, "abc1234")["without_passed"], "1")
+
+
+class RunnerTest(unittest.TestCase):
+    def test_ceiling_refuses_a_case_filter(self):
+        for flags in ("--case x", "--runs 1 --case=x"):
+            with self.subTest(flags):
+                env = {"PATH": os.environ["PATH"], "EVAL_CEILING": "1", "EVAL_FLAGS": flags}
+                done = subprocess.run(
+                    ["bash", str(SCRIPTS / "run-evals.sh")], env=env, capture_output=True, text=True
+                )
+                self.assertEqual(done.returncode, 2)
+                self.assertIn("EVAL_CEILING picks the cases", done.stderr)
 
 
 class ResultTest(unittest.TestCase):

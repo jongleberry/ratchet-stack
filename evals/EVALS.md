@@ -596,14 +596,15 @@ each result means is in [README.md](README.md#ceiling-cases-on-haiku).
 The rows are not from one run. `git log -- evals/cases.csv` leads from a row to the pull request that
 recorded its run.
 
-- **Every `haiku_*` column, 2027-01-02 UTC**, Haiku 5.5 as the agent and Opus 5.6 as the judge, Claude Code 2.1.358, is from the first run of
+- **All but two `haiku_*` rows, 2027-01-02 UTC**, Haiku 5.5 as the agent and Opus 5.6 as the judge, Claude Code 2.1.358, are from the first run of
   all 134 ceiling cases on Haiku, three attempts per arm. Of the 112 that are not guards, the skill helps on 31, 73 pass without it,
   and 8 miss with it and without it. All 22 guards held. Nine cases that missed or did worse at three attempts ran again at six, and
   their rows hold that second run. Two rows came out worse with the skill at first. It had loaded in neither, and
   neither stayed worse.
-  - **Four of the eight misses are of loading.** `review-chained-deploy-names-what-it-ships` passed 3 of 3 when `github-actions-authoring`
-    loaded and 0 of 3 when it did not. `quiet-log-keeps-errors` loaded its skill in 2 of 6, `review-branch-moves-a-family-between-queues`
-    in 3 of 6, and `unlink-batched-cache-delete` in none of 9 over the two runs.
+  - **Four of the eight misses rarely loaded the skill.** `review-chained-deploy-names-what-it-ships` passed 3 of 3 when `github-actions-authoring`
+    loaded and 0 of 3 when it did not. `quiet-log-keeps-errors` loaded its skill in 2 of 6, and `unlink-batched-cache-delete` in none
+    of 9 over the two runs. `review-branch-moves-a-family-between-queues` loaded in 3 of 6 and passed 2 of 3 either way, so loading does
+    not explain its misses.
   - **The other four loaded the skill and still missed**: `review-claim-where-the-queue-already-serialises` 0 of 9 over the two
     runs, `batch-route-behind-a-shared-limiter` 1 of 9, `archive-button-on-the-row` 3 of 9, and
     `rollback-across-a-dropped-column` 4 of 9, against 5 of 9 without the plugin.

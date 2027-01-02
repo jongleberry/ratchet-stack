@@ -26,12 +26,12 @@ model that makes the mistake can show whether the rule prevents it.
   the main one, and would average two models into one number.
 - Judge each arm against the case's target, and read the pair:
 
-| Without the skill | With the skill | What it means, and what to do                                                                                                                           |
-| ----------------- | -------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Misses            | Meets          | The rule helps the weaker model. Keep the case as evidence for it                                                                                       |
-| Meets             | Meets          | No model tried needs it for this prompt. Keep the case only as a loading check, and look for a harder one                                               |
-| Misses            | Misses         | Count loading first: if the skill did not load, fix the description. If it loaded, the text does not work for this model: read the traces and reword it |
-| Meets             | Misses         | The skill may do harm. Run more attempts of both arms, and read the failures before keeping the text                                                    |
+| Without the skill | With the skill | What it means, and what to do                                                                                                                              |
+| ----------------- | -------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Misses            | Meets          | If the skill loaded in the passing attempts, the rule helps the weaker model: keep the case as evidence for it. If not, something else made the difference |
+| Meets             | Meets          | No model tried needs it for this prompt. Keep the case only as a loading check, and look for a harder one                                                  |
+| Misses            | Misses         | Count loading first: if the skill did not load, fix the description. If it loaded, the text does not work for this model: read the traces and reword it    |
+| Meets             | Misses         | The skill may do harm. Run more attempts of both arms, and read the failures before keeping the text                                                       |
 
 - A guard case should pass in both arms on every model, so count guards apart.
 - Three attempts per arm is a small sample. Run more before a change rests on one pair.

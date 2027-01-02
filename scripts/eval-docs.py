@@ -105,10 +105,11 @@ def haiku_result(row):
     both arms ran."""
     if not (row["haiku_with_attempts"] and row["haiku_without_attempts"]):
         return ""
-    reaches = lambda arm: (  # noqa: E731
-        int(row[f"haiku_{arm}_passed"]) * 100
-        >= int(row["target"]) * int(row[f"haiku_{arm}_attempts"])
-    )
+
+    def reaches(arm):
+        share = int(row[f"haiku_{arm}_passed"]) * 100
+        return share >= int(row["target"]) * int(row[f"haiku_{arm}_attempts"])
+
     if reaches("without"):
         return "passes unaided" if reaches("with") else "worse with it"
     return "helps" if reaches("with") else "misses"
@@ -267,7 +268,10 @@ def pass_rates(rows):
     if not full:
         return None
     weights = parse_weights(WEIGHTS)
-    rate = lambda row: int(row["with_passed"]) / int(row["with_attempts"])  # noqa: E731
+
+    def rate(row):
+        return int(row["with_passed"]) / int(row["with_attempts"])
+
     plain = math.fsum(rate(row) for row in full) / len(full)
     weight = [weights[row["priority"]] for row in full]
     weighted = math.fsum(w * rate(row) for w, row in zip(weight, full)) / math.fsum(weight)
@@ -279,8 +283,13 @@ def blocks(all_rows):
     skills = defaultdict(list)
     for row in rows:
         skills[row["skill"]].append(row)
-    score = lambda row: float(row["with_score"])  # noqa: E731
-    baseline = lambda row: float(row["without_score"])  # noqa: E731
+
+    def score(row):
+        return float(row["with_score"])
+
+    def baseline(row):
+        return float(row["without_score"])
+
     both = [row for row in rows if row["without_score"]]
     unaided = [row for row in both if baseline(row) == 1.0]
     guards = [row for row in unaided if is_guard(row)]
