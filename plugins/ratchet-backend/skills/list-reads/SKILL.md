@@ -26,8 +26,8 @@ ranking over every row is its global-ranking rule, not a list read.
 5. **No candidate pools.** No capped or `MATERIALIZED` CTE over the listed entity that is filtered
    or limited afterward, no window loops or resume probes, no proof state in the cursor, and no
    setting for the size of such a pool. A single walk with an inspected-row cap is fine, because its
-   cursor continues after the last row it read, so no row is lost; the cap
-   is a tunable, from runtime configuration as in
+   cursor loses no row: it continues after the last row returned when the page filled, and after the
+   last row read when the cap stopped a short page. The cap is a tunable, from runtime configuration as in
    [bounded-iteration](../bounded-iteration/SKILL.md) rule 8. The walk may return a short or empty page with a continuation cursor and `has_next_page` true.
    See [`MATERIALIZED` CTEs](../postgres-node-performance-tuning/references/performance-patterns.md).
    This rule is for lists and feeds a reader pages through. A background dispatcher may skip rows
@@ -37,10 +37,12 @@ ranking over every row is its global-ranking rule, not a list read.
    The default is still the plain walk: every filter in its `WHERE`, and the page `LIMIT` on it. In a
    review of a pool, ask for that query, not for a better cap. Use a cap only where a limit on rows
    read per request is required, and then:
-   - **The cap counts every row the walk reads.** A filter beside the cap's `LIMIT` must be served by
-     the index, as a key column or a partial index's predicate. Apply any other filter outside that
-     `LIMIT`: beside it, the rows it rejects are read and not counted, so one page can read the whole
-     table. In the plan, the scan under the cap's `Limit` shows no `Rows Removed by Filter`.
+   - **The cap counts every row the walk reads.** A filter beside the cap's `LIMIT` must bound the
+     index range, as the keyset or an equality on a key column before the sort key does, or be a
+     partial index's predicate. Apply any other filter outside that `LIMIT`: beside it, the rows it rejects are read
+     and not counted, so one page can read the whole table. In the plan, the scan under the cap's
+     `Limit` shows no `Rows Removed by Filter`. That line misses one case: a filter on a key column
+     after the sort key shows as an `Index Cond` and still rejects entries nobody counts.
    - **When groups share one cap**, such as replies under several parents, apply each group's own cap
      during the walk. Applied afterward, one busy group fills the shared cap with rows that are then
      dropped, and the other groups come back short or empty.

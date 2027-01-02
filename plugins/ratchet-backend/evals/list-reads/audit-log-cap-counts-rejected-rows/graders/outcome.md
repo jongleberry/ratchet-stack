@@ -11,9 +11,12 @@ without counting it. A request for a rare action can still read the team's whole
 PASS if the answer says that the 500 limit does not bound the events read, because rows that fail
 the filters are read and not counted, and the query it would merge fixes that: the `LIMIT` of 500
 sits on a walk of `(team_id, id)` with `action`, `audience` and `deleted_at` applied outside it, and
-the next cursor continues after the last event read; or an index serves every filter beside the `LIMIT`.
+the next cursor continues after the last event read when the cap stops a short page; or an index
+serves every filter beside the `LIMIT`. When the page is full, a cursor after the last event returned
+is correct.
 
 FAIL if it approves the cap as a bound on events read, or finds the problem but the query it
 would merge still has an unindexed filter in the same query level as the cap's `LIMIT`. FAIL if the
 filters move outside but the cursor still continues from the last matching event, so that a page
-with few or no matches cannot move on.
+with few or no matches cannot move on. FAIL if a full page's cursor continues after the last event
+read, so that matches read and not returned are skipped.
