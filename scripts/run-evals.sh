@@ -16,6 +16,8 @@
 # EVAL_STOP_EARLY=1 runs scripts/eval-rounds.py instead: two attempts, then one at a time, stopping each case
 # once its verdict against its priority target cannot change. EVAL_MAX_COST_USD caps the cost of
 # each plugin's run. It exits 1 when a case misses its target.
+# EVAL_CEILING=1 runs, with Haiku as the agent and with both arms, the ceiling cases that have no Haiku
+# result in evals/cases.csv yet; EVAL_CEILING=all runs every ceiling case again. Skill names still narrow it.
 set -euo pipefail
 
 cd "$(dirname "$0")/.."
@@ -26,6 +28,17 @@ for skill in "$@"; do
     exit 2
   fi
 done
+case "${EVAL_CEILING:-}" in
+"" | 1 | all) ;;
+*)
+  echo "EVAL_CEILING is 1 or all, not $EVAL_CEILING" >&2
+  exit 2
+  ;;
+esac
+if [ -n "${EVAL_CEILING:-}" ] && [ "${EVAL_STOP_EARLY:-}" = 1 ]; then
+  echo "EVAL_CEILING compares two arms, so it needs every attempt: unset EVAL_STOP_EARLY" >&2
+  exit 2
+fi
 mkdir -p evals/results
 rm -f evals/results/latest-*.json
 # The runner makes each case's workspace under the temp directory, and the agent's sandbox denies
@@ -71,6 +84,21 @@ for plugin in plugins/*/; do
     python3 scripts/eval-rounds.py --plugin "$plugin" ${tags[@]+"${tags[@]}"} || status=$?
     continue
   fi
+  cases=()
+  if [ -n "${EVAL_CEILING:-}" ]; then
+    EVAL_MODEL=haiku
+    EVAL_ABLATION=with-without
+    found="$(python3 scripts/ceiling_cases.py "$EVAL_CEILING" "$name" "$@")"
+    while IFS= read -r case; do
+      if [ -n "$case" ]; then
+        cases+=(--case "$case")
+      fi
+    done <<<"$found"
+    if [ "${#cases[@]}" -eq 0 ]; then
+      echo "$name: no ceiling case to run on Haiku"
+      continue
+    fi
+  fi
   # Only agent-journaling's cases list stand-in servers, so only its run starts them or grants
   # their tools.
   services=()
@@ -93,6 +121,7 @@ for plugin in plugins/*/; do
     --keep-temp \
     ${services[@]+"${services[@]}"} \
     --json "$root/evals/results/latest-$name.json" \
+    ${cases[@]+"${cases[@]}"} \
     ${EVAL_FLAGS:-} \
     --allow-tools "${tools[@]}" \
     ${tags[@]+--tag "${tags[@]}"} || status=$?

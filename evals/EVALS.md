@@ -443,6 +443,18 @@ unaided by design.
 
 <!-- /evals:cases -->
 
+## On Haiku
+
+The cases that also ran with Haiku as the agent, mostly ones Sonnet passes without the plugin. What
+each result means is in [README.md](README.md#ceiling-cases-on-haiku).
+
+<!-- evals:haiku-cases -->
+
+| Case | Without plugin | With plugin | Loaded | Passed when loaded | Result | Run date |
+| ---- | -------------- | ----------- | ------ | ------------------ | ------ | -------- |
+
+<!-- /evals:haiku-cases -->
+
 ## Where each row comes from
 
 The rows are not from one run. `git log -- evals/cases.csv` leads from a row to the pull request that

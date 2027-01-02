@@ -128,6 +128,28 @@ Grouped by plugin.
 
 <!-- /evals:groups -->
 
+## Ceiling cases on Haiku
+
+Sonnet already gets these cases right without the plugin, so its two columns cannot show whether the
+skill helps. Haiku, a weaker model, runs both arms of them. "Helps" means it misses the case's target
+without the plugin and meets it with the plugin, "misses" that it misses in both, and "worse with it"
+that it meets the target only without. A guard checks that a skill stays out of the way, so it is counted
+apart, and holds when Haiku meets the target with the plugin. None of this is in the headline.
+[EVALS.md](EVALS.md#on-haiku) has each case.
+
+<!-- evals:haiku -->
+
+| Plugin              | Ceiling cases | Helps | Passes unaided | Misses | Worse with it | Guards      | Not run on Haiku |
+| ------------------- | ------------- | ----- | -------------- | ------ | ------------- | ----------- | ---------------- |
+| `agent-journaling`  | 3             | 0     | 0              | 0      | 0             | 0 of 0 held | 3                |
+| `ratchet-backend`   | 54            | 0     | 0              | 0      | 0             | 0 of 0 held | 54               |
+| `ratchet-code`      | 31            | 0     | 0              | 0      | 0             | 0 of 0 held | 31               |
+| `ratchet-github`    | 22            | 0     | 0              | 0      | 0             | 0 of 0 held | 22               |
+| `ratchet-workflows` | 24            | 0     | 0              | 0      | 0             | 0 of 0 held | 24               |
+| All                 | 134           | 0     | 0              | 0      | 0             | 0 of 0 held | 134              |
+
+<!-- /evals:haiku -->
+
 ## Reading the numbers
 
 - The gap between the two columns is the result. A high score with no gap means the model does as
@@ -167,6 +189,7 @@ Grouped by plugin.
 pnpm run evals                  # every case
 pnpm run evals npm-publishing   # one skill
 EVAL_STOP_EARLY=1 pnpm run evals # stop each case once its verdict is settled
+EVAL_CEILING=1 pnpm run evals   # run ceiling cases with no Haiku result on Haiku, both arms
 python3 scripts/eval-summary.py # record evals/results/latest-*.json in cases.csv
 python3 scripts/eval-docs.py    # rebuild EVALS.md and the tables above from cases.csv
 ```

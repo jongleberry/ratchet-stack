@@ -7,7 +7,9 @@ Usage: scripts/eval-docs.py          refresh the CSV and rewrite the generated b
 Each case's priority comes from the `priority-*` tag in its prompt.md, so the CSV's priority,
 target, and verdict are refreshed from the tags on every run. Each block sits between
 `<!-- evals:NAME -->` and `<!-- /evals:NAME -->`: `cases` in evals/EVALS.md, `plugins` and
-`groups` in evals/README.md, `headline` in evals/README.md and README.md.
+`groups` in evals/README.md, `headline` in evals/README.md and README.md, `haiku-cases` in
+evals/EVALS.md, and `haiku` in evals/README.md. The `haiku_*` columns hold a second, weaker agent's
+result, mostly for ceiling cases. They never count toward a Sonnet number.
 """
 import csv
 import io
@@ -29,6 +31,10 @@ COLUMNS = [
     "with_passed", "with_attempts", "with_score",
     "without_passed", "without_attempts", "without_score",
     "loaded", "loaded_passed", "verdict", "ceiling", "cost_total", "cost_agent", "cost_judge",
+    "haiku_run_date", "haiku_commit", "haiku_harness_version",
+    "haiku_with_passed", "haiku_with_attempts", "haiku_loaded", "haiku_loaded_passed",
+    "haiku_without_passed", "haiku_without_attempts", "haiku_result",
+    "haiku_cost_total", "haiku_cost_agent", "haiku_cost_judge",
 ]  # fmt: skip
 PRIORITY_TAGS = {"priority-critical": "critical", "priority-high": "high", "priority-low": "low"}
 PRIORITIES = ["critical", "high", "medium", "low"]
@@ -90,7 +96,22 @@ def derive(row):
         result = verdict(int(row["with_passed"]), int(row["with_attempts"]), planned, int(row["target"]))  # fmt: skip
     row["verdict"] = "" if result == "undecided" else result
     row["ceiling"] = "" if not row["without_score"] else "yes" if float(row["without_score"]) == 1 else "no"
+    row["haiku_result"] = haiku_result(row)
     return row
+
+
+def haiku_result(row):
+    """What Haiku's two arms say about the skill, each judged against the case's target. Empty until
+    both arms ran."""
+    if not (row["haiku_with_attempts"] and row["haiku_without_attempts"]):
+        return ""
+    reaches = lambda arm: (  # noqa: E731
+        int(row[f"haiku_{arm}_passed"]) * 100
+        >= int(row["target"]) * int(row[f"haiku_{arm}_attempts"])
+    )
+    if reaches("without"):
+        return "passes unaided" if reaches("with") else "worse with it"
+    return "helps" if reaches("with") else "misses"
 
 
 def read_rows():
@@ -183,6 +204,61 @@ def cases_table(rows):
     return "\n".join(table)
 
 
+HAIKU_RESULTS = ["helps", "passes unaided", "misses", "worse with it"]
+
+
+def is_guard(row):
+    return row["checks"].startswith("Guard:")
+
+
+def haiku_cases_table(rows):
+    table = [
+        "| Case | Without plugin | With plugin | Loaded | Passed when loaded | Result | Run date |",
+        "| --- | --- | --- | --- | --- | --- | --- |",
+    ]
+    for row in rows:
+        if not row["haiku_result"]:
+            continue
+        loaded = when_loaded = "n/a"
+        if row["haiku_loaded"]:
+            loaded = f"{row['haiku_loaded']} of {row['haiku_with_attempts']}"
+            when_loaded = (
+                f"{row['haiku_loaded_passed']} of {row['haiku_loaded']}"
+                if row["haiku_loaded"] != "0"
+                else "not measured"
+            )
+        result = row["haiku_result"] + (" (guard)" if is_guard(row) else "")
+        table.append(f"| `{row['case']}` | {row['haiku_without_passed']} of {row['haiku_without_attempts']} "
+                     f"| {row['haiku_with_passed']} of {row['haiku_with_attempts']} "
+                     f"| {loaded} | {when_loaded} | {result} | {row['haiku_run_date']} |")  # fmt: skip
+    return "\n".join(table)
+
+
+def haiku_table(rows):
+    """Haiku's results on the ceiling cases by plugin. Guards have a column of their own: one should
+    pass without the plugin, so it cannot show that a rule helps."""
+    table = [
+        "| Plugin | Ceiling cases | Helps | Passes unaided | Misses | Worse with it | Guards | Not run on Haiku |",
+        "| --- | --- | --- | --- | --- | --- | --- | --- |",
+    ]
+    ceiling = [row for row in rows if row["ceiling"] == "yes"]
+
+    def line(name, group):
+        rules = [row for row in group if not is_guard(row)]
+        counts = [sum(1 for row in rules if row["haiku_result"] == result) for result in HAIKU_RESULTS]
+        waiting = sum(1 for row in group if not row["haiku_result"])
+        guards = [row for row in group if is_guard(row) and row["haiku_result"]]
+        held = sum(1 for row in guards if row["haiku_result"] in ("helps", "passes unaided"))
+        cells = [name, len(group), *counts, f"{held} of {len(guards)} held", waiting]
+        return f"| {' | '.join(map(str, cells))} |"
+
+    plugins = defaultdict(list)
+    for row in ceiling:
+        plugins[plugin_of(row["skill"])].append(row)
+    table += [line(f"`{plugin}`", plugins[plugin]) for plugin in sorted(plugins)]
+    return "\n".join([*table, line("All", ceiling)])
+
+
 def pass_rates(rows):
     """The plugin arm's pass rate, plain and weighted by priority, over the rows that ran every
     planned attempt: a row that stopped early is not a rate. Each is the mean of the per-case
@@ -207,7 +283,7 @@ def blocks(all_rows):
     baseline = lambda row: float(row["without_score"])  # noqa: E731
     both = [row for row in rows if row["without_score"]]
     unaided = [row for row in both if baseline(row) == 1.0]
-    guards = [row for row in unaided if row["checks"].startswith("Guard:")]
+    guards = [row for row in unaided if is_guard(row)]
     by_priority = [
         f"{name} {met(group)}"
         for name in PRIORITIES
@@ -273,6 +349,8 @@ def blocks(all_rows):
         "headline": headline,
         "plugins": "\n".join(by_plugin),
         "groups": "\n".join(table),
+        "haiku": haiku_table(rows),
+        "haiku-cases": haiku_cases_table(all_rows),
     }
 
 
