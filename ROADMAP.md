@@ -89,6 +89,9 @@ Each still gets a loading case and an answer case. Nothing is planned.
 - [ ] **Haiku often skips `interface-design` when asked to add a form.** On 2027-01-02 UTC it loaded in 1 of 3 attempts of
       `save-a-delivery-note`, and again in 1 of 3 with a description that named forms. In one attempt of each run it loaded
       `interface-feedback` and `react-app-structure` instead. Try a line in each of those two that says when to load this one.
+- [ ] **Haiku misses a stale copy in `archive-button-on-the-row`.** On 2027-01-02 UTC it passed 4 of 15 attempts, 2 of 6 with the old
+      submit rule and 2 of 9 with the new. Ten of the 11 failures never refreshed the unread badge in the top bar. Try a step in
+      `stale-copies.md` that lists every key read on screen before writing the update.
 - [ ] **Haiku still often misses `static-code-analysis`.** On 2026-12-29 UTC, with a new description, it loaded in 5 of 8
       attempts of `floating-tool-waits-out-the-cooldown` (and passed only those 5), 4 of 8 of `review-disable-on-a-floating-promise`,
       4 of 8 of `unused-export-the-analyzer-cannot-see`, 1 of 8 of `review-file-level-disable-for-one-rule` and 1 of 8 of
