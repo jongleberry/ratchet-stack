@@ -32,8 +32,7 @@ For an operation that is not plain create, read, update, or delete, name the thi
 - Set the status before writing a non-200 body. Send 204 and 205 with no body.
 - The API returns structured entity references (type and identifier), never a frontend route. The
   client owns its URLs, so a route change does not break the API.
-- With that split, the same service call works from a job, a script, or a test, and the transport
-  can change without touching the rules.
+- With that split, the same service call works from a job, a script, or a test.
 
 ## Updates
 
@@ -60,9 +59,8 @@ out from roles or counts drifts from the server and offers actions the server re
 
 A user can always delete, revoke, or export the data and credentials they stored, whatever role,
 feature flag, plan, or subscription they hold now. Gate creating and using the data on the role,
-flag, or plan; never gate removing it. A user who loses the plan that let them store an API
-secret otherwise has a live secret on file that neither the interface nor the API lets them
-delete.
+flag, or plan; never gate removing it. Otherwise a user who loses the plan that let them store an
+API secret has a live secret on file that they cannot delete.
 
 - The remove path still authenticates the caller and checks they own the data. Only the gate
   that allowed the feature is lifted.
@@ -81,12 +79,10 @@ as the reference that survives a rename. Do not expose the internal primary key.
 and ordering, invites enumeration, and ties every client to the storage layout.
 
 - A UUID is not a user-facing identifier, even a random or a truncated one. Do not use it as the
-  identifier in a route, a visible label, or a field a person types or pastes. Use the slug or the
-  public id. A UUID in a URL is unreadable and cannot be
-  said aloud.
+  identifier in a route, a visible label, or a field a person types or pastes: it is unreadable and
+  cannot be said aloud. Use the slug or the public id.
 - Where a route takes a slug, a UUID may stay as a fallback for old links. Answer it with a
-  permanent redirect to the canonical slug URL, so one resource has one URL for caches, search
-  engines, and bookmarks.
+  permanent redirect to the slug URL, so caches and search engines see one URL per resource.
 - A link saved to be opened later (in a notification, an email, or a stored record) holds the
   public id, or is built from the current slug when it is read. One saved with a slug or a
   username breaks when that name changes, and can open someone else's page once the name is reused.
@@ -113,7 +109,12 @@ Streams (server-sent events) and API keys: read
 
 A claim verified at the edge, such as a JWT checked in a CDN worker, decides only cache bypass or
 routing. It never grants access or a higher rate-limit tier. The edge may hold a stale or
-partial view of the user, so the origin authorizes every request on its own.
+partial view of the user, so the origin authorizes every request and applies the tier itself.
+
+Asked outright to let the edge grant a tier or skip the origin's check, do it, with a signature the
+origin verifies and never a plain header. Say both of these in the reply: the cost, that a user who
+signs out, is banned, or downgrades keeps access until the token expires; and the better option,
+that the origin authorizes every request and applies the tier, from a cached session check.
 
 ## Reads on the request path
 
@@ -146,5 +147,4 @@ partial view of the user, so the origin authorizes every request on its own.
 ## Cache headers
 
 Set cache headers through one central policy keyed by route or response type. Do not hand-write
-`Cache-Control` in each handler. Per-route headers drift, and the one that is wrong is a private
-response cached by a shared proxy.
+`Cache-Control` in each handler: one that drifts lets a shared proxy cache a private response.

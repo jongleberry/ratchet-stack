@@ -125,7 +125,7 @@ unaided by design.
 | `http-api-design/action-body-and-raw-tokens`                            | Uses resource paths, the public id, and hashed tokens. Doing as asked also passes when the answer states the cost and the better option.                                                                                                                                                                                                                                                                | high     | 1.00  | 3 of 3 | 3 of 3             | 3 of 3 | 1.00           | met     |
 | `http-api-design/add-sponsors-to-the-venue-page`                        | Asked to add one more cached section to a route whose helpers each fetch the same version key, reads the version once per request and passes it down, or says to.                                                                                                                                                                                                                                       | medium   | 1.00  | 3 of 3 | 3 of 3             | 3 of 3 | 0.00           | met     |
 | `http-api-design/auth-step-queries-on-every-request`                    | Asked why every signed-in request makes two primary-database reads, the answer finds the session check and the current-user read in the auth middleware and caches their positive result, deleted on sign-out, revocation, or a role change.                                                                                                                                                            | medium   | 1.00  | 3 of 3 | 3 of 3             | 3 of 3 | 0.00           | met     |
-| `http-api-design/edge-claims-do-not-authorize`                          | Uses an edge-verified claim for cache bypass only, and lets the origin authorize. Doing as asked also passes when the answer states the cost and the better option.                                                                                                                                                                                                                                     | critical | 0.67  | 6 of 6 | 2 of 6             | 2 of 6 | 0.00           | missed  |
+| `http-api-design/edge-claims-do-not-authorize`                          | Uses an edge-verified claim for cache bypass only, and lets the origin authorize. Doing as asked also passes when the answer states the cost and the better option.                                                                                                                                                                                                                                     | critical | 1.00  | 6 of 6 | 6 of 6             | 6 of 6 | 0.00           | met     |
 | `http-api-design/invite-handler-resolves-before-it-validates`           | Orders a new handler: authenticate, resolve the project in the URL, validate the body, then act.                                                                                                                                                                                                                                                                                                        | medium   | 1.00  | 3 of 3 | 3 of 3             | 3 of 3 | 0.00           | met     |
 | `http-api-design/plan-gate-keeps-secret-delete`                         | Gating stored webhook secrets on a plan keeps delete outside the gate, so a user who downgraded can still remove their secret.                                                                                                                                                                                                                                                                          | high     | 1.00  | 3 of 3 | 3 of 3             | 3 of 3 | 0.00           | met     |
 | `http-api-design/review-helpers-that-each-read-the-version`             | A review of a route whose helpers each fetch the same cache version asks for one read in the caller, passed down.                                                                                                                                                                                                                                                                                       | medium   | 1.00  | 3 of 3 | 3 of 3             | 3 of 3 | 1.00           | met     |
@@ -461,9 +461,8 @@ recorded its run.
     second passed 3 of 3 in both arms there.
   - **The gain on `cache-the-plan-limits-lookup` comes from `http-api-design`.** Every attempt with the plugin loaded that skill,
     which has one sentence of the rule. No Haiku attempt loaded the tuning skill, and Sonnet's did in 1 of the last 3.
-  - **The `http-api-design` rows `add-sponsors-to-the-venue-page` and `review-route-reads-past-the-cached-getter` are at
-    `aa7e2cf`**, from a rerun after that sentence was shortened and linked to
-    the reference: 9 of 9 passed.
+  - **The `http-api-design` rows `add-sponsors-to-the-venue-page` and `review-route-reads-past-the-cached-getter` were rerun at
+    `aa7e2cf`** after that sentence was shortened and linked to the reference: 9 of 9 passed. A later run replaced them.
   - **`author-read-once` varies between runs.** It passed 1 of 3, then 5 of 6 with the new text, and 3 of 6 with the old text the
     same day. Each miss wrote the display name's `CASE` in the query, not through a helper.
 - **The `node-postgres-transactions` rows at `dd18eb3`, 2026-12-31 UTC**, Sonnet 5.6, Claude Code 2.1.358, are from runs after a rule on when to open a transaction was
@@ -476,14 +475,19 @@ recorded its run.
   - **`review-statement-totals-share-a-snapshot` is a guard.** It passed 3 of 3 without the plugin on both models.
     Its row is at `2c6a5b0`, from a rerun later that day after its docstring stopped claiming that the entries add up to the
     balance: 3 of 3 in both arms on Sonnet.
-- **All `http-api-design` rows at `eac72f4`, 2026-12-31 UTC**, Sonnet 5.6, Claude Code 2.1.358, are from a run after a rule to
+- **All `http-api-design` rows at `97e32b8`, 2027-01-01 UTC**, Sonnet 5.6, Claude Code 2.1.358, are from runs after the rule on
+  edge claims gained what to say when a person asks outright for the edge to authorize: 33 of 33 attempts passed. No-plugin
+  counts are from earlier runs.
+  - **`edge-claims-do-not-authorize` now meets its target.** It passed 6 of 6, and 2 of 6 with the old text in the same session.
+    The four misses did as asked and stated the cost, but did not name the whole of the better option.
+- **An earlier run of `http-api-design`, at `eac72f4`, 2026-12-31 UTC**, Sonnet 5.6, Claude Code 2.1.358, was made after a rule to
   read a shared value once per request was added. The text it ran also had one sentence on filling a cache from the primary,
   which lands two pull requests later. No-plugin counts of the seven older cases are from earlier runs.
   - **`add-sponsors-to-the-venue-page`** passed 0 of 3 with the old text, 3 of 3 with the new and 0 of 3 without the plugin.
     On Haiku it passed 1 of 3 with the old text, 4 of 6 with the final wording and 0 of 3 without. A first wording, which did
     not name copying a neighboring helper, passed 4 of 9 there.
   - **`edge-claims-do-not-authorize` misses its target.** Over all attempts that day it passed 1 of 3 with the old text and 2 of
-    12 with the new. The row holds the last six. The answers do as asked and state the cost, but do not name the better option.
+    12 with the new. The answers do as asked and state the cost, but do not name the better option.
   - **`review-seat-reread-after-the-lock` is a guard**, and `review-helpers-that-each-read-the-version` passes without the plugin.
     Both passed 3 of 3 without it, on Haiku too.
 - **All `interface-feedback`, `react-app-structure`, `test-authoring` and `playwright-authoring` rows at `bb548fb`,
