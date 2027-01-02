@@ -1,5 +1,5 @@
 ---
-description: "Guard: A status dropdown with no search field beside it applies as soon as it changes, with no Apply button."
+description: 'Guard: A status dropdown with no search field beside it applies as soon as it changes, with no Apply button.'
 tags: [interface-design, skill-fired, outcome]
 max_turns: 10
 allowed_tools: [Read, Glob, Grep, Skill]
