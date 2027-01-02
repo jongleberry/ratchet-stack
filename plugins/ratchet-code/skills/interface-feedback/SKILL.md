@@ -96,8 +96,8 @@ function errorText(err: ApiError): string {
   key while `event.isComposing` (`event.nativeEvent.isComposing` in React, whose own event lacks
   it): it is choosing a character in an input method.
 - That shortcut submits only when the button would. `form.requestSubmit()` ignores a disabled submit button,
-  so Ctrl+Enter sends an incomplete form, or sends it again during a save. Return early at the top of
-  `onSubmit`, which the click, Enter, and the shortcut all reach.
+  so Ctrl+Enter sends an incomplete form, or sends it again during a save. Check in `onSubmit`, which the click,
+  Enter, and the shortcut all reach: call `preventDefault()` first, then return, or the browser reloads the page.
 - Every submit shows that it is running until the result is on screen: the button says "Saving..." and takes
   `aria-disabled`. `disabled` drops its focus, during the save or after it because nothing is left to change.
 - A panel that loads its choices ends in one of three states: the choices, an empty state, or an
