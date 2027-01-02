@@ -10,9 +10,11 @@ Read every applicable `AGENTS.md` first. Repository-local policy overrides these
 These rules are for code that runs against production data, including a one-off backfill. A
 test, a fixture, or a seed on a disposable database may read, delete, or loop over every row.
 
-A run's cost is the rows it reads and the work it starts, not the memory it holds. Read
-[sweep patterns](references/sweep-patterns.md) for worked SQL and loop shapes. List endpoints,
-feeds, and pagination are in [list-reads](../list-reads/SKILL.md).
+A run's cost is the rows it reads and the work it starts, not the memory it holds. For worked SQL,
+read [due work](references/due-work.md) when rows carry a due time, a retry, or an interval,
+[walking a table](references/walking-a-table.md) for a loop that moves in batches, and
+[dispatch and repair](references/dispatch-and-repair.md) for one that starts jobs or recomputes.
+List endpoints, feeds, and pagination are in [list-reads](../list-reads/SKILL.md).
 
 1. **Choose work, not entities.** Read only rows that need work, through a predicate an index
    serves: a work-item or dirty-marker row, a parent id, a due timestamp with a partial index, or a
@@ -27,8 +29,8 @@ feeds, and pagination are in [list-reads](../list-reads/SKILL.md).
    per-entity concurrency. A per-row threshold becomes one bucket per distinct value, comparing the
    stored fact with a bound, never with another column; `timestamptz + interval` is not immutable,
    so it cannot be indexed. See [per-row
-   interval](references/sweep-patterns.md#per-row-interval-one-bucket-per-threshold) and [age
-   milestones](references/sweep-patterns.md#age-milestones-from-the-uuidv7-key).
+   interval](references/due-work.md#per-row-interval-one-bucket-per-threshold) and [age
+   milestones](references/due-work.md#age-milestones-from-the-uuidv7-key).
 2. **Cap every run.** Every loop has a per-run cap (batches, rows, or a deadline), reports whether
    work remains, and resumes from a persisted position. Never loop until empty, and never default
    a cap to infinity.
@@ -59,7 +61,7 @@ feeds, and pagination are in [list-reads](../list-reads/SKILL.md).
    connection until closed. Cap the rows streamed per run; enqueue or call out after closing it.
 5. **Resume without restarting.** Keep a keyset position on the UUIDv7 key or a `(time, id)`
    position on a time only the database sets and that only moves forward (`<verb>_through_at`;
-   see [sweep patterns](references/sweep-patterns.md#high-water-mark-window-with-an-overlap)), fix the sweep's end when it starts, and rescan an overlap
+   see [walking a table](references/walking-a-table.md#high-water-mark-window-with-an-overlap)), fix the sweep's end when it starts, and rescan an overlap
    when insert order differs from commit order. A run's position belongs to that run: keep it in
    the job's data and pass it to the job that continues the run. No two runs then write the same
    position, and overlapping runs repeat work at worst. A stored cursor that runs share is only
@@ -84,31 +86,31 @@ feeds, and pagination are in [list-reads](../list-reads/SKILL.md).
 9. **One dispatcher per signal.** Split an `OR` of unrelated reasons into one dispatcher per
    reason, each with its own index-served predicate, position, and schedule, all enqueuing the same
    idempotent job. Writes that cause a signal enqueue directly; the sweep is the backstop. See
-   [one dispatcher per signal](references/sweep-patterns.md#one-dispatcher-per-signal).
+   [one dispatcher per signal](references/dispatch-and-repair.md#one-dispatcher-per-signal).
 10. **Deduplicate jobs by entity and triggering event.** A job id keyed only by the entity drops a
     new trigger while the last job runs or is retained. Key it by entity and event; dedup lasts
     only while the record is retained, and a failed retained job still claims its id. See
-    [queue job ids](references/sweep-patterns.md#queue-job-ids-for-deduplication).
+    [queue job ids](references/dispatch-and-repair.md#queue-job-ids-for-deduplication).
 11. **Repair through an existing reconciler.** Repeat a fire-and-forget side effect (cache fill,
     filter add, enqueue) idempotently from the reconciler that already sweeps recently changed
     rows. Do not add a sweeper. See
-    [repair](references/sweep-patterns.md#repair-through-an-existing-reconciler).
+    [repair](references/dispatch-and-repair.md#repair-through-an-existing-reconciler).
 12. **Membership filters are never rebuilt on a schedule.** Add on write, rebuild in full only on
     an operator action or a detected failure, and stop trusting the filter after a failed add.
     Deleted keys and growth only cost false positives. See
-    [membership filters](references/sweep-patterns.md#membership-filters).
+    [membership filters](references/dispatch-and-repair.md#membership-filters).
 13. **Global rankings stay one periodic aggregate.** A result over every row needs every score;
     incremental per-row inputs move the cost to every write without freshening the ranking. Give
-    the pass an EXPLAIN budget. See [global ranking](references/sweep-patterns.md#global-ranking).
+    the pass an EXPLAIN budget. See [global ranking](references/dispatch-and-repair.md#global-ranking).
 14. **External listings carry the provider's continuation token.** Cap pages per run and enqueue a
     continuation with the token; restarting at page one lets failing front items starve the rest.
-    See [external listing](references/sweep-patterns.md#external-listing-with-a-continuation-token).
+    See [external listing](references/walking-a-table.md#external-listing-with-a-continuation-token).
 15. **Each stage is its own job.** A reconciler with several sweeps, stages, or phases enqueues one
     job per stage, with its own name, cursor in job data, cap, retry, and failure. Stages share no
     mutable budget, tally, error list, or cursor map; the queue's lane and concurrency bound the
     total load. Independent stages read committed state and do not chain. Ordered phases enqueue
     the next phase after commit. See
-    [separate stage jobs](references/sweep-patterns.md#separate-stage-jobs).
+    [separate stage jobs](references/dispatch-and-repair.md#separate-stage-jobs).
 16. **A sweep converges.** It finds its work in database rows, never in a queue's failed jobs
     ([job-queues](../job-queues/SKILL.md)). It never writes a row back into its own selection, such as
     bumping the `updated_at` it selects by, unless that write is a lease; otherwise each run
@@ -128,7 +130,7 @@ feeds, and pagination are in [list-reads](../list-reads/SKILL.md).
     failure times instead, and compute due-ness in the query, one lane per state, so a config
     change needs no backfill. Count toward retirement only a rejection a retry cannot fix; a
     timeout, 5xx, or 429 backs off uncounted. After a set number of counted rejections, mark it
-    failed so it leaves the selection. See [failed rows](references/sweep-patterns.md#a-failed-row-leaves-the-front).
+    failed so it leaves the selection. See [failed rows](references/due-work.md#a-failed-row-leaves-the-front).
 18. **Verify with a plan.** EXPLAIN at representative cardinality shows no Seq Scan on an
     unbounded table, and an index that supplies the `ORDER BY`, so the scan stops at the
     `LIMIT` instead of reading and sorting every match. Compare rows read with rows returned.
