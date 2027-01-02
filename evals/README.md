@@ -41,9 +41,9 @@ counts every attempt of the plugin's cases that has a loading count.
 | `agent-journaling`  | 5      | 38    | 1.00        | 0.31           | 3                     | 108 of 108   | 38 of 38   |
 | `ratchet-backend`   | 23     | 148   | 0.99        | 0.45           | 54                    | 461 of 469   | 147 of 148 |
 | `ratchet-code`      | 13     | 86    | 0.99        | 0.41           | 26                    | 276 of 276   | 85 of 86   |
-| `ratchet-github`    | 12     | 79    | 0.99        | 0.43           | 22                    | 236 of 237   | 79 of 79   |
+| `ratchet-github`    | 12     | 79    | 1.00        | 0.43           | 22                    | 242 of 243   | 79 of 79   |
 | `ratchet-workflows` | 16     | 56    | 0.99        | 0.47           | 24                    | 165 of 165   | 56 of 56   |
-| All                 | 69     | 407   | 0.99        | 0.43           | 129                   | 1246 of 1255 | 405 of 407 |
+| All                 | 69     | 407   | 0.99        | 0.43           | 129                   | 1252 of 1261 | 405 of 407 |
 
 <!-- /evals:plugins -->
 
@@ -102,7 +102,7 @@ Grouped by plugin.
 | `github-ci-operations`             | `ratchet-github`    | 7     | 1.00        | 0.52           | 3                     | 21 of 21 | 7 of 7     |
 | `github-issue`                     | `ratchet-github`    | 5     | 1.00        | 0.30           | 1                     | 15 of 15 | 5 of 5     |
 | `github-repository-settings`       | `ratchet-github`    | 3     | 1.00        | 0.22           | 0                     | 9 of 9   | 3 of 3     |
-| `pr-description`                   | `ratchet-github`    | 12    | 0.99        | 0.27           | 2                     | 36 of 36 | 12 of 12   |
+| `pr-description`                   | `ratchet-github`    | 12    | 1.00        | 0.27           | 2                     | 42 of 42 | 12 of 12   |
 | `pull-requests`                    | `ratchet-github`    | 6     | 0.97        | 0.28           | 1                     | 17 of 18 | 6 of 6     |
 | `release-notes`                    | `ratchet-github`    | 3     | 1.00        | 0.67           | 2                     | 9 of 9   | 3 of 3     |
 | `review-ci-logs`                   | `ratchet-github`    | 6     | 1.00        | 0.67           | 3                     | 18 of 18 | 6 of 6     |
