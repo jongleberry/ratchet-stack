@@ -125,7 +125,7 @@ reviewing row actions, a confirmation dialog, or a retry after a timeout.
 - While a save runs, lock the form's fields, not only its submit button. Text typed after the click
   is not in the request, and it is lost when the form closes, resets, or reloads on success. In a browser, lock text fields with
   `readOnly={saving}`: a `disabled` field, or one in `<fieldset disabled>`, drops keyboard focus when Enter sends the form, and unlocking
-  does not bring it back. Disable a select or checkbox, which has no `readOnly`, and focus it again in an effect after the save. A
+  does not bring it back. Disable a select or checkbox, which has no `readOnly`, and if it had focus, focus it again in an effect after the save. A
   failed save keeps the draft. Where a person types between sends, as in a chat, leave the field editable, and clear only what was sent.
 - An edit form sends only the fields the person edited. Sending every field also sends the old ones: a title
   edit from yesterday's tab turns a post made private today back to public. Send a cleared field as an explicit

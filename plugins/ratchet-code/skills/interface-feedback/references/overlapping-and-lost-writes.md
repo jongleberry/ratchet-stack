@@ -60,7 +60,7 @@ const [record, setRecord] = useState(initial)
 const [edits, setEdits] = useState<Partial<Listing>>({}) // a field is here from its first change
 const values = { ...record, ...edits } // what the inputs show
 
-const takeNewer = (next: Listing) => setRecord((now) => (next.version > now.version ? next : now))
+const takeNewer = (next: Listing) => setRecord((now) => (next.version >= now.version ? next : now))
 useEffect(() => takeNewer(latest), [latest]) // a refetch or a poll: `edits` is not touched
 
 async function save() {

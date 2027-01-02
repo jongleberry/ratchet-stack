@@ -601,7 +601,7 @@ each result means is in [README.md](README.md#ceiling-cases-on-haiku).
 The rows are not from one run. `git log -- evals/cases.csv` leads from a row to the pull request that
 recorded its run.
 
-- **Every `interface-feedback` and `react-app-structure` row, 2027-01-02 UTC**, Sonnet 5.6 and Opus 5.6, Claude Code 2.1.358, is from the change that
+- **Every `interface-feedback` and `react-app-structure` row at `52b17e0`, 2027-01-02 UTC**, Sonnet 5.6 and Opus 5.6, Claude Code 2.1.358, is from the change that
   keeps edits apart from the record and locks text fields with `readOnly`. Three cases are new: `listing-form-polls-while-open`,
   `project-details-form`, and `rename-form-then-refresh`; their unaided attempts ran against the earlier text, which that arm never sees. The
   `react-app-structure` rows ran just before the last edit to `interface-feedback`, with their own skill's text as committed. Entries below that name either skill describe rows this run replaced, or their no-plugin counts.
