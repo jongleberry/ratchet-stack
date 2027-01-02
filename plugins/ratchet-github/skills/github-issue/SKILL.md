@@ -1,6 +1,6 @@
 ---
 name: github-issue
-description: You must load this before you answer or act when filing or editing an issue, recording a follow-up, closing an issue, linking a pull request to an issue, triaging or relabeling issues, assigning milestones or projects, or creating a label, including a script that adds a label to several repositories. Avoids duplicates, unapproved labels, and writing where you may not.
+description: You must load this before you answer or act when filing or editing an issue, starting to fix a bug or a flaky test that has an issue, recording a follow-up, closing an issue, linking a pull request to an issue, triaging or relabeling issues, assigning milestones or projects, or creating a label, even in a script. Avoids duplicate issues and fixes, unapproved labels, and writing where you may not.
 ---
 
 # GitHub issues
@@ -110,6 +110,11 @@ what was created. Do not retry an entry that succeeded.
 - Use a closing reference (`Fixes #12`) only when the pull request fully resolves the issue. Use
   `Part of #12` for a partial change. Write cross-repository references in full:
   `owner/repo#12`.
+- When you start to fix an open issue, show it on the issue at once, so that nobody else starts the
+  same fix. Link the issue from the pull request that holds the fix (`Fixes #12`), even when that
+  pull request is mainly about something else. With no pull request yet, comment on the issue that
+  you are fixing it and on which branch; being asked for the fix covers that comment. Before you
+  start, read the issue for such a link or comment, and do not start a second fix.
 - Use sub-issues for a real parent and child, blocked-by for a known dependency, and a prose link
   for related work.
 - A blocker found while working does not widen the task. Reproduce it on the current default
