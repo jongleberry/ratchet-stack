@@ -35,6 +35,10 @@ python3 scripts/eval-docs.py                              # rebuild EVALS.md and
 - `sonnet` is an alias, and `cases.csv` records only the alias. When a score moves, compare the
   `model` in the `init` line of both runs' traces before blaming the skill, and name the exact model
   in the note in `EVALS.md`.
+- A run deletes the results in `evals/results/` first, so two runs that overlap need a folder each:
+  `EVAL_RESULTS_DIR=evals/results/<name>`. Pass its files to `eval-summary.py`. The runner takes at
+  most 8 attempts at once (`EVAL_CONCURRENCY`, 6 by default), so split a long run by plugin, and keep
+  to two or three at a time.
 - `pnpm run evals` keeps every attempt's trace, under the path each failed attempt prints. Do
   not turn that off: a run without traces cannot say why an attempt did not load.
 - The default run has no no-plugin arm. Run that arm once for a new case, to check that the model

@@ -25,7 +25,7 @@ sys.path.insert(0, str(ROOT / "scripts"))
 from eval_stats import TARGETS, verdict  # noqa: E402
 from neutral_cases import Stage  # noqa: E402  # importable only after the sys.path setup above
 
-RESULTS = "evals/results"
+RESULTS = os.environ.get("EVAL_RESULTS_DIR") or "evals/results"
 # Attempts a case gets when it never stops early. The driver owns this number: the runner's
 # `runsPerCase` is not read, since a runner that reported the round's --runs there would make
 # every case look finished after its first round.
