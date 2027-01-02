@@ -61,8 +61,9 @@ record, not on the form: the form shows the draft whether or not it was sent.
   record has both the old value and the new edit.
 - Change a field of the record that the form did not touch before the retry. It is still there after.
   Do the same before an ordinary save, then save a second edit: the save's response holds the new value.
-- Give the read that follows the lost reply its own gate. While it is held, the form does not say
-  saved or failed. When it fails, the retry sends only the read, and the draft is intact.
+- When the form reads the record after the lost reply, give that read its own gate. While it is held,
+  the form does not say saved or failed. When it fails, its retry sends only the read, and the draft is
+  intact.
 - Refuse the same write instead: the record never changed, and the action comes back.
 - For a create, send the same content again and count one record. Then start a new one on purpose,
   with the same content, and count two.

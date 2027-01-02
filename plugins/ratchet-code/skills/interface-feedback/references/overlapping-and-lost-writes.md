@@ -59,14 +59,26 @@ Comparing the whole draft with a newer record goes wrong the other way. A field 
 touched still holds its old value in the draft, so it differs from a co-owner's edit, and sending it
 undoes that edit. An ordinary save's response can carry such an edit too.
 
-- Whenever a newer record arrives, from a save's response or a read, give every field the person did
-  not touch the new value. A field is touched when its draft differs from the value it was last given
-  by the server, or when it was in a request whose outcome is unknown.
-- After a lost reply, read the record again. Keep the draft of the touched fields.
-- Send the touched fields only. Send every field of the lost request again, even one set back to its
-  first value and even one equal to what the read returned: the read can run before the slow write lands.
-- If the read fails, offer to retry it, and hold the save until one succeeds.
+```ts
+const fields = ['title', 'description', 'visibility'] as const
+const changed = fields.filter((f) => draft[f] !== saved[f] || unconfirmed.has(f))
+try {
+  const record = await api.update(id, pick(draft, changed)) // the fields are locked while this runs
+  setSaved(record)
+  setDraft(record) // untouched fields take a co-owner's edit
+  unconfirmed.clear()
+} catch (err) {
+  if (outcomeUnknown(err)) changed.forEach((f) => unconfirmed.add(f)) // a timeout or a lost connection
+}
+```
+
+- Save stays available while any field is unconfirmed, even when the draft equals what was loaded.
+- When a newer record arrives while the person is editing, such as from a refetch, replace `saved`, and
+  the draft of only the fields that are neither changed nor unconfirmed.
+- Reading the record again after a timeout can tell the person whether the save landed. It does not
+  replace sending the fields: the read can fail, or run before the slow write lands.
 - Where the API has versions, every save carries the version the form holds, the one that may time out
-  included. Sending its fields again then raises the version, and the server refuses the late write.
+  included. The next save then raises the version and the server refuses the late write, or refuses the
+  next save because the first one landed: read the record again, and send it with the new version.
   Without versions, a write that lands after the next save still wins: say so.
 - A refused write needs none of this: the record did not change.
