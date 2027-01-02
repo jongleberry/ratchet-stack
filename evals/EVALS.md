@@ -447,6 +447,15 @@ unaided by design.
 The rows are not from one run. `git log -- evals/cases.csv` leads from a row to the pull request that
 recorded its run.
 
+- **All `bounded-iteration` rows at `6131f33`, 2027-01-02 UTC**, Sonnet 5.6, Claude Code 2.1.358, are from a run after
+  `sweep-patterns.md` was split into three references and a case was added: 44 of 45 attempts passed. Only the new case has a
+  no-plugin count from that day. Entries below that name this skill describe rows this run replaced, or their no-plugin counts.
+  - **`shared-cursor-that-starts-empty` shows a gain.** Sonnet passed 0 of 3 without the skill and 3 of 3 with it, Haiku 1 of 3
+    and 3 of 3. All five failures locked the cursor row with `FOR UPDATE`. None wrote the `=` compare that never matches `NULL`, so the gain is
+    a compare in place of a lock, and the case has not yet caught the mistake it was written for.
+  - **`review-asks-to-guard-a-shared-cursor` missed one of three, and the old text misses it too.** Six more attempts each that
+    day passed 3 with the old text and 6 with the new. Its row holds the first three. Haiku missed it once in the full run
+    too, and passed 42 of 45 over all cases.
 - **All `interface-design` rows at `20a3357`, 2027-01-02 UTC**, Sonnet 5.6, Claude Code 2.1.358, are from the run that added the
   skill, both arms: 21 of 21 attempts passed with it and 11 of 21 without.
   - **Four of the seven cases show a gain on Sonnet**: `add-announcements-from-the-list` and `job-search-with-filters` (0 of 3

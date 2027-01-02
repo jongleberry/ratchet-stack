@@ -81,6 +81,9 @@ Each still gets a loading case and an answer case. Nothing is planned.
       detail moved to references: `postgres-locking/review-asks-what-a-lock-means-for-users` 2 and 1,
       `test-authoring/last-page-row-is-not-max-uuid` 1 and 3 (then 3 of 3), `bounded-iteration/review-asks-to-guard-a-shared-cursor`
       3 and 4. Read the failed answers against each rule before changing the rule or the grader.
+- [ ] **`shared-cursor-that-starts-empty` has not caught the mistake it was written for.** On 2027-01-02 UTC the five unaided
+      failures, three on Sonnet and two on Haiku, all locked the cursor row. None compared a `NULL` position with `=`. Try a
+      prompt that asks for a compare and rules out a lock, or a review of a job that already compares with `=`.
 - [ ] **Haiku often skips `interface-design` when asked to add a form.** On 2027-01-02 UTC it loaded in 1 of 3 attempts of
       `save-a-delivery-note`, and again in 1 of 3 with a description that named forms. In one attempt of each run it loaded
       `interface-feedback` and `react-app-structure` instead. Try a line in each of those two that says when to load this one.
