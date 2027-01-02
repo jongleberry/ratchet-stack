@@ -14,8 +14,8 @@ Most changes touch one of these. Follow the rule here, and read its reference fo
 
 - An action that creates, changes, or removes a record updates every copy on screen: search the code for
   the other lists, counts, sidebars, and open panes that read it. See [stale copies](references/stale-copies.md).
-- An action that removes, disables, or swaps the control just used moves keyboard focus to a named place:
-  the next row, or the heading when none is left. See [keyboard focus](references/keyboard-focus.md).
+- An action that removes or swaps the control just used moves keyboard focus to the new button or the next row, or
+  the heading when none is left. A button that is busy keeps focus: use `aria-disabled`. See [keyboard focus](references/keyboard-focus.md).
 - A form or dialog asks before it discards changed text, on Cancel, Escape, and a click outside alike, and
   closes at once when nothing changed. See [unsaved changes](references/unsaved-changes.md).
 - In a row, card, or toolbar, text a person wrote wraps (`min-width: 0`, `overflow-wrap: anywhere`), not cut
@@ -125,7 +125,7 @@ reviewing row actions, a confirmation dialog, or a retry after a timeout.
 - While a save runs, lock the form's fields, not only its submit button. Text typed after the click
   is not in the request, and it is lost when the form closes, resets, or reloads on success. In a
   browser, put the fields in `<fieldset disabled={saving}>`. Unlock them when the save fails, with
-  the draft intact. Where a person keeps typing between sends, such as a chat composer, leave the
+  the draft intact and focus back in the form. Where a person keeps typing between sends, such as a chat composer, leave the
   field editable instead, and clear only the text that was sent.
 - An edit form sends only the fields the person changed. Sending every field also sends the old ones: a title
   edit from yesterday's tab turns a post made private today back to public. When a newer record arrives, a
