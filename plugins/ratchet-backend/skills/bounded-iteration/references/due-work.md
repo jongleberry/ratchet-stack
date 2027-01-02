@@ -281,4 +281,5 @@ A window can hold more accounts than the cap, so persist the last `id` returned 
 and page inside the fixed window with `id > $4`. Advance the window only after a short batch: the
 next window starts an overlap before this one's end (`$2`), with the nil UUID as `$4`. Moving the
 start to the window's end after a capped batch would skip the accounts not yet read. This is the
-`age_milestone` signal's `last_id` in the dispatcher cursor table below.
+`age_milestone` signal's `last_id` in the cursor table of
+[one dispatcher per signal](dispatch-and-repair.md#one-dispatcher-per-signal).

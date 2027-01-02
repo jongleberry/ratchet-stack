@@ -184,7 +184,7 @@ SELECT (SELECT count(*) FROM expired) AS candidates, (SELECT count(*) FROM delet
 
 When the ids were read by an earlier statement, the write still carries the predicate:
 `DELETE ... WHERE id = ANY($1) AND <still eligible>`. `FOR UPDATE SKIP LOCKED` belongs to the
-capped claim above, where two workers must not take the same work item.
+[capped claim](due-work.md#due-timestamp-partial-index-capped-claim), where two workers must not take the same work item.
 
 Report `hasMore` when `candidates` equals the batch size, and let the next run continue. The
 deleted count can be lower, because a row another run deleted or one that stopped being eligible
@@ -250,7 +250,8 @@ export async function listingJob(
 
 Read the plan as [reading plans](../../postgres-node-performance-tuning/references/reading-plans.md)
 says, at representative table sizes and inside a transaction you roll back when the statement
-writes. For a sweep, the `due` query of the claim above should plan as a `Limit` over a
+writes. For a sweep, the `due` query of the
+[capped claim](due-work.md#due-timestamp-partial-index-capped-claim) should plan as a `Limit` over a
 `LockRows` over an index scan on the partial index, with no `Sort` between the scan and the
 `Limit`: an index scan that feeds a `Sort` below the `Limit` still reads every match.
 

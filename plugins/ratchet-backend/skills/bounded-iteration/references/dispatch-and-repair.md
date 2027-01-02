@@ -30,11 +30,14 @@ LIMIT $4;
 Replace it with one dispatcher per signal, each with its own index-served predicate, position, and
 schedule. A signal backed by several timestamp columns reads one indexed range per column, joined
 with `UNION ALL`, not an `OR` across columns. A window can hold more rows than the cap, so each
-dispatcher pages inside it with a composite keyset position, as in the high-water-mark window.
+dispatcher pages inside it with a composite keyset position, as in the
+[high-water-mark window](walking-a-table.md#high-water-mark-window-with-an-overlap).
+The age milestones read the accounts range in
+[age milestones from the UUIDv7 key](due-work.md#age-milestones-from-the-uuidv7-key).
 `$1` is the window end, `$2` and `$3` the position (`last_at`, `last_id`), and `$4` the cap:
 
 ```sql
--- age milestones: the accounts range above, with `id > $3` as the position and
+-- age milestones: the accounts range in due-work.md, with `id > $3` as the position and
 -- `id < min_uuidv7($1 - milestone)` as the window end
 
 -- subscription expirations: one indexed range per timestamp column, merged by (at, id)
@@ -237,7 +240,7 @@ such as an availability pre-check. Correctness-critical paths, such as a uniquen
 read-your-writes lookup, use the database or its unique constraint and never trust a negative.
 
 The rebuild is an explicit, capped, resumable backfill with a keyset cursor, as in the
-high-water-mark window. Each capped page enqueues its continuation with the cursor in the job id
+[high-water-mark window](walking-a-table.md#high-water-mark-window-with-an-overlap). Each capped page enqueues its continuation with the cursor in the job id
 (`rebuildFilter__handles__${generation}__${afterId}`), because a generation-only id would block the
 next page of the same generation. Each page checks that its generation is still current before
 scanning and again before enqueueing a continuation, and a stale page exits without doing
