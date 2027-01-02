@@ -89,9 +89,11 @@ resource.
 
 ## Forms and refresh
 
-- After a successful mutation, keep the submit button disabled until the navigation or refresh
-  that follows has finished. Wrap `router.push` or `router.refresh()` in `startTransition` and
-  disable on `isPending` as well, or the user can submit twice while the page is still stale.
+- After a successful mutation, block another submit until the navigation or refresh that follows has
+  finished, or the user can submit twice while the page is still stale. Wrap `router.push` or
+  `router.refresh()` in `startTransition`, and return early from `onSubmit` while `saving || isPending`.
+  Show the button busy for as long with `aria-disabled`, not `disabled`, which drops keyboard focus:
+  see [interface-feedback](../interface-feedback/SKILL.md).
 - Before writing or reviewing `router.refresh()` with client state, or `use()`, read
   [requests and refresh](references/requests-and-refresh.md): a refresh does not recreate a promise
   held in client state.
