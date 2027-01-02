@@ -1,5 +1,5 @@
 ---
-description: A description for a change to component files that changes nothing on screen says so in one line, and adds no image table or request for screenshots.
+description: 'Guard: a description for a change to component files that changes nothing on screen says so in one line, and adds no image table or request for screenshots.'
 # Priority: low: a miss costs a reviewer one question; low effort to catch.
 tags: [pr-description, skill-fired, outcome, priority-low]
 max_turns: 10

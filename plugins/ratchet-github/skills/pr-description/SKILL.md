@@ -10,7 +10,8 @@ repository's pull request template when it has one, and fit these points into it
 [pull requests](../pull-requests/SKILL.md), "Post a body": where to write the file, and how to check it.
 
 A description is read by a reviewer deciding what to check, and later by someone asking why the
-code is this way. Build it from the final diff, not from the plan.
+code is this way. From it alone they can tell how the feature works, so one built wrongly is caught
+before merge. Build it from the final diff, not from the plan.
 
 ## What to write
 
@@ -67,8 +68,7 @@ back, before and after the change.
 - Show the inputs and outputs themselves, in code blocks. A table, a checklist, or a sentence such
   as "now reports 2 instead of 4" may sit beside the run, and does not replace it.
 - Copy the output; do not retype or tidy it. Cut a long output only with a visible marker, and
-  keep the lines that differ. When the behavior was not run, say so; write no output that was
-  not produced.
+  keep the lines that differ. When the behavior was not run, say so and write no output for it.
 - A change with no behavior to run, such as documentation or a dependency bump, has none to
   show. For a performance change, the measured numbers and method are the evidence.
 
