@@ -13,6 +13,7 @@ For each action, say where focus is when it ends:
 | Disables its own button while it runs         | stays: use `aria-disabled="true"` and a handler that returns early            |
 | Removes its row                               | the next row, else the row before, else the list's heading or its empty state |
 | Swaps its button, such as Follow for Unfollow | the new button; keep one element and change its label where you can           |
+| Leaves its button disabled for good           | the next control the person can use, or the heading of its section            |
 | Opens an inline editor                        | the first field; on save or cancel, back to the button that opened it         |
 | Opens a dialog                                | inside it; on close, the control that opened it                               |
 | Closes a dialog whose opener is gone          | where the removed row's focus would go                                        |

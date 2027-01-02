@@ -14,7 +14,7 @@ Most changes touch one of these. Follow the rule here, and read its reference fo
 
 - An action that creates, changes, or removes a record updates every copy on screen: search the code for
   the other lists, counts, sidebars, and open panes that read it. See [stale copies](references/stale-copies.md).
-- An action that removes or swaps the control just used moves keyboard focus to the new button or the next row, or
+- An action that removes, swaps, or leaves disabled the control just used moves keyboard focus to the new button or the next row, or
   the heading when none is left. A button that is busy keeps focus: use `aria-disabled`. See [keyboard focus](references/keyboard-focus.md).
 - A form or dialog asks before it discards changed text, on Cancel, Escape, and a click outside alike, and
   closes at once when nothing changed. See [unsaved changes](references/unsaved-changes.md).
