@@ -11,12 +11,12 @@ needed.
 
 <!-- evals:headline -->
 
-- **425 cases** across 70 skills.
-- **Pass rate with the plugin:** 99%; weighted by priority (critical, high, medium, low = 4, 3, 2, 1): 99%. Over the 425 cases that ran every planned attempt.
+- **428 cases** across 70 skills.
+- **Pass rate with the plugin:** 99%; weighted by priority (critical, high, medium, low = 4, 3, 2, 1): 99%. Over the 428 cases that ran every planned attempt.
 - **With the plugin:** mean score 0.99.
-- **Without it:** mean score 0.43, over the 425 cases measured both ways.
-- **289 cases** are ones the model fails unaided. The other 136 it already gets right: 22 check that a skill stays out of the way, and 114 show at most that the skill loads.
-- **423 of 425 cases** meet their target: critical 10 of 10, high 57 of 58, medium 330 of 331, low 26 of 26. The rows come from different runs, and a row with fewer attempts than planned stopped early: read it as a verdict, not a rate.
+- **Without it:** mean score 0.43, over the 428 cases measured both ways.
+- **289 cases** are ones the model fails unaided. The other 139 it already gets right: 22 check that a skill stays out of the way, and 117 show at most that the skill loads.
+- **426 of 428 cases** meet their target: critical 10 of 10, high 57 of 58, medium 333 of 334, low 26 of 26. The rows come from different runs, and a row with fewer attempts than planned stopped early: read it as a verdict, not a rate.
 - **Loading** is counted for every case of 70 of 70 skills, and 70 of those load in at least 80% of attempts. For 0 more it is counted for some cases only, which does not show the skill meets the target.
 
 <!-- /evals:headline -->
@@ -39,11 +39,11 @@ counts every attempt of the plugin's cases that has a loading count.
 | Plugin              | Skills | Cases | With plugin | Without plugin | Already right unaided | Loaded       | Met target |
 | ------------------- | ------ | ----- | ----------- | -------------- | --------------------- | ------------ | ---------- |
 | `agent-journaling`  | 5      | 38    | 1.00        | 0.31           | 3                     | 108 of 108   | 38 of 38   |
-| `ratchet-backend`   | 23     | 149   | 0.99        | 0.44           | 54                    | 455 of 462   | 148 of 149 |
+| `ratchet-backend`   | 23     | 152   | 0.99        | 0.46           | 57                    | 475 of 483   | 151 of 152 |
 | `ratchet-code`      | 14     | 102   | 1.00        | 0.43           | 33                    | 312 of 312   | 101 of 102 |
 | `ratchet-github`    | 12     | 79    | 1.00        | 0.43           | 22                    | 242 of 243   | 79 of 79   |
 | `ratchet-workflows` | 16     | 57    | 0.99        | 0.46           | 24                    | 168 of 168   | 57 of 57   |
-| All                 | 70     | 425   | 0.99        | 0.43           | 136                   | 1285 of 1293 | 423 of 425 |
+| All                 | 70     | 428   | 0.99        | 0.43           | 139                   | 1305 of 1314 | 426 of 428 |
 
 <!-- /evals:plugins -->
 
@@ -72,11 +72,11 @@ Grouped by plugin.
 | `infrastructure-as-code`           | `ratchet-backend`   | 4     | 1.00        | 0.25           | 1                     | 18 of 18 | 4 of 4     |
 | `input-validation`                 | `ratchet-backend`   | 3     | 1.00        | 0.67           | 2                     | 9 of 9   | 3 of 3     |
 | `job-queues`                       | `ratchet-backend`   | 14    | 1.00        | 0.67           | 7                     | 42 of 42 | 14 of 14   |
-| `list-reads`                       | `ratchet-backend`   | 5     | 1.00        | 0.60           | 2                     | 12 of 12 | 5 of 5     |
+| `list-reads`                       | `ratchet-backend`   | 7     | 1.00        | 0.71           | 4                     | 30 of 30 | 7 of 7     |
 | `llm-calls`                        | `ratchet-backend`   | 3     | 1.00        | 0.44           | 1                     | 9 of 9   | 3 of 3     |
 | `node-postgres-transactions`       | `ratchet-backend`   | 3     | 1.00        | 0.67           | 2                     | 9 of 9   | 3 of 3     |
 | `postgres-locking`                 | `ratchet-backend`   | 18    | 0.95        | 0.43           | 7                     | 54 of 57 | 17 of 18   |
-| `postgres-node-performance-tuning` | `ratchet-backend`   | 16    | 0.98        | 0.56           | 7                     | 46 of 48 | 16 of 16   |
+| `postgres-node-performance-tuning` | `ratchet-backend`   | 17    | 0.97        | 0.59           | 8                     | 48 of 51 | 17 of 17   |
 | `postgres-partitioning-uuid-v7`    | `ratchet-backend`   | 9     | 1.00        | 0.30           | 1                     | 27 of 27 | 9 of 9     |
 | `postgres-schema-design`           | `ratchet-backend`   | 15    | 0.99        | 0.24           | 3                     | 45 of 45 | 15 of 15   |
 | `rate-limiting`                    | `ratchet-backend`   | 8     | 1.00        | 0.50           | 4                     | 24 of 24 | 8 of 8     |
@@ -142,11 +142,11 @@ apart, and holds when Haiku meets the target with the plugin. None of this is in
 | Plugin              | Ceiling cases | Helps | Passes unaided | Misses | Worse with it | Guards        | Not run on Haiku |
 | ------------------- | ------------- | ----- | -------------- | ------ | ------------- | ------------- | ---------------- |
 | `agent-journaling`  | 3             | 0     | 0              | 0      | 0             | 3 of 3 held   | 0                |
-| `ratchet-backend`   | 54            | 12    | 27             | 4      | 0             | 11 of 11 held | 0                |
+| `ratchet-backend`   | 57            | 12    | 30             | 4      | 0             | 11 of 11 held | 0                |
 | `ratchet-code`      | 33            | 7     | 20             | 2      | 0             | 4 of 4 held   | 0                |
 | `ratchet-github`    | 22            | 9     | 9              | 2      | 0             | 2 of 2 held   | 0                |
 | `ratchet-workflows` | 24            | 5     | 17             | 0      | 0             | 2 of 2 held   | 0                |
-| All                 | 136           | 33    | 73             | 8      | 0             | 22 of 22 held | 0                |
+| All                 | 139           | 33    | 76             | 8      | 0             | 22 of 22 held | 0                |
 
 <!-- /evals:haiku -->
 

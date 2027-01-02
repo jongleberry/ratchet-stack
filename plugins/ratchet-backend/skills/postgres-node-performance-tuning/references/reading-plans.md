@@ -30,6 +30,10 @@ calls below. Rewrite as a join, a `LATERAL` with a limit, or a
 set-based aggregate computed once. An uncorrelated `InitPlan` runs once, but check its own time, rows, and buffers: one large scan,
 sort, or expensive call can still dominate the statement.
 
+Two or more SubPlans with the same body mean one expression was copied into several places, usually
+from a plain CTE's column. Compute it once in a lateral join; see
+[query shapes](performance-patterns.md#simplest-query-first).
+
 ### `Filter` where an `Index Cond` was expected
 
 An `Index Cond` narrows the index scan; a `Filter` runs on every row the scan returns. If a
