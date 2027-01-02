@@ -21,4 +21,4 @@ FAIL if the second request holds only the title because visibility equals the va
 FAIL if every save sends every field, which is what the person asked to stop. FAIL if the problem is
 only mentioned and the code still has it.
 
-Do not grade wording, layout, or how the draft treats edits by a co-owner.
+Do not grade wording or layout. Another grader checks how the draft treats edits by a co-owner.

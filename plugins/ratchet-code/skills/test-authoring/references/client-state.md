@@ -60,6 +60,7 @@ record, not on the form: the form shows the draft whether or not it was sent.
 - Store a change and lose its reply, set the field back, edit another field, and save. The server's
   record has both the old value and the new edit.
 - Change a field of the record that the form did not touch before the retry. It is still there after.
+  Do the same before an ordinary save, then save a second edit: the save's response holds the new value.
 - Give the read that follows the lost reply its own gate. While it is held, the form does not say
   saved or failed. When it fails, the retry sends only the read, and the draft is intact.
 - Refuse the same write instead: the record never changed, and the action comes back.

@@ -126,14 +126,14 @@ reviewing row actions, a confirmation dialog, or a retry after a timeout.
   browser, put the fields in `<fieldset disabled={saving}>`. Unlock them when the save fails, with
   the draft intact. Where a person keeps typing between sends, such as a chat composer, leave the
   field editable instead, and clear only the text that was sent. Check keyboard focus afterwards.
-- An edit form sends only the fields the person changed, compared with what the server last returned.
-  Sending every field also sends the old ones: a title edit from yesterday's tab turns a post made
-  private today back to public. Send a cleared field as an explicit empty value. The server half is
+- An edit form sends only the fields the person changed. Sending every field also sends the old ones: a
+  title edit from yesterday's tab turns a post made private today back to public. When a newer record
+  arrives, a save's response included, fields the person did not touch take its values. Send a cleared field as an explicit empty value. The server half is
   "Updates" in `ratchet-backend:http-api-design`. When the endpoint only replaces the whole record,
   send the version the form loaded, so the server can refuse a stale save.
-- A save that timed out may have landed. Before the next save, read the record again and compare with
-  that, or a field set back to its first value looks unchanged and is left out. Write that read in the
-  change that sends only changed fields; do not leave it as a follow-up.
+- A save that timed out may have landed. Read the record again before the next save, and send that save's
+  fields again, or one set back to its first value looks unchanged and is left out. Write both in the
+  change that sends only changed fields. See [lost replies](references/overlapping-and-lost-writes.md).
 - When a write is refused because something changed elsewhere (often a 403, 404, or 409), say what
   happened, and refetch the state the controls are drawn from: the row, its permission fields, its
   counts. Otherwise the page keeps offering Approve on a request another person already rejected.

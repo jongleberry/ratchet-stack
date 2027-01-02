@@ -55,12 +55,18 @@ set to public, the server saves that, and the reply is lost. The person sets it 
 edits the title. Visibility now equals the value first loaded, so the form sends the title alone, says
 "Saved", and the item stays public.
 
-- After a lost reply, read the record again and compare the draft with what the read returned. Keep
-  the draft as the person left it.
-- Send only the fields that differ. A full record would undo what someone else changed meanwhile.
-- If the read fails, offer to retry the read, and hold the save until one succeeds. Where the save
-  cannot wait, also send every field of the request whose outcome is unknown, even one set back to
-  its first value.
-- A read can run before a slow write lands. Where the server can still finish a timed-out request,
-  send the version the read returned with the next save, so the server can refuse one that is stale.
+Comparing the whole draft with a newer record goes wrong the other way. A field the person never
+touched still holds its old value in the draft, so it differs from a co-owner's edit, and sending it
+undoes that edit. An ordinary save's response can carry such an edit too.
+
+- Whenever a newer record arrives, from a save's response or a read, give every field the person did
+  not touch the new value. A field is touched when its draft differs from the value it was last given
+  by the server, or when it was in a request whose outcome is unknown.
+- After a lost reply, read the record again. Keep the draft of the touched fields.
+- Send the touched fields only. Send every field of the lost request again, even one set back to its
+  first value and even one equal to what the read returned: the read can run before the slow write lands.
+- If the read fails, offer to retry it, and hold the save until one succeeds.
+- Where the API has versions, every save carries the version the form holds, the one that may time out
+  included. Sending its fields again then raises the version, and the server refuses the late write.
+  Without versions, a write that lands after the next save still wins: say so.
 - A refused write needs none of this: the record did not change.
