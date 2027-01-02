@@ -11,12 +11,12 @@ needed.
 
 <!-- evals:headline -->
 
-- **419 cases** across 70 skills.
-- **Pass rate with the plugin:** 99%; weighted by priority (critical, high, medium, low = 4, 3, 2, 1): 99%. Over the 419 cases that ran every planned attempt.
+- **420 cases** across 70 skills.
+- **Pass rate with the plugin:** 99%; weighted by priority (critical, high, medium, low = 4, 3, 2, 1): 99%. Over the 420 cases that ran every planned attempt.
 - **With the plugin:** mean score 0.99.
-- **Without it:** mean score 0.43, over the 419 cases measured both ways.
-- **286 cases** are ones the model fails unaided. The other 133 it already gets right: 22 check that a skill stays out of the way, and 111 show at most that the skill loads.
-- **417 of 419 cases** meet their target: critical 10 of 10, high 57 of 58, medium 324 of 325, low 26 of 26. The rows come from different runs, and a row with fewer attempts than planned stopped early: read it as a verdict, not a rate.
+- **Without it:** mean score 0.43, over the 420 cases measured both ways.
+- **287 cases** are ones the model fails unaided. The other 133 it already gets right: 22 check that a skill stays out of the way, and 111 show at most that the skill loads.
+- **418 of 420 cases** meet their target: critical 10 of 10, high 57 of 58, medium 325 of 326, low 26 of 26. The rows come from different runs, and a row with fewer attempts than planned stopped early: read it as a verdict, not a rate.
 - **Loading** is counted for every case of 70 of 70 skills, and 70 of those load in at least 80% of attempts. For 0 more it is counted for some cases only, which does not show the skill meets the target.
 
 <!-- /evals:headline -->
@@ -39,11 +39,11 @@ counts every attempt of the plugin's cases that has a loading count.
 | Plugin              | Skills | Cases | With plugin | Without plugin | Already right unaided | Loaded       | Met target |
 | ------------------- | ------ | ----- | ----------- | -------------- | --------------------- | ------------ | ---------- |
 | `agent-journaling`  | 5      | 38    | 1.00        | 0.31           | 3                     | 108 of 108   | 38 of 38   |
-| `ratchet-backend`   | 23     | 148   | 0.99        | 0.45           | 54                    | 461 of 469   | 147 of 148 |
+| `ratchet-backend`   | 23     | 149   | 0.99        | 0.44           | 54                    | 455 of 462   | 148 of 149 |
 | `ratchet-code`      | 14     | 98    | 1.00        | 0.42           | 30                    | 300 of 300   | 97 of 98   |
 | `ratchet-github`    | 12     | 79    | 1.00        | 0.43           | 22                    | 242 of 243   | 79 of 79   |
 | `ratchet-workflows` | 16     | 56    | 0.99        | 0.47           | 24                    | 165 of 165   | 56 of 56   |
-| All                 | 70     | 419   | 0.99        | 0.43           | 133                   | 1276 of 1285 | 417 of 419 |
+| All                 | 70     | 420   | 0.99        | 0.43           | 133                   | 1270 of 1278 | 418 of 420 |
 
 <!-- /evals:plugins -->
 
@@ -61,7 +61,7 @@ Grouped by plugin.
 | `recall`                           | `agent-journaling`  | 6     | 1.00        | 0.33           | 1                     | 15 of 15 | 6 of 6     |
 | `skill-feedback`                   | `agent-journaling`  | 1     | 1.00        | 0.00           | 0                     | 3 of 3   | 1 of 1     |
 | `analytics-events`                 | `ratchet-backend`   | 2     | 1.00        | 0.34           | 0                     | 6 of 6   | 2 of 2     |
-| `bounded-iteration`                | `ratchet-backend`   | 14    | 0.99        | 0.14           | 1                     | 49 of 52 | 14 of 14   |
+| `bounded-iteration`                | `ratchet-backend`   | 15    | 0.97        | 0.13           | 1                     | 43 of 45 | 15 of 15   |
 | `dynamodb`                         | `ratchet-backend`   | 1     | 1.00        | 1.00           | 1                     | 3 of 3   | 1 of 1     |
 | `error-handling`                   | `ratchet-backend`   | 5     | 1.00        | 0.40           | 2                     | 15 of 15 | 5 of 5     |
 | `event-handlers`                   | `ratchet-backend`   | 1     | 1.00        | 0.17           | 0                     | 3 of 3   | 1 of 1     |
