@@ -448,11 +448,13 @@ unaided by design.
 The rows are not from one run. `git log -- evals/cases.csv` leads from a row to the pull request that
 recorded its run.
 
-- **All `interface-feedback` rows at `acc6dd5`, 2027-01-02 UTC**, Sonnet 5.6, Claude Code 2.1.358, are from a run after the
+- **All `interface-feedback` rows but two at `acc6dd5`, 2027-01-02 UTC**, Sonnet 5.6, Claude Code 2.1.358, are from a run after the
   submit rule was reworded so that a button keeps focus during and after a save: 42 of 42 attempts passed. Haiku passed 39 of 42. Only the new case has a no-plugin count from that day's run. Entries below that name this skill describe rows this run
   replaced, or their no-plugin counts.
   - **`account-settings-form` shows a gain from the skill, and a small one from the new text.** Both models passed 0 of 3
     without the skill. Sonnet passed 3 of 3 with the old text and with the new. Haiku passed 7 of 9 with the old and 9 of 9 with the new.
+  - **The two form cases, `account-settings-form` and `support-reply-form`, are at `2513c18`.** They ran again after the rule also said
+    to call `preventDefault()` before the early return. Sonnet passed 6 of 6, and Haiku 6 of 6 on the first and 5 of 6 on the second.
   - **`support-reply-form` passed 3 of 6 on Haiku with the old text and 9 of 9 with the new.** The three misses wrote no
     Ctrl+Enter shortcut, which the new text does not ask for any more plainly, so part of this may be chance.
   - **`archive-button-on-the-row` passed 1 of 3 on Haiku.** Six more attempts each passed 2 with the old text and 1 with the new.
